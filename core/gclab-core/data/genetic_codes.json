@@ -1,0 +1,164 @@
+[
+ {
+  "id": 1,
+  "name": "Standard",
+  "aa": "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "---M------**--*----M---------------M----------------------------"
+ },
+ {
+  "id": 2,
+  "name": "Vertebrate Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIMMTTTTNNKKSS**VVVVAAAADDEEGGGG",
+  "start": "----------**--------------------MMMM----------**---M------------"
+ },
+ {
+  "id": 3,
+  "name": "Yeast Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWTTTTPPPPHHQQRRRRIIMMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------**----------------------MM---------------M------------"
+ },
+ {
+  "id": 4,
+  "name": "Mold Mitochondrial; Protozoan Mitochondrial; Coelenterate  Mitochondrial; Mycoplasma; Spiroplasma",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "--MM------**-------M------------MMMM---------------M------------"
+ },
+ {
+  "id": 5,
+  "name": "Invertebrate Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIMMTTTTNNKKSSSSVVVVAAAADDEEGGGG",
+  "start": "---M------**--------------------MMMM---------------M------------"
+ },
+ {
+  "id": 6,
+  "name": "Ciliate Nuclear; Dasycladacean Nuclear; Hexamita Nuclear",
+  "aa": "FFLLSSSSYYQQCC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "--------------*--------------------M----------------------------"
+ },
+ {
+  "id": 9,
+  "name": "Echinoderm Mitochondrial; Flatworm Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIIMTTTTNNNKSSSSVVVVAAAADDEEGGGG",
+  "start": "----------**-----------------------M---------------M------------"
+ },
+ {
+  "id": 10,
+  "name": "Euplotid Nuclear",
+  "aa": "FFLLSSSSYY**CCCWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------**-----------------------M----------------------------"
+ },
+ {
+  "id": 11,
+  "name": "Bacterial, Archaeal and Plant Plastid",
+  "aa": "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "---M------**--*----M------------MMMM---------------M------------"
+ },
+ {
+  "id": 12,
+  "name": "Alternative Yeast Nuclear",
+  "aa": "FFLLSSSSYY**CC*WLLLSPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------**--*----M---------------M----------------------------"
+ },
+ {
+  "id": 13,
+  "name": "Ascidian Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIMMTTTTNNKKSSGGVVVVAAAADDEEGGGG",
+  "start": "---M------**----------------------MM---------------M------------"
+ },
+ {
+  "id": 14,
+  "name": "Alternative Flatworm Mitochondrial",
+  "aa": "FFLLSSSSYYY*CCWWLLLLPPPPHHQQRRRRIIIMTTTTNNNKSSSSVVVVAAAADDEEGGGG",
+  "start": "-----------*-----------------------M----------------------------"
+ },
+ {
+  "id": 15,
+  "name": "Blepharisma Macronuclear",
+  "aa": "FFLLSSSSYY*QCC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------*---*--------------------M----------------------------"
+ },
+ {
+  "id": 16,
+  "name": "Chlorophycean Mitochondrial",
+  "aa": "FFLLSSSSYY*LCC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------*---*--------------------M----------------------------"
+ },
+ {
+  "id": 21,
+  "name": "Trematode Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIMMTTTTNNNKSSSSVVVVAAAADDEEGGGG",
+  "start": "----------**-----------------------M---------------M------------"
+ },
+ {
+  "id": 22,
+  "name": "Scenedesmus obliquus Mitochondrial",
+  "aa": "FFLLSS*SYY*LCC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "------*---*---*--------------------M----------------------------"
+ },
+ {
+  "id": 23,
+  "name": "Thraustochytrium Mitochondrial",
+  "aa": "FF*LSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "--*-------**--*-----------------M--M---------------M------------"
+ },
+ {
+  "id": 24,
+  "name": "Rhabdopleuridae Mitochondrial",
+  "aa": "FFLLSSSSYY**CCWWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSSKVVVVAAAADDEEGGGG",
+  "start": "---M------**-------M---------------M---------------M------------"
+ },
+ {
+  "id": 25,
+  "name": "Candidate Division SR1 and Gracilibacteria",
+  "aa": "FFLLSSSSYY**CCGWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "---M------**-----------------------M---------------M------------"
+ },
+ {
+  "id": 26,
+  "name": "Pachysolen tannophilus Nuclear",
+  "aa": "FFLLSSSSYY**CC*WLLLAPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------**--*----M---------------M----------------------------"
+ },
+ {
+  "id": 27,
+  "name": "Karyorelict Nuclear",
+  "aa": "FFLLSSSSYYQQCCWWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "--------------*--------------------M----------------------------"
+ },
+ {
+  "id": 28,
+  "name": "Condylostoma Nuclear",
+  "aa": "FFLLSSSSYYQQCCWWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------**--*--------------------M----------------------------"
+ },
+ {
+  "id": 29,
+  "name": "Mesodinium Nuclear",
+  "aa": "FFLLSSSSYYYYCC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "--------------*--------------------M----------------------------"
+ },
+ {
+  "id": 30,
+  "name": "Peritrich Nuclear",
+  "aa": "FFLLSSSSYYEECC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "--------------*--------------------M----------------------------"
+ },
+ {
+  "id": 31,
+  "name": "Blastocrithidia Nuclear",
+  "aa": "FFLLSSSSYYEECCWWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "----------**-----------------------M----------------------------"
+ },
+ {
+  "id": 32,
+  "name": "Balanophoraceae Plastid",
+  "aa": "FFLLSSSSYY*WCC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG",
+  "start": "---M------*---*----M------------MMMM---------------M------------"
+ },
+ {
+  "id": 33,
+  "name": "Cephalodiscidae Mitochondrial",
+  "aa": "FFLLSSSSYYY*CCWWLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSSKVVVVAAAADDEEGGGG",
+  "start": "---M-------*-------M---------------M---------------M------------"
+ }
+]

@@ -1,0 +1,16 @@
+[package]
+name = "gclab-core"
+description = "GCLab computational core: sequences, file formats, enzymes, primers, thermodynamics, folding, alignment."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: numbers coming from external JSON (the shortest representation) are read back into the very same
+# f64, bit for bit; without it serde_json's parsing is sometimes off by one in the last digit (38.573234556772604 → …61).
+serde_json = { version = "1", features = ["float_roundtrip"] }
+quick-xml = "0.37"
+uuid = { version = "1", features = ["v4"] }
+memchr = "2"
+base64 = "0.22"

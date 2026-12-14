@@ -1,0 +1,827 @@
+//! Primers: property summary, annealing on the template, PCR products, automatic selection of a pair.
+
+use crate::enzymes::matches;
+use crate::fold::{self, Dimer, Hairpin};
+use crate::model::{dna, SeqRecord};
+use crate::num::format as nf;
+use crate::thermo::{self, TmConditions};
+use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+
+pub const DIMER_LIMIT: f64 = -9.0;
+pub const END_DIMER_LIMIT: f64 = -5.0;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PrimerReport {
+    pub sequence: String,
+    pub length: i64,
+    pub gc: f64,
+    pub tm: Option<f64>,
+    pub tm_range: Option<(f64, f64)>,
+    pub tm_full: Option<f64>,
+    pub mismatch_shift: Option<f64>,
+    pub self_dimer: Option<Dimer>,
+    pub self_dimer_end: Option<Dimer>,
+    pub end_stability: Option<f64>,
+    pub mw: f64,
+    #[serde(rename = "polyX")] pub poly_x: i64,
+    pub gc_clamp: i64,
+    pub hairpin: Option<Hairpin>,
+}
+
+impl PrimerReport {
+    /// Warnings.
+    pub fn warnings(&self) -> Vec<String> {
+        let mut w = vec![];
+        if let Some(tm) = self.tm { if tm < 52.0 || tm > 65.0 { w.push(format!("Tm {} °C вне 52–65 °C", nf(tm, 1))); } }
+        if let Some(shift) = self.mismatch_shift { w.push(format!("несовпадения с матрицей снижают Tm на {} °C — отжиг в первых циклах подбирайте по этой Tm", nf(-shift, 1))); }
+        if let Some(h) = &self.hairpin {
+            if h.dg37 < if h.blocks_3end { -2.0 } else { -3.0 } {
+                w.push(format!("шпилька: стебель {} п.н., петля {} нт, ΔG {} ккал/моль, Tm {} °C{}", h.stem, h.loop_, nf(h.dg37, 1), nf(h.tm, 0),
+                    if h.blocks_3end { " — занят 3'-конец" } else { "" }));
+            }
+        }
+        if self.tm_range.is_some() { w.push("есть N: Tm — среднее по вариантам оснований, в скобках разброс".into()); }
+        if self.gc < 40.0 || self.gc > 60.0 { w.push(format!("GC {}% вне 40–60%", self.gc.round() as i64)); }
+        if let Some(d) = self.self_dimer_end.as_ref().filter(|d| d.dg37 < END_DIMER_LIMIT) {
+            w.push(format!("димер с 3'-концом: {} пар, ΔG {} ккал/моль — риск праймер-димеров", d.pairs.len(), nf(d.dg37, 1)));
+        } else if let Some(d) = self.self_dimer.as_ref().filter(|d| d.dg37 < DIMER_LIMIT) {
+            w.push(format!("самодимер: {} пар, ΔG {} ккал/моль", d.pairs.len(), nf(d.dg37, 1)));
+        }
+        if self.poly_x > 5 { w.push(format!("повтор из {} одинаковых оснований", self.poly_x)); }
+        if self.gc_clamp > 3 { w.push(format!("на 3'-конце {} G/C из 5 — риск ложной посадки", self.gc_clamp)); }
+        if let Some(e) = self.end_stability { if e > 9.0 { w.push(format!("3'-конец слишком стабилен (ΔG −{} ккал/моль)", nf(e, 1))); } }
+        w
+    }
+
+    pub fn analyze(raw: &[u8], annealing: Option<&[u8]>, target: Option<&[u8]>, c: &TmConditions) -> PrimerReport {
+        let s: Vec<u8> = raw.iter().map(|b| b & !0x20).collect();
+        let (mut run, mut best, mut prev) = (0i64, 0i64, 0u8);
+        for &b in &s { run = if b == prev { run + 1 } else { 1 }; prev = b; best = best.max(run); }
+        let (any, end) = fold::dimer(&s, None, c);
+        let tail = &s[s.len().saturating_sub(5)..];
+        let ann: &[u8] = annealing.unwrap_or(&s);
+        let mut tm = thermo::tm(ann, c);
+        // The spread is shown only for a degenerate primer: for an ordinary one `tm_range` would be [Tm, Tm].
+        let mut range = if thermo::is_degenerate(ann) { thermo::tm_range(ann, c) } else { None };
+        let mut shift = None;
+        if let (Some(target), Some(t)) = (target, tm) {
+            if let Some(b) = fold::binding(ann, target, c) {
+                if b.0 < -0.05 {
+                    shift = Some(b.0); tm = Some(t + b.0);
+                    range = range.map(|r| (r.0 + b.0, r.1 + b.0));
+                }
+            }
+        }
+        let end_max = thermo::dg_range(tail).map(|r| r.1).or_else(|| thermo::end_stability(&s, 5));
+        PrimerReport {
+            sequence: String::from_utf8_lossy(&s).into_owned(), length: s.len() as i64, gc: dna::gc_percent(&s),
+            tm, tm_range: range, tm_full: if annealing.is_none() && shift.is_none() { None } else { thermo::tm(&s, c) }, mismatch_shift: shift,
+            self_dimer: any, self_dimer_end: end, end_stability: end_max, mw: dna::oligo_mw(&s), poly_x: best,
+            gc_clamp: tail.iter().filter(|&&b| b == 67 || b == 71).count() as i64,
+            hairpin: if c.hairpins { fold::hairpin(&s, c) } else { None },
+        }
+    }
+}
+
+// MARK: Annealing and PCR
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Substitution { pub position: i64, pub from: u8, pub to: u8 }
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Arm {
+    pub length: i64,
+    pub insertion: Vec<u8>,
+    pub deleted: i64,
+    pub gap_start: i64,
+    pub gap_end: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PrimerSite {
+    pub start: i64,
+    pub end: i64,
+    pub strand: i64,
+    pub annealed: i64,
+    pub mismatches: i64,
+    pub footprint: i64,
+    pub substitutions: Vec<Substitution>,
+    pub arm: Option<Arm>,
+    pub bound_start: i64,
+    pub bound_end: i64,
+}
+
+/// Positions of all 10-letter words over A, C, G, T in the template — so that a primer's seed can be looked up in a
+/// table instead of scanning the whole template for every primer (the sequencing plan checks the annealing of dozens of
+/// primers against a single molecule).
+pub(crate) struct SeedIndex {
+    /// The template exactly as `sites` scans it: uppercase, and for a circular molecule the beginning is appended at the
+    /// end (so a word can run across the origin).
+    text: Vec<u8>,
+    /// A word's bucket is the slice `places[heads[k]..heads[k + 1]]`; inside a bucket the positions are in ascending order.
+    heads: Vec<u32>,
+    places: Vec<u32>,
+    bits: u32,
+}
+
+impl SeedIndex {
+    pub(crate) const WORD: usize = 10;
+
+    /// None — the template is shorter than one word, or too long for 32-bit positions.
+    pub(crate) fn new(r: &SeqRecord) -> Option<SeedIndex> {
+        let w = Self::WORD;
+        if r.bases.len() < w || r.bases.len() > (u32::MAX / 2) as usize { return None; }
+        let mut text = r.bases.to_ascii_uppercase();
+        text.extend_from_within(..if r.circular { w - 1 } else { 0 });
+        let count = text.len() - w + 1;
+        // The word code uses two bits per letter; a word containing any other letter does not go into the table.
+        let mut codes = vec![u32::MAX; count];
+        let (mut code, mut run) = (0u32, 0usize);
+        for (i, &b) in text.iter().enumerate() {
+            let v = match b { b'A' => 0, b'C' => 1, b'G' => 2, b'T' => 3, _ => { run = 0; continue } };
+            code = (code << 2 | v) & 0xF_FFFF;
+            run += 1;
+            if run >= w { codes[i + 1 - w] = code; }
+        }
+        let bits = (usize::BITS - count.leading_zeros()).clamp(8, 20);
+        let mut heads = vec![0u32; (1usize << bits) + 1];
+        for &c in &codes { if c != u32::MAX { heads[Self::bucket(c, bits) + 1] += 1; } }
+        for k in 1..heads.len() { heads[k] += heads[k - 1]; }
+        let mut next = heads.clone();
+        let mut places = vec![0u32; heads[heads.len() - 1] as usize];
+        for (i, &c) in codes.iter().enumerate() {
+            if c == u32::MAX { continue; }
+            let k = Self::bucket(c, bits);
+            places[next[k] as usize] = i as u32;
+            next[k] += 1;
+        }
+        Some(SeedIndex { text, heads, places, bits })
+    }
+
+    fn bucket(code: u32, bits: u32) -> usize { (code.wrapping_mul(0x9E37_79B1) >> (32 - bits)) as usize }
+
+    /// The same as `occurrences(seed, text)`, for a word of `WORD` letters over A, C, G, T.
+    pub(crate) fn hits(&self, seed: &[u8]) -> Vec<usize> {
+        if seed.len() != Self::WORD { return vec![]; }
+        let mut code = 0u32;
+        for &b in seed { code = code << 2 | match b { b'A' => 0, b'C' => 1, b'G' => 2, b'T' => 3, _ => return vec![] }; }
+        let k = Self::bucket(code, self.bits);
+        // Other words with the same hash land in the same bucket — they are checked letter by letter.
+        self.places[self.heads[k] as usize..self.heads[k + 1] as usize].iter().map(|&i| i as usize)
+            .filter(|&i| &self.text[i..i + Self::WORD] == seed).collect()
+    }
+}
+
+/// Primer annealing sites (the 3'-end matches contiguously over at least 10 bases, and over at least `min3` on the template).
+pub fn sites(primer: &[u8], r: &SeqRecord, min3: i64, max_mismatches: i64) -> Vec<PrimerSite> { sites_with(primer, r, min3, max_mismatches, None) }
+
+/// `sites` with a prepared word table for the template `r` (which must be the very same one): the same answer, with the
+/// seed looked up in the table.
+pub(crate) fn sites_with(primer: &[u8], r: &SeqRecord, min3: i64, max_mismatches: i64, index: Option<&SeedIndex>) -> Vec<PrimerSite> {
+    let p: Vec<u8> = primer.iter().map(|b| b & !0x20).collect();
+    let n = r.length();
+    let l = p.len() as i64;
+    let seed = 10.min(l);
+    let need = min3.min(l);
+    if l < 8 || n < seed { return vec![]; }
+    let mut out = vec![];
+    let wrap = |i: i64| i.rem_euclid(n);
+    // The template is read case-insensitively: the seed search below is byte-wise, and a lowercase sequence used to
+    // lose annealing sites.
+    let base = |i: i64| -> Option<u8> {
+        if r.circular { Some(r.bases[wrap(i) as usize].to_ascii_uppercase()) } else if i >= 0 && i < n { Some(r.bases[i as usize].to_ascii_uppercase()) } else { None }
+    };
+
+    let place = |pattern: &dyn Fn(i64) -> u8, at: &dyn Fn(i64) -> i64, strand: i64, out: &mut Vec<PrimerSite>| {
+        for k in 0..seed { match base(at(k)) { Some(b) if matches(pattern(k), b) => {}, _ => return } }
+        let (mut annealed, mut footprint, mut contiguous) = (seed, seed, true);
+        let (mut committed, mut pending, mut run): (Vec<i64>, Vec<i64>, i64) = (vec![], vec![], 0);
+        let mut k = seed;
+        // Whether the scan reached the primer's 5'-end without running into the edge of a linear template or into the
+        // mismatch limit.
+        let mut whole = true;
+        while k < l {
+            let Some(b) = base(at(k)) else { whole = false; break };
+            if matches(pattern(k), b) {
+                run += 1;
+                if contiguous { annealed += 1; footprint = annealed; }
+                else if run >= 6 { committed.append(&mut pending); footprint = k + 1; }
+            } else {
+                contiguous = false; run = 0; pending.push(k);
+                if (committed.len() + pending.len()) as i64 > max_mismatches { whole = false; break; }
+            }
+            k += 1;
+        }
+        let mut arm: Option<(i64, i64, i64, i64)> = None;
+        let rest = l - footprint;
+        if rest >= 10 {
+            for shift in -(rest - 10)..=3000.min(n) {
+                let mut length = 0;
+                while length < rest {
+                    match base(at(l - 1 - length + shift)) { Some(b) if matches(pattern(l - 1 - length), b) => length += 1, _ => break }
+                }
+                if length < if shift.abs() <= 60 { 10 } else { 14 } { continue; }
+                let inserted = rest - length;
+                let deleted = shift + inserted;
+                if !(deleted >= 0 && (inserted > 0 || deleted > 0)) { continue; }
+                if arm.map_or(true, |a| inserted + deleted < a.1 + a.2) { arm = Some((length, inserted, deleted, shift)); }
+                if inserted + deleted <= 1 { break; }
+            }
+        }
+        if footprint - committed.len() as i64 + arm.map_or(0, |a| a.0) < need {
+            // The second rule, as in Primer-BLAST (Ye et al. 2012): the 3'-end matches without mismatches (the 10-base
+            // seed above), while over the whole primer length there are no more than `max_mismatches` mismatches. This
+            // also finds a site where the mismatch sits near the 5'-end with fewer than 6 contiguous matches beyond it:
+            // the previous rule did not see it, and a primer with such a second site was considered unique (analysis,
+            // item 4.6). Mismatches here are substitutions in the product, as for a mutagenic primer.
+            if !(whole && k == l && (committed.len() + pending.len()) as i64 <= max_mismatches
+                 && l - (committed.len() + pending.len()) as i64 >= need) { return; }
+            committed.append(&mut pending);
+            footprint = l;
+            arm = None;
+        }
+        let substitutions: Vec<Substitution> = committed.iter().map(|&k| Substitution { position: wrap(at(k)), from: base(at(k)).unwrap_or(0), to: pattern(k) }).collect();
+        let (near, far, far_annealed) = (at(0), at(footprint - 1), at(annealed - 1));
+        let (lo, hi) = (near.min(far_annealed), near.max(far_annealed) + 1);
+        let (mut bound_lo, mut bound_hi) = (near.min(far), near.max(far) + 1);
+        let mut arm_info = None;
+        if let Some((alen, ains, adel, ashift)) = arm {
+            let (arm_near, arm_far) = (at(l - alen + ashift), at(l - 1 + ashift));
+            let (gap_lo, gap_hi);
+            if strand > 0 { gap_lo = arm_near + 1; gap_hi = bound_lo; bound_lo = bound_lo.min(arm_far); }
+            else { gap_lo = bound_hi; gap_hi = arm_near; bound_hi = bound_hi.max(arm_far + 1); }
+            let inner: Vec<u8> = (footprint..footprint + ains).map(|k| pattern(k)).collect();
+            arm_info = Some(Arm { length: alen, insertion: if strand > 0 { inner.into_iter().rev().collect() } else { inner }, deleted: adel,
+                gap_start: wrap(gap_lo), gap_end: if adel == 0 { wrap(gap_lo) } else { wrap(gap_hi) } });
+        }
+        out.push(PrimerSite { start: wrap(lo), end: if hi > n { hi - n } else { hi }, strand, annealed, mismatches: committed.len() as i64,
+            footprint, substitutions, arm: arm_info, bound_start: wrap(bound_lo),
+            bound_end: if bound_hi > n { bound_hi - n } else if bound_hi <= 0 { bound_hi + n } else { bound_hi } });
+    };
+
+    let rc = dna::reverse_complement(&p);
+    let lu = l as usize;
+    let su = seed as usize;
+    let forward_seed = p[lu - su..].to_vec();
+    let reverse_seed = rc[..su].to_vec();
+    let plain = forward_seed.iter().all(|&b| b == 65 || b == 67 || b == 71 || b == 84);
+    let fpat = |k: i64| p[(l - 1 - k) as usize];
+    let rpat = |k: i64| rc[k as usize];
+    if plain {
+        // The table is usable only for a seed that fills a whole word (primers from 10 bases up); otherwise the
+        // template is scanned.
+        let (forward, reverse) = match index.filter(|_| su == SeedIndex::WORD) {
+            Some(ix) => (ix.hits(&forward_seed), ix.hits(&reverse_seed)),
+            None => {
+                let mut text = r.bases.to_ascii_uppercase();
+                if r.circular { text.extend(r.bases[..(su - 1).min(r.bases.len())].iter().map(|b| b.to_ascii_uppercase())); }
+                (occurrences(&forward_seed, &text), occurrences(&reverse_seed, &text))
+            }
+        };
+        for hit in forward {
+            let e = hit as i64 + seed;
+            place(&fpat, &|k| e - 1 - k, 1, &mut out);
+        }
+        for s0 in reverse {
+            let s0 = s0 as i64;
+            place(&rpat, &|k| s0 + k, -1, &mut out);
+        }
+    } else {
+        let top = if r.circular { n + seed - 1 } else { n };
+        for e in seed..=top { place(&fpat, &|k| e - 1 - k, 1, &mut out); }
+        let rtop = if r.circular { n } else { n - seed + 1 };
+        for s0 in 0..rtop { place(&rpat, &|k| s0 + k, -1, &mut out); }
+    }
+    out
+}
+
+/// All positions where `pattern` occurs in `text` (overlaps included), in ascending order.
+pub fn occurrences(pattern: &[u8], text: &[u8]) -> Vec<usize> {
+    let mut out = vec![];
+    if pattern.is_empty() || text.len() < pattern.len() { return out; }
+    let f = memchr::memmem::Finder::new(pattern);
+    let mut from = 0;
+    while from + pattern.len() <= text.len() {
+        match f.find(&text[from..]) { Some(i) => { out.push(from + i); from += i + 1; } None => break }
+    }
+    out
+}
+
+/// The template strand under the primer (5'→3') — for computing Tm with mismatches.
+pub fn target(site: &PrimerSite, r: &SeqRecord) -> Vec<u8> {
+    let n = r.length();
+    if n <= 0 { return vec![]; }
+    let mut length = site.bound_end - site.bound_start;
+    if length <= 0 { length += n; }
+    let top: Vec<u8> = (0..length.min(n)).map(|k| r.bases[((site.bound_start + k) % n) as usize]).collect();
+    if site.strand > 0 { dna::reverse_complement(&top) } else { top }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Product {
+    pub forward: PrimerSite,
+    pub reverse: PrimerSite,
+    pub swapped: bool,
+    pub sequence: Vec<u8>,
+    pub forward_tail: i64,
+    pub reverse_tail: i64,
+    pub whole_circle: bool,
+}
+
+impl Product {
+    pub fn id(&self) -> String { format!("{}{}{}", self.forward.start, if self.swapped { "r" } else { "f" }, self.reverse.end) }
+    pub fn length(&self) -> i64 { self.sequence.len() as i64 }
+}
+
+pub fn products(f: &[u8], rv: &[u8], r: &SeqRecord, min3: i64, max_mismatches: i64, max_length: i64) -> Vec<Product> {
+    let ff: Vec<u8> = f.iter().map(|b| b & !0x20).collect();
+    let rr: Vec<u8> = rv.iter().map(|b| b & !0x20).collect();
+    let n = r.length();
+    if n <= 0 { return vec![]; }
+    let sf = sites(&ff, r, min3, max_mismatches);
+    let sr = if ff == rr { sf.clone() } else { sites(&rr, r, min3, max_mismatches) };
+    let mut out: Vec<Product> = vec![];
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut build = |fwd: &PrimerSite, rev: &PrimerSite, fp: &[u8], rp: &[u8], swapped: bool, out: &mut Vec<Product>| {
+        let mut span = rev.end - fwd.start;
+        let mut around = false;
+        if span <= 0 || (r.circular && span < fwd.annealed.max(rev.annealed)) {
+            if !r.circular { return; }
+            span += n; around = true;
+        }
+        if !(span <= max_length && span >= fwd.annealed.max(rev.annealed)) { return; }
+        let template: Vec<u8> = (0..span).map(|k| r.bases[((fwd.start + k) % n) as usize]).collect();
+        let mut seq = fp[..(fp.len() as i64 - fwd.annealed).max(0) as usize].to_vec();
+        seq.extend(template);
+        seq.extend(dna::reverse_complement(&rp[..(rp.len() as i64 - rev.annealed).max(0) as usize]));
+        let p = Product { forward: fwd.clone(), reverse: rev.clone(), swapped, sequence: seq, forward_tail: fp.len() as i64 - fwd.annealed,
+            reverse_tail: rp.len() as i64 - rev.annealed, whole_circle: around };
+        if seen.insert(p.id()) { out.push(p); }
+    };
+    for x in sf.iter().filter(|s| s.strand > 0) { for y in sr.iter().filter(|s| s.strand < 0) { build(x, y, &ff, &rr, false, &mut out); } }
+    if ff != rr { for x in sr.iter().filter(|s| s.strand > 0) { for y in sf.iter().filter(|s| s.strand < 0) { build(x, y, &rr, &ff, true, &mut out); } } }
+    out.sort_by_key(|p| p.length());
+    out
+}
+
+/// The plasmid after mutagenesis: a product running around the whole circular template, closed into a circle. None —
+/// it does not run around the circle.
+pub fn closed_circle(p: &Product, r: &SeqRecord) -> Option<SeqRecord> {
+    let n = r.length();
+    if !(r.circular && p.whole_circle && n > 0) { return None; }
+    let mut m = p.sequence.clone();
+    let mut overlap = 200.min(m.len() / 2);
+    while overlap >= 10 && m[..overlap] != m[m.len() - overlap..] { overlap -= 1; }
+    if overlap >= 10 { m.truncate(m.len() - overlap); }
+    let span = p.length() - p.forward_tail - p.reverse_tail;
+    let middle = p.forward_tail + span / 2;
+    if !(span > 0 && middle < m.len() as i64) { return None; }
+    let origin = (p.forward.start + span / 2) % n;
+    let mid = middle as usize;
+    let mut mutant = m[mid..].to_vec();
+    mutant.extend_from_slice(&m[..mid]);
+    let mut rec = r.clone();
+    rec.set_origin(origin);
+    let t = rec.bases.clone();
+    let nu = n as usize;
+    let mut head = 0usize;
+    while head < nu.min(mutant.len()) && t[head] == mutant[head] { head += 1; }
+    let mut tail = 0usize;
+    while tail < nu.min(mutant.len()) - head && t[nu - 1 - tail] == mutant[mutant.len() - 1 - tail] { tail += 1; }
+    if head < nu || mutant.len() != nu { rec.replace(head as i64, (nu - tail) as i64, &mutant[head..mutant.len() - tail]); }
+    let old = (n - origin) % n;
+    if old > 0 {
+        if old <= head as i64 { rec.set_origin(old); } else if old >= n - tail as i64 { rec.set_origin(old + mutant.len() as i64 - n); }
+    }
+    Some(rec)
+}
+
+// MARK: Automatic design
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct PrimerDesignSettings {
+    pub min_length: i64,
+    pub max_length: i64,
+    pub target_tm: f64,
+    pub tm_tolerance: f64,
+    pub max_tm_difference: f64,
+    pub gc_min: f64,
+    pub gc_max: f64,
+    pub gc_clamp: bool,
+    #[serde(rename = "maxPolyX")] pub max_poly_x: i64,
+    #[serde(rename = "dimerDG")] pub dimer_dg: f64,
+    #[serde(rename = "endDimerDG")] pub end_dimer_dg: f64,
+    pub avoid_hairpins: bool,
+    pub shift: i64,
+}
+
+impl Default for PrimerDesignSettings {
+    fn default() -> Self {
+        PrimerDesignSettings { min_length: 18, max_length: 30, target_tm: 60.0, tm_tolerance: 3.0, max_tm_difference: 3.0, gc_min: 40.0,
+            gc_max: 60.0, gc_clamp: true, max_poly_x: 4, dimer_dg: DIMER_LIMIT, end_dimer_dg: END_DIMER_LIMIT, avoid_hairpins: true, shift: 0 }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PrimerCandidate {
+    pub sequence: Vec<u8>,
+    pub offset: i64,
+    pub tm: f64,
+    pub penalty: f64,
+    pub issues: Vec<String>,
+    /// No requirement of the settings is violated (`issues` is empty). Unsuitable candidates are still returned — on a
+    /// short region there may be no choice — but they come after the suitable ones, whatever the penalty.
+    #[serde(default)]
+    pub acceptable: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PrimerPair {
+    pub forward: PrimerCandidate,
+    pub reverse: PrimerCandidate,
+    pub tm_difference: f64,
+    pub product: i64,
+    pub dimer_note: Option<String>,
+    pub limit: f64,
+    /// Both primers are suitable and the Tm difference is no greater than `limit`. A pair that violates this is returned
+    /// only if there is no suitable pair on the region at all (for example, with `shift = 0` the region's ends are fixed).
+    #[serde(default)]
+    pub acceptable: bool,
+}
+
+/// Kinds of design flaw, one bit per kind — in the order of the checks in `candidates`.
+pub(crate) mod flaw {
+    pub const TM: u8 = 1;
+    pub const GC: u8 = 2;
+    pub const POLY_X: u8 = 4;
+    pub const GC_CLAMP: u8 = 8;
+    pub const END_DIMER: u8 = 16;
+    pub const SELF_DIMER: u8 = 32;
+    pub const HAIRPIN: u8 = 64;
+}
+
+/// Candidate checks that do not involve secondary structure: the initial penalty and the kinds of flaw. Parts of the
+/// scoring were split out of `candidates` so that the sequencing plan computes secondary structures only where they
+/// affect the answer, while still judging candidates with the same code. Not everyone needs the text of the flaws:
+/// without `issues` the strings are not built.
+pub(crate) fn screen(p: &[u8], offset: i64, tm: f64, s: &PrimerDesignSettings, mut issues: Option<&mut Vec<String>>) -> (f64, u8) {
+    let mut penalty = (tm - s.target_tm).abs() + offset as f64 * 0.05;
+    let mut flaws = 0u8;
+    if (tm - s.target_tm).abs() > s.tm_tolerance {
+        penalty += 5.0;
+        flaws |= flaw::TM;
+        if let Some(i) = issues.as_deref_mut() { i.push(format!("Tm {} °C вне {}–{}", nf(tm, 1), nf(s.target_tm - s.tm_tolerance, 1), nf(s.target_tm + s.tm_tolerance, 1))); }
+    }
+    let gc = dna::gc_percent(p);
+    if gc < s.gc_min || gc > s.gc_max {
+        penalty += 1.0 + 0.2 * if gc < s.gc_min { s.gc_min - gc } else { gc - s.gc_max };
+        flaws |= flaw::GC;
+        if let Some(i) = issues.as_deref_mut() { i.push(format!("GC {}% вне {}–{}%", nf(gc, 0), nf(s.gc_min, 0), nf(s.gc_max, 0))); }
+    }
+    let (mut run, mut longest, mut prev) = (0i64, 0i64, 0u8);
+    for &b in p { run = if b == prev { run + 1 } else { 1 }; prev = b; longest = longest.max(run); }
+    if longest > s.max_poly_x {
+        penalty += 3.0 * (longest - s.max_poly_x) as f64;
+        flaws |= flaw::POLY_X;
+        if let Some(i) = issues.as_deref_mut() { i.push(format!("повтор из {longest} одинаковых оснований")); }
+    }
+    if s.gc_clamp { if let Some(&last) = p.last() { if last != b'G' && last != b'C' {
+        penalty += 1.0;
+        flaws |= flaw::GC_CLAMP;
+        if let Some(i) = issues.as_deref_mut() { i.push("на 3'-конце не G/C".into()); }
+    } } }
+    (penalty, flaws)
+}
+
+/// ΔG₃₇ of the candidate's self-dimers: (with the 3'-end paired, of the most stable one).
+pub(crate) fn dimer_dg(p: &[u8], c: &TmConditions) -> (Option<f64>, Option<f64>) {
+    let (any, end) = fold::dimer(p, None, c);
+    (end.map(|d| d.dg37), any.map(|d| d.dg37))
+}
+
+/// Self-dimers against the design thresholds: the addition to the penalty and the kinds of flaw.
+pub(crate) fn screen_dimer(dg: (Option<f64>, Option<f64>), s: &PrimerDesignSettings, penalty: &mut f64, mut issues: Option<&mut Vec<String>>) -> u8 {
+    let mut flaws = 0u8;
+    if let Some(d) = dg.0 { if d < s.end_dimer_dg {
+        *penalty += s.end_dimer_dg - d;
+        flaws |= flaw::END_DIMER;
+        if let Some(i) = issues.as_deref_mut() { i.push(format!("димер с 3'-концом ΔG {}", nf(d, 1))); }
+    } }
+    if let Some(d) = dg.1 { if d < s.dimer_dg {
+        *penalty += 0.5 * (s.dimer_dg - d);
+        flaws |= flaw::SELF_DIMER;
+        if let Some(i) = issues.as_deref_mut() { i.push(format!("самодимер ΔG {}", nf(d, 1))); }
+    } }
+    flaws
+}
+
+/// ΔG₃₇ of the hairpin if it interferes (the threshold is stricter when the 3'-end is taken up); None — it does not interfere.
+pub(crate) fn hairpin_dg(p: &[u8], c: &TmConditions) -> Option<f64> {
+    fold::hairpin(p, c).filter(|h| h.dg37 < if h.blocks_3end { -2.0 } else { -3.0 }).map(|h| h.dg37)
+}
+
+/// An interfering hairpin: the addition to the penalty and the note.
+pub(crate) fn screen_hairpin(dg: Option<f64>, penalty: &mut f64, issues: Option<&mut Vec<String>>) -> u8 {
+    let Some(d) = dg else { return 0 };
+    *penalty += 4.0;
+    if let Some(i) = issues { i.push(format!("шпилька ΔG {}", nf(d, 1))); }
+    flaw::HAIRPIN
+}
+
+pub fn candidates(template: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Vec<PrimerCandidate> {
+    let mut out = vec![];
+    let lo = 8.max(s.min_length);
+    let hi = lo.max(s.max_length);
+    for offset in 0..=s.shift.max(0) {
+        for len in lo..=hi {
+            if offset + len > template.len() as i64 { continue; }
+            let p = &template[offset as usize..(offset + len) as usize];
+            let Some(tm) = thermo::tm(p, c) else { continue };
+            let mut issues = vec![];
+            let (mut penalty, _) = screen(p, offset, tm, s, Some(&mut issues));
+            screen_dimer(dimer_dg(p, c), s, &mut penalty, Some(&mut issues));
+            if s.avoid_hairpins { screen_hairpin(hairpin_dg(p, c), &mut penalty, Some(&mut issues)); }
+            out.push(PrimerCandidate { sequence: p.to_vec(), offset, tm, penalty, acceptable: issues.is_empty(), issues });
+        }
+    }
+    // Suitable candidates come first: the penalty compares candidates with one another, but does not override the
+    // stated requirements.
+    out.sort_by(|a, b| b.acceptable.cmp(&a.acceptable).then(by_penalty((a.penalty, a.sequence.len()), (b.penalty, b.sequence.len()))));
+    out
+}
+
+/// Candidate order: by penalty, and by length when penalties are equal. A penalty that is 'not a number' (Tm under
+/// inadmissible conditions, for example a negative salt concentration) goes last, and such penalties are equal to one
+/// another. With the previous `partial_cmp(..).unwrap_or(Equal)` NaN was 'equal' to any number, the order was not
+/// total, and the sort panicked. For numbers the order is unchanged; when every penalty is NaN the outcome is
+/// unchanged as well: the enumeration order.
+pub(crate) fn by_penalty(a: (f64, usize), b: (f64, usize)) -> std::cmp::Ordering {
+    match (a.0.is_nan(), b.0.is_nan()) {
+        (false, false) => a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal).then(a.1.cmp(&b.1)),
+        (x, y) => x.cmp(&y),
+    }
+}
+
+pub fn pair(region: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Option<PrimerPair> {
+    if (region.len() as i64) < 2 * 8.max(s.min_length) { return None; }
+    let f: Vec<PrimerCandidate> = candidates(region, s, c).into_iter().take(12).collect();
+    let r: Vec<PrimerCandidate> = candidates(&dna::reverse_complement(region), s, c).into_iter().take(12).collect();
+    let mut combos: Vec<(&PrimerCandidate, &PrimerCandidate, f64, f64)> = vec![];
+    for a in &f { for b in &r {
+        let product = region.len() as i64 - a.offset - b.offset;
+        if product < (a.sequence.len() + b.sequence.len()) as i64 { continue; }
+        let d = (a.tm - b.tm).abs();
+        combos.push((a, b, d, a.penalty + b.penalty + (d - s.max_tm_difference).max(0.0) * 2.0 + d * 0.1));
+    } }
+    combos.sort_by(|x, y| by_penalty((x.3, 0), (y.3, 0)));
+    // A suitable pair: both primers without flaws and the Tm difference within the stated maximum. Such a pair is always
+    // returned when it exists — the penalty compares pairs with one another, but does not override the requirements of
+    // the settings. If there is no suitable pair on the region (with shift = 0 both ends are fixed), the best one by
+    // penalty is returned with acceptable = false.
+    let (mut best, mut fallback): (Option<(PrimerPair, f64)>, Option<(PrimerPair, f64)>) = (None, None);
+    for (a, b, d, score0) in combos {
+        if let Some((_, bs)) = &best { if score0 >= *bs { break; } }
+        let fit = a.acceptable && b.acceptable && d <= s.max_tm_difference;
+        let mut score = score0;
+        let (any, end) = fold::dimer(&a.sequence, Some(&b.sequence), c);
+        let mut note = None;
+        if let Some(e) = end.as_ref().filter(|e| e.dg37 < s.end_dimer_dg) { score += s.end_dimer_dg - e.dg37; note = Some(format!("димер пары с 3'-концом ΔG {}", nf(e.dg37, 1))); }
+        else if let Some(x) = any.as_ref().filter(|x| x.dg37 < s.dimer_dg) { score += 0.5 * (s.dimer_dg - x.dg37); note = Some(format!("димер пары ΔG {}", nf(x.dg37, 1))); }
+        let slot = if fit { &mut best } else { &mut fallback };
+        if slot.as_ref().map_or(true, |(_, bs)| score < *bs) {
+            *slot = Some((PrimerPair { forward: a.clone(), reverse: b.clone(), tm_difference: d, product: region.len() as i64 - a.offset - b.offset,
+                dimer_note: note, limit: s.max_tm_difference, acceptable: fit }, score));
+        }
+    }
+    best.or(fallback).map(|b| b.0)
+}
+
+/// Input generator for the tests: no external dependencies, with a constant seed.
+#[cfg(test)]
+pub(crate) mod testing {
+    use crate::model::{dna, SeqRecord};
+
+    pub struct Rng(pub u64);
+    impl Rng {
+        pub fn next(&mut self) -> u64 { self.0 ^= self.0 << 13; self.0 ^= self.0 >> 7; self.0 ^= self.0 << 17; self.0 }
+        pub fn below(&mut self, n: usize) -> usize { (self.next() >> 11) as usize % n.max(1) }
+        pub fn between(&mut self, lo: i64, hi: i64) -> i64 { lo + self.below((hi - lo + 1) as usize) as i64 }
+        pub fn chance(&mut self, percent: usize) -> bool { self.below(100) < percent }
+        pub fn pick<T: Copy>(&mut self, items: &[T]) -> T { items[self.below(items.len())] }
+    }
+
+    pub fn bases(rng: &mut Rng, n: usize, gc_percent: usize) -> Vec<u8> {
+        (0..n).map(|_| if rng.chance(gc_percent) { rng.pick(b"GC") } else { rng.pick(b"AT") }).collect()
+    }
+
+    /// A molecule with everything the design trips over: homopolymers, tandem repeats, direct and inverted copies of
+    /// regions, N and other IUPAC letters, lowercase letters.
+    pub fn molecule(rng: &mut Rng, n: usize) -> SeqRecord {
+        let gc = rng.pick(&[25usize, 40, 50, 50, 60, 75]);
+        let mut b = bases(rng, n, gc);
+        if n >= 20 {
+            for _ in 0..rng.below(4) {
+                let len = (8 + rng.below(n / 3 + 1)).min(n);
+                let at = rng.below(n - len + 1);
+                let patch: Vec<u8> = match rng.below(6) {
+                    0 => vec![rng.pick(b"ACGT"); len],
+                    1 => { let unit = { let k = 1 + rng.below(8); bases(rng, k, 50) }; (0..len).map(|i| unit[i % unit.len()]).collect() }
+                    2 => { let from = rng.below(n - len + 1); b[from..from + len].to_vec() }
+                    3 => { let from = rng.below(n - len + 1); dna::reverse_complement(&b[from..from + len]) }
+                    4 => vec![b'N'; len.min(1 + rng.below(40))],
+                    _ => { let gc = rng.pick(&[5usize, 95]); bases(rng, len, gc) }
+                };
+                b[at..at + patch.len()].copy_from_slice(&patch);
+            }
+        }
+        if n > 0 && rng.chance(20) { for _ in 0..1 + n / 60 { let at = rng.below(n); b[at] = rng.pick(b"NNRYSWKMBDHVacgtn"); } }
+        SeqRecord { bases: b, circular: rng.chance(50), ..SeqRecord::default() }
+    }
+}
+
+#[cfg(test)]
+pub(crate) mod tests {
+    use super::testing::{bases, molecule, Rng};
+    use super::*;
+
+    /// `candidates` before the scoring parts were split out — the reference.
+    fn candidates_reference(template: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Vec<PrimerCandidate> {
+        let mut out = vec![];
+        let lo = 8.max(s.min_length);
+        let hi = lo.max(s.max_length);
+        for offset in 0..=s.shift.max(0) {
+            for len in lo..=hi {
+                if offset + len > template.len() as i64 { continue; }
+                let p = &template[offset as usize..(offset + len) as usize];
+                let Some(tm) = thermo::tm(p, c) else { continue };
+                let mut penalty = (tm - s.target_tm).abs() + offset as f64 * 0.05;
+                let mut issues = vec![];
+                if (tm - s.target_tm).abs() > s.tm_tolerance {
+                    penalty += 5.0;
+                    issues.push(format!("Tm {} °C вне {}–{}", nf(tm, 1), nf(s.target_tm - s.tm_tolerance, 1), nf(s.target_tm + s.tm_tolerance, 1)));
+                }
+                let gc = dna::gc_percent(p);
+                if gc < s.gc_min || gc > s.gc_max {
+                    penalty += 1.0 + 0.2 * if gc < s.gc_min { s.gc_min - gc } else { gc - s.gc_max };
+                    issues.push(format!("GC {}% вне {}–{}%", nf(gc, 0), nf(s.gc_min, 0), nf(s.gc_max, 0)));
+                }
+                let (mut run, mut longest, mut prev) = (0i64, 0i64, 0u8);
+                for &b in p { run = if b == prev { run + 1 } else { 1 }; prev = b; longest = longest.max(run); }
+                if longest > s.max_poly_x { penalty += 3.0 * (longest - s.max_poly_x) as f64; issues.push(format!("повтор из {longest} одинаковых оснований")); }
+                if s.gc_clamp { if let Some(&last) = p.last() { if last != b'G' && last != b'C' { penalty += 1.0; issues.push("на 3'-конце не G/C".into()); } } }
+                let (any, end) = fold::dimer(p, None, c);
+                if let Some(d) = &end { if d.dg37 < s.end_dimer_dg { penalty += s.end_dimer_dg - d.dg37; issues.push(format!("димер с 3'-концом ΔG {}", nf(d.dg37, 1))); } }
+                if let Some(d) = &any { if d.dg37 < s.dimer_dg { penalty += 0.5 * (s.dimer_dg - d.dg37); issues.push(format!("самодимер ΔG {}", nf(d.dg37, 1))); } }
+                if s.avoid_hairpins {
+                    if let Some(h) = fold::hairpin(p, c) {
+                        if h.dg37 < if h.blocks_3end { -2.0 } else { -3.0 } { penalty += 4.0; issues.push(format!("шпилька ΔG {}", nf(h.dg37, 1))); }
+                    }
+                }
+                out.push(PrimerCandidate { sequence: p.to_vec(), offset, tm, penalty, acceptable: issues.is_empty(), issues });
+            }
+        }
+        out.sort_by(|a, b| b.acceptable.cmp(&a.acceptable).then((a.penalty, a.sequence.len()).partial_cmp(&(b.penalty, b.sequence.len())).unwrap_or(std::cmp::Ordering::Equal)));
+        out
+    }
+
+    #[test]
+    fn candidates_match_reference() {
+        let mut rng = Rng(0x5EED_CA9D_1DA7);
+        let (mut total, mut flawed, mut clean) = (0, 0, 0);
+        for case in 0..150 {
+            let n = rng.below(70);
+            let template = molecule(&mut rng, n).bases;
+            let mut s = PrimerDesignSettings { shift: rng.pick(&[0, 0, 2, 5]), ..Default::default() };
+            if rng.chance(50) { s.min_length = rng.between(6, 22); s.max_length = s.min_length + rng.between(-2, 8); }
+            if rng.chance(40) { s.target_tm = rng.pick(&[52.0, 58.0, 64.0]); s.tm_tolerance = rng.pick(&[0.5, 2.0, 6.0]); }
+            if rng.chance(30) { s.gc_clamp = false; }
+            if rng.chance(30) { s.avoid_hairpins = false; }
+            if rng.chance(30) { s.max_poly_x = rng.between(2, 5); s.dimer_dg = rng.pick(&[-9.0, -5.0, -3.0]); s.end_dimer_dg = rng.pick(&[-5.0, -2.0, -1.0]); }
+            let mut c = TmConditions::default();
+            if rng.chance(30) { c.method = thermo::TmMethod::Santalucia2004; c.oligo_nm = 250.0; c.monovalent_mm = 100.0; }
+            let (got, want) = (candidates(&template, &s, &c), candidates_reference(&template, &s, &c));
+            assert_eq!(format!("{got:?}"), format!("{want:?}"), "case {case}");
+            total += got.len();
+            flawed += got.iter().filter(|x| x.issues.len() > 1).count();
+            clean += got.iter().filter(|x| x.issues.is_empty()).count();
+        }
+        // The set must touch both clean candidates and candidates with several flaws.
+        assert!(total > 1000 && flawed > 200 && clean > 20, "{total} {flawed} {clean}");
+    }
+
+    #[test]
+    fn seed_index_matches_scan() {
+        let mut rng = Rng(0x1D3A_5EED_0B5E);
+        let (mut found, mut several, mut wrapped, mut seeds) = (0, 0, 0, 0);
+        for case in 0..120 {
+            let n = rng.pick(&[0usize, 5, 9, 10, 11, 19, 40, 200, 700, 3000]) + rng.below(30);
+            let mut r = molecule(&mut rng, n);
+            if n >= 60 && rng.chance(40) { let k = 12 + rng.below(20); let head = r.bases[..k].to_vec(); r.bases[n - k..].copy_from_slice(&head); }
+            let index = SeedIndex::new(&r);
+            assert_eq!(index.is_some(), n >= SeedIndex::WORD, "case {case}");
+            let mut text = r.bases.to_ascii_uppercase();
+            text.extend_from_within(..if r.circular { (SeedIndex::WORD - 1).min(n) } else { 0 });
+            for probe in 0..40 {
+                // A primer taken from the molecule (from either strand, sometimes across the origin and with
+                // substitutions) or a random one.
+                let len = rng.between(8, 36) as usize;
+                let mut p = if n >= len && rng.chance(85) {
+                    let at = rng.below(n);
+                    if at + len > n { wrapped += 1; }
+                    (0..len).map(|k| r.bases[(at + k) % n] & !0x20).collect()
+                } else { bases(&mut rng, len, 50) };
+                if rng.chance(50) { p = dna::reverse_complement(&p); }
+                if rng.chance(25) { let at = rng.below(p.len()); p[at] = rng.pick(b"ACGTN"); }
+                let (min3, mm) = (rng.pick(&[15i64, 15, 10, 20]), rng.pick(&[4i64, 4, 0, 2]));
+                let want = sites(&p, &r, min3, mm);
+                let got = sites_with(&p, &r, min3, mm, index.as_ref());
+                assert_eq!(got, want, "case {case} probe {probe}");
+                found += (want.len() == 1) as usize;
+                several += (want.len() > 1) as usize;
+                if let Some(ix) = &index {
+                    // The table is responsible only for words over A, C, G, T: with any other seed `sites_with` does
+                    // not consult it.
+                    let seed = &p[p.len().saturating_sub(SeedIndex::WORD)..];
+                    if seed.len() == SeedIndex::WORD && seed.iter().all(|b| b"ACGT".contains(b)) {
+                        assert_eq!(ix.hits(seed), occurrences(seed, &text), "case {case} probe {probe}");
+                        seeds += 1;
+                    }
+                }
+            }
+        }
+        assert!(found > 500 && several > 100 && wrapped > 20 && seeds > 1000, "{found} {several} {wrapped} {seeds}");
+    }
+
+    /// The molecule and conditions from the cross-check (row 174 of set d1): a negative salt concentration, primers of
+    /// 30–38 nt. Up to 36 nt the Tm is a number, beyond that it is NaN; the candidate sort used to panic on this.
+    pub(crate) const NAN_CASE: &[u8] = b"CAGTGTTTATAATAAAAATAAATATAAAAATTTATTATTTTTAGTTAAATTAATTATAAGTAACAAATGTATATTATACTTTAATCAGTAAAATATATTTAAAATTTAAATATATTATAAAGAATATTAAATTTGATATATAAAATAAATAATTTTAAAACAATATAATAATTTTAATAATAAAATATTATTATTTTTAAAGTATATTAATTATATATTATAAATTTAT";
+    pub(crate) fn nan_case() -> (PrimerDesignSettings, TmConditions) {
+        (PrimerDesignSettings { shift: 3, dimer_dg: -9.0, min_length: 30, max_length: 38, tm_tolerance: 30.0, ..Default::default() },
+            TmConditions { method: thermo::TmMethod::Santalucia2004, oligo_nm: 50.0, dntp_mm: 0.0, monovalent_mm: -500.0, divalent_mm: 0.0, salt: thermo::SaltCorrection::Owczarzy, ..Default::default() })
+    }
+
+    #[test]
+    fn candidates_sort_with_nan_tm() {
+        let (s, c) = nan_case();
+        let mut checked = 0;
+        for start in 0..NAN_CASE.len() - 41 {
+            let found = candidates(&NAN_CASE[start..start + 41], &s, &c);
+            let finite = found.iter().take_while(|x| !x.penalty.is_nan()).count();
+            assert!(finite > 0 && finite < found.len(), "окно {start}: нужны и числа, и NaN");
+            assert!(found[finite..].iter().all(|x| x.tm.is_nan() && x.penalty.is_nan()), "окно {start}: NaN не в конце");
+            // The numeric part keeps the previous order: the same as the previous comparison over numbers alone gives.
+            let mut same = found[..finite].to_vec();
+            same.sort_by(|a, b| (a.penalty, a.sequence.len()).partial_cmp(&(b.penalty, b.sequence.len())).unwrap_or(std::cmp::Ordering::Equal));
+            assert_eq!(format!("{:?}", &found[..finite]), format!("{same:?}"), "окно {start}");
+            checked += found.len();
+        }
+        assert!(checked > 5000, "{checked}");
+        let _ = pair(&NAN_CASE[..120], &s, &c);
+        // All Tm values are NaN (negative primer concentration): the enumeration order, as before the fix.
+        let short = PrimerDesignSettings { shift: 3, ..Default::default() };
+        let all = candidates(&NAN_CASE[..41], &short, &TmConditions { oligo_nm: -50.0, ..Default::default() });
+        assert!(all.len() > 20 && all.iter().all(|x| x.penalty.is_nan()));
+        assert!(all.windows(2).all(|w| (w[0].offset, w[0].sequence.len()) < (w[1].offset, w[1].sequence.len())));
+    }
+
+    /// A lowercase sequence gives the same annealing sites as an uppercase one (the seed search used not to find them).
+    #[test]
+    fn sites_ignore_record_case() {
+        let mut rng = Rng(0xCA5E_1E55_5EED);
+        let (mut found, mut mismatched) = (0, 0);
+        for case in 0..60 {
+            let n = 40 + rng.below(400);
+            let upper = SeqRecord { bases: bases(&mut rng, n, 50), circular: rng.chance(50), ..SeqRecord::default() };
+            let lower = SeqRecord { bases: upper.bases.to_ascii_lowercase(), ..upper.clone() };
+            let mixed = SeqRecord { bases: upper.bases.iter().map(|&b| if rng.chance(50) { b.to_ascii_lowercase() } else { b }).collect(), ..upper.clone() };
+            for probe in 0..12 {
+                let len = rng.between(12, 30) as usize;
+                let at = rng.below(n - len + 1);
+                let mut p = upper.bases[at..at + len].to_vec();
+                if rng.chance(50) { p = dna::reverse_complement(&p); }
+                // A substitution between the 5'-end and the seed (with six more matches beyond it — it lands in
+                // `substitutions`), or an N in the seed (search without memmem).
+                match rng.below(3) {
+                    0 if len >= 18 => { let k = 6 + rng.below(len - 17); p[k] = match p[k] { b'A' => b'C', b'C' => b'G', b'G' => b'T', _ => b'A' }; }
+                    1 => { let k = p.len() - 1 - rng.below(6); p[k] = b'N'; }
+                    _ => {}
+                }
+                let want = sites(&p, &upper, 15, 4);
+                for (name, r) in [("строчная", &lower), ("смешанная", &mixed)] {
+                    assert_eq!(sites(&p, r, 15, 4), want, "case {case} probe {probe}: {name}");
+                    assert_eq!(sites_with(&p, r, 15, 4, SeedIndex::new(r).as_ref()), want, "case {case} probe {probe}: {name}, таблица");
+                }
+                found += want.len();
+                mismatched += want.iter().filter(|x| x.mismatches > 0).count();
+            }
+        }
+        assert!(found > 400 && mismatched > 20, "{found} {mismatched}");
+    }
+}

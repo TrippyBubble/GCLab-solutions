@@ -1,0 +1,13 @@
+[package]
+name = "gclab-devserver"
+description = "The GCLab UI in a browser: serves ui/dist and passes /rpc to the engine (development only)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gclab-engine.workspace = true
+serde_json.workspace = true
+tiny_http = "0.12"

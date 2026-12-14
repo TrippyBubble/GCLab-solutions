@@ -1,0 +1,15 @@
+[package]
+name = "gclab-engine"
+description = "GCLab engine: the Rust core behind one call(method, params) door, plus the app's own methods."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+gclab-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# NCBI download (E-utilities) over HTTPS with rustls, so no system TLS library is needed on any platform.
+ureq = { version = "2", default-features = false, features = ["tls"] }

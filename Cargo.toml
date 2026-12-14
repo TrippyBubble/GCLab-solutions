@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["crates/engine", "crates/devserver", "src-tauri", "core/gclab-core"]
+default-members = ["crates/engine", "crates/devserver"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.89"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+gclab-engine = { path = "crates/engine" }
+# The computational core, in core/gclab-core (see core/README.md for what it carries).
+gclab-core = { path = "core/gclab-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

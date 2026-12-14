@@ -1,0 +1,2104 @@
+{
+"cases": [
+{
+"seq": "CGCHAGAGCCAACGMTABGTCTGCCAAC",
+"anyNtdpal": 5.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "CATCCTATCGCAAGTCGACBAWTA",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 2.0,
+"endMax": 3.0
+},
+{
+"seq": "TCVAVAGCCCTKTCCTAGTTGCGCC",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "GAACAGCTGGGKCGCA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 3.75,
+"endMax": 3.0
+},
+{
+"seq": "GTRTTTTCWACTAGTG",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 5.5,
+"endMax": 4.0
+},
+{
+"seq": "AAMTACCGDAAA",
+"anyNtdpal": 2.5,
+"anyMax": 5.0,
+"endNtdpal": 1.0,
+"endMax": 2.0
+},
+{
+"seq": "GAAAGVGGACTCACAGTGCGTTAAATYT",
+"anyNtdpal": 7.0,
+"anyMax": 7.0,
+"endNtdpal": 4.0,
+"endMax": 6.0
+},
+{
+"seq": "TCYTMGAMTATGCGGTGTCAAT",
+"anyNtdpal": 3.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "GCAAATAHTCDGGTTTGBGG",
+"anyNtdpal": 4.0,
+"anyMax": 7.0,
+"endNtdpal": -1.0,
+"endMax": 4.0
+},
+{
+"seq": "GCTGACCCTCTACGVCGGAACCAGWGTAT",
+"anyNtdpal": 5.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 4.0
+},
+{
+"seq": "ACCTTCTAAGDCGVGCRTCAT",
+"anyNtdpal": 4.0,
+"anyMax": 10.0,
+"endNtdpal": 2.5,
+"endMax": 10.0
+},
+{
+"seq": "GACATVATTGGHA",
+"anyNtdpal": 3.75,
+"anyMax": 4.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "AGTTGTGGAAAATCGTKCGCGCTTCGGG",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "GTCATTTCTATGDTCGATGTTTNM",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": -0.25,
+"endMax": 6.0
+},
+{
+"seq": "GCCGGTGAGACATAGTCGGDDCAAWGGA",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": -0.5,
+"endMax": 4.0
+},
+{
+"seq": "CGGGCTCGGCAMWGTATGCVCCT",
+"anyNtdpal": 4.0,
+"anyMax": 7.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "ATGGTTGMCGTGGCDG",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 1.75,
+"endMax": 4.0
+},
+{
+"seq": "GGTYCWATGAGCGACWGGGGG",
+"anyNtdpal": 2.0,
+"anyMax": 5.0,
+"endNtdpal": -0.5,
+"endMax": -1.0
+},
+{
+"seq": "ACCCCAAGCGTTAAGAMATTCCTCTAGT",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "CGCTGCGGNACCTBTTTGCG",
+"anyNtdpal": 5.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 5.0
+},
+{
+"seq": "TGGGCGTGYCCTAAATGVGGTGCNT",
+"anyNtdpal": 3.5,
+"anyMax": 7.0,
+"endNtdpal": 0.0,
+"endMax": 5.0
+},
+{
+"seq": "GAGTCGATARCCGTCT",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 3.5,
+"endMax": 5.0
+},
+{
+"seq": "CGTGGGAWAGCAAT",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "CCARAGAGGGGGAACA",
+"anyNtdpal": 2.0,
+"anyMax": 2.0,
+"endNtdpal": -1.0,
+"endMax": -1.0
+},
+{
+"seq": "CCKMCGGTCCCGAAACTAAATGCTTGTT",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "GGAMGCCATAGBTG",
+"anyNtdpal": 2.5,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GCCTTWATCGGGTTG",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": -0.5,
+"endMax": 1.0
+},
+{
+"seq": "CACTGGCCGCGAGCCTCGCGCCDGGNBAA",
+"anyNtdpal": 12.5,
+"anyMax": 15.0,
+"endNtdpal": 5.25,
+"endMax": 9.0
+},
+{
+"seq": "CCATAGAATWTTTCTCTMTGTGCCT",
+"anyNtdpal": 5.75,
+"anyMax": 10.0,
+"endNtdpal": -1.0,
+"endMax": 0.0
+},
+{
+"seq": "CTAGSTAGGGTHTTC",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "GCAGGCDCCTATCHTCATTTAAACB",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "CDAYCGTTTAGGTTGCGTC",
+"anyNtdpal": 3.5,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "GGAACCGTCTHCTVGRA",
+"anyNtdpal": 3.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 8.0
+},
+{
+"seq": "CGCTGTNGACTGCCCTCGVTCC",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 0.5,
+"endMax": 4.0
+},
+{
+"seq": "GGATTCCCTAGGHATCGGCTGAT",
+"anyNtdpal": 7.5,
+"anyMax": 10.0,
+"endNtdpal": 6.0,
+"endMax": 6.0
+},
+{
+"seq": "AAGAGGNGGGGCTACAAGGCTYGATGTT",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": -1.0,
+"endMax": 1.0
+},
+{
+"seq": "ATCGANGTCGGATAGYACGRAC",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 5.0
+},
+{
+"seq": "GTGCTAARCCGCTCCGGAAGTCAGA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "GAATTAGCATTCGMWAAAHGTCG",
+"anyNtdpal": 4.0,
+"anyMax": 7.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "CATBTTACAGGAASCAGTGGAACA",
+"anyNtdpal": 3.75,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 3.0
+},
+{
+"seq": "CGAATDDBACGG",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 4.0
+},
+{
+"seq": "TTTCGCTGCATGTGTGTGKAANTTCCGATN",
+"anyNtdpal": 5.25,
+"anyMax": 7.0,
+"endNtdpal": 1.5,
+"endMax": 5.0
+},
+{
+"seq": "CGTKGTGGCTCGASCCTG",
+"anyNtdpal": 7.5,
+"anyMax": 10.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "GCTTAAVWACGTATAGGGWATCTCCGTA",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "CGGABTGCCGCGGWCVCTTCGTG",
+"anyNtdpal": 7.0,
+"anyMax": 12.0,
+"endNtdpal": 3.0,
+"endMax": 8.0
+},
+{
+"seq": "AHGCTAGACCTA",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "ABTAAGCACAGACGRCWAACCGCGGCC",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "ATGCBGATTATGTGMCTTGCCGCGAGTCTA",
+"anyNtdpal": 6.5,
+"anyMax": 9.0,
+"endNtdpal": 4.5,
+"endMax": 7.0
+},
+{
+"seq": "CKTCAAAAAATCACVBT",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 1.25,
+"endMax": 3.0
+},
+{
+"seq": "AAATATCCCAACGGATTTV",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 3.5,
+"endMax": 2.0
+},
+{
+"seq": "BTCCATATGGCGCACGGAGCAAATAACDR",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": -0.25,
+"endMax": 2.0
+},
+{
+"seq": "TYTTAGAGACAC",
+"anyNtdpal": 2.5,
+"anyMax": 5.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "TCACCTAGCABGHGAGCGTCGA",
+"anyNtdpal": 5.0,
+"anyMax": 10.0,
+"endNtdpal": 4.0,
+"endMax": 8.0
+},
+{
+"seq": "VTACCGCACTCGACGACVKATACTC",
+"anyNtdpal": 5.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 6.0
+},
+{
+"seq": "TTGGAGRVCGCATCATGAAAANATCATT",
+"anyNtdpal": 6.0,
+"anyMax": 7.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "GTCCATAGACVC",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 0.75,
+"endMax": 2.0
+},
+{
+"seq": "TGATAYCGAAGAGCGTGTATGAACC",
+"anyNtdpal": 3.5,
+"anyMax": 6.0,
+"endNtdpal": 0.0,
+"endMax": 0.0
+},
+{
+"seq": "AAGGGGTACTAACAGGAGACCBGTAAAATA",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": 2.5,
+"endMax": 5.0
+},
+{
+"seq": "TSAYTAGCATCA",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 1.0,
+"endMax": 4.0
+},
+{
+"seq": "YCTYCAGCTTAAWT",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 2.5,
+"endMax": 4.0
+},
+{
+"seq": "CGTCGNGCWGTTTGGCTVTTG",
+"anyNtdpal": 3.0,
+"anyMax": 4.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "TACTTTKATGAACCATCATGVAAGTGTC",
+"anyNtdpal": 11.0,
+"anyMax": 12.0,
+"endNtdpal": 4.25,
+"endMax": 6.0
+},
+{
+"seq": "CAWGAGAGGAGCAGGCRCCCTTTTTGCA",
+"anyNtdpal": 5.5,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "GTAGCCGGCDGGGCGCTTT",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "CCDCCTCGATCGCTADAGGAGGTAMAAG",
+"anyNtdpal": 9.0,
+"anyMax": 14.0,
+"endNtdpal": -1.0,
+"endMax": 2.0
+},
+{
+"seq": "GAGTAAADATAGTGTACCGAG",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 0.0,
+"endMax": 0.0
+},
+{
+"seq": "AACTGATCGTCAAGD",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "CTGGGRCKGGCAAACT",
+"anyNtdpal": 3.25,
+"anyMax": 3.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "CGTAGDGATAGTTTGGATSGWAGTTGAGGA",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": -1.0,
+"endMax": 0.0
+},
+{
+"seq": "GGTGGACCTTTATHTCCCAGTTTGGGTTG",
+"anyNtdpal": 5.0,
+"anyMax": 5.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "GAAYTACCCCCGATAHAGCTMT",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "AATGCGCCCAGCAGACAAVAATAABW",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 0.0,
+"endMax": 5.0
+},
+{
+"seq": "BGTTGCGAGATACVAACA",
+"anyNtdpal": 3.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 6.0
+},
+{
+"seq": "CCGGTATATTCCARGCAGCATA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 3.5,
+"endMax": 3.0
+},
+{
+"seq": "TBAGAAGGTATHATTHATCGCTGAGG",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": 1.0,
+"endMax": 3.0
+},
+{
+"seq": "GCTCATTTAATCTHCAATAGG",
+"anyNtdpal": 5.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GSTSAAAKGCGTCGTGCC",
+"anyNtdpal": 3.5,
+"anyMax": 3.0,
+"endNtdpal": 1.0,
+"endMax": 2.0
+},
+{
+"seq": "ATTACCCCNGSGGCCCAGACGACGCACGC",
+"anyNtdpal": 5.25,
+"anyMax": 9.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "ATRGMGTGTTGCAGACCAATATTATCATGT",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "GHTGGGTAGBTTCTAGTRTGCG",
+"anyNtdpal": 4.5,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "ATCTGACCTAGTBGATCTTATTBC",
+"anyNtdpal": 4.5,
+"anyMax": 6.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "CCAATBMTTCCGYTCATGCG",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "TCCGACSCTATT",
+"anyNtdpal": 3.0,
+"anyMax": 3.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "ATACTGGRAGTGC",
+"anyNtdpal": 4.5,
+"anyMax": 3.0,
+"endNtdpal": 2.5,
+"endMax": 2.0
+},
+{
+"seq": "MATTTAGACCCTAGCATCCAGACA",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 0.0
+},
+{
+"seq": "GAATGAATAGNCGTGTCGAATC",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "GVGCCATTGTTGTAGCAAACGACCTAAG",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "CCCCTAGTCARAAKTTGAGGCG",
+"anyNtdpal": 4.0,
+"anyMax": 9.0,
+"endNtdpal": 2.0,
+"endMax": 5.0
+},
+{
+"seq": "CDMATTAGGAGTAGTA",
+"anyNtdpal": 3.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "TATAGTWWCGHTCCG",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 2.5,
+"endMax": 4.0
+},
+{
+"seq": "GTTCATGATCTCAATGAAAGTB",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": 2.5,
+"endMax": 5.0
+},
+{
+"seq": "TTHTGVTTGGATACTGTCTTGTCCGCVCAA",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "CWATAGCGTADTCAATTCATGAGCA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "CGTAATACTGDNCAGGGAATGWGAAT",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 2.0,
+"endMax": 3.0
+},
+{
+"seq": "CCTCATGACTGVTGGATAACTTCCG",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "GCCACDTGWKTACTAATGC",
+"anyNtdpal": 3.5,
+"anyMax": 10.0,
+"endNtdpal": 2.0,
+"endMax": 8.0
+},
+{
+"seq": "CTGGCATCCCGACDACAGGRT",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 8.0
+},
+{
+"seq": "CGGTGACCGCCGAAGMGGCAGTGGTGCCCA",
+"anyNtdpal": 7.0,
+"anyMax": 7.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "GGACAGCCATCCASNGBCCTATT",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 1.0,
+"endMax": 4.0
+},
+{
+"seq": "TCTAHTCGGGGAGCCCT",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "CGCTTTBAATCGGTCTCGTA",
+"anyNtdpal": 5.5,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "STGACGCGCCAW",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 5.5,
+"endMax": 4.0
+},
+{
+"seq": "HTTAGGGCGCCAWCRC",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 4.0
+},
+{
+"seq": "ACAACCTTCTACBAAAVGGCTAGTG",
+"anyNtdpal": 4.0,
+"anyMax": 9.0,
+"endNtdpal": 0.0,
+"endMax": 5.0
+},
+{
+"seq": "TCTGDGTGTGGGGATTTTCTTCTAT",
+"anyNtdpal": 2.0,
+"anyMax": 3.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "BCGGGTCRGAKCC",
+"anyNtdpal": 7.25,
+"anyMax": 6.0,
+"endNtdpal": 7.25,
+"endMax": 6.0
+},
+{
+"seq": "TACCGCGTTGGCRCCGGCAATTAGGA",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "GGCMCARTTCCBTGC",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 6.0
+},
+{
+"seq": "TTGATGCAGTTTCGGGAGACCTAACCTK",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "CKDGGTTAGCCACACGTY",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 3.5,
+"endMax": 4.0
+},
+{
+"seq": "TTTACGGCTAATAACACCTGTCDBAGACG",
+"anyNtdpal": 5.25,
+"anyMax": 8.0,
+"endNtdpal": 3.25,
+"endMax": 8.0
+},
+{
+"seq": "BGGTGTTYAGGGTGTC",
+"anyNtdpal": 1.75,
+"anyMax": 2.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "GACAKATGATNACGTATTA",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "GAGCRTCCTGCAGGABATMCGATCAT",
+"anyNtdpal": 10.0,
+"anyMax": 12.0,
+"endNtdpal": 3.0,
+"endMax": 5.0
+},
+{
+"seq": "TCTAAGBCCTTGAATG",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "CGCGCCKACCCTCACCCTG",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "CADTCCGGCTAAGTGNACGCCGADATGA",
+"anyNtdpal": 4.5,
+"anyMax": 11.0,
+"endNtdpal": 1.0,
+"endMax": 7.0
+},
+{
+"seq": "TTAATCTTAABCGYGCTGAACACGGWTT",
+"anyNtdpal": 6.0,
+"anyMax": 13.0,
+"endNtdpal": 4.0,
+"endMax": 11.0
+},
+{
+"seq": "ACRSATACNGCTCAATATA",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "CYCACAATTASGDGATT",
+"anyNtdpal": 5.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 8.0
+},
+{
+"seq": "CTCCTGAAATAAGCCCGKATYTCGB",
+"anyNtdpal": 5.0,
+"anyMax": 10.0,
+"endNtdpal": 2.5,
+"endMax": 10.0
+},
+{
+"seq": "TAGTWGTTGDWTCAT",
+"anyNtdpal": 3.25,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 3.0
+},
+{
+"seq": "ACGCAGGTAGAAGACKCCAGGTT",
+"anyNtdpal": 3.0,
+"anyMax": 3.0,
+"endNtdpal": 0.5,
+"endMax": 0.0
+},
+{
+"seq": "ACAACCGGTCTCCANATACTACCGCT",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "TGTTAAATTGGTGTTGCGATACSA",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "TACAGCTAWACCGGTCACD",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 2.5,
+"endMax": 4.0
+},
+{
+"seq": "GGCGGATGATTCTHAVCAGTTG",
+"anyNtdpal": 3.0,
+"anyMax": 7.0,
+"endNtdpal": 2.0,
+"endMax": 7.0
+},
+{
+"seq": "CACTATWWGAGGACGCCCSCG",
+"anyNtdpal": 5.5,
+"anyMax": 5.0,
+"endNtdpal": 5.0,
+"endMax": 4.0
+},
+{
+"seq": "AGTCACGAGKCGTTACTTC",
+"anyNtdpal": 8.5,
+"anyMax": 11.0,
+"endNtdpal": 2.5,
+"endMax": 3.0
+},
+{
+"seq": "CTNGAGTCGTGBGGATAATTCCAACGCVTT",
+"anyNtdpal": 6.5,
+"anyMax": 11.0,
+"endNtdpal": 5.5,
+"endMax": 9.0
+},
+{
+"seq": "HAADGGAACTAACCVCCCACTG",
+"anyNtdpal": 3.0,
+"anyMax": 4.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "GACTGTAKCCCTATTCRT",
+"anyNtdpal": 3.0,
+"anyMax": 4.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "AAAGACAGTACGCVGATCCGMACTCGGGCG",
+"anyNtdpal": 5.5,
+"anyMax": 10.0,
+"endNtdpal": 5.0,
+"endMax": 6.0
+},
+{
+"seq": "CAAGDGCGAAGGATCCCTA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "AAYTAATAGGNNGCCTAG",
+"anyNtdpal": 7.25,
+"anyMax": 9.0,
+"endNtdpal": 5.25,
+"endMax": 7.0
+},
+{
+"seq": "ACAKAGAGTCGAAGADCATTTGCCGAC",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 2.5,
+"endMax": 5.0
+},
+{
+"seq": "GTDAAATTCATYGATBCAAGCCGTGGTTT",
+"anyNtdpal": 4.5,
+"anyMax": 8.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "CTGGGTGGTAATTAGTVGGAGTT",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 0.0,
+"endMax": 2.0
+},
+{
+"seq": "ACMHAGCYAACG",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "CCVCTGTAYVAT",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 6.0
+},
+{
+"seq": "GGTGCRTATTTCMAA",
+"anyNtdpal": 3.5,
+"anyMax": 5.0,
+"endNtdpal": 3.5,
+"endMax": 5.0
+},
+{
+"seq": "CGGGTTANCGWTCT",
+"anyNtdpal": 3.5,
+"anyMax": 6.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "TTGCCGTTCCGACTGGDTCATCTATGATA",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 5.0,
+"endMax": 6.0
+},
+{
+"seq": "CCGTATATTVCCTTACTGNTBG",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 0.0,
+"endMax": 3.0
+},
+{
+"seq": "CCTTCDTGCCGAGGGTGTCTGTT",
+"anyNtdpal": 3.5,
+"anyMax": 6.0,
+"endNtdpal": -1.0,
+"endMax": -1.0
+},
+{
+"seq": "TCGTAGNCCAGTAGAGACTCCGMGAT",
+"anyNtdpal": 5.0,
+"anyMax": 7.0,
+"endNtdpal": 2.0,
+"endMax": 3.0
+},
+{
+"seq": "CGCAACGAGTAS",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GAGCTCCAGCTGAAAGCD",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "GGTAAYHAAGGGTCTCTGTACTCGTAA",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 3.0
+},
+{
+"seq": "TGTAATTTGGNGGGANDGGCGCCC",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "VGABGTCTATMCATC",
+"anyNtdpal": 5.0,
+"anyMax": 10.0,
+"endNtdpal": 5.0,
+"endMax": 10.0
+},
+{
+"seq": "GNTCAAGNTGCTKAACGAAACTCCTT",
+"anyNtdpal": 3.0,
+"anyMax": 9.0,
+"endNtdpal": 3.0,
+"endMax": 6.0
+},
+{
+"seq": "WGTBTCTGCTGTGCYG",
+"anyNtdpal": 2.75,
+"anyMax": 3.0,
+"endNtdpal": 2.5,
+"endMax": 2.0
+},
+{
+"seq": "GAGCATCAGTATGCNGTTG",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "CAAGTCAGGCVTBGCGGNGG",
+"anyNtdpal": 3.5,
+"anyMax": 8.0,
+"endNtdpal": -0.5,
+"endMax": 6.0
+},
+{
+"seq": "TTTGTTGCGGCWTTCACCGGCGCCCTA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "GACACASTMCGCTBTCTCTGTACTCACCT",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 0.0,
+"endMax": 0.0
+},
+{
+"seq": "GACVACCGGTTTTVAAGT",
+"anyNtdpal": 6.0,
+"anyMax": 10.0,
+"endNtdpal": 1.0,
+"endMax": 2.0
+},
+{
+"seq": "AAGCCCGGVTTCCAACGGCCC",
+"anyNtdpal": 6.5,
+"anyMax": 9.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "GGAAAACCAAAACHTTTGTTATBATWTG",
+"anyNtdpal": 6.5,
+"anyMax": 12.0,
+"endNtdpal": 2.5,
+"endMax": 10.0
+},
+{
+"seq": "TCTCGAGTARATCCATACGAAC",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "TARCNKAGCGGGACTCGAACGTACAC",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "AGCGCGCAACTNCMGATTCYCAATCT",
+"anyNtdpal": 6.0,
+"anyMax": 7.0,
+"endNtdpal": 5.25,
+"endMax": 7.0
+},
+{
+"seq": "CAAAGAGGGTGCCGCAGTAAGDT",
+"anyNtdpal": 5.0,
+"anyMax": 5.0,
+"endNtdpal": 1.5,
+"endMax": 3.0
+},
+{
+"seq": "GHTAACCTTTGASAAANTCACTACAAAC",
+"anyNtdpal": 4.5,
+"anyMax": 9.0,
+"endNtdpal": 1.25,
+"endMax": 4.0
+},
+{
+"seq": "TACHTGAVWCGCCAC",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 1.0,
+"endMax": 4.0
+},
+{
+"seq": "AAGAACCTAGGCAWTCACAMGCSC",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "TTGCGVGTGGAGTGCGWCDCTCAA",
+"anyNtdpal": 6.0,
+"anyMax": 9.0,
+"endNtdpal": 6.0,
+"endMax": 9.0
+},
+{
+"seq": "CGCCTGCAGGTBACACACCCTAGTABGC",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": 2.5,
+"endMax": 7.0
+},
+{
+"seq": "KACCAACAACGTAATACCGSTT",
+"anyNtdpal": 5.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 4.0
+},
+{
+"seq": "ACATTAGCAKCCGTTGTTTTCGCS",
+"anyNtdpal": 4.5,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GAAGTTGGGTCTGCAAMTAGCAGTC",
+"anyNtdpal": 7.75,
+"anyMax": 7.0,
+"endNtdpal": 7.75,
+"endMax": 7.0
+},
+{
+"seq": "GTTCATBTGAATVGCATGATACTACHCCCT",
+"anyNtdpal": 7.5,
+"anyMax": 11.0,
+"endNtdpal": -0.5,
+"endMax": 7.0
+},
+{
+"seq": "ATMCACACCBATCGGCGCC",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 6.0,
+"endMax": 6.0
+},
+{
+"seq": "CGGMCTCDAGTATTCCTA",
+"anyNtdpal": 3.5,
+"anyMax": 8.0,
+"endNtdpal": 2.5,
+"endMax": 5.0
+},
+{
+"seq": "TATAGATCCBGVACCGBCTGGT",
+"anyNtdpal": 4.0,
+"anyMax": 7.0,
+"endNtdpal": 3.75,
+"endMax": 6.0
+},
+{
+"seq": "TTTYTTATATAGHTAATACGGTG",
+"anyNtdpal": 7.0,
+"anyMax": 8.0,
+"endNtdpal": 1.0,
+"endMax": 2.0
+},
+{
+"seq": "CMAAGGCSAGGCCKCAACTT",
+"anyNtdpal": 5.0,
+"anyMax": 10.0,
+"endNtdpal": 5.0,
+"endMax": 10.0
+},
+{
+"seq": "AGCYHATGTCGAGGTGT",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.0,
+"endMax": 2.0
+},
+{
+"seq": "AATTCGWGCTGNG",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 0.5,
+"endMax": 4.0
+},
+{
+"seq": "GGACTDGTTTACGANAATGTGATCGG",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "TGCAATTGCTATRK",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 6.0
+},
+{
+"seq": "AATCMTCAAAATCACCCTGTBTTGAG",
+"anyNtdpal": 6.5,
+"anyMax": 11.0,
+"endNtdpal": 6.0,
+"endMax": 11.0
+},
+{
+"seq": "TCTCCGMTGATRTGTAHGCCTGTTC",
+"anyNtdpal": 3.5,
+"anyMax": 6.0,
+"endNtdpal": 0.0,
+"endMax": 4.0
+},
+{
+"seq": "GAYCATAAGGHTATTATANA",
+"anyNtdpal": 5.0,
+"anyMax": 8.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "GAAGCACATTTBWTCT",
+"anyNtdpal": 3.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 6.0
+},
+{
+"seq": "GCTAGAACACCTGAGCGGAGAGAD",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": -0.25,
+"endMax": 2.0
+},
+{
+"seq": "CTAAAGGAVTGWGAGTTTAT",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "AGTGGCGGCAGWGCGGGATTGTACTATA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "SCGAAGTAGCTTTAAMTYTAGAT",
+"anyNtdpal": 5.0,
+"anyMax": 10.0,
+"endNtdpal": 3.0,
+"endMax": 8.0
+},
+{
+"seq": "GGGCTTTTCGACATGGAACGGTGGASCT",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "CGGSCAAACAGG",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 0.0,
+"endMax": 0.0
+},
+{
+"seq": "HGNTGATTCAAAT",
+"anyNtdpal": 5.0,
+"anyMax": 7.0,
+"endNtdpal": 4.0,
+"endMax": 7.0
+},
+{
+"seq": "CTATTACWCTCK",
+"anyNtdpal": 3.0,
+"anyMax": 3.0,
+"endNtdpal": -0.25,
+"endMax": 2.0
+},
+{
+"seq": "GACGAAAGCAGTTCRYG",
+"anyNtdpal": 3.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "TGTCGCTATGTGTDC",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GGGTTCGWTCGCGAYKTAGGA",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GGCGAGCABAGCTCTTAC",
+"anyNtdpal": 5.75,
+"anyMax": 8.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "CCCGGGKGCGGTCKGATTG",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 1.75,
+"endMax": 1.0
+},
+{
+"seq": "TTWTCGTGHGAC",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 1.75,
+"endMax": 3.0
+},
+{
+"seq": "CGTGTAAATTTTTAGTCAKTCCACGGBGG",
+"anyNtdpal": 6.0,
+"anyMax": 7.0,
+"endNtdpal": 4.5,
+"endMax": 7.0
+},
+{
+"seq": "ANAATNAAATATH",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 3.5,
+"endMax": 7.0
+},
+{
+"seq": "CTTCCAKTCGGTGGATTGAAH",
+"anyNtdpal": 5.5,
+"anyMax": 5.0,
+"endNtdpal": 3.0,
+"endMax": 5.0
+},
+{
+"seq": "CGAAACGCATTCCTATGTNTCTCATTGGT",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": 2.5,
+"endMax": 5.0
+},
+{
+"seq": "NTCGATAGGTACCGAGCAGAGKTAGT",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "TGATDTTTGGCKNT",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": -0.5,
+"endMax": 2.0
+},
+{
+"seq": "TGTAATAAAVAAGATATGADGCC",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "CTCGAGGWAGSATGKAAGAAAGTCTA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "ATTTACGGTACAAAGGGCACTGCHACAC",
+"anyNtdpal": 5.0,
+"anyMax": 7.0,
+"endNtdpal": -0.25,
+"endMax": 1.0
+},
+{
+"seq": "TACTCAGGTABTGCACAAACW",
+"anyNtdpal": 4.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 8.0
+},
+{
+"seq": "WCTVCGAGGGTCAAATGCCGC",
+"anyNtdpal": 3.0,
+"anyMax": 5.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "ACTKACADACGCCGACAGGRGGGGTAAACG",
+"anyNtdpal": 4.5,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "AGAGTTGSCATCAAGTTGGCTCTTTAGG",
+"anyNtdpal": 5.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "GACACRAGTTGGCCTSG",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 1.5,
+"endMax": 3.0
+},
+{
+"seq": "TCTGCMTCAGGCGTATCGTCCGMGTTGAT",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": 2.5,
+"endMax": 6.0
+},
+{
+"seq": "ATACGCAACACTCGWCCTCG",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "GCCTTACGACGCCYCASTACGW",
+"anyNtdpal": 3.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "AGGGAAGCACCATASGTGGAATCCACGAT",
+"anyNtdpal": 9.0,
+"anyMax": 11.0,
+"endNtdpal": 8.5,
+"endMax": 11.0
+},
+{
+"seq": "TCGGAACCSCCTRAATTCAAGG",
+"anyNtdpal": 5.5,
+"anyMax": 10.0,
+"endNtdpal": 5.5,
+"endMax": 10.0
+},
+{
+"seq": "TGTCGTGSCATTCTGTGGGAGA",
+"anyNtdpal": 3.75,
+"anyMax": 3.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "AACTATYCGGTGSTG",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": -1.0,
+"endMax": 2.0
+},
+{
+"seq": "TCGTCCCTAACTGGCGCRAATATGACA",
+"anyNtdpal": 5.5,
+"anyMax": 4.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "TABCATCACCACRCTGGCAACBA",
+"anyNtdpal": 3.75,
+"anyMax": 5.0,
+"endNtdpal": 0.5,
+"endMax": 4.0
+},
+{
+"seq": "STTTCTTCAGGTTT",
+"anyNtdpal": 2.0,
+"anyMax": 2.0,
+"endNtdpal": -1.0,
+"endMax": -1.0
+},
+{
+"seq": "GGTCGCATTGYCGCCTGGGTTCGGTCCGG",
+"anyNtdpal": 5.0,
+"anyMax": 5.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "TCTTTTTGGGCASGGTG",
+"anyNtdpal": 2.5,
+"anyMax": 5.0,
+"endNtdpal": 2.5,
+"endMax": 5.0
+},
+{
+"seq": "CTNGCGAATAACGAGGDT",
+"anyNtdpal": 3.5,
+"anyMax": 6.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "CAGTCATGMGCCCGATTC",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "TGCGACCTCGGGAGTGCVGGCCCCTGGTC",
+"anyNtdpal": 7.5,
+"anyMax": 10.0,
+"endNtdpal": 7.5,
+"endMax": 10.0
+},
+{
+"seq": "TCTTTACCNATGKM",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 0.5,
+"endMax": 6.0
+},
+{
+"seq": "CACCSACGTVGCCCCCAAA",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": -1.0,
+"endMax": -1.0
+},
+{
+"seq": "TTTRCTAMTTAAGCGYTGCCCCT",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 3.0
+},
+{
+"seq": "TAACTCTAATCAGTAWK",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "AGTCGCTAYANTV",
+"anyNtdpal": 2.0,
+"anyMax": 6.0,
+"endNtdpal": 1.25,
+"endMax": 6.0
+},
+{
+"seq": "AGGTHMTGCYCTGTTCC",
+"anyNtdpal": 2.0,
+"anyMax": 8.0,
+"endNtdpal": 0.5,
+"endMax": 4.0
+},
+{
+"seq": "HTCCHGCCGCATA",
+"anyNtdpal": 3.5,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "TCCAMCCKATGGCCAD",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "CGCCTGGAGATGCGGTBCATTAATNT",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 5.0,
+"endMax": 6.0
+},
+{
+"seq": "YTAAGCWTCCGTCAGTACAAC",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "GYCACKGGCVTTAA",
+"anyNtdpal": 4.0,
+"anyMax": 7.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "BCTWAGAAHACGTGA",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "GGAACAAAVAAATCCCACNATG",
+"anyNtdpal": 3.0,
+"anyMax": 4.0,
+"endNtdpal": 1.75,
+"endMax": 4.0
+},
+{
+"seq": "TMCTCGCAAGCGGACCCACGCTACT",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.0,
+"endMax": 1.0
+},
+{
+"seq": "SATGAGCNACGTATCACTAC",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 4.0
+},
+{
+"seq": "AGTCATCTCCCCGCAMAAAGCTT",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 6.0,
+"endMax": 6.0
+},
+{
+"seq": "AGAGGGTTCGAGHT",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "TATTGAATATTTTV",
+"anyNtdpal": 7.0,
+"anyMax": 7.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "YCTCCDGTTAACYTTTTCCGTTGAA",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "MGTAGGAGTDAAGTCATAGCGTGC",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "AAGGCCGAGGASCCCGATCCCGCT",
+"anyNtdpal": 5.5,
+"anyMax": 6.0,
+"endNtdpal": 3.5,
+"endMax": 6.0
+},
+{
+"seq": "AAGTHGTCCTCAGCTGA",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": 8.0,
+"endMax": 8.0
+},
+{
+"seq": "ACCVTCTCTCCAGTGCCGGTGGGAAGC",
+"anyNtdpal": 5.5,
+"anyMax": 8.0,
+"endNtdpal": 3.5,
+"endMax": 2.0
+},
+{
+"seq": "ATTGACGCCTAATACGHAGAGTN",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 0.5,
+"endMax": 5.0
+},
+{
+"seq": "YGGCCCTGCCGGGVTGATTCGTTTCGGAA",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 5.0,
+"endMax": 5.0
+},
+{
+"seq": "TTAGACGTTCGTGSAACTCGTAAAGAGTTG",
+"anyNtdpal": 9.0,
+"anyMax": 11.0,
+"endNtdpal": 8.5,
+"endMax": 11.0
+},
+{
+"seq": "AACTACMCCRRCG",
+"anyNtdpal": 2.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "CTCCCGWBGGTGTCAGGTDTGT",
+"anyNtdpal": 3.25,
+"anyMax": 5.0,
+"endNtdpal": -0.5,
+"endMax": 0.0
+},
+{
+"seq": "TGTATAGTTTTGCGTGCAKTCMCC",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": -0.75,
+"endMax": 4.0
+},
+{
+"seq": "GCCGGTTGGATRCMTGGCGTCCGGATC",
+"anyNtdpal": 6.0,
+"anyMax": 9.0,
+"endNtdpal": 5.0,
+"endMax": 6.0
+},
+{
+"seq": "NCAWTGACCAGCTAGTTDTAT",
+"anyNtdpal": 6.0,
+"anyMax": 8.0,
+"endNtdpal": 2.0,
+"endMax": 6.0
+},
+{
+"seq": "AGCCRGAAGGTCAGAAGDDCA",
+"anyNtdpal": 3.0,
+"anyMax": 5.0,
+"endNtdpal": -0.5,
+"endMax": 4.0
+},
+{
+"seq": "GAGAKCAGTGACGTGTSCTA",
+"anyNtdpal": 6.0,
+"anyMax": 5.0,
+"endNtdpal": 4.0,
+"endMax": 2.0
+},
+{
+"seq": "GATBATTATCTAATTCGGGGRCGAGTTS",
+"anyNtdpal": 7.5,
+"anyMax": 6.0,
+"endNtdpal": 5.0,
+"endMax": 2.0
+},
+{
+"seq": "GGACGCGCGTDCGTAGRCCKTCCTACTTG",
+"anyNtdpal": 9.5,
+"anyMax": 14.0,
+"endNtdpal": 1.0,
+"endMax": 8.0
+},
+{
+"seq": "TKTCCTTGAATATTHCAACCTGGCAARAAT",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": 5.0,
+"endMax": 5.0
+},
+{
+"seq": "RTTTGAGCTGACAATTAGDACCT",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.5,
+"endMax": 5.0
+},
+{
+"seq": "AGACGTTDATGAGTGATC",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 4.0,
+"endMax": 5.0
+},
+{
+"seq": "ATTGSGTCAACCTTDCCATCTCT",
+"anyNtdpal": 4.5,
+"anyMax": 4.0,
+"endNtdpal": -1.0,
+"endMax": -1.0
+},
+{
+"seq": "CGAAAATTARGAACASTTCT",
+"anyNtdpal": 4.5,
+"anyMax": 9.0,
+"endNtdpal": 4.0,
+"endMax": 9.0
+},
+{
+"seq": "GCGATATCCCAACAGRVBG",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 1.5,
+"endMax": 5.0
+},
+{
+"seq": "GCATCTCCGCTCAACCGGKG",
+"anyNtdpal": 5.5,
+"anyMax": 6.0,
+"endNtdpal": 5.5,
+"endMax": 4.0
+},
+{
+"seq": "CRTBTGGGATCCHATC",
+"anyNtdpal": 7.5,
+"anyMax": 10.0,
+"endNtdpal": 5.0,
+"endMax": 8.0
+},
+{
+"seq": "CTHAGGGGGGGTG",
+"anyNtdpal": 3.75,
+"anyMax": 3.0,
+"endNtdpal": -1.0,
+"endMax": -1.0
+},
+{
+"seq": "CGTAGGGHCGCGTCACAACTTCGC",
+"anyNtdpal": 7.5,
+"anyMax": 10.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "AACAGTTCARCTGTACGKAKCGT",
+"anyNtdpal": 8.5,
+"anyMax": 11.0,
+"endNtdpal": 4.5,
+"endMax": 6.0
+},
+{
+"seq": "CTCGCATAGGBADWTAATCTGCGC",
+"anyNtdpal": 4.0,
+"anyMax": 11.0,
+"endNtdpal": 4.0,
+"endMax": 9.0
+},
+{
+"seq": "ATTAATGGGCANACAGCTTTCCGAGAGAC",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 3.0
+},
+{
+"seq": "CGWCACCATACACTNCTGATCG",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 2.0,
+"endMax": 4.0
+},
+{
+"seq": "ACTCVTCTGHAAACAGATCGTTTGT",
+"anyNtdpal": 8.0,
+"anyMax": 10.0,
+"endNtdpal": 5.5,
+"endMax": 8.0
+},
+{
+"seq": "CAYAACGGTGWCYAT",
+"anyNtdpal": 3.0,
+"anyMax": 6.0,
+"endNtdpal": 2.0,
+"endMax": 5.0
+},
+{
+"seq": "CTCCTGTATTGDCCATAGATGAAGGTCTAA",
+"anyNtdpal": 7.75,
+"anyMax": 8.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+},
+{
+"seq": "ARGATCCGACNGACGDTGCC",
+"anyNtdpal": 4.5,
+"anyMax": 7.0,
+"endNtdpal": 1.0,
+"endMax": 5.0
+},
+{
+"seq": "TTTCCGCTTTCGGTTTAYTCT",
+"anyNtdpal": 3.0,
+"anyMax": 3.0,
+"endNtdpal": 0.5,
+"endMax": -1.0
+},
+{
+"seq": "CAAGRGGVTKGGGATAAGCAGGCGAGCT",
+"anyNtdpal": 4.0,
+"anyMax": 5.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "CCCTGAATAGTCCAAATTGATATCGTGCCH",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "GCGVWATATCGCAVCCGA",
+"anyNtdpal": 7.0,
+"anyMax": 12.0,
+"endNtdpal": 3.5,
+"endMax": 3.0
+},
+{
+"seq": "CAAVGCVGTTCAR",
+"anyNtdpal": 2.0,
+"anyMax": 7.0,
+"endNtdpal": 0.5,
+"endMax": 3.0
+},
+{
+"seq": "GCACGTAGTRTGGNGCTCKT",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 1.0,
+"endMax": 3.0
+},
+{
+"seq": "BCAAAAAHAAAR",
+"anyNtdpal": 0.0,
+"anyMax": 2.0,
+"endNtdpal": -0.25,
+"endMax": -1.0
+},
+{
+"seq": "ACTACATTCCAGYTTTTATAGNAT",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 5.0
+},
+{
+"seq": "CAGRTGAADGCGTCA",
+"anyNtdpal": 3.5,
+"anyMax": 5.0,
+"endNtdpal": 3.5,
+"endMax": 5.0
+},
+{
+"seq": "TCTMGATCTCCCCAGTCAAGGGTTATA",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "GGTGABGCAGGYATATTTCGTGAC",
+"anyNtdpal": 4.0,
+"anyMax": 6.0,
+"endNtdpal": 3.0,
+"endMax": 6.0
+},
+{
+"seq": "AGGVRTTTGCAMAT",
+"anyNtdpal": 5.5,
+"anyMax": 10.0,
+"endNtdpal": 5.0,
+"endMax": 10.0
+},
+{
+"seq": "ADTGMCTTTAAGCC",
+"anyNtdpal": 6.5,
+"anyMax": 5.0,
+"endNtdpal": 6.5,
+"endMax": 5.0
+},
+{
+"seq": "CTACGVAGGSTCAAAT",
+"anyNtdpal": 5.5,
+"anyMax": 5.0,
+"endNtdpal": 2.0,
+"endMax": 2.0
+},
+{
+"seq": "TAAAATTTCATGCCTGGGAWTCTCA",
+"anyNtdpal": 6.0,
+"anyMax": 6.0,
+"endNtdpal": 5.75,
+"endMax": 5.0
+},
+{
+"seq": "GCAGTGDYGGGGKTCTAG",
+"anyNtdpal": 4.0,
+"anyMax": 4.0,
+"endNtdpal": 4.0,
+"endMax": 4.0
+},
+{
+"seq": "GACCATKTGVTTRGCATTC",
+"anyNtdpal": 5.0,
+"anyMax": 7.0,
+"endNtdpal": 2.0,
+"endMax": 5.0
+},
+{
+"seq": "CGCCAATCSTGATTAATCTGTDCACC",
+"anyNtdpal": 8.0,
+"anyMax": 8.0,
+"endNtdpal": 1.5,
+"endMax": 4.0
+}
+]
+}

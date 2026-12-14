@@ -1,0 +1,4325 @@
+{
+"primer3": "2.4.0",
+"cases": [
+{
+"seq": "CCGCAGGCTTTTCTCCCGGATGACAGCTTAGTC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 72.70256618643333,
+"owczarzy": 72.85433410091923
+},
+{
+"seq": "TTATCAGAAGATTGATTGT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 46.12657371025085,
+"owczarzy": 44.583838503682045
+},
+{
+"seq": "TGAGGTGGGTAGATCCTGTAGAC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 60.372783513711624,
+"owczarzy": 60.29510137751379
+},
+{
+"seq": "GAAGCGGTTGTTAGGACCGAGTTATG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 63.71616052730229,
+"owczarzy": 63.22441143102856
+},
+{
+"seq": "CTTATTAGTCGCAGGAGG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 51.50495360250898,
+"owczarzy": 50.79365818046921
+},
+{
+"seq": "TAGACACGCTGAAATCTTATA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 51.86902926915826,
+"owczarzy": 50.59780061515431
+},
+{
+"seq": "TTAGAGTCTTGTTTCTCAGTTAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 52.851967616865295,
+"owczarzy": 51.62292518157875
+},
+{
+"seq": "GATGGAGGCCAGAATAACTTGGCGCATCGACCCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 73.61612194650553,
+"owczarzy": 73.78270110172878
+},
+{
+"seq": "ACGACATCGATTGCATTACGCCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 63.949354625546334,
+"owczarzy": 63.32393257377322
+},
+{
+"seq": "GACGCTAATTTGCAGCCCCTGGGCAACATTCCATCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 74.59579650821735,
+"owczarzy": 74.64422874967198
+},
+{
+"seq": "GTTAAAAGCTCGTCCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 47.46831385287794,
+"owczarzy": 46.26779814497468
+},
+{
+"seq": "GATGGATAACCCGGTAGT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 52.5524493245145,
+"owczarzy": 52.04849749881504
+},
+{
+"seq": "GGTGACACTCAACTAAGGAAGATTGAGTGACGACT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.61660421036152,
+"owczarzy": 68.24651243679244
+},
+{
+"seq": "CCCTAAATCTGGGTCTGTTGTATGTTGCCGCAAC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.35144305826759,
+"owczarzy": 70.12798389953446
+},
+{
+"seq": "ACTGATGGACCAGCGGAGAGCCCCTGTGAAAGATCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 75.18716161246118,
+"owczarzy": 75.65100859734827
+},
+{
+"seq": "GGCGGAACCTGTTCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 52.19553438300795,
+"owczarzy": 51.72893703096372
+},
+{
+"seq": "TGTCTGTCTTACGTGCGAGGCTCAAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.2239973185828,
+"owczarzy": 65.75184249376628
+},
+{
+"seq": "GCTTCTCCTTAGCCAGGACCTGTTAAACC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.77665948550475,
+"owczarzy": 66.67698614211866
+},
+{
+"seq": "GAGTCCCGCACTAAGCATCCGGGAATCAAATGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.96275215094636,
+"owczarzy": 70.8462041546012
+},
+{
+"seq": "ATCTAACTCTTCAACTACGGAGTAAAGTTATGGAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 63.98312141466863,
+"owczarzy": 63.269471560340946
+},
+{
+"seq": "ATAACCTACTTAGTGTACAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 47.96690958753908,
+"owczarzy": 46.704974853848796
+},
+{
+"seq": "CTAACTCCGGGACGATCTAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.35991159603776,
+"owczarzy": 56.026826581294074
+},
+{
+"seq": "GGGGCGTTTTATTGAAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 49.6019765568397,
+"owczarzy": 48.40210912720818
+},
+{
+"seq": "CGCGCATTACGTCGTGTCGCCGCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 72.13029120735763,
+"owczarzy": 71.97641669419016
+},
+{
+"seq": "GACTTCCCCAGTATCATATGTTTTGCGCCACT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.37917407879092,
+"owczarzy": 68.01706291417145
+},
+{
+"seq": "CTCGCTTTAAACAAAATAGGTGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.52601694499202,
+"owczarzy": 54.23788532746431
+},
+{
+"seq": "TGATGTGGGCGGCTCCTCGCTTCACCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 73.92295520456986,
+"owczarzy": 74.35365607236685
+},
+{
+"seq": "TCTACTGTGTTAGGCA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 47.356390419655725,
+"owczarzy": 46.41309293904902
+},
+{
+"seq": "GGGTGGCACATTTGAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 51.092905117164946,
+"owczarzy": 50.30607269423905
+},
+{
+"seq": "TTCTGAAGGTCCTGTTCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 53.28730367946025,
+"owczarzy": 52.74813499014317
+},
+{
+"seq": "GTGCGGGGGCCGTACTCGTGGTGCCGGTC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 78.47287372625476,
+"owczarzy": 79.45477467349116
+},
+{
+"seq": "GCCACAGTTCCCGTTGGAGCATACCGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 71.41556056537667,
+"owczarzy": 71.61066697846724
+},
+{
+"seq": "CCGTTCAGTCAATCCAGCGTCGCGCCTTC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 72.78508545430134,
+"owczarzy": 72.81171807398806
+},
+{
+"seq": "GAAGTATCCTCATACGGTTCTTATTGAATTCTGGCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.04282554009717,
+"owczarzy": 65.41006378738342
+},
+{
+"seq": "CCGCGTATCCTGTCGGATGAAACCCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.25717823441471,
+"owczarzy": 68.25133521196557
+},
+{
+"seq": "CACCCTATGAACCATTTCTATTTC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.56146205748337,
+"owczarzy": 54.62084642171254
+},
+{
+"seq": "GTACCAGGCACTGCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 51.78541692840275,
+"owczarzy": 51.364651256247896
+},
+{
+"seq": "GGAGACCCGAGAGCCGAAACGGCTTTGAGTACCCTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 74.84606093383155,
+"owczarzy": 75.19952662758993
+},
+{
+"seq": "GCAGTCCGACAGTCACGATGTGATTTTTAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.70396171047457,
+"owczarzy": 64.94614319462994
+},
+{
+"seq": "CCATTGGGGACCCAGAAGCATCCTTCCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.43260549106765,
+"owczarzy": 70.83122303240731
+},
+{
+"seq": "GGCCCAGTGGCGCCGGGTTGCTGGCTAATGAGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 79.33061983357987,
+"owczarzy": 80.1498092731693
+},
+{
+"seq": "TAATCATGTGGGAGCGAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 52.86753748618219,
+"owczarzy": 52.01686840224852
+},
+{
+"seq": "CCTTCTATTTAGGGCGCAGCCATAATGT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.1922768442393,
+"owczarzy": 64.75428971791632
+},
+{
+"seq": "CATAATGAAGTTTGATTATCCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 50.72561477994026,
+"owczarzy": 49.44032587953819
+},
+{
+"seq": "GTCGGCCAGGTAGGGTAAGGGCCGGAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 72.73637792675441,
+"owczarzy": 73.49462746056724
+},
+{
+"seq": "TTAGTCGTCCCATCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 45.77857121063721,
+"owczarzy": 44.93177713559811
+},
+{
+"seq": "CGAGAAGGCTGGTCCGAGGTAACCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.44615503881494,
+"owczarzy": 68.68600700757764
+},
+{
+"seq": "ACATGCCGCTACAATGGTTATTCCCGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 67.75606007217363,
+"owczarzy": 67.40458902932943
+},
+{
+"seq": "TCACAGTCTGTACCACGTATA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.59110187861381,
+"owczarzy": 54.78350044017236
+},
+{
+"seq": "TCTGTTCCAAAAGCTCCTTCCGCTAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 64.54285092434009,
+"owczarzy": 64.02797868615176
+},
+{
+"seq": "CGCTCGTTGTGGGCAGTCCGAAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 67.87705746987444,
+"owczarzy": 67.69795192404865
+},
+{
+"seq": "GTGAAGGTCAGCCGGAAGGTAATTAACATGCCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.16352053383474,
+"owczarzy": 70.05847248265451
+},
+{
+"seq": "ATGTGGTCTTACTGTTTTATCTGCTCCCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 64.67509269664959,
+"owczarzy": 64.26970926173851
+},
+{
+"seq": "AAGGCCGTCGGTCCTGATCGCGTCCGTTATCTGAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 75.46210903328614,
+"owczarzy": 75.71154023300278
+},
+{
+"seq": "ATGTTTGACGTGGCCAATATCTGTTTCAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 64.13232210428004,
+"owczarzy": 63.193110037895224
+},
+{
+"seq": "TGCCTCCTTGTGTCCGAAGACAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 64.02879995364049,
+"owczarzy": 63.74063362932111
+},
+{
+"seq": "GACCATGTCGATTAATGCACTAGCTGGTCCAAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.18079656304036,
+"owczarzy": 67.74993122533772
+},
+{
+"seq": "TTATTGTGGGGCGTGACCCAACG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.62666793492787,
+"owczarzy": 65.40687848932635
+},
+{
+"seq": "CGATGTGAACCAACCAATAATTG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.73748614635508,
+"owczarzy": 55.60074309453182
+},
+{
+"seq": "ACTAGCGCGAGAACAAGCGGATC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.206324497749,
+"owczarzy": 64.80008968406884
+},
+{
+"seq": "GAGGTAATTTCGAGCTGTCGCCCAATG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.10920211635897,
+"owczarzy": 65.70986345470646
+},
+{
+"seq": "CCGTGCCCCTGCTGTGGTACTTAAGTGAACAGCGTG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 75.08538769085101,
+"owczarzy": 75.27623138567606
+},
+{
+"seq": "TCTACGATCCTAATTGGGCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.484986058575544,
+"owczarzy": 56.042405314102155
+},
+{
+"seq": "AGGGAAATATCGCACCCGAGGTCGAAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.00580903729184,
+"owczarzy": 67.9462591325568
+},
+{
+"seq": "ACGCTTTCCACTATTATTAATGCTCACGGAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.26406349899514,
+"owczarzy": 64.54390244418596
+},
+{
+"seq": "GCATAGCATCAGCAAAGTGGTGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 61.73186533300958,
+"owczarzy": 61.06985528259088
+},
+{
+"seq": "GCACTCTCACCATCTCATGTATCCCGG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.47020666851284,
+"owczarzy": 66.45927779468008
+},
+{
+"seq": "ATTCCGATTCCGTGACTCACTCCCGAGTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.32229288466135,
+"owczarzy": 68.17554288965067
+},
+{
+"seq": "TGAATGCGAAACTCTAGTGCATTGGTG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 64.2101296827143,
+"owczarzy": 63.45318703512851
+},
+{
+"seq": "GGCAGTAACACGACTTGACCCAAGTAGGTTTGT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 69.60536313003456,
+"owczarzy": 69.31715192351328
+},
+{
+"seq": "GCTATCGGGGTCCTCACGTAAGCGAGAAGCAAAATA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 71.5924853513788,
+"owczarzy": 71.37675437060125
+},
+{
+"seq": "GTAAGATCGATGTTCTGAACA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 53.432563916825245,
+"owczarzy": 52.25052133666037
+},
+{
+"seq": "ATGAACCGCCACGGCTC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 60.09395064155359,
+"owczarzy": 59.849679174909056
+},
+{
+"seq": "TATAGGTCCGTGTTTTATGCCCTGAGGATT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.46882766677976,
+"owczarzy": 65.0675448541615
+},
+{
+"seq": "TTGTGGTCCCGCACTG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.45659755031136,
+"owczarzy": 56.11691758661675
+},
+{
+"seq": "AAACCTGCCCTTCCCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.020851721933695,
+"owczarzy": 55.872487156318584
+},
+{
+"seq": "AAGTGTAAGGGTCCGAGG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.47576386230594,
+"owczarzy": 55.18897504560533
+},
+{
+"seq": "ATCCGTAGGGTCGGCACTCCGGCGGCAATATAGTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 74.76103676854615,
+"owczarzy": 75.0346082538183
+},
+{
+"seq": "TGCGTCCATCGATATAGTTCGTTTCGTGAAATTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.43094470021697,
+"owczarzy": 65.47292760506434
+},
+{
+"seq": "GGACGGGCACGACTACAGCTGTGAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 68.84272924721927,
+"owczarzy": 69.01495690374924
+},
+{
+"seq": "TTGGTGGCATTCGGCTTGCTATTCGTCATGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 71.07639367824953,
+"owczarzy": 70.74049573830013
+},
+{
+"seq": "ACCCGATGTCGATATACTT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 52.68833039787097,
+"owczarzy": 51.77136837270041
+},
+{
+"seq": "ACCTTTATTGATACCTGTCTATG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 53.370961462466425,
+"owczarzy": 52.3821206749119
+},
+{
+"seq": "TTGTAGGACGTTAGGGGTCTTTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 58.58440396822999,
+"owczarzy": 58.00996800048114
+},
+{
+"seq": "CCCTAGGGGATATCAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 46.24010889246546,
+"owczarzy": 45.95600647323431
+},
+{
+"seq": "TCGCGACATGTGATCGCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 60.94916267663996,
+"owczarzy": 60.25033603044403
+},
+{
+"seq": "GTCCGCCCAGCGAAAAAGAGAGAGCAACTCAAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 71.61516669906251,
+"owczarzy": 71.3675506209637
+},
+{
+"seq": "ATCTATGGTTAGAATCTATAG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 46.23747491189209,
+"owczarzy": 45.042597139452084
+},
+{
+"seq": "TGGACCCGATTGCCTACGGAAATCCCTTATGCATA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 71.27320970744233,
+"owczarzy": 71.17815282726946
+},
+{
+"seq": "CGCTTTCCAGGAGGGCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 60.09301774175225,
+"owczarzy": 60.32390778963821
+},
+{
+"seq": "TTGCTGAACAATTGTCCGTATAGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 58.51618919016545,
+"owczarzy": 57.468360721547185
+},
+{
+"seq": "TAACATCCAGAGCCTCCATAAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.59741717684079,
+"owczarzy": 55.91005674963537
+},
+{
+"seq": "CTTTAGAATCTAAATGCCCGACCG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 59.78862625151021,
+"owczarzy": 59.057841752327874
+},
+{
+"seq": "GCACGGAGCGGGAGGCTTCACATTAAACGT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 72.14009019603634,
+"owczarzy": 72.056314444247
+},
+{
+"seq": "CTGTGAGGGGGAAAGTAGCAAAATCCGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.55010659473339,
+"owczarzy": 66.32866043122675
+},
+{
+"seq": "AATACGCGACGAATCTGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.71427157355066,
+"owczarzy": 54.61759692835136
+},
+{
+"seq": "TCTAACAACCAGGTACGGAGTAT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 58.39686911885303,
+"owczarzy": 57.8070529279986
+},
+{
+"seq": "ACTAGGAACGTGCTACACTGTTCCGCA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 67.78134802862974,
+"owczarzy": 67.4602927714833
+},
+{
+"seq": "AACCTCGCGACAGGCGAGAACGTGATC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.4246835202074,
+"owczarzy": 70.29463778778751
+},
+{
+"seq": "CTTACTCGTTGTAAGTCTACAACCTCAACTCAGAA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 65.76130131739956,
+"owczarzy": 65.08477699361362
+},
+{
+"seq": "TACCACTCTCAATATGGCA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 52.740320325382754,
+"owczarzy": 51.94290183262075
+},
+{
+"seq": "TCCATTCCCTCGTCCAAGGTCAACGACCT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.41730137731895,
+"owczarzy": 70.54201527867747
+},
+{
+"seq": "GTCCAGCGATAAAATTATGAGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 54.09885026236151,
+"owczarzy": 52.93076454010719
+},
+{
+"seq": "AGTGGACGGGGCGTTCTGGACCCGCCCTCA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 78.35784657107263,
+"owczarzy": 79.31902611772915
+},
+{
+"seq": "TGGTTAACTGAGCTGCTTAAATA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.933165088159626,
+"owczarzy": 54.82226374694841
+},
+{
+"seq": "GGCGAGCAGGCTTAAGCTCACTGCGATGGT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 73.44802533844882,
+"owczarzy": 73.58741184705167
+},
+{
+"seq": "AACCAAACAGAGACGTGACGTCTTCGTAGCAGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.27353684958132,
+"owczarzy": 69.85373423429758
+},
+{
+"seq": "GTTGACTCATGTCCCGAGAGATTCA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 62.34964514036119,
+"owczarzy": 61.874972677645985
+},
+{
+"seq": "CGCTAGCCGGACAATTCTC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 58.40545948146831,
+"owczarzy": 57.920699061137896
+},
+{
+"seq": "AGATAGCTCCGCTGATTGA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.58998701528992,
+"owczarzy": 54.895391414732046
+},
+{
+"seq": "GAATTTCGAGGTGATACTGGTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 55.380516647225534,
+"owczarzy": 54.49528011186436
+},
+{
+"seq": "GAAGCAACGTTCCTCAAGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 57.24430284160985,
+"owczarzy": 56.44344980377758
+},
+{
+"seq": "TCGACTAGCCCAGAATAGGCATGCCTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 66.76810178940696,
+"owczarzy": 66.69876576267251
+},
+{
+"seq": "CACCTTAGTACCTCAACG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 51.69957217049034,
+"owczarzy": 50.9440260743973
+},
+{
+"seq": "ACTTCGGCCCGAACATTACTCCCCTAATCTG",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 69.08238822674377,
+"owczarzy": 69.02653931691736
+},
+{
+"seq": "GCAATACCAAACTATATAGACTTAGTATTATT",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 56.6473420812344,
+"owczarzy": 55.37414883600553
+},
+{
+"seq": "CCGAGATGTCCTAGTA",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 47.06003316297131,
+"owczarzy": 46.399030001857625
+},
+{
+"seq": "CTGCAGCATTTCATTGACCTGCCCTATGTGAC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 69.28356992425933,
+"owczarzy": 69.01396111600513
+},
+{
+"seq": "TTGCATGGGTCGCCTGGACCTCACCGGGAATAGAGC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 76.84421455967924,
+"owczarzy": 77.38866096766907
+},
+{
+"seq": "GTGCATAGCGATTCACGTCTCCAGCTGTCC",
+"monovalentMM": 50.0,
+"divalentMM": 1.5,
+"dntpMM": 0.6,
+"oligoNM": 50.0,
+"santalucia": 70.37630991579402,
+"owczarzy": 70.28192135574824
+},
+{
+"seq": "CCGCAGGCTTTTCTCCCGGATGACAGCTTAGTC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 67.93145112801125,
+"owczarzy": 68.35841811914008
+},
+{
+"seq": "TTATCAGAAGATTGATTGT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 42.72064697528867,
+"owczarzy": 40.22583239186457
+},
+{
+"seq": "TGAGGTGGGTAGATCCTGTAGAC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 56.33088220969671,
+"owczarzy": 56.71019524819911
+},
+{
+"seq": "GAAGCGGTTGTTAGGACCGAGTTATG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 59.527805519305446,
+"owczarzy": 58.97016087578203
+},
+{
+"seq": "CTTATTAGTCGCAGGAGG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 48.31043736593591,
+"owczarzy": 48.026690394422815
+},
+{
+"seq": "TAGACACGCTGAAATCTTATA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 48.19231262615045,
+"owczarzy": 46.17046419340568
+},
+{
+"seq": "TTAGAGTCTTGTTTCTCAGTTAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 48.90419470268097,
+"owczarzy": 46.70516905559026
+},
+{
+"seq": "GATGGAGGCCAGAATAACTTGGCGCATCGACCCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 68.72250144780753,
+"owczarzy": 69.075071289768
+},
+{
+"seq": "ACGACATCGATTGCATTACGCCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.054783830899225,
+"owczarzy": 59.55747695882343
+},
+{
+"seq": "GACGCTAATTTGCAGCCCCTGGGCAACATTCCATCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 69.66535629609109,
+"owczarzy": 69.74775193672048
+},
+{
+"seq": "GTTAAAAGCTCGTCCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 44.65354677028631,
+"owczarzy": 43.61890203245173
+},
+{
+"seq": "GATGGATAACCCGGTAGT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.259476518855195,
+"owczarzy": 49.31908846394521
+},
+{
+"seq": "GGTGACACTCAACTAAGGAAGATTGAGTGACGACT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.750233300633056,
+"owczarzy": 62.844881809935714
+},
+{
+"seq": "CCCTAAATCTGGGTCTGTTGTATGTTGCCGCAAC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 65.5384140126398,
+"owczarzy": 65.0515961927864
+},
+{
+"seq": "ACTGATGGACCAGCGGAGAGCCCCTGTGAAAGATCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 70.13092165618656,
+"owczarzy": 70.98451499843492
+},
+{
+"seq": "GGCGGAACCTGTTCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.53503921743442,
+"owczarzy": 50.42072303126736
+},
+{
+"seq": "TGTCTGTCTTACGTGCGAGGCTCAAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.961217536510674,
+"owczarzy": 61.438879012452276
+},
+{
+"seq": "GCTTCTCCTTAGCCAGGACCTGTTAAACC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 62.2386401429215,
+"owczarzy": 62.217400785928476
+},
+{
+"seq": "GAGTCCCGCACTAAGCATCCGGGAATCAAATGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 66.16280639220815,
+"owczarzy": 65.93813501104643
+},
+{
+"seq": "ATCTAACTCTTCAACTACGGAGTAAAGTTATGGAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 59.137726612596396,
+"owczarzy": 57.398485379647184
+},
+{
+"seq": "ATAACCTACTTAGTGTACAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 44.392270264243734,
+"owczarzy": 42.368546845848016
+},
+{
+"seq": "CTAACTCCGGGACGATCTAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.831972243077075,
+"owczarzy": 53.13484202059789
+},
+{
+"seq": "GGGGCGTTTTATTGAAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 46.551206636654456,
+"owczarzy": 45.308155645505906
+},
+{
+"seq": "CGCGCATTACGTCGTGTCGCCGCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 68.20280922327788,
+"owczarzy": 68.94516869635544
+},
+{
+"seq": "GACTTCCCCAGTATCATATGTTTTGCGCCACT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.649142908116346,
+"owczarzy": 62.90486916309237
+},
+{
+"seq": "CTCGCTTTAAACAAAATAGGTGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 51.64840311347342,
+"owczarzy": 49.490206340706834
+},
+{
+"seq": "TGATGTGGGCGGCTCCTCGCTTCACCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 69.53053325037246,
+"owczarzy": 71.03176802292603
+},
+{
+"seq": "TCTACTGTGTTAGGCA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 44.458396548678536,
+"owczarzy": 43.84267660566178
+},
+{
+"seq": "GGGTGGCACATTTGAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 48.19549829023936,
+"owczarzy": 48.05699422328763
+},
+{
+"seq": "TTCTGAAGGTCCTGTTCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.9916307018064,
+"owczarzy": 49.99786247342922
+},
+{
+"seq": "GTGCGGGGGCCGTACTCGTGGTGCCGGTC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 73.93499684337559,
+"owczarzy": 76.59005812400062
+},
+{
+"seq": "GCCACAGTTCCCGTTGGAGCATACCGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 67.07238881265152,
+"owczarzy": 68.04526028604317
+},
+{
+"seq": "CCGTTCAGTCAATCCAGCGTCGCGCCTTC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 68.36857488214946,
+"owczarzy": 68.93279354192327
+},
+{
+"seq": "GAAGTATCCTCATACGGTTCTTATTGAATTCTGGCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.12463368896141,
+"owczarzy": 59.53684727310082
+},
+{
+"seq": "CCGCGTATCCTGTCGGATGAAACCCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.96816253084927,
+"owczarzy": 64.47495587349545
+},
+{
+"seq": "CACCCTATGAACCATTTCTATTTC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 51.541310807962134,
+"owczarzy": 49.96301213082137
+},
+{
+"seq": "GTACCAGGCACTGCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.117805295766914,
+"owczarzy": 50.074575098888886
+},
+{
+"seq": "GGAGACCCGAGAGCCGAAACGGCTTTGAGTACCCTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 69.8547035437374,
+"owczarzy": 70.53039886303162
+},
+{
+"seq": "GCAGTCCGACAGTCACGATGTGATTTTTAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.19859217485572,
+"owczarzy": 59.78033687605932
+},
+{
+"seq": "CCATTGGGGACCCAGAAGCATCCTTCCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 65.90009076251442,
+"owczarzy": 67.06155325744396
+},
+{
+"seq": "GGCCCAGTGGCGCCGGGTTGCTGGCTAATGAGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 74.48728544193614,
+"owczarzy": 76.46032594060893
+},
+{
+"seq": "TAATCATGTGGGAGCGAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.56822255207811,
+"owczarzy": 48.88579173832079
+},
+{
+"seq": "CCTTCTATTTAGGGCGCAGCCATAATGT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.732314823119054,
+"owczarzy": 60.03037346103099
+},
+{
+"seq": "CATAATGAAGTTTGATTATCCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 46.96712415515435,
+"owczarzy": 44.79516612231765
+},
+{
+"seq": "GTCGGCCAGGTAGGGTAAGGGCCGGAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 68.22242482975713,
+"owczarzy": 70.24905860472109
+},
+{
+"seq": "TTAGTCGTCCCATCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 43.09918927443596,
+"owczarzy": 42.88113288788901
+},
+{
+"seq": "CGAGAAGGCTGGTCCGAGGTAACCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 64.29136853610862,
+"owczarzy": 65.4866813331231
+},
+{
+"seq": "ACATGCCGCTACAATGGTTATTCCCGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.40455646893395,
+"owczarzy": 63.08624965288112
+},
+{
+"seq": "TCACAGTCTGTACCACGTATA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 51.874557706122516,
+"owczarzy": 50.91218555381721
+},
+{
+"seq": "TCTGTTCCAAAAGCTCCTTCCGCTAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.226762699155756,
+"owczarzy": 59.50081232700131
+},
+{
+"seq": "CGCTCGTTGTGGGCAGTCCGAAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.94843671120685,
+"owczarzy": 64.4949848438821
+},
+{
+"seq": "GTGAAGGTCAGCCGGAAGGTAATTAACATGCCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 65.38029403666206,
+"owczarzy": 65.1742956800706
+},
+{
+"seq": "ATGTGGTCTTACTGTTTTATCTGCTCCCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.11933794745562,
+"owczarzy": 59.36609810624128
+},
+{
+"seq": "AAGGCCGTCGGTCCTGATCGCGTCCGTTATCTGAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 70.59345629552809,
+"owczarzy": 71.19714746336427
+},
+{
+"seq": "ATGTTTGACGTGGCCAATATCTGTTTCAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 59.626940830408785,
+"owczarzy": 57.78049912850258
+},
+{
+"seq": "TGCCTCCTTGTGTCCGAAGACAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 59.98766215664102,
+"owczarzy": 60.03707744216217
+},
+{
+"seq": "GACCATGTCGATTAATGCACTAGCTGGTCCAAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.40915817692843,
+"owczarzy": 62.46690601486341
+},
+{
+"seq": "TTATTGTGGGGCGTGACCCAACG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.64235428176693,
+"owczarzy": 61.9594683975256
+},
+{
+"seq": "CGATGTGAACCAACCAATAATTG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.8810630788783,
+"owczarzy": 51.10769106067329
+},
+{
+"seq": "ACTAGCGCGAGAACAAGCGGATC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.311969380538756,
+"owczarzy": 61.3249685391919
+},
+{
+"seq": "GAGGTAATTTCGAGCTGTCGCCCAATG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.82298211817641,
+"owczarzy": 61.42489244798679
+},
+{
+"seq": "CCGTGCCCCTGCTGTGGTACTTAAGTGAACAGCGTG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 70.16933878784187,
+"owczarzy": 70.58327446217885
+},
+{
+"seq": "TCTACGATCCTAATTGGGCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.87151582018686,
+"owczarzy": 52.83133196352128
+},
+{
+"seq": "AGGGAAATATCGCACCCGAGGTCGAAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.62989260125556,
+"owczarzy": 63.91446383414302
+},
+{
+"seq": "ACGCTTTCCACTATTATTAATGCTCACGGAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.67052604201626,
+"owczarzy": 59.223348986802705
+},
+{
+"seq": "GCATAGCATCAGCAAAGTGGTGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 57.78466875044023,
+"owczarzy": 57.07396758308397
+},
+{
+"seq": "GCACTCTCACCATCTCATGTATCCCGG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 62.111245620190914,
+"owczarzy": 62.47103394131136
+},
+{
+"seq": "ATTCCGATTCCGTGACTCACTCCCGAGTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.76498660531445,
+"owczarzy": 63.669084601026725
+},
+{
+"seq": "TGAATGCGAAACTCTAGTGCATTGGTG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 59.910615395096045,
+"owczarzy": 58.67885661106925
+},
+{
+"seq": "GGCAGTAACACGACTTGACCCAAGTAGGTTTGT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 64.82496989356326,
+"owczarzy": 64.21699604673626
+},
+{
+"seq": "GCTATCGGGGTCCTCACGTAAGCGAGAAGCAAAATA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 66.68332396495623,
+"owczarzy": 66.14136435778329
+},
+{
+"seq": "GTAAGATCGATGTTCTGAACA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.80048669869791,
+"owczarzy": 48.07481711538816
+},
+{
+"seq": "ATGAACCGCCACGGCTC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 57.01615467769784,
+"owczarzy": 58.177779101362205
+},
+{
+"seq": "TATAGGTCCGTGTTTTATGCCCTGAGGATT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.79938081342533,
+"owczarzy": 59.95524684946747
+},
+{
+"seq": "TTGTGGTCCCGCACTG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 53.56972226590193,
+"owczarzy": 54.61827195218092
+},
+{
+"seq": "AAACCTGCCCTTCCCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 53.07862521341514,
+"owczarzy": 54.43656867027539
+},
+{
+"seq": "AAGTGTAAGGGTCCGAGG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.16983992297406,
+"owczarzy": 52.78282956452034
+},
+{
+"seq": "ATCCGTAGGGTCGGCACTCCGGCGGCAATATAGTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 69.79747145642722,
+"owczarzy": 70.3339352808872
+},
+{
+"seq": "TGCGTCCATCGATATAGTTCGTTTCGTGAAATTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 61.69886051860311,
+"owczarzy": 59.629254694848896
+},
+{
+"seq": "GGACGGGCACGACTACAGCTGTGAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 64.70865872201517,
+"owczarzy": 65.79610473301165
+},
+{
+"seq": "TTGGTGGCATTCGGCTTGCTATTCGTCATGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 66.4521219725238,
+"owczarzy": 65.95777578641776
+},
+{
+"seq": "ACCCGATGTCGATATACTT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.25248445893192,
+"owczarzy": 48.273701189240626
+},
+{
+"seq": "ACCTTTATTGATACCTGTCTATG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.42212492674298,
+"owczarzy": 47.74773203868881
+},
+{
+"seq": "TTGTAGGACGTTAGGGGTCTTTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 54.55808692006332,
+"owczarzy": 53.83791016722756
+},
+{
+"seq": "CCCTAGGGGATATCAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 43.269719102684746,
+"owczarzy": 43.91861892918246
+},
+{
+"seq": "TCGCGACATGTGATCGCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 57.81423145133357,
+"owczarzy": 57.98093826243502
+},
+{
+"seq": "GTCCGCCCAGCGAAAAAGAGAGAGCAACTCAAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 66.86148617404734,
+"owczarzy": 66.42564826748071
+},
+{
+"seq": "ATCTATGGTTAGAATCTATAG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 42.55679199782776,
+"owczarzy": 40.511894541942866
+},
+{
+"seq": "TGGACCCGATTGCCTACGGAAATCCCTTATGCATA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 66.29046596096009,
+"owczarzy": 65.92417493354486
+},
+{
+"seq": "CGCTTTCCAGGAGGGCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 56.983406846119635,
+"owczarzy": 59.126573125994355
+},
+{
+"seq": "TTGCTGAACAATTGTCCGTATAGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 54.4635205315289,
+"owczarzy": 52.711514644392196
+},
+{
+"seq": "TAACATCCAGAGCCTCCATAAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.67399815481144,
+"owczarzy": 51.76079877728432
+},
+{
+"seq": "CTTTAGAATCTAAATGCCCGACCG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 55.79942249405457,
+"owczarzy": 54.835606384753135
+},
+{
+"seq": "GCACGGAGCGGGAGGCTTCACATTAAACGT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 67.57287626895766,
+"owczarzy": 67.71246781622835
+},
+{
+"seq": "CTGTGAGGGGGAAAGTAGCAAAATCCGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 62.064678790139794,
+"owczarzy": 61.8363476335137
+},
+{
+"seq": "AATACGCGACGAATCTGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.5719620025979,
+"owczarzy": 51.683423713141224
+},
+{
+"seq": "TCTAACAACCAGGTACGGAGTAT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 54.38194933398756,
+"owczarzy": 53.63666044768877
+},
+{
+"seq": "ACTAGGAACGTGCTACACTGTTCCGCA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 63.415175490449144,
+"owczarzy": 63.146039717947474
+},
+{
+"seq": "AACCTCGCGACAGGCGAGAACGTGATC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 66.13706168761269,
+"owczarzy": 66.44609509941279
+},
+{
+"seq": "CTTACTCGTTGTAAGTCTACAACCTCAACTCAGAA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 60.9391222673637,
+"owczarzy": 59.35078144494918
+},
+{
+"seq": "TACCACTCTCAATATGGCA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 49.2574675867063,
+"owczarzy": 48.47288674955513
+},
+{
+"seq": "TCCATTCCCTCGTCCAAGGTCAACGACCT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 65.78825692011031,
+"owczarzy": 66.25567446586825
+},
+{
+"seq": "GTCCAGCGATAAAATTATGAGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 50.321027444958816,
+"owczarzy": 48.481658951352756
+},
+{
+"seq": "AGTGGACGGGGCGTTCTGGACCCGCCCTCA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 73.58914354541321,
+"owczarzy": 75.93328729441015
+},
+{
+"seq": "TGGTTAACTGAGCTGCTTAAATA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 51.968300644116084,
+"owczarzy": 50.09604482441284
+},
+{
+"seq": "GGCGAGCAGGCTTAAGCTCACTGCGATGGT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 68.85195402178965,
+"owczarzy": 69.47590852370791
+},
+{
+"seq": "AACCAAACAGAGACGTGACGTCTTCGTAGCAGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 65.53896059143563,
+"owczarzy": 64.718699113419
+},
+{
+"seq": "GTTGACTCATGTCCCGAGAGATTCA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 58.18415851813745,
+"owczarzy": 57.64518882012737
+},
+{
+"seq": "CGCTAGCCGGACAATTCTC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 55.05985287384601,
+"owczarzy": 55.32946444371146
+},
+{
+"seq": "AGATAGCTCCGCTGATTGA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.12902156553662,
+"owczarzy": 51.69268714147745
+},
+{
+"seq": "GAATTTCGAGGTGATACTGGTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 51.57096707708672,
+"owczarzy": 50.33615230030699
+},
+{
+"seq": "GAAGCAACGTTCCTCAAGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 53.9154545273758,
+"owczarzy": 53.487689522340986
+},
+{
+"seq": "TCGACTAGCCCAGAATAGGCATGCCTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 62.312793919562296,
+"owczarzy": 62.4487146227674
+},
+{
+"seq": "CACCTTAGTACCTCAACG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 48.517215548000365,
+"owczarzy": 48.16244119100031
+},
+{
+"seq": "ACTTCGGCCCGAACATTACTCCCCTAATCTG",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 64.37770838818989,
+"owczarzy": 64.33410937736272
+},
+{
+"seq": "GCAATACCAAACTATATAGACTTAGTATTATT",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 52.01087199550591,
+"owczarzy": 49.108082091268784
+},
+{
+"seq": "CCGAGATGTCCTAGTA",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 44.19866373439061,
+"owczarzy": 44.23741444192348
+},
+{
+"seq": "CTGCAGCATTTCATTGACCTGCCCTATGTGAC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 64.58754986288909,
+"owczarzy": 64.10155415548735
+},
+{
+"seq": "TTGCATGGGTCGCCTGGACCTCACCGGGAATAGAGC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 71.80266366657645,
+"owczarzy": 72.89098580843665
+},
+{
+"seq": "GTGCATAGCGATTCACGTCTCCAGCTGTCC",
+"monovalentMM": 50.0,
+"divalentMM": 0.0,
+"dntpMM": 0.0,
+"oligoNM": 250.0,
+"santalucia": 65.86081205215407,
+"owczarzy": 65.9804846853956
+},
+{
+"seq": "CCGCAGGCTTTTCTCCCGGATGACAGCTTAGTC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 75.29005512770442,
+"owczarzy": 74.99990710072734
+},
+{
+"seq": "TTATCAGAAGATTGATTGT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 49.4257219270591,
+"owczarzy": 49.05866580517653
+},
+{
+"seq": "TGAGGTGGGTAGATCCTGTAGAC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 63.46110955327504,
+"owczarzy": 63.583230666742054
+},
+{
+"seq": "GAAGCGGTTGTTAGGACCGAGTTATG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 66.52581891320006,
+"owczarzy": 66.15392583739646
+},
+{
+"seq": "CTTATTAGTCGCAGGAGG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 54.844526124203526,
+"owczarzy": 54.86170757375072
+},
+{
+"seq": "TAGACACGCTGAAATCTTATA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 54.99423346756663,
+"owczarzy": 54.58588831168129
+},
+{
+"seq": "TTAGAGTCTTGTTTCTCAGTTAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 55.868322947407364,
+"owczarzy": 55.41888234241179
+},
+{
+"seq": "GATGGAGGCCAGAATAACTTGGCGCATCGACCCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 76.20885268218683,
+"owczarzy": 75.93527141709347
+},
+{
+"seq": "ACGACATCGATTGCATTACGCCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 66.92210607291713,
+"owczarzy": 66.56776647381906
+},
+{
+"seq": "GACGCTAATTTGCAGCCCCTGGGCAACATTCCATCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 77.09603225865357,
+"owczarzy": 76.66337480763843
+},
+{
+"seq": "GTTAAAAGCTCGTCCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 51.01748592928118,
+"owczarzy": 50.95088802408401
+},
+{
+"seq": "GATGGATAACCCGGTAGT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 55.99687482794246,
+"owczarzy": 56.201287093453345
+},
+{
+"seq": "GGTGACACTCAACTAAGGAAGATTGAGTGACGACT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.13790576588138,
+"owczarzy": 70.6076061330545
+},
+{
+"seq": "CCCTAAATCTGGGTCTGTTGTATGTTGCCGCAAC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 72.90107736548094,
+"owczarzy": 72.42968814964723
+},
+{
+"seq": "ACTGATGGACCAGCGGAGAGCCCCTGTGAAAGATCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 77.75251260761951,
+"owczarzy": 77.61452301276614
+},
+{
+"seq": "GGCGGAACCTGTTCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 55.96587845506684,
+"owczarzy": 56.392613039024695
+},
+{
+"seq": "TGTCTGTCTTACGTGCGAGGCTCAAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 69.08419840376325,
+"owczarzy": 68.73027947906843
+},
+{
+"seq": "GCTTCTCCTTAGCCAGGACCTGTTAAACC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 69.52379796011007,
+"owczarzy": 69.31141951422438
+},
+{
+"seq": "GAGTCCCGCACTAAGCATCCGGGAATCAAATGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.56650184171349,
+"owczarzy": 73.185556633501
+},
+{
+"seq": "ATCTAACTCTTCAACTACGGAGTAAAGTTATGGAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 66.4940712473508,
+"owczarzy": 65.85756136853519
+},
+{
+"seq": "ATAACCTACTTAGTGTACAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 51.20002228980604,
+"owczarzy": 50.929726007445026
+},
+{
+"seq": "CTAACTCCGGGACGATCTAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 59.54817485749953,
+"owczarzy": 59.61260366681182
+},
+{
+"seq": "GGGGCGTTTTATTGAAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 53.082981820963994,
+"owczarzy": 52.95374937321719
+},
+{
+"seq": "CGCGCATTACGTCGTGTCGCCGCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 74.98919141334181,
+"owczarzy": 74.65291524184823
+},
+{
+"seq": "GACTTCCCCAGTATCATATGTTTTGCGCCACT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.01011387418481,
+"owczarzy": 70.55825877880773
+},
+{
+"seq": "CTCGCTTTAAACAAAATAGGTGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.48711653652748,
+"owczarzy": 57.9051633010759
+},
+{
+"seq": "TGATGTGGGCGGCTCCTCGCTTCACCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 76.76292850300905,
+"owczarzy": 76.75670597982332
+},
+{
+"seq": "TCTACTGTGTTAGGCA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 51.01269529395705,
+"owczarzy": 51.17340350536267
+},
+{
+"seq": "GGGTGGCACATTTGAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 54.74758511525738,
+"owczarzy": 54.941634752885136
+},
+{
+"seq": "TTCTGAAGGTCCTGTTCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 56.734450316728214,
+"owczarzy": 56.910699467358825
+},
+{
+"seq": "GTGCGGGGGCCGTACTCGTGGTGCCGGTC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 81.21794074513667,
+"owczarzy": 81.36061488832951
+},
+{
+"seq": "GCCACAGTTCCCGTTGGAGCATACCGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 74.22345249002097,
+"owczarzy": 74.10247918674781
+},
+{
+"seq": "CCGTTCAGTCAATCCAGCGTCGCGCCTTC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 75.4561330548031,
+"owczarzy": 75.1097943416741
+},
+{
+"seq": "GAAGTATCCTCATACGGTTCTTATTGAATTCTGGCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.53807617953845,
+"owczarzy": 67.90495556552702
+},
+{
+"seq": "CCGCGTATCCTGTCGGATGAAACCCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.1349928112304,
+"owczarzy": 71.01591043049996
+},
+{
+"seq": "CACCCTATGAACCATTTCTATTTC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.49219922572598,
+"owczarzy": 58.096138321275134
+},
+{
+"seq": "GTACCAGGCACTGCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 55.56614305964172,
+"owczarzy": 56.031389517441085
+},
+{
+"seq": "GGAGACCCGAGAGCCGAAACGGCTTTGAGTACCCTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 77.37782597456868,
+"owczarzy": 77.14485912840104
+},
+{
+"seq": "GCAGTCCGACAGTCACGATGTGATTTTTAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.34974541876494,
+"owczarzy": 67.70783338647095
+},
+{
+"seq": "CCATTGGGGACCCAGAAGCATCCTTCCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.26588791960188,
+"owczarzy": 73.32614862755673
+},
+{
+"seq": "GGCCCAGTGGCGCCGGGTTGCTGGCTAATGAGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 81.95705110651875,
+"owczarzy": 81.93960387511993
+},
+{
+"seq": "TAATCATGTGGGAGCGAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 56.31866587163796,
+"owczarzy": 56.3334379015933
+},
+{
+"seq": "CCTTCTATTTAGGGCGCAGCCATAATGT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 67.98016001113234,
+"owczarzy": 67.63516054827551
+},
+{
+"seq": "CATAATGAAGTTTGATTATCCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 53.74637109401283,
+"owczarzy": 53.27796964496582
+},
+{
+"seq": "GTCGGCCAGGTAGGGTAAGGGCCGGAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 75.65685136244451,
+"owczarzy": 75.9391745907007
+},
+{
+"seq": "TTAGTCGTCCCATCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 49.57775254815493,
+"owczarzy": 49.9007379093606
+},
+{
+"seq": "CGAGAAGGCTGGTCCGAGGTAACCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.34603594340575,
+"owczarzy": 71.35612422672563
+},
+{
+"seq": "ACATGCCGCTACAATGGTTATTCCCGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 70.57008820994542,
+"owczarzy": 70.22799749884666
+},
+{
+"seq": "TCACAGTCTGTACCACGTATA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.7501184681999,
+"owczarzy": 58.566602205026356
+},
+{
+"seq": "TCTGTTCCAAAAGCTCCTTCCGCTAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 67.43990088684882,
+"owczarzy": 67.13295795911932
+},
+{
+"seq": "CGCTCGTTGTGGGCAGTCCGAAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 70.87562180033194,
+"owczarzy": 70.72070551074165
+},
+{
+"seq": "GTGAAGGTCAGCCGGAAGGTAATTAACATGCCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 72.75813493398988,
+"owczarzy": 72.38852394704611
+},
+{
+"seq": "ATGTGGTCTTACTGTTTTATCTGCTCCCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 67.43357586360463,
+"owczarzy": 67.10795178434142
+},
+{
+"seq": "AAGGCCGTCGGTCCTGATCGCGTCCGTTATCTGAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 77.98353252356674,
+"owczarzy": 77.64899476429792
+},
+{
+"seq": "ATGTTTGACGTGGCCAATATCTGTTTCAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 66.85973782417904,
+"owczarzy": 66.21857205737763
+},
+{
+"seq": "TGCCTCCTTGTGTCCGAAGACAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 67.11580576537824,
+"owczarzy": 67.05736929858159
+},
+{
+"seq": "GACCATGTCGATTAATGCACTAGCTGGTCCAAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 70.76931533640101,
+"owczarzy": 70.25513310241973
+},
+{
+"seq": "TTATTGTGGGGCGTGACCCAACG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.66904796634606,
+"owczarzy": 68.57540497677951
+},
+{
+"seq": "CGATGTGAACCAACCAATAATTG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 59.681838418177506,
+"owczarzy": 59.1454636452749
+},
+{
+"seq": "ACTAGCGCGAGAACAAGCGGATC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.17868036061913,
+"owczarzy": 67.92139433691557
+},
+{
+"seq": "GAGGTAATTTCGAGCTGTCGCCCAATG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.88040962745157,
+"owczarzy": 68.49683220100138
+},
+{
+"seq": "CCGTGCCCCTGCTGTGGTACTTAAGTGAACAGCGTG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 77.57809213192604,
+"owczarzy": 77.20292762387658
+},
+{
+"seq": "TCTACGATCCTAATTGGGCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 59.75215091998558,
+"owczarzy": 59.82644603075954
+},
+{
+"seq": "AGGGAAATATCGCACCCGAGGTCGAAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 70.83591814022009,
+"owczarzy": 70.66547551449628
+},
+{
+"seq": "ACGCTTTCCACTATTATTAATGCTCACGGAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 67.88719134698863,
+"owczarzy": 67.27047176826113
+},
+{
+"seq": "GCATAGCATCAGCAAAGTGGTGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 64.7460427304523,
+"owczarzy": 64.45160073768398
+},
+{
+"seq": "GCACTCTCACCATCTCATGTATCCCGG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 69.28938789253749,
+"owczarzy": 69.16252275091279
+},
+{
+"seq": "ATTCCGATTCCGTGACTCACTCCCGAGTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.08108920212669,
+"owczarzy": 70.82642195841123
+},
+{
+"seq": "TGAATGCGAAACTCTAGTGCATTGGTG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 66.99044492156281,
+"owczarzy": 66.45744346613861
+},
+{
+"seq": "GGCAGTAACACGACTTGACCCAAGTAGGTTTGT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 72.19849915599235,
+"owczarzy": 71.73885631360639
+},
+{
+"seq": "GCTATCGGGGTCCTCACGTAAGCGAGAAGCAAAATA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 74.08216576616701,
+"owczarzy": 73.55518102235158
+},
+{
+"seq": "GTAAGATCGATGTTCTGAACA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 56.51872258930325,
+"owczarzy": 56.097312343405065
+},
+{
+"seq": "ATGAACCGCCACGGCTC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 63.604150671052935,
+"owczarzy": 63.87021535549644
+},
+{
+"seq": "TATAGGTCCGTGTTTTATGCCCTGAGGATT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.21314583438237,
+"owczarzy": 67.88286166667291
+},
+{
+"seq": "TTGTGGTCCCGCACTG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 60.09652036015831,
+"owczarzy": 60.44982135619682
+},
+{
+"seq": "AAACCTGCCCTTCCCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 59.732085748855866,
+"owczarzy": 60.25290517293064
+},
+{
+"seq": "AAGTGTAAGGGTCCGAGG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.93337506159992,
+"owczarzy": 59.22380633310297
+},
+{
+"seq": "ATCCGTAGGGTCGGCACTCCGGCGGCAATATAGTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 77.33280591596878,
+"owczarzy": 77.0883666286071
+},
+{
+"seq": "TGCGTCCATCGATATAGTTCGTTTCGTGAAATTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.93740172903927,
+"owczarzy": 68.09308722237483
+},
+{
+"seq": "GGACGGGCACGACTACAGCTGTGAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.72778086601772,
+"owczarzy": 71.67829396040293
+},
+{
+"seq": "TTGGTGGCATTCGGCTTGCTATTCGTCATGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.71648394991769,
+"owczarzy": 73.21426066665663
+},
+{
+"seq": "ACCCGATGTCGATATACTT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 56.015645428597225,
+"owczarzy": 55.916552082351245
+},
+{
+"seq": "ACCTTTATTGATACCTGTCTATG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 56.38804331938093,
+"owczarzy": 56.06211107497052
+},
+{
+"seq": "TTGTAGGACGTTAGGGGTCTTTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 61.66092326315567,
+"owczarzy": 61.5309549669243
+},
+{
+"seq": "CCCTAGGGGATATCAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 49.98996371362375,
+"owczarzy": 50.603192696608005
+},
+{
+"seq": "TCGCGACATGTGATCGCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 64.22335702328502,
+"owczarzy": 64.04787596324587
+},
+{
+"seq": "GTCCGCCCAGCGAAAAAGAGAGAGCAACTCAAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 74.19317202004157,
+"owczarzy": 73.69690330503647
+},
+{
+"seq": "ATCTATGGTTAGAATCTATAG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 49.36729129703866,
+"owczarzy": 49.09620658591075
+},
+{
+"seq": "TGGACCCGATTGCCTACGGAAATCCCTTATGCATA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.85571185016988,
+"owczarzy": 73.49645146346995
+},
+{
+"seq": "CGCTTTCCAGGAGGGCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 63.64023427332603,
+"owczarzy": 64.19726922120316
+},
+{
+"seq": "TTGCTGAACAATTGTCCGTATAGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 61.470575500883626,
+"owczarzy": 60.98803662254727
+},
+{
+"seq": "TAACATCCAGAGCCTCCATAAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 59.75241891947877,
+"owczarzy": 59.64259512707332
+},
+{
+"seq": "CTTTAGAATCTAAATGCCCGACCG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 62.69553925666344,
+"owczarzy": 62.31577877111857
+},
+{
+"seq": "GCACGGAGCGGGAGGCTTCACATTAAACGT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 74.82189561823043,
+"owczarzy": 74.46207845347703
+},
+{
+"seq": "CTGTGAGGGGGAAAGTAGCAAAATCCGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 69.35401105804056,
+"owczarzy": 69.11887929263418
+},
+{
+"seq": "AATACGCGACGAATCTGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.99733606704996,
+"owczarzy": 58.69138230292276
+},
+{
+"seq": "TCTAACAACCAGGTACGGAGTAT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 61.46452902686474,
+"owczarzy": 61.32062311108285
+},
+{
+"seq": "ACTAGGAACGTGCTACACTGTTCCGCA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 70.60506045367731,
+"owczarzy": 70.28956079745126
+},
+{
+"seq": "AACCTCGCGACAGGCGAGAACGTGATC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.19608282349009,
+"owczarzy": 72.87763865856255
+},
+{
+"seq": "CTTACTCGTTGTAAGTCTACAACCTCAACTCAGAA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 68.25966661613586,
+"owczarzy": 67.59214396506292
+},
+{
+"seq": "TACCACTCTCAATATGGCA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 56.114114138998275,
+"owczarzy": 56.12077305724773
+},
+{
+"seq": "TCCATTCCCTCGTCCAAGGTCAACGACCT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.22010597961872,
+"owczarzy": 73.12209843486119
+},
+{
+"seq": "GTCCAGCGATAAAATTATGAGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 57.134808717024555,
+"owczarzy": 56.68905691265803
+},
+{
+"seq": "AGTGGACGGGGCGTTCTGGACCCGCCCTCA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 81.15949236376713,
+"owczarzy": 81.38044207872389
+},
+{
+"seq": "TGGTTAACTGAGCTGCTTAAATA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.962247100054924,
+"owczarzy": 58.53745554138146
+},
+{
+"seq": "GGCGAGCAGGCTTAAGCTCACTGCGATGGT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 76.14692017456349,
+"owczarzy": 75.90202192734023
+},
+{
+"seq": "AACCAAACAGAGACGTGACGTCTTCGTAGCAGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 72.84117450602946,
+"owczarzy": 72.26595159769823
+},
+{
+"seq": "GTTGACTCATGTCCCGAGAGATTCA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 65.25825874391438,
+"owczarzy": 64.99969508534997
+},
+{
+"seq": "CGCTAGCCGGACAATTCTC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 61.64246207525895,
+"owczarzy": 61.61117611222613
+},
+{
+"seq": "AGATAGCTCCGCTGATTGA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.94151699360492,
+"owczarzy": 58.94042346909214
+},
+{
+"seq": "GAATTTCGAGGTGATACTGGTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 58.442259475159176,
+"owczarzy": 58.15472966909425
+},
+{
+"seq": "GAAGCAACGTTCCTCAAGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 60.46499346513525,
+"owczarzy": 60.26455699917034
+},
+{
+"seq": "TCGACTAGCCCAGAATAGGCATGCCTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 69.65090480765616,
+"owczarzy": 69.55581333014072
+},
+{
+"seq": "CACCTTAGTACCTCAACG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 55.02613520442662,
+"owczarzy": 55.00504279664284
+},
+{
+"seq": "ACTTCGGCCCGAACATTACTCCCCTAATCTG",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.76972543551938,
+"owczarzy": 71.51430724270523
+},
+{
+"seq": "GCAATACCAAACTATATAGACTTAGTATTATT",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 59.227092042954666,
+"owczarzy": 58.44697434512051
+},
+{
+"seq": "CCGAGATGTCCTAGTA",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 50.66925694218207,
+"owczarzy": 50.952716151912796
+},
+{
+"seq": "CTGCAGCATTTCATTGACCTGCCCTATGTGAC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 71.89503199298969,
+"owczarzy": 71.45237681298414
+},
+{
+"seq": "TTGCATGGGTCGCCTGGACCTCACCGGGAATAGAGC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 79.40167985339093,
+"owczarzy": 79.26273199283986
+},
+{
+"seq": "GTGCATAGCGATTCACGTCTCCAGCTGTCC",
+"monovalentMM": 10.0,
+"divalentMM": 3.0,
+"dntpMM": 0.2,
+"oligoNM": 200.0,
+"santalucia": 73.0273960178987,
+"owczarzy": 72.66127256385028
+},
+{
+"seq": "CCGCAGGCTTTTCTCCCGGATGACAGCTTAGTC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 74.47981696187827,
+"owczarzy": 75.49704524256049
+},
+{
+"seq": "TTATCAGAAGATTGATTGT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 48.220685294268094,
+"owczarzy": 47.08355268411333
+},
+{
+"seq": "TGAGGTGGGTAGATCCTGTAGAC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 62.38804677253199,
+"owczarzy": 63.24448036480777
+},
+{
+"seq": "GAAGCGGTTGTTAGGACCGAGTTATG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 65.58241580722438,
+"owczarzy": 65.90044282248596
+},
+{
+"seq": "CTTATTAGTCGCAGGAGG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 53.60853542007959,
+"owczarzy": 54.03468295588044
+},
+{
+"seq": "TAGACACGCTGAAATCTTATA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 53.88177813772592,
+"owczarzy": 53.11293420557905
+},
+{
+"seq": "TTAGAGTCTTGTTTCTCAGTTAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 54.820271789778474,
+"owczarzy": 53.91298034873705
+},
+{
+"seq": "GATGGAGGCCAGAATAACTTGGCGCATCGACCCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 75.4042295988524,
+"owczarzy": 76.35743529218087
+},
+{
+"seq": "ACGACATCGATTGCATTACGCCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 65.88949519961199,
+"owczarzy": 66.27517451916799
+},
+{
+"seq": "GACGCTAATTTGCAGCCCCTGGGCAACATTCCATCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 76.33360736136439,
+"owczarzy": 77.13591208999776
+},
+{
+"seq": "GTTAAAAGCTCGTCCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 49.66647877657971,
+"owczarzy": 49.57946932946294
+},
+{
+"seq": "GATGGATAACCCGGTAGT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 54.72184801260369,
+"owczarzy": 55.34115229471871
+},
+{
+"seq": "GGTGACACTCAACTAAGGAAGATTGAGTGACGACT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.3623358895768,
+"owczarzy": 70.43804048278793
+},
+{
+"seq": "CCCTAAATCTGGGTCTGTTGTATGTTGCCGCAAC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.10985821153486,
+"owczarzy": 72.49107757832644
+},
+{
+"seq": "ACTGATGGACCAGCGGAGAGCCCCTGTGAAAGATCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 76.97013706864055,
+"owczarzy": 78.24767672092412
+},
+{
+"seq": "GGCGGAACCTGTTCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 54.50933704646923,
+"owczarzy": 55.722826808058414
+},
+{
+"seq": "TGTCTGTCTTACGTGCGAGGCTCAAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 68.1237692773359,
+"owczarzy": 68.47066761682441
+},
+{
+"seq": "GCTTCTCCTTAGCCAGGACCTGTTAAACC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 68.62980453383022,
+"owczarzy": 69.28248181097007
+},
+{
+"seq": "GAGTCCCGCACTAAGCATCCGGGAATCAAATGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.75112454435242,
+"owczarzy": 73.30398621855937
+},
+{
+"seq": "ATCTAACTCTTCAACTACGGAGTAAAGTTATGGAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 65.72164810792566,
+"owczarzy": 65.18896131746823
+},
+{
+"seq": "ATAACCTACTTAGTGTACAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 50.034365028122295,
+"owczarzy": 49.210614909197716
+},
+{
+"seq": "CTAACTCCGGGACGATCTAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.398973203718356,
+"owczarzy": 59.23826028845622
+},
+{
+"seq": "GGGGCGTTTTATTGAAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 51.77659339761129,
+"owczarzy": 51.544679323982166
+},
+{
+"seq": "CGCGCATTACGTCGTGTCGCCGCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 74.00782791443714,
+"owczarzy": 75.34026294479366
+},
+{
+"seq": "GACTTCCCCAGTATCATATGTTTTGCGCCACT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.17854133055397,
+"owczarzy": 70.36117252310373
+},
+{
+"seq": "CTCGCTTTAAACAAAATAGGTGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.45842624706472,
+"owczarzy": 56.64203493084773
+},
+{
+"seq": "TGATGTGGGCGGCTCCTCGCTTCACCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 75.81953345849911,
+"owczarzy": 77.58182214300723
+},
+{
+"seq": "TCTACTGTGTTAGGCA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 49.62061935825284,
+"owczarzy": 49.763945077242624
+},
+{
+"seq": "GGGTGGCACATTTGAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 53.35624410035501,
+"owczarzy": 53.86140681325122
+},
+{
+"seq": "TTCTGAAGGTCCTGTTCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 55.458428519781194,
+"owczarzy": 56.050952417763426
+},
+{
+"seq": "GTGCGGGGGCCGTACTCGTGGTGCCGGTC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 80.32478565832429,
+"owczarzy": 82.90011262080804
+},
+{
+"seq": "GCCACAGTTCCCGTTGGAGCATACCGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 73.29073511602496,
+"owczarzy": 74.68897907090451
+},
+{
+"seq": "CCGTTCAGTCAATCCAGCGTCGCGCCTTC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 74.5871112738435,
+"owczarzy": 75.75185659898705
+},
+{
+"seq": "GAAGTATCCTCATACGGTTCTTATTGAATTCTGGCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.77708397130715,
+"owczarzy": 67.36036997296986
+},
+{
+"seq": "CCGCGTATCCTGTCGGATGAAACCCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.16864834554565,
+"owczarzy": 71.21193001776277
+},
+{
+"seq": "CACCCTATGAACCATTTCTATTTC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.485759945068196,
+"owczarzy": 57.02918139865557
+},
+{
+"seq": "GTACCAGGCACTGCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 54.10554963365388,
+"owczarzy": 55.35630175955873
+},
+{
+"seq": "GGAGACCCGAGAGCCGAAACGGCTTTGAGTACCCTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 76.60574098220235,
+"owczarzy": 77.78288431506121
+},
+{
+"seq": "GCAGTCCGACAGTCACGATGTGATTTTTAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.4973475274578,
+"owczarzy": 67.24325542251012
+},
+{
+"seq": "CCATTGGGGACCCAGAAGCATCCTTCCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.3343855507432,
+"owczarzy": 73.7973242952566
+},
+{
+"seq": "GGCCCAGTGGCGCCGGGTTGCTGGCTAATGAGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 81.13463559522938,
+"owczarzy": 83.23812912207967
+},
+{
+"seq": "TAATCATGTGGGAGCGAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 55.04114961119245,
+"owczarzy": 55.173539363386226
+},
+{
+"seq": "CCTTCTATTTAGGGCGCAGCCATAATGT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.06358756572524,
+"owczarzy": 67.2523709893955
+},
+{
+"seq": "CATAATGAAGTTTGATTATCCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 52.684267231420165,
+"owczarzy": 51.80830267047122
+},
+{
+"seq": "GTCGGCCAGGTAGGGTAAGGGCCGGAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 74.68654783845273,
+"owczarzy": 76.7336052107762
+},
+{
+"seq": "TTAGTCGTCCCATCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 48.10978278406742,
+"owczarzy": 48.50724606149919
+},
+{
+"seq": "CGAGAAGGCTGGTCCGAGGTAACCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.36155880382125,
+"owczarzy": 71.8837649348095
+},
+{
+"seq": "ACATGCCGCTACAATGGTTATTCCCGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 69.63526721682769,
+"owczarzy": 70.12939272837735
+},
+{
+"seq": "TCACAGTCTGTACCACGTATA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.62563151077359,
+"owczarzy": 57.58810582058379
+},
+{
+"seq": "TCTGTTCCAAAAGCTCCTTCCGCTAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 66.46700145112578,
+"owczarzy": 66.63640489829697
+},
+{
+"seq": "CGCTCGTTGTGGGCAGTCCGAAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 69.83406203483571,
+"owczarzy": 70.94651608046024
+},
+{
+"seq": "GTGAAGGTCAGCCGGAAGGTAATTAACATGCCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 71.9456233805625,
+"owczarzy": 72.50569000911645
+},
+{
+"seq": "ATGTGGTCTTACTGTTTTATCTGCTCCCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 66.53584019564909,
+"owczarzy": 66.66991382614248
+},
+{
+"seq": "AAGGCCGTCGGTCCTGATCGCGTCCGTTATCTGAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 77.20800218171166,
+"owczarzy": 78.37476152223297
+},
+{
+"seq": "ATGTTTGACGTGGCCAATATCTGTTTCAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 65.97215981626198,
+"owczarzy": 65.3936524310742
+},
+{
+"seq": "TGCCTCCTTGTGTCCGAAGACAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 66.04327405508747,
+"owczarzy": 66.73157482538005
+},
+{
+"seq": "GACCATGTCGATTAATGCACTAGCTGGTCCAAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 69.95869825715187,
+"owczarzy": 70.00865823026828
+},
+{
+"seq": "TTATTGTGGGGCGTGACCCAACG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.61214034382488,
+"owczarzy": 68.52098321518281
+},
+{
+"seq": "CGATGTGAACCAACCAATAATTG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.65902164684957,
+"owczarzy": 58.121764297786115
+},
+{
+"seq": "ACTAGCGCGAGAACAAGCGGATC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.14622956042115,
+"owczarzy": 67.88508467619067
+},
+{
+"seq": "GAGGTAATTTCGAGCTGTCGCCCAATG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.95986618888696,
+"owczarzy": 68.40336344408752
+},
+{
+"seq": "CCGTGCCCCTGCTGTGGTACTTAAGTGAACAGCGTG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 76.81798048853011,
+"owczarzy": 77.85094755470578
+},
+{
+"seq": "TCTACGATCCTAATTGGGCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.574333581880296,
+"owczarzy": 59.152630797460745
+},
+{
+"seq": "AGGGAAATATCGCACCCGAGGTCGAAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 69.89572945684239,
+"owczarzy": 70.78189331163162
+},
+{
+"seq": "ACGCTTTCCACTATTATTAATGCTCACGGAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.05022621263703,
+"owczarzy": 66.75707779897687
+},
+{
+"seq": "GCATAGCATCAGCAAAGTGGTGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 63.698918861177276,
+"owczarzy": 63.89295791526632
+},
+{
+"seq": "GCACTCTCACCATCTCATGTATCCCGG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 68.35282624514213,
+"owczarzy": 69.27403263001577
+},
+{
+"seq": "ATTCCGATTCCGTGACTCACTCCCGAGTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.18330346339252,
+"owczarzy": 70.80069246856152
+},
+{
+"seq": "TGAATGCGAAACTCTAGTGCATTGGTG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 66.06683141992067,
+"owczarzy": 65.9289483435835
+},
+{
+"seq": "GGCAGTAACACGACTTGACCCAAGTAGGTTTGT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 71.38644613489089,
+"owczarzy": 71.67403407917448
+},
+{
+"seq": "GCTATCGGGGTCCTCACGTAAGCGAGAAGCAAAATA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 73.32294285070043,
+"owczarzy": 73.67811841340301
+},
+{
+"seq": "GTAAGATCGATGTTCTGAACA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 55.420282049951936,
+"owczarzy": 54.886718466399145
+},
+{
+"seq": "ATGAACCGCCACGGCTC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 62.28701088959974,
+"owczarzy": 63.757925651775054
+},
+{
+"seq": "TATAGGTCCGTGTTTTATGCCCTGAGGATT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.32882663676821,
+"owczarzy": 67.39205777577041
+},
+{
+"seq": "TTGTGGTCCCGCACTG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.710991087500474,
+"owczarzy": 60.069571543052234
+},
+{
+"seq": "AAACCTGCCCTTCCCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.319211895725914,
+"owczarzy": 59.84616957784101
+},
+{
+"seq": "AAGTGTAAGGGTCCGAGG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.653510318862004,
+"owczarzy": 58.66835736130787
+},
+{
+"seq": "ATCCGTAGGGTCGGCACTCCGGCGGCAATATAGTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 76.54170382701119,
+"owczarzy": 77.62217358572053
+},
+{
+"seq": "TGCGTCCATCGATATAGTTCGTTTCGTGAAATTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 68.15960370465109,
+"owczarzy": 67.46703788380097
+},
+{
+"seq": "GGACGGGCACGACTACAGCTGTGAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.74837223437703,
+"owczarzy": 72.21291180016078
+},
+{
+"seq": "TTGGTGGCATTCGGCTTGCTATTCGTCATGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.87415304017082,
+"owczarzy": 73.2796793143213
+},
+{
+"seq": "ACCCGATGTCGATATACTT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 54.80041355764007,
+"owczarzy": 54.73517577924491
+},
+{
+"seq": "ACCTTTATTGATACCTGTCTATG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 55.33974818567327,
+"owczarzy": 54.78598500272267
+},
+{
+"seq": "TTGTAGGACGTTAGGGGTCTTTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 60.591952924461,
+"owczarzy": 60.70590915014145
+},
+{
+"seq": "CCCTAGGGGATATCAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 48.56197936828573,
+"owczarzy": 49.483556404803835
+},
+{
+"seq": "TCGCGACATGTGATCGCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 63.011930676181066,
+"owczarzy": 63.885762870582425
+},
+{
+"seq": "GTCCGCCCAGCGAAAAAGAGAGAGCAACTCAAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 73.38590567760855,
+"owczarzy": 73.82424867352432
+},
+{
+"seq": "ATCTATGGTTAGAATCTATAG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 48.253063455563165,
+"owczarzy": 47.394499625301876
+},
+{
+"seq": "TGGACCCGATTGCCTACGGAAATCCCTTATGCATA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 73.0612502996077,
+"owczarzy": 73.49018847206275
+},
+{
+"seq": "CGCTTTCCAGGAGGGCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 62.30911328178581,
+"owczarzy": 64.40678491376639
+},
+{
+"seq": "TTGCTGAACAATTGTCCGTATAGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 60.45602027445915,
+"owczarzy": 59.91063872050199
+},
+{
+"seq": "TAACATCCAGAGCCTCCATAAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.64294234918208,
+"owczarzy": 58.60694398806669
+},
+{
+"seq": "CTTTAGAATCTAAATGCCCGACCG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 61.69740142603803,
+"owczarzy": 61.71504149119232
+},
+{
+"seq": "GCACGGAGCGGGAGGCTTCACATTAAACGT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 73.95791648483197,
+"owczarzy": 74.79905669589175
+},
+{
+"seq": "CTGTGAGGGGGAAAGTAGCAAAATCCGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 68.43216255907765,
+"owczarzy": 68.942855257149
+},
+{
+"seq": "AATACGCGACGAATCTGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.78248918026026,
+"owczarzy": 57.89046356069889
+},
+{
+"seq": "TCTAACAACCAGGTACGGAGTAT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 60.398651779164766,
+"owczarzy": 60.49814526015973
+},
+{
+"seq": "ACTAGGAACGTGCTACACTGTTCCGCA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 69.66700506990009,
+"owczarzy": 70.18845606344115
+},
+{
+"seq": "AACCTCGCGACAGGCGAGAACGTGATC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.27553790381131,
+"owczarzy": 73.24355236541595
+},
+{
+"seq": "CTTACTCGTTGTAAGTCTACAACCTCAACTCAGAA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 67.4911550093355,
+"owczarzy": 67.09071584122825
+},
+{
+"seq": "TACCACTCTCAATATGGCA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 54.88179771040063,
+"owczarzy": 54.9238925345266
+},
+{
+"seq": "TCCATTCCCTCGTCCAAGGTCAACGACCT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.30795066271321,
+"owczarzy": 73.29985815500072
+},
+{
+"seq": "GTCCAGCGATAAAATTATGAGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 56.0673938239882,
+"owczarzy": 55.447280221898325
+},
+{
+"seq": "AGTGGACGGGGCGTTCTGGACCCGCCCTCA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 80.2567815045644,
+"owczarzy": 82.5651767928972
+},
+{
+"seq": "TGGTTAACTGAGCTGCTTAAATA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.909806614637375,
+"owczarzy": 57.25227017507996
+},
+{
+"seq": "GGCGAGCAGGCTTAAGCTCACTGCGATGGT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 75.27742376544853,
+"owczarzy": 76.44579321931604
+},
+{
+"seq": "AACCAAACAGAGACGTGACGTCTTCGTAGCAGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.03715518843336,
+"owczarzy": 72.20948196621697
+},
+{
+"seq": "GTTGACTCATGTCCCGAGAGATTCA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 64.27070035948259,
+"owczarzy": 64.56413032910825
+},
+{
+"seq": "CGCTAGCCGGACAATTCTC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 60.460548133689144,
+"owczarzy": 61.332175502850134
+},
+{
+"seq": "AGATAGCTCCGCTGATTGA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.71745379272835,
+"owczarzy": 58.036067172772675
+},
+{
+"seq": "GAATTTCGAGGTGATACTGGTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 57.365749787381276,
+"owczarzy": 57.14861713337103
+},
+{
+"seq": "GAAGCAACGTTCCTCAAGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 59.28904658308767,
+"owczarzy": 59.69461899179396
+},
+{
+"seq": "TCGACTAGCCCAGAATAGGCATGCCTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 68.69309323614743,
+"owczarzy": 69.43491632526695
+},
+{
+"seq": "CACCTTAGTACCTCAACG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 53.79499484228552,
+"owczarzy": 54.18268570577919
+},
+{
+"seq": "ACTTCGGCCCGAACATTACTCCCCTAATCTG",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 70.91221433445452,
+"owczarzy": 71.55973293416662
+},
+{
+"seq": "GCAATACCAAACTATATAGACTTAGTATTATT",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 58.41163354084,
+"owczarzy": 57.03835974390449
+},
+{
+"seq": "CCGAGATGTCCTAGTA",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 49.295221163783424,
+"owczarzy": 49.883541860764126
+},
+{
+"seq": "CTGCAGCATTTCATTGACCTGCCCTATGTGAC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 71.0696591223072,
+"owczarzy": 71.44747780259036
+},
+{
+"seq": "TTGCATGGGTCGCCTGGACCTCACCGGGAATAGAGC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 78.62174016827584,
+"owczarzy": 80.0821684332326
+},
+{
+"seq": "GTGCATAGCGATTCACGTCTCCAGCTGTCC",
+"monovalentMM": 150.0,
+"divalentMM": 1.0,
+"dntpMM": 0.8,
+"oligoNM": 100.0,
+"santalucia": 72.17334198328689,
+"owczarzy": 72.99559802079665
+}
+]
+}

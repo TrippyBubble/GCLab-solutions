@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use GCLab in your work, please cite it as below."
+title: "GCLab"
+abstract: >-
+  A desktop application for plasmid and sequence work — restriction analysis, primer and PCR design, CRISPR guides,
+  gene and protein analysis, in-silico assembly, Sanger read assembly and RNA folding — built on a self-contained
+  computational core written in Rust.
+type: software
+authors:
+  - family-names: "Kutiavin"
+    given-names: "Kirill"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # fill in before the first release
+version: "1.0.0"
+date-released: "2026-12-14"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/TrippyBubble/GCLab"
+keywords:
+  - bioinformatics
+  - molecular cloning
+  - plasmid
+  - restriction enzymes
+  - primer design
+  - CRISPR
+  - RNA secondary structure
+  - Rust
+# doi: "10.5281/zenodo.0000000"   # Zenodo assigns this on the first release; add it here afterwards
