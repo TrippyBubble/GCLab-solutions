@@ -307,7 +307,8 @@ export function AboutSheet() {
         <div>Работа с последовательностями ДНК: карты, рестрикция, праймеры и ПЦР, CRISPR, гены и белок, сборка, секвенирование по Сэнгеру, анализ.</div>
         <div className="small muted">Все расчёты выполняет ядро на Rust (версия {v?.core ?? '—'}). Ферменты: REBASE, версия {v?.enzymes ?? '—'}. {isDesktop ? 'Окно: Tauri.' : 'Режим браузера: расчёты идут через локальный мост.'}</div>
         <div className="small muted selectable">Папка проекта: {folder}</div>
-        <div className="small muted">EnzyMed, 2026</div>
+        <div className="small muted">© 2026 Kirill Kutiavin · EnzyMed. На основе GCLab (Kirill Kutiavin).</div>
+        <div className="small muted">GNU General Public License v3 или новее; дополнительное условие об указании авторства — ADDITIONAL-TERMS.md.</div>
       </div>
     </Sheet>
   )

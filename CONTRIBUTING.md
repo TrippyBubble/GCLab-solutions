@@ -32,7 +32,8 @@ Please make sure `cargo test`, `npm run typecheck` and `npm run test:ui` pass be
 
 ## Licensing of contributions
 
-GCLab is released under the GNU General Public License v3 or later, and the copyright in the project is held by
+GCLab is released under the GNU General Public License v3 or later, with the attribution term of
+`ADDITIONAL-TERMS.md`, and the copyright in the project is held by
 its author so that the project can also be offered under other terms (for example, as a commercially licensed
 edition). To keep that possible, a contribution is accepted on these terms: by submitting a pull request you
 confirm that the work is yours to license, you license it under GPL-3.0-or-later, and you grant the project's

@@ -6,7 +6,8 @@ computation is done by a self-contained Rust core (`core/gclab-core`); the user 
 Tauri 2 window) only asks the core and draws the answer — no biology is computed in the interface.
 
 - Version 1.0.0. Builds of one version differ by build number (`CFBundleVersion`, `tools/build-mac.sh N`).
-- Licence: GNU General Public License v3 or later (see `LICENSE`).
+- Licence: GNU General Public License v3 or later (see `LICENSE`), with one additional term under section 7(b):
+  the author attribution must be preserved and shown in the program's "About" screen (see `ADDITIONAL-TERMS.md`).
 - Third-party data and published parameter sets: see `THIRD-PARTY.md`.
 - The user interface is currently in Russian; the code, comments and documentation are in English.
 
@@ -107,3 +108,6 @@ as published by the Free Software Foundation, either version 3 of the License, o
 version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
 warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
 details — a copy is in `LICENSE`, and the text is at <https://www.gnu.org/licenses/>.
+
+One additional term applies under section 7(b) of the licence: the author attribution must be preserved and
+displayed in the legal notices shown by the program. It is stated in `ADDITIONAL-TERMS.md`.

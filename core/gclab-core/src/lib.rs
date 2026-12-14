@@ -1,6 +1,7 @@
 //! GCLab — the computational core: sequences and their formats, enzymes and restriction digests, primers and
 //! thermodynamics, RNA folding, alignments, gene finding, CRISPR, qPCR and other laboratory calculations.
-//! Copyright (C) 2026 Kirill Kutiavin. Licensed under the GNU General Public License v3 or later.
+//! Copyright (C) 2026 Kirill Kutiavin. Licensed under the GNU General Public License v3 or later, with the
+//! attribution term stated in ADDITIONAL-TERMS.md.
 //!
 //! The external entry point is `api::call`: a method by name, with the arguments and the result in JSON. Everything
 //! outside the core — the engine, the desktop window, the development server — goes through it.
