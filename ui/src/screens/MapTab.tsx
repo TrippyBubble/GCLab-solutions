@@ -3,11 +3,11 @@
 // the list of features with the card of the picked one. A drag selects; a right click offers what can be
 // done with the selection, a feature or an enzyme. In the sequence view the molecule is edited by typing.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent, type RefObject } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent, type RefObject } from 'react'
 import { ArrowLeft, ArrowRight, Crosshair, PanelRight, Pencil, Plus, RotateCcw, RotateCw, Sparkles, Tag, Trash2, ZoomIn, ZoomOut } from 'lucide-react'
 import { copyText, readClipboard, rpc } from '../lib/api'
 import {
-  deleteBackward, deleteSelection, ENZYME_DISPLAYS, fail, insertBases, removeFeature, reverseComplementSelection, selectedBases, setChosen, setGroup, setOrigin, setSel, setState,
+  activeCut, deleteBackward, deleteSelection, ENZYME_DISPLAYS, setCut, type CutPick, fail, insertBases, removeFeature, reverseComplementSelection, selectedBases, setChosen, setGroup, setOrigin, setSel, setState,
   setTab, setView, shownEnzymes, toast, updateFeature, useApp, getState, type Doc, type MapMode, type Sel,
 } from '../lib/store'
 import { bp, complement, drawable, featureColor, featureLength, featureName, featureSpan, featureStrand, featureTags, fmtInt, lanes, qualifier, rangeText, typeLabel, withTags } from '../lib/seq'
@@ -17,6 +17,7 @@ import { Check, Chip, Segmented, Select } from '../components/ui'
 import { CopyButton } from '../components/tools'
 import { FeatureSheet } from './Editor'
 import { Splitter, usePaneSize } from '../components/panes'
+import { type UIEvent as RUIEvent } from 'react'
 
 const TAU = Math.PI * 2
 
@@ -88,6 +89,14 @@ function useMapGestures(ref: RefObject<Element | null>, handlers: Gestures) {
   }, [ref])
 }
 
+// The zoom box is drawn again on every step of a gesture (it shows the zoom). Its icons are made once, so
+// React keeps them as they are instead of building their SVG again each time; they look the same.
+const ICON_ZOOM_OUT = <ZoomOut size={14} />
+const ICON_ZOOM_IN = <ZoomIn size={14} />
+const ICON_FOCUS = <Crosshair size={14} />
+const ICON_TURN_LEFT = <RotateCcw size={14} />
+const ICON_TURN_RIGHT = <RotateCw size={14} />
+
 function ZoomBox({ zoom, max, out, into, reset, idle, focus, children }: {
   zoom: number; max: number; out: () => void; into: () => void; reset: () => void; idle: boolean
   focus?: () => void; children?: React.ReactNode
@@ -95,17 +104,17 @@ function ZoomBox({ zoom, max, out, into, reset, idle, focus, children }: {
   return (
     <div className="map-controls">
       {children}
-      <button className="pill icon ghost" title="Уменьшить (⌘ и прокрутка, щипок на трекпаде)" disabled={zoom <= 1} onClick={out}><ZoomOut size={14} /></button>
+      <button className="pill icon ghost" title="Уменьшить (⌘ и прокрутка, щипок на трекпаде)" disabled={zoom <= 1} onClick={out}>{ICON_ZOOM_OUT}</button>
       <span className="tiny mono num">{zoom < 10 ? zoom.toFixed(1) : Math.round(zoom)}×</span>
-      <button className="pill icon ghost" title="Увеличить (⌘ и прокрутка, щипок на трекпаде)" disabled={zoom >= max - 0.001} onClick={into}><ZoomIn size={14} /></button>
-      {focus && <><span className="map-sep" /><button className="pill icon ghost" title="Показать выделенное" onClick={focus}><Crosshair size={14} /></button></>}
+      <button className="pill icon ghost" title="Увеличить (⌘ и прокрутка, щипок на трекпаде)" disabled={zoom >= max - 0.001} onClick={into}>{ICON_ZOOM_IN}</button>
+      {focus && <><span className="map-sep" /><button className="pill icon ghost" title="Показать выделенное" onClick={focus}>{ICON_FOCUS}</button></>}
       <span className="map-sep" />
       <button className="pill ghost small" title="Вернуть исходный вид" disabled={idle} onClick={reset}>Сброс</button>
     </div>
   )
 }
 
-interface Label { key: string; text: string; pos: number; color: string; onClick: () => void; onMenu?: (e: RMouseEvent) => void; kind: 'enzyme' | 'feature' }
+interface Label { key: string; text: string; pos: number; color: string; onClick: () => void; onMenu?: (e: RMouseEvent) => void; kind: 'enzyme' | 'feature'; picked?: boolean; dim?: boolean }
 interface Shared { d: Doc; feats: Feature[]; enzymes: Cutter[]; showOrfs: boolean; onEdit: (f: Feature) => void }
 
 // MARK: Tab
@@ -116,7 +125,11 @@ export function MapTab({ d }: { d: Doc }) {
   const [editing, setEditing] = useState<Feature | null>(null)
   const [creating, setCreating] = useState(false)
   const feats = useMemo(() => drawable(d.record.features), [d.record.features])
-  const enzymes = useMemo(() => shownEnzymes(d, view.enzymes, chosen), [d, view.enzymes, chosen])
+  // Keyed on the cutters, not on the whole document: every selection change (a caret move, a click, each step of a
+  // drag) makes a new document object, and a list keyed on it would be a new array each time, so every view below
+  // would see new enzymes and redo whatever it derives from them. The cutters only change when the analysis reruns.
+  const cutters = d.cutters
+  const enzymes = useMemo(() => shownEnzymes({ cutters }, view.enzymes, chosen), [cutters, view.enzymes, chosen])
   const shared: Shared = { d, feats, enzymes, showOrfs: view.orfs, onEdit: setEditing }
   const n = d.record.bases.length
   const mode: MapMode = view.mapMode
@@ -191,6 +204,17 @@ function enzymeMenu(e: RMouseEvent, name: string) {
   ])
 }
 
+/** The tooltip of a feature on the maps: its name, type and range. Every feature drawn needs it on every
+ *  render, and making it (searching the qualifiers, formatting the numbers) was a share of each frame of a
+ *  ring showing a thousand features; it is kept per span object, which the maps make once per feature and
+ *  length (memoized with the features) and never change. */
+const tips = new WeakMap<object, string>()
+function tipOf(f: Feature, s: { start: number; end: number }, n: number): string {
+  let t = tips.get(s)
+  if (t === undefined) tips.set(s, (t = `${featureName(f)} · ${typeLabel(f.type)} · ${rangeText(s.start, s.end, n)}`))
+  return t
+}
+
 /** Callouts for the shown enzymes' cuts and for the named features whose name does not fit on them.
  *  `at` maps a position to where it is drawn (null: off screen); `featurePos` may give a feature's own
  *  anchor (null: off screen, undefined: the middle of the feature). */
@@ -198,21 +222,27 @@ function labelsFor({ d, feats, enzymes, onEdit }: Shared, fits: (f: Feature) => 
   featurePos?: (f: Feature) => number | null | undefined, cap = 90): Label[] {
   const n = d.record.bases.length
   const out: Label[] = []
+  const pick = activeCut(d)
   let count = 0
   for (const e of enzymes) {
     for (const c of e.cuts) {
       const u = at(c)
       if (u === null) continue
       if (++count > cap) break
-      out.push({ key: `e-${e.name}-${c}`, text: e.name, pos: u, color: 'var(--text)', onClick: () => setSel({ start: c, end: c }), onMenu: (ev) => enzymeMenu(ev, e.name), kind: 'enzyme' })
+      const picked = !!pick && isPicked(pick, e.name, c, n)
+      out.push({ key: `e-${e.name}-${c}`, text: e.name, pos: u, color: picked ? 'var(--accent)' : 'var(--text)', onClick: () => pickCut(e, c, n), onMenu: (ev) => enzymeMenu(ev, e.name), kind: 'enzyme', picked, dim: !!pick && !picked })
     }
   }
   for (const f of feats) {
+    // a feature whose own anchor is off screen is passed over first, before its name and span are worked
+    // out: on a magnified ring that is nearly every feature, on every step of a gesture (the checks below have
+    // no side effects, so the labels are the same)
+    const own = featurePos?.(f)
+    if (own === null) continue
     if (fits(f)) continue
     // an unnamed feature (its name is just its type) gets no callout; it stays on the map and in the list
     if (featureName(f) === f.type) continue
     const s = featureSpan(f, n, d.record.circular)
-    const own = featurePos?.(f)
     const u = own === undefined ? at(((s.start + s.end) / 2) % n) : own
     if (u === null) continue
     const name = featureName(f)
@@ -220,6 +250,21 @@ function labelsFor({ d, feats, enzymes, onEdit }: Shared, fits: (f: Feature) => 
   }
   return out
 }
+
+/** Picks the cut of `e` whose top cut is at `c`: the maps then draw its real shape (a step over both strands for
+ *  sticky ends, a straight line for a blunt cut) and dim the other enzymes' cuts. */
+function pickCut(e: Cutter, c: number, n: number) {
+  for (const site of e.sites) {
+    for (const p of site.cuts) {
+      if (mod(p.top, n) === mod(c, n)) { setCut({ enzyme: e.name, top: p.top, bottom: p.bottom, site: site.position, length: site.length }); return }
+    }
+  }
+  setSel({ start: c, end: c })
+}
+/** Primers are drawn the usual way: a half arrow, its slanted tip on one side only, at the 3' end. */
+const isPrimer = (f: Feature) => f.type === 'primer_bind' || f.type === 'primer'
+const isPicked = (pick: CutPick, name: string, top: number, n: number) => pick.enzyme === name && mod(pick.top, n) === mod(top, n)
+const isPickedSite = (pick: CutPick, name: string, pos: number, n: number) => pick.enzyme === name && mod(pick.site, n) === mod(pos, n)
 
 // MARK: Ring
 
@@ -238,16 +283,20 @@ const STRANDS = 16
 interface Box { x0: number; x1: number; y0: number; y1: number; unit: number }
 
 /** The size of an element in screen points. The maps draw one picture unit per point, so text, bands and
- *  lanes keep their size whatever the size of the window. */
+ *  lanes keep their size whatever the size of the window. `known` stays false until the element has been
+ *  measured: until then a map draws only its empty picture, at the guessed size, and that is measured before
+ *  the browser paints anything. The full picture is so built once, at its real size; built at the guess
+ *  first, it cost a second full render and a forced layout of thousands of elements when a big molecule was
+ *  opened. The sizes themselves are the same as before, so the picture is too. */
 function useElementSize(ref: RefObject<Element | null>, initial: { w: number; h: number }) {
-  const [size, setSize] = useState(initial)
+  const [size, setSize] = useState(() => ({ ...initial, known: false }))
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
     const measure = () => {
       const r = el.getBoundingClientRect()
       if (r.width < 2 || r.height < 2) return
-      setSize((x) => (Math.abs(x.w - r.width) < 0.5 && Math.abs(x.h - r.height) < 0.5 ? x : { w: r.width, h: r.height }))
+      setSize((x) => (Math.abs(x.w - r.width) < 0.5 && Math.abs(x.h - r.height) < 0.5 ? (x.known ? x : { ...x, known: true }) : { w: r.width, h: r.height, known: true }))
     }
     measure()
     const ro = new ResizeObserver(measure)
@@ -404,17 +453,26 @@ function RingMap(p: Shared) {
     drag.current = null
   }
   const reset = () => setCam({ z: 1, rot: 0 })
+  // Until the map has been measured only its empty picture is drawn, at the guessed size (see useElementSize).
+  if (!size.known) return <div className="map-scroll"><svg ref={svgRef} className="map-svg ring" viewBox={`0 0 ${W} ${H}`} /></div>
 
-  // what each feature shows on screen, and whether its name fits along its arc
+  // What each feature shows on screen, and whether its name fits along its arc. A feature with no piece on
+  // screen is left out: its group would be empty and draw nothing, and on a magnified ring of a big molecule
+  // nearly all features are off screen, so building their groups (and going through every codon of every
+  // CDS to find none on screen) was a large part of the work of each step of a zoom or turn. Its callout is
+  // left out as before: midOf has no entry for it, which reads as null, the value it had.
   const tr = d.translations ?? {}
-  const shown = feats.map((f, i) => {
+  const shown: { f: Feature; i: number; parts: Piece[]; r: number; codons: [number, string][] | undefined; longest: Piece | null; fits: boolean }[] = []
+  for (let i = 0; i < feats.length; i++) {
+    const f = feats[i]
     const parts = pieces(spans[i].start, spans[i].end)
+    if (!parts.length) continue
     const r = R + 12 + inset + lane[i] * laneH + band / 2
     const codons = amino && f.type === 'CDS' ? tr[f.id] : undefined
     const longest = parts.reduce<Piece | null>((m, x) => (!m || x.e - x.s > m.e - m.s ? x : m), null)
     const fits = !codons && !!longest && ((longest.e - longest.s) / n) * TAU * r > featureName(f).length * 7.2 + 18
-    return { f, i, parts, r, codons, longest, fits }
-  })
+    shown.push({ f, i, parts, r, codons, longest, fits })
+  }
   const fitSet = new Set(shown.filter((x) => x.fits).map((x) => x.f.id))
   const midOf = new Map(shown.map((x) => [x.f.id, x.longest ? (x.longest.s + x.longest.e) / 2 : null]))
   const columns = whole && cam.z < 1.25
@@ -450,13 +508,17 @@ function RingMap(p: Shared) {
   }
   const siteEls: React.ReactNode[] = []
   const cutEls: React.ReactNode[] = []
+  // a picked cut is drawn last and stronger, every other cut and site is dimmed
+  const pick = activeCut(d)
+  const pickEls: React.ReactNode[] = []
   if (cutMarks) {
     const out = R + (letters ? STRANDS + 2 : 8)
     const inn = R - (letters ? STRANDS + 6 : 11)
     for (const e of enzymes) {
       for (const [k, site] of e.sites.entries()) {
         const at = seen(site.position)
-        if (letters && at !== null) siteEls.push(<path key={`${e.name}-${k}`} d={sector(CX, cy, R - STRANDS - 4, R + STRANDS + 1, ang(at), ang(at + site.length))} className="map-site"><title>{`${e.name} ${e.notation}`}</title></path>)
+        const sitePicked = !!pick && isPickedSite(pick, e.name, site.position, n)
+        if (letters && at !== null) siteEls.push(<path key={`${e.name}-${k}`} d={sector(CX, cy, R - STRANDS - 4, R + STRANDS + 1, ang(at), ang(at + site.length))} className={`map-site ${sitePicked ? 'picked' : pick ? 'dim' : ''}`}><title>{`${e.name} ${e.notation}`}</title></path>)
         for (const [j, c] of site.cuts.entries()) {
           const u = seen(c.top)
           if (u === null || cutEls.length > 600) continue
@@ -465,11 +527,14 @@ function RingMap(p: Shared) {
           const [bx, by] = pt(u, R - 1.5)
           const [cx2, cy2] = pt(v, R - 1.5)
           const [dx2, dy2] = pt(v, inn)
-          cutEls.push(<polyline key={`${e.name}-${k}-${j}`} points={`${ax},${ay} ${bx},${by} ${cx2},${cy2} ${dx2},${dy2}`} className="map-cut" />)
+          const picked = !!pick && isPicked(pick, e.name, c.top, n)
+          ;(picked ? pickEls : cutEls).push(<polyline key={`${e.name}-${k}-${j}`} points={`${ax},${ay} ${bx},${by} ${cx2},${cy2} ${dx2},${dy2}`} className={`map-cut ${picked ? 'picked' : pick ? 'dim' : ''}`} />)
         }
       }
     }
   }
+  // while the picked cut is drawn, its shape stands for the caret
+  const caretShown = !(pick && cutMarks)
 
   return (
     <>
@@ -483,6 +548,7 @@ function RingMap(p: Shared) {
         : <><path d={arcPath(CX, cy, R, ang(w0), ang(w1), false)} className="map-backbone" /><path d={arcPath(CX, cy, R - 3, ang(w0), ang(w1), false)} className="map-backbone thin" /></>}
       {baseEls}
       {cutEls}
+      {pickEls}
       {ticks.map((t) => {
         const [x1, y1] = pt(t, R - 3 - inset)
         const [x2, y2] = pt(t, R - 9 - inset)
@@ -509,7 +575,7 @@ function RingMap(p: Shared) {
         const [ax, ay] = pt(l.pos, R + 1)
         const [ex, ey] = pt(l.pos, outer + 6)
         return (
-          <g key={l.key} className={`map-label ${l.kind}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
+          <g key={l.key} className={`map-label ${l.kind} ${l.picked ? 'picked' : l.dim ? 'dim' : ''}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
             <polyline points={`${ax},${ay} ${ex},${ey} ${l.x - (l.right ? 4 : -4)},${l.y}`} />
             <text x={l.x} y={l.y} textAnchor={l.right ? 'start' : 'end'} dominantBaseline="middle" style={{ fill: l.color }}>{l.text}</text>
           </g>
@@ -519,7 +585,7 @@ function RingMap(p: Shared) {
         const [ax, ay] = pt(l.pos, l.kind === 'enzyme' ? R + (cutMarks ? (letters ? STRANDS + 2 : 8) : 1) : outer - laneH / 2)
         const [ex, ey] = pt(l.pos, l.r - 5)
         return (
-          <g key={l.key} className={`map-label ${l.kind}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
+          <g key={l.key} className={`map-label ${l.kind} ${l.picked ? 'picked' : l.dim ? 'dim' : ''}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
             <line x1={ax} y1={ay} x2={ex} y2={ey} />
             <text x={l.x} y={l.y} textAnchor={l.anchor} dominantBaseline="middle" style={{ fill: l.color }}>{l.text}</text>
           </g>
@@ -533,8 +599,8 @@ function RingMap(p: Shared) {
           <g key={f.id} className={`map-feature ${d.feature === f.id ? 'on' : ''}`} onPointerDown={(e) => e.stopPropagation()} onClick={() => setSel(s, f.id)}
             onDoubleClick={(e) => { e.stopPropagation(); onEdit(f) }} onContextMenu={(e) => featureMenu(e, d, f, onEdit)}>
             {parts.map((x, k) => (
-              <path key={k} d={arcArrow(CX, cy, r, band, ang(x.s), ang(x.e), (strand > 0 && x.tail) || (strand < 0 && x.head) ? strand : 0)} style={{ fill: featureColor(f) }}>
-                <title>{`${featureName(f)} · ${typeLabel(f.type)} · ${rangeText(s.start, s.end, n)}`}</title>
+              <path key={k} d={arcArrow(CX, cy, r, band, ang(x.s), ang(x.e), (strand > 0 && x.tail) || (strand < 0 && x.head) ? strand : 0, isPrimer(f))} style={{ fill: featureColor(f) }}>
+                <title>{tipOf(f, s, n)}</title>
               </path>
             ))}
             {fits && longest && (() => {
@@ -566,7 +632,7 @@ function RingMap(p: Shared) {
         <text x={CX} y={cy + 12} textAnchor="middle" className="map-sub">{bp(n)}</text>
         {sel && <text x={CX} y={cy + 34} textAnchor="middle" className="map-sub accent">{sel.end > sel.start ? `${rangeText(sel.start, sel.end, n)} · ${fmtInt(sel.end - sel.start)} п.н.` : `позиция ${fmtInt(sel.start)}`}</text>}
       </>}
-      {sel && sel.end === sel.start && (() => {
+      {sel && sel.end === sel.start && caretShown && (() => {
         const u = seen(sel.start)
         if (u === null) return null
         const [x1, y1] = pt(u, rIn)
@@ -578,8 +644,8 @@ function RingMap(p: Shared) {
     <ZoomBox zoom={cam.z} max={maxZ} out={() => zoomAt(1 / 1.6)} into={() => zoomAt(1.6)} idle={cam.z === 1 && cam.rot === 0} reset={reset}
       focus={d.sel ? focusSelection : undefined}>
       {!whole && <span className="tiny muted num" title="Показанный участок">{`${fmtInt(mod(Math.round(w0), n) + 1)}–${fmtInt(mod(Math.round(w1) - 1, n) + 1)}`}</span>}
-      <button className="pill icon ghost" title="Повернуть против часовой стрелки (двумя пальцами по трекпаду, перетаскиванием)" onClick={() => turnBy(-1)}><RotateCcw size={14} /></button>
-      <button className="pill icon ghost" title="Повернуть по часовой стрелке (двумя пальцами по трекпаду, перетаскиванием)" onClick={() => turnBy(1)}><RotateCw size={14} /></button>
+      <button className="pill icon ghost" title="Повернуть против часовой стрелки (двумя пальцами по трекпаду, перетаскиванием)" onClick={() => turnBy(-1)}>{ICON_TURN_LEFT}</button>
+      <button className="pill icon ghost" title="Повернуть по часовой стрелке (двумя пальцами по трекпаду, перетаскиванием)" onClick={() => turnBy(1)}>{ICON_TURN_RIGHT}</button>
       <span className="map-sep" />
     </ZoomBox>
     </>
@@ -646,14 +712,24 @@ function arcPath(cx: number, cy: number, r: number, a0: number, a1: number, reve
   return `M${x0},${y0} A${r},${r} 0 ${large} ${reverse ? 0 : 1} ${x1},${y1}`
 }
 
-/** A band along the ring from a0 to a1 (clockwise), with an arrowhead at its 3' end. */
-function arcArrow(cx: number, cy: number, r: number, t: number, a0: number, a1: number, strand: number) {
+/** A band along the ring from a0 to a1 (clockwise), with an arrowhead at its 3' end; `half` makes it a half arrow
+ *  (a primer): the tip slants on one side only, reaching the band's inner edge for the forward strand and the outer
+ *  edge for the reverse one, as the line view draws it below and above. */
+function arcArrow(cx: number, cy: number, r: number, t: number, a0: number, a1: number, strand: number, half = false) {
   const span = a1 - a0
-  const head = strand === 0 ? 0 : Math.min(9 / r, span * 0.45)
+  const head = strand === 0 ? 0 : Math.min((half ? 11 : 9) / r, span * (half ? 0.6 : 0.45))
   const ro = r + t / 2
   const ri = r - t / 2
   const p = (rr: number, a: number) => `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`
   const large = (x: number) => (x > Math.PI ? 1 : 0)
+  if (half && strand !== 0) {
+    if (strand > 0) {
+      const b = a1 - head
+      return `M${p(ro, a0)} A${ro},${ro} 0 ${large(b - a0)} 1 ${p(ro, b)} L${p(ri, a1)} A${ri},${ri} 0 ${large(a1 - a0)} 0 ${p(ri, a0)} Z`
+    }
+    const b = a0 + head
+    return `M${p(ro, a0)} A${ro},${ro} 0 ${large(a1 - a0)} 1 ${p(ro, a1)} L${p(ri, a1)} A${ri},${ri} 0 ${large(a1 - b)} 0 ${p(ri, b)} Z`
+  }
   if (strand >= 0) {
     const b = a1 - head
     return `M${p(ro, a0)} A${ro},${ro} 0 ${large(b - a0)} 1 ${p(ro, b)} L${p(r, a1)} L${p(ri, b)} A${ri},${ri} 0 ${large(b - a0)} 0 ${p(ri, a0)} Z`
@@ -709,7 +785,8 @@ function LineMap(p: Shared) {
   const bases = d.record.bases
   const svgRef = useRef<SVGSVGElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const LW = Math.max(320, useElementSize(svgRef, { w: 1000, h: 300 }).w)
+  const lineSize = useElementSize(svgRef, { w: 1000, h: 300 })
+  const LW = Math.max(320, lineSize.w)
   const X0 = 30
   const X1 = LW - 30
   // the line magnifies along itself: `z` says how much of the molecule is shown, `off` where it starts
@@ -766,24 +843,37 @@ function LineMap(p: Shared) {
   }
   const reset = () => setCam({ z: 1, off: 0 })
   const tr = d.translations ?? {}
-  // on a line an origin-crossing feature is drawn as its two parts
-  const parts = feats.flatMap((f) => { const s = featureSpan(f, n, d.record.circular); return s.end <= n ? [{ f, start: s.start, end: s.end, span: s }] : [{ f, start: s.start, end: n, span: s }, { f, start: 0, end: s.end - n, span: s }] })
-  const lane = lanes(parts, n, false)
-  const maxLane = lane.length ? Math.max(...lane) : -1
+  // On a line an origin-crossing feature is drawn as its two parts. The parts and their lanes depend only on
+  // the features, so they are worked out when those change, not on every step of a zoom or pan: lanes
+  // compares every part with the others, which took a fifth of the time of a pan with a thousand features.
+  const { parts, lane, maxLane } = useMemo(() => {
+    const parts = feats.flatMap((f) => { const s = featureSpan(f, n, d.record.circular); return s.end <= n ? [{ f, start: s.start, end: s.end, span: s }] : [{ f, start: s.start, end: n, span: s }, { f, start: 0, end: s.end - n, span: s }] })
+    const lane = lanes(parts, n, false)
+    return { parts, lane, maxLane: lane.length ? Math.max(...lane) : -1 }
+  }, [feats, n, d.record.circular])
   const named = (f: Feature) => !(amino && f.type === 'CDS' && tr[f.id])
-  const labels = labelsFor(p, (f) => { const s = featureSpan(f, n, false); return named(f) && (Math.min(s.end, n) - s.start) * perBase > featureName(f).length * 6.6 + 12 }, undefined, undefined, Math.round(90 * Math.sqrt(zoom)))
   // labels in rows above the axis: each takes the lowest row where it does not touch another. The rows are
   // laid out over the whole molecule, not only the shown stretch, so moving along the line keeps the height.
-  const rows: number[][] = []
-  const lab = labels.sort((a, b) => a.pos - b.pos).map((l) => {
-    const w = l.text.length * 6.6 + 8
-    const gx = l.pos * perBase
-    let row = 0
-    while (rows[row]?.some((r) => Math.abs(r - gx) < w)) row++
-    ;(rows[row] ??= []).push(gx)
-    return { ...l, lx: x(l.pos), row }
-  }).filter((l) => l.lx > -120 && l.lx < LW + 120)
-  const top = 20 + rows.length * 16
+  // The labels and their rows depend on the zoom but not on where the line is moved to, so a pan reuses them.
+  const { packed, rowCount } = useMemo(() => {
+    const labels = labelsFor(p, (f) => { const s = featureSpan(f, n, false); return named(f) && (Math.min(s.end, n) - s.start) * perBase > featureName(f).length * 6.6 + 12 }, undefined, undefined, Math.round(90 * Math.sqrt(zoom)))
+    const rows: number[][] = []
+    const packed = labels.sort((a, b) => a.pos - b.pos).map((l) => {
+      const w = l.text.length * 6.6 + 8
+      const gx = l.pos * perBase
+      let row = 0
+      // The labels come in order of position, so the last one put in a row is the nearest one before this
+      // label: if it is far enough, every earlier one is too. Checking only it gives the same rows as
+      // checking the whole row, without going through every label of every row on each step of a zoom.
+      while (rows[row] && gx - rows[row][rows[row].length - 1] < w) row++
+      ;(rows[row] ??= []).push(gx)
+      return { ...l, row }
+    })
+    return { packed, rowCount: rows.length }
+    // labelsFor reads d, feats, enzymes and onEdit of p; `named` and the cap follow from d, perBase and zoom
+  }, [d, feats, enzymes, onEdit, perBase, zoom])
+  const lab = packed.map((l) => ({ ...l, lx: x(l.pos) })).filter((l) => l.lx > -120 && l.lx < LW + 120)
+  const top = 20 + rowCount * 16
   const AX = top + 20 + inset
   const orfs = showOrfs ? (d.orfs ?? []).filter((o) => o.end > o.start) : []
   const orfLanes = lanes(orfs.map((o) => ({ start: o.start, end: o.end })), n, false)
@@ -792,6 +882,8 @@ function LineMap(p: Shared) {
   const ticks = ticksIn(off, off + visible, n)
   const sel = d.sel
   const drag = useRef<{ pan: boolean; from: number; x: number; off: number } | null>(null)
+  // Until the map has been measured only its empty picture is drawn, at the guessed size (see useElementSize).
+  if (!lineSize.known) return <div className="map-scroll" ref={scrollRef}><svg ref={svgRef} className="map-svg line" viewBox={`0 0 ${LW} ${Math.max(HH, 200)}`} style={{ height: Math.max(HH, 200) }} /></div>
   const posAt = (e: RPointerEvent) => {
     const q = svgPointOf(svgRef.current, e.clientX, e.clientY)
     return clamp(Math.round(off + (((q?.x ?? X0) - X0) / (X1 - X0)) * visible), 0, n)
@@ -801,23 +893,29 @@ function LineMap(p: Shared) {
 
   const strandOut = letters ? STRANDS + 2 : 8
   const marks: React.ReactNode[] = []
+  const pick = activeCut(d)
+  const pickMarks: React.ReactNode[] = []
   if (cutMarks) {
     for (const e of enzymes) {
       for (const [k, site] of e.sites.entries()) {
         const at = mod(site.position, n)
+        const sitePicked = !!pick && isPickedSite(pick, e.name, site.position, n)
         if (letters && x(at + site.length) > -20 && x(at) < LW + 20) {
           const [a, b] = vis(at, at + site.length)
-          marks.push(<rect key={`s-${e.name}-${k}`} x={a} y={AX - STRANDS - 1} width={Math.max(0, b - a)} height={2 * STRANDS + 2} className="map-site"><title>{`${e.name} ${e.notation}`}</title></rect>)
+          ;(sitePicked ? pickMarks : marks).push(<rect key={`s-${e.name}-${k}`} x={a} y={AX - STRANDS - 1} width={Math.max(0, b - a)} height={2 * STRANDS + 2} className={`map-site ${sitePicked ? 'picked' : pick ? 'dim' : ''}`}><title>{`${e.name} ${e.notation}`}</title></rect>)
         }
         for (const [j, c] of site.cuts.entries()) {
           const t = mod(c.top, n)
           const b = t + (c.bottom - c.top)
           if (Math.max(x(t), x(b)) < -20 || Math.min(x(t), x(b)) > LW + 20) continue
-          marks.push(<polyline key={`c-${e.name}-${k}-${j}`} points={`${x(t)},${AX - strandOut} ${x(t)},${AX} ${x(b)},${AX} ${x(b)},${AX + strandOut}`} className="map-cut" />)
+          const picked = !!pick && isPicked(pick, e.name, c.top, n)
+          ;(picked ? pickMarks : marks).push(<polyline key={`c-${e.name}-${k}-${j}`} points={`${x(t)},${AX - strandOut} ${x(t)},${AX} ${x(b)},${AX} ${x(b)},${AX + strandOut}`} className={`map-cut ${picked ? 'picked' : pick ? 'dim' : ''}`} />)
         }
       }
     }
   }
+  marks.push(...pickMarks)
+  const caretShown = !(pick && cutMarks)
   const baseEls: React.ReactNode[] = []
   if (letters) {
     for (let i = Math.max(0, Math.floor(off)); i < Math.min(n, Math.ceil(off + visible)); i++) {
@@ -852,9 +950,9 @@ function LineMap(p: Shared) {
       onPointerUp={() => { drag.current = null }}
       onDoubleClick={reset}>
       {selParts.map(([a, b], i) => { const [x0, x1] = vis(a, b); return <rect key={i} x={x0} y={AX - 8 - inset} width={Math.max(1, x1 - x0)} height={HH - AX + inset} className="map-sel" /> })}
-      {sel && sel.end === sel.start && <line x1={x(sel.start)} x2={x(sel.start)} y1={AX - 8 - inset} y2={HH - 8} className="map-caret" />}
+      {sel && sel.end === sel.start && caretShown && <line x1={x(sel.start)} x2={x(sel.start)} y1={AX - 8 - inset} y2={HH - 8} className="map-caret" />}
       {lab.map((l) => (
-        <g key={l.key} className={`map-label ${l.kind}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
+        <g key={l.key} className={`map-label ${l.kind} ${l.picked ? 'picked' : l.dim ? 'dim' : ''}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
           <line x1={l.lx} y1={AX - (l.kind === 'enzyme' && cutMarks ? strandOut : inset)} x2={l.lx} y2={top - l.row * 16 + 4} />
           <text x={l.lx} y={top - l.row * 16} textAnchor="middle" style={{ fill: l.color }}>{l.text}</text>
         </g>
@@ -871,8 +969,12 @@ function LineMap(p: Shared) {
         if (rx1 < -20 || rx0 > LW + 20) return null
         const [x0, x1] = vis(part.start, part.end)
         const strand = featureStrand(f)
-        const head = Math.min(8, (x1 - x0) * 0.45)
-        const pts = strand > 0 && rx1 === x1 ? `${x0},${y - half} ${x1 - head},${y - half} ${x1},${y} ${x1 - head},${y + half} ${x0},${y + half}`
+        const primer = isPrimer(f)
+        const head = Math.min(primer ? 11 : 8, (x1 - x0) * (primer ? 0.6 : 0.45))
+        const pts = primer && strand > 0 && rx1 === x1 ? `${x0},${y - half} ${x1 - head},${y - half} ${x1},${y + half} ${x0},${y + half}`
+          : primer && strand < 0 && rx0 === x0 ? `${x0},${y - half} ${x1},${y - half} ${x1},${y + half} ${x0 + head},${y + half}`
+          : primer ? `${x0},${y - half} ${x1},${y - half} ${x1},${y + half} ${x0},${y + half}`
+          : strand > 0 && rx1 === x1 ? `${x0},${y - half} ${x1 - head},${y - half} ${x1},${y} ${x1 - head},${y + half} ${x0},${y + half}`
           : strand < 0 && rx0 === x0 ? `${x0},${y} ${x0 + head},${y - half} ${x1},${y - half} ${x1},${y + half} ${x0 + head},${y + half}`
           : `${x0},${y - half} ${x1},${y - half} ${x1},${y + half} ${x0},${y + half}`
         const codons = amino && f.type === 'CDS' ? tr[f.id] : undefined
@@ -880,7 +982,7 @@ function LineMap(p: Shared) {
         return (
           <g key={`${f.id}-${i}`} className={`map-feature ${d.feature === f.id ? 'on' : ''}`} onPointerDown={(e) => e.stopPropagation()} onClick={() => setSel(part.span, f.id)}
             onDoubleClick={(e) => { e.stopPropagation(); onEdit(f) }} onContextMenu={(e) => featureMenu(e, d, f, onEdit)}>
-            <polygon points={pts} style={{ fill: featureColor(f) }}><title>{`${featureName(f)} · ${typeLabel(f.type)} · ${rangeText(part.span.start, part.span.end, n)}`}</title></polygon>
+            <polygon points={pts} style={{ fill: featureColor(f) }}><title>{tipOf(f, part.span, n)}</title></polygon>
             {fits && <text x={(x0 + x1) / 2} y={y + 0.5} textAnchor="middle" dominantBaseline="middle" className="map-arc-text">{featureName(f)}</text>}
             {codons && codons.map(([mid, aa]) => {
               if (mid < part.start || mid >= part.end) return null
@@ -912,12 +1014,135 @@ const FONT = '13px "SF Mono", ui-monospace, Menlo, Consolas, monospace'
 const NUM_W = 64
 const PAD = 18
 const IUPAC = /^[ACGTURYSWKMBDHVNacgturyswkmbdhvn]$/
+const LINE_H = 19
+const LANE_H = 14
+/** Rows drawn above and below the visible ones, so a scroll shows drawn rows before React catches up. */
+const OVERSCAN = 2
+/** Translations when they are hidden: one object, so the rows do not see a new value on every render. */
+const NO_CODONS: Record<string, [number, string][]> = {}
 
 function measureChar(): number {
   const c = document.createElement('canvas').getContext('2d')!
   c.font = FONT
   return c.measureText('ACGTACGTAC').width / 10
 }
+
+/** Text for an HTML string: the amino acids come from the core as letters, but nothing unescaped goes into markup. */
+const escapeHtml = (t: string) => t.replace(/[&<>"]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'))
+
+/** The parts of a span on [0, n): an origin-crossing span of a circular molecule is two parts. */
+const partsOf = (sp: { start: number; end: number }, n: number): [number, number][] => (sp.end <= n ? [[sp.start, sp.end]] : [[sp.start, n], [0, sp.end - n]])
+
+/** The same array as on the previous render while its items are the same objects. The map tab filters the enzymes
+ *  again on every change of the document (a caret move too) and so hands over a new array with the same enzymes;
+ *  without this the cut labels would be packed again and every row drawn again on each caret move. */
+function useSameItems<T>(xs: T[]): T[] {
+  const kept = useRef(xs)
+  const prev = kept.current
+  if (prev !== xs && (prev.length !== xs.length || xs.some((x, i) => x !== prev[i]))) kept.current = xs
+  return kept.current
+}
+
+/** Everything a row of the sequence is drawn from. It is one object per picture of the rows (bases, features, sites,
+ *  translations, blocks per row, complement on or off) and stays the same while only the caret, the selection or
+ *  the scroll position changes, so the rows already on screen are not drawn again then. */
+interface SeqLayout {
+  bases: string
+  n: number
+  per: number
+  cw: number
+  blockW: number
+  comp: boolean
+  rowH: number
+  enzH: number
+  enzLevels: number
+  feats: Feature[]
+  spans: { start: number; end: number }[]
+  lane: number[]
+  cuts: { pos: number; name: string; e: Cutter }[]
+  cutLevel: number[]
+  tr: Record<string, [number, string][]>
+  onEdit: (f: Feature) => void
+  onMenu: (e: RMouseEvent, f: Feature) => void
+}
+
+/** One row: its number, the cut sites above, the bases (and their complement) in blocks of ten, the features below.
+ *  `picked` is the picked feature when it lies on this row, else null, so picking a feature redraws only its rows. */
+const SeqRow = memo(function SeqRow({ m, r, picked, cutPick }: { m: SeqLayout; r: number; picked: string | null; cutPick: CutPick | null }) {
+  const { bases, n, per, cw, blockW, comp, rowH, enzH: ENZ_H, enzLevels, feats, spans, lane, cuts, cutLevel, tr, onEdit, onMenu } = m
+  const xOf = (i: number) => NUM_W + PAD + Math.floor(i / 10) * blockW + (i % 10) * cw
+  const s = r * per
+  const e = Math.min(n, s + per)
+  const line = bases.slice(s, e)
+  const top = r * rowH
+  const blocksTop = []
+  const blocksBot = []
+  for (let b = 0; b * 10 < line.length; b++) {
+    const chunk = line.slice(b * 10, b * 10 + 10)
+    blocksTop.push(<span key={b} style={{ width: blockW }}>{chunk}</span>)
+    if (comp) blocksBot.push(<span key={b} style={{ width: blockW }}>{complement(chunk)}</span>)
+  }
+  const yLine = ENZ_H
+  const featTop = yLine + LINE_H * (comp ? 2 : 1) + 4
+  // the sites are sorted by position: the ones on this row are a run that starts at the first site at or after s
+  let from = 0
+  for (let hi = cuts.length; from < hi;) { const mid = (from + hi) >> 1; if (cuts[mid].pos < s) from = mid + 1; else hi = mid }
+  const cutEls = []
+  for (let k = from; k < cuts.length && cuts[k].pos < e; k++) {
+    const c = cuts[k]
+    cutEls.push(
+      <div key={`c${k}`} className={`seq-cut ${cutPick ? (isPicked(cutPick, c.name, c.pos, n) ? 'picked' : 'dim') : ''}`} style={{ left: xOf(c.pos - s) - 0.5, top: 1 + (enzLevels - 1 - Math.min(cutLevel[k], enzLevels - 1)) * 13, height: ENZ_H - 1 - (enzLevels - 1 - Math.min(cutLevel[k], enzLevels - 1)) * 13 }}
+        onClick={() => pickCut(c.e, c.pos, n)} onContextMenu={(ev) => enzymeMenu(ev, c.name)}>
+        <span>{c.name}</span>
+      </div>,
+    )
+  }
+  // Only the features on this row become elements, in the order of `feats` (the order they were always drawn in): a
+  // map over all features gave React one empty fragment per feature and row, thousands on a large plasmid.
+  const featEls = []
+  for (let i = 0; i < feats.length; i++) {
+    const sp = spans[i]
+    // the parts of the span on [0, n), as in partsOf: an origin-crossing span is [start, n) and [0, end - n)
+    for (let k = 0; k < (sp.end <= n ? 1 : 2); k++) {
+      const a = k === 0 ? sp.start : 0
+      const b = sp.end <= n ? sp.end : k === 0 ? n : sp.end - n
+      const x0 = Math.max(a, s)
+      const x1 = Math.min(b, e)
+      if (x1 <= x0) continue
+      const f = feats[i]
+      const codons = f.type === 'CDS' ? tr[f.id] : undefined
+      const left = xOf(x0 - s)
+      const w = xOf(x1 - 1 - s) + cw - left
+      const name = featureName(f)
+      // The amino acids are the bulk of a row (up to a few hundred letters): they go in as one HTML string, the same
+      // elements with the same inline `left` as React would make, without a fiber and a reconciliation per letter.
+      let aminos: string | null = null
+      if (codons) {
+        aminos = ''
+        for (const [mid, aa] of codons) if (mid >= x0 && mid < x1) aminos += `<i style="left: ${xOf(mid - s) - left + cw / 2}px">${escapeHtml(aa)}</i>`
+      }
+      // a primer is a half arrow: its 3' end (on this row) slants on one side
+      const st = isPrimer(f) ? featureStrand(f) : 0
+      const tip = st > 0 && x1 === b ? 'fwd' : st < 0 && x0 === a ? 'rev' : ''
+      featEls.push(
+        <div key={`${i}-${k}`} className={`seq-feature ${picked === f.id ? 'on' : ''} ${tip ? `primer ${tip}` : ''}`} title={`${name} · ${typeLabel(f.type)}`} style={{ left, width: w, top: featTop + lane[i] * LANE_H, background: featureColor(f) }}
+          onClick={() => setSel(sp, f.id)} onDoubleClick={() => onEdit(f)} onContextMenu={(ev) => onMenu(ev, f)}
+          dangerouslySetInnerHTML={aminos === null ? undefined : { __html: aminos }}>
+          {aminos === null ? w > name.length * 6 + 8 && <span>{name}</span> : undefined}
+        </div>,
+      )
+    }
+  }
+  return (
+    <div className="seq-row" style={{ top, height: rowH }}>
+      <div className="seq-num num" style={{ top: yLine, width: NUM_W }}>{fmtInt(s + 1)}</div>
+      {cutEls}
+      <div className="seq-line" style={{ top: yLine, left: NUM_W + PAD, height: LINE_H }}>{blocksTop}</div>
+      {comp && <div className="seq-line comp" style={{ top: yLine + LINE_H, left: NUM_W + PAD, height: LINE_H }}>{blocksBot}</div>}
+      {featEls}
+    </div>
+  )
+})
 
 function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, translationShown }: Shared & { complementShown: boolean; translationShown: boolean }) {
   const [width, setWidth] = useState(800)
@@ -931,7 +1156,8 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
   useLayoutEffect(() => {
     const el = host.current
     if (!el) return
-    const ro = new ResizeObserver(() => { setWidth(el.clientWidth); setHeight(el.clientHeight) })
+    // the scroll position is read here too: a scroll inside the same rows is not kept in the state (see onScroll)
+    const ro = new ResizeObserver(() => { setWidth(el.clientWidth); setHeight(el.clientHeight); setScroll(el.scrollTop) })
     ro.observe(el)
     return () => ro.disconnect()
   }, [d.id])
@@ -946,11 +1172,12 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
   const spans = useMemo(() => feats.map((f) => featureSpan(f, n, circular)), [feats, n, circular])
   const lane = useMemo(() => lanes(spans, n, circular), [spans, n, circular])
   const maxLane = lane.length ? Math.max(...lane) : -1
+  const shownEnzymes = useSameItems(enzymes)
   const cuts = useMemo(() => {
-    const out: { pos: number; name: string }[] = []
-    for (const e of enzymes) for (const c of e.cuts) out.push({ pos: c, name: e.name })
+    const out: { pos: number; name: string; e: Cutter }[] = []
+    for (const e of shownEnzymes) for (const c of e.cuts) out.push({ pos: c, name: e.name, e })
     return out.sort((a, b) => a.pos - b.pos)
-  }, [enzymes])
+  }, [shownEnzymes])
   // names above a line take the lowest level where they do not touch the previous name
   const cutLevel = useMemo(() => {
     const lv = new Array<number>(cuts.length).fill(0)
@@ -970,8 +1197,6 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
   const enzLevels = cutLevel.length ? Math.min(6, Math.max(...cutLevel) + 1) : 1
 
   const ENZ_H = 4 + 13 * enzLevels
-  const LINE_H = 19
-  const LANE_H = 14
   const rowH = ENZ_H + LINE_H + (comp ? LINE_H : 0) + (maxLane + 1) * LANE_H + 12
 
   // the caret is kept on screen when it moves by the keyboard
@@ -996,10 +1221,28 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
   })
 
   const bases = d.record.bases
-  const first = Math.max(0, Math.floor(scroll / rowH) - 2)
-  const last = Math.min(rows, Math.ceil((scroll + height) / rowH) + 2)
+  const rangeAt = (y: number) => [Math.max(0, Math.floor(y / rowH) - OVERSCAN), Math.min(rows, Math.ceil((y + height) / rowH) + OVERSCAN)]
+  const [first, last] = rangeAt(scroll)
+  // A scroll moves the rows on screen only when it crosses a row; the state (and a render) changes only then. When the
+  // row height, the view height or the number of rows change, the kept position is brought up to date first.
+  const onScroll = (e: RUIEvent<HTMLDivElement>) => {
+    const y = e.currentTarget.scrollTop
+    const [f, l] = rangeAt(y)
+    if (f !== first || l !== last) setScroll(y)
+  }
+  useLayoutEffect(() => {
+    const el = host.current
+    if (el && el.scrollTop !== scroll) setScroll(el.scrollTop)
+  }, [rowH, height, rows])
   const xOf = (i: number) => NUM_W + PAD + Math.floor(i / 10) * blockW + (i % 10) * cw
 
+  // A drag or a key that lands where the selection already is changes nothing; the store is not touched then, so the
+  // whole tab (with the feature list) is not drawn again for a pointer move inside the same base.
+  const select = (sel: Sel) => {
+    const now = d.sel
+    if (now && now.start === sel.start && now.end === sel.end && d.feature === null) return
+    setSel(sel)
+  }
   const indexAt = (e: { clientX: number; clientY: number }) => {
     const r = host.current!.getBoundingClientRect()
     const y = e.clientY - r.top + host.current!.scrollTop
@@ -1015,10 +1258,10 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
     if (e.shiftKey && d.sel) {
       const a = d.sel.start === d.sel.end ? d.sel.start : Math.abs(i - d.sel.start) > Math.abs(i - d.sel.end) ? d.sel.start : Math.min(d.sel.end, n)
       drag.current = a
-      setSel({ start: Math.min(a, i), end: Math.max(a, i) })
+      select({ start: Math.min(a, i), end: Math.max(a, i) })
     } else {
       drag.current = i
-      setSel({ start: i, end: i })
+      select({ start: i, end: i })
     }
     ;(e.currentTarget as Element).setPointerCapture(e.pointerId)
   }
@@ -1026,7 +1269,7 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
     if (drag.current === null) return
     const i = indexAt(e)
     const a = drag.current
-    setSel({ start: Math.min(a, i), end: Math.max(a, i) })
+    select({ start: Math.min(a, i), end: Math.max(a, i) })
   }
   const onUp = () => { drag.current = null }
 
@@ -1064,88 +1307,100 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
       const to = Math.max(0, Math.min(n, caret + step))
       if (e.shiftKey) {
         if (anchor.current === null || !sel || sel.start === sel.end) anchor.current = caret
-        setSel({ start: Math.min(anchor.current, to), end: Math.max(anchor.current, to) })
-      } else { anchor.current = null; setSel({ start: to, end: to }) }
+        select({ start: Math.min(anchor.current, to), end: Math.max(anchor.current, to) })
+      } else { anchor.current = null; select({ start: to, end: to }) }
       reveal(to)
       return
     }
     if (e.key.length === 1 && IUPAC.test(e.key)) { e.preventDefault(); void insertBases(d.id, e.key) }
   }
 
-  // the selection as stretches on [0, n): a circular selection past the origin wraps
+  // the feature menu needs the document as it is when the menu opens; the rows get one function for the life of the view
+  const doc = useRef(d)
+  useLayoutEffect(() => { doc.current = d })
+  const onMenu = useMemo(() => (ev: RMouseEvent, f: Feature) => featureMenu(ev, doc.current, f, onEdit), [onEdit])
+  const tr = translationShown ? d.translations ?? NO_CODONS : NO_CODONS
+  const layout = useMemo<SeqLayout>(
+    () => ({ bases, n, per, cw, blockW, comp, rowH, enzH: ENZ_H, enzLevels, feats, spans, lane, cuts, cutLevel, tr, onEdit, onMenu }),
+    [bases, n, per, cw, blockW, comp, rowH, ENZ_H, enzLevels, feats, spans, lane, cuts, cutLevel, tr, onEdit, onMenu],
+  )
+
+  // The selection and the caret are drawn apart from the rows, right before them (so under the bases, as they were
+  // inside each row): a caret move or a drag redraws these few boxes, not the rows.
   const selParts: [number, number][] = []
   if (d.sel && d.sel.end > d.sel.start) {
     if (d.sel.end <= n) selParts.push([d.sel.start, d.sel.end])
     else selParts.push([d.sel.start, n], [0, d.sel.end - n])
   }
-  const caret = d.sel && d.sel.start === d.sel.end ? d.sel.start : null
-  const tr = translationShown ? d.translations ?? {} : {}
-
-  const rowEls = []
+  const pick = activeCut(d)
+  // a picked cut stands for the caret: its shape is drawn instead
+  const caret = d.sel && d.sel.start === d.sel.end && !pick ? d.sel.start : null
+  const yLine = ENZ_H
+  const markH = LINE_H * (comp ? 2 : 1) + 2
+  const marks = []
+  /** x of the boundary before base i of row r (i may be the row's end). */
+  const edgeX = (i: number, s: number) => (i - s >= per ? xOf(per - 1) + cw : xOf(i - s))
   for (let r = first; r < last; r++) {
     const s = r * per
     const e = Math.min(n, s + per)
-    const line = bases.slice(s, e)
-    const top = r * rowH
-    const blocksTop = []
-    const blocksBot = []
-    for (let b = 0; b * 10 < line.length; b++) {
-      const chunk = line.slice(b * 10, b * 10 + 10)
-      blocksTop.push(<span key={b} style={{ width: blockW }}>{chunk}</span>)
-      if (comp) blocksBot.push(<span key={b} style={{ width: blockW }}>{complement(chunk)}</span>)
+    if (pick) {
+      // The picked cut's real shape: down through the top strand at the top cut, along between the strands to the
+      // bottom cut, down through the complement there (a blunt cut is one straight line). Its recognition site is
+      // shaded. A cut whose two strands fall on different rows is drawn in its parts on each row.
+      const t = mod(pick.top, n)
+      const b = t + (pick.bottom - pick.top)
+      const mid = r * rowH + yLine + LINE_H
+      const lo = Math.min(t, b)
+      const hi = Math.max(t, b)
+      for (const [a, z] of partsOf({ start: mod(pick.site, n), end: mod(pick.site, n) + pick.length }, n)) {
+        const x0 = Math.max(a, s)
+        const x1 = Math.min(z, e)
+        if (x1 > x0) marks.push(<div key={`ps${r}-${a}`} className="seq-site-pick" style={{ left: edgeX(x0, s), width: edgeX(x1, s) - edgeX(x0, s), top: r * rowH + yLine - 1, height: markH }} />)
+      }
+      for (const k of [-1, 0, 1]) {
+        const tt = t + k * n
+        const bb = b + k * n
+        if (tt >= s && tt <= e && (tt < e || e === n)) marks.push(<div key={`pt${r}-${k}`} className="seq-cutpick v" style={{ left: edgeX(tt, s) - 1, top: r * rowH + yLine - 1, height: LINE_H + 1 }} />)
+        if (comp && bb >= s && bb <= e && (bb < e || e === n)) marks.push(<div key={`pb${r}-${k}`} className="seq-cutpick v" style={{ left: edgeX(bb, s) - 1, top: mid, height: LINE_H + 1 }} />)
+        const h0 = Math.max(lo + k * n, s)
+        const h1 = Math.min(hi + k * n, e)
+        if (h1 > h0) marks.push(<div key={`ph${r}-${k}`} className="seq-cutpick h" style={{ left: edgeX(h0, s) - 1, width: edgeX(h1, s) - edgeX(h0, s) + 2, top: mid - 1 }} />)
+      }
     }
-    const yLine = ENZ_H
-    const featTop = yLine + LINE_H * (comp ? 2 : 1) + 4
-    rowEls.push(
-      <div key={r} className="seq-row" style={{ top, height: rowH }}>
-        <div className="seq-num num" style={{ top: yLine, width: NUM_W }}>{fmtInt(s + 1)}</div>
-        {selParts.map(([a, b], k) => {
-          const x0 = Math.max(a, s)
-          const x1 = Math.min(b, e)
-          if (x1 <= x0) return null
-          return <div key={`s${k}`} className="seq-sel" style={{ left: xOf(x0 - s), width: xOf(x1 - 1 - s) + cw - xOf(x0 - s), top: yLine - 1, height: LINE_H * (comp ? 2 : 1) + 2 }} />
-        })}
-        {caret !== null && ((caret >= s && caret < e) || (caret === n && r === rows - 1) || (caret === e && caret === s + per && r === rows - 1)) && (
-          <div className="seq-caret" style={{ left: (caret - s === per ? xOf(per - 1) + cw : xOf(caret - s)) - 1, top: yLine - 1, height: LINE_H * (comp ? 2 : 1) + 2 }} />
-        )}
-        {cuts.map((c, k) => (c.pos < s || c.pos >= e) ? null : (
-          <div key={`c${k}`} className="seq-cut" style={{ left: xOf(c.pos - s) - 0.5, top: 1 + (enzLevels - 1 - Math.min(cutLevel[k], enzLevels - 1)) * 13, height: ENZ_H - 1 - (enzLevels - 1 - Math.min(cutLevel[k], enzLevels - 1)) * 13 }}
-            onClick={() => setSel({ start: c.pos, end: c.pos })} onContextMenu={(ev) => enzymeMenu(ev, c.name)}>
-            <span>{c.name}</span>
-          </div>
-        ))}
-        <div className="seq-line" style={{ top: yLine, left: NUM_W + PAD, height: LINE_H }}>{blocksTop}</div>
-        {comp && <div className="seq-line comp" style={{ top: yLine + LINE_H, left: NUM_W + PAD, height: LINE_H }}>{blocksBot}</div>}
-        {feats.map((f, i) => {
-          const sp = spans[i]
-          const parts: [number, number][] = sp.end <= n ? [[sp.start, sp.end]] : [[sp.start, n], [0, sp.end - n]]
-          const codons = f.type === 'CDS' ? tr[f.id] : undefined
-          return parts.map(([a, b], k) => {
-            const x0 = Math.max(a, s)
-            const x1 = Math.min(b, e)
-            if (x1 <= x0) return null
-            const left = xOf(x0 - s)
-            const w = xOf(x1 - 1 - s) + cw - left
-            const name = featureName(f)
-            return (
-              <div key={`${f.id}-${k}`} className={`seq-feature ${d.feature === f.id ? 'on' : ''}`} title={`${name} · ${typeLabel(f.type)}`} style={{ left, width: w, top: featTop + lane[i] * LANE_H, background: featureColor(f) }}
-                onClick={() => setSel(sp, f.id)} onDoubleClick={() => onEdit(f)} onContextMenu={(ev) => featureMenu(ev, d, f, onEdit)}>
-                {codons
-                  ? codons.filter(([mid]) => mid >= x0 && mid < x1).map(([mid, aa]) => <i key={mid} style={{ left: xOf(mid - s) - left + cw / 2 }}>{aa}</i>)
-                  : w > name.length * 6 + 8 && <span>{name}</span>}
-              </div>
-            )
-          })
-        })}
-      </div>,
-    )
+    for (let k = 0; k < selParts.length; k++) {
+      const x0 = Math.max(selParts[k][0], s)
+      const x1 = Math.min(selParts[k][1], e)
+      if (x1 <= x0) continue
+      marks.push(<div key={`s${r}-${k}`} className="seq-sel" style={{ left: xOf(x0 - s), width: xOf(x1 - 1 - s) + cw - xOf(x0 - s), top: r * rowH + yLine - 1, height: markH }} />)
+    }
   }
+  // the caret's row: the one holding the base after it, or the last row for a caret at the very end. It is keyed by
+  // the row, so it starts its blink again when it moves to another row, as it did when each row drew its own caret.
+  const caretRow = caret === null || caret > n ? -1 : caret < n ? Math.floor(caret / per) : rows - 1
+  if (caret !== null && caretRow >= first && caretRow < last) {
+    const s = caretRow * per
+    marks.push(<div key={`caret${caretRow}`} className="seq-caret" style={{ left: (caret - s === per ? xOf(per - 1) + cw : xOf(caret - s)) - 1, top: caretRow * rowH + yLine - 1, height: markH }} />)
+  }
+
+  // the picked feature redraws only the rows it lies on
+  const pickedOn = (r: number): string | null => {
+    if (!d.feature) return null
+    const s = r * per
+    const e = Math.min(n, s + per)
+    for (let i = 0; i < feats.length; i++) {
+      if (feats[i].id !== d.feature) continue
+      if (partsOf(spans[i], n).some(([a, b]) => Math.max(a, s) < Math.min(b, e))) return d.feature
+    }
+    return null
+  }
+  const rowEls = []
+  for (let r = first; r < last; r++) rowEls.push(<SeqRow key={r} m={layout} r={r} picked={pickedOn(r)} cutPick={pick} />)
 
   return (
     <>
-      <div ref={host} className="seq-host" tabIndex={0} style={{ font: FONT }} onScroll={(e) => setScroll((e.target as HTMLDivElement).scrollTop)}
+      <div ref={host} className="seq-host" tabIndex={0} style={{ font: FONT }} onScroll={onScroll}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onKeyDown={onKey} onContextMenu={(e) => selectionMenu(e, d, () => setCreating(true))}>
-        <div style={{ height: rows * rowH, position: 'relative' }}>{rowEls}</div>
+        <div style={{ height: rows * rowH, position: 'relative' }}>{marks}{rowEls}</div>
       </div>
       {creating && <FeatureSheet d={d} onClose={() => setCreating(false)} />}
     </>
@@ -1154,16 +1409,28 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
 
 // MARK: Features (the inspector)
 
+interface Row { f: Feature; s: Sel }
+
 function Inspector({ d, feats, onEdit, onCreate }: { d: Doc; feats: Feature[]; onEdit: (f: Feature) => void; onCreate: () => void }) {
   const n = d.record.bases.length
+  const circular = d.record.circular
   const [q, setQ] = useState('')
   const [all, setAll] = useState(false)
   const source = all ? d.record.features : feats
   const ql = q.trim().toLowerCase()
-  const list = source
-    .filter((f) => !ql || featureName(f).toLowerCase().includes(ql) || f.type.toLowerCase().includes(ql) || featureTags(f).some((t) => t.toLowerCase().includes(ql)))
-    .map((f) => ({ f, s: featureSpan(f, n, d.record.circular) }))
-    .sort((a, b) => a.s.start - b.s.start)
+  // Every selection change gives this component a new document, but the rows depend only on the features, the
+  // length and the search text, so they are computed once per change of those. Sorting before filtering gives the
+  // same order as the other way round (the sort is stable), and the filter keeps the same row objects, so a row's
+  // props stay equal while it stays in the list and the memoized rows below can skip it.
+  const sorted = useMemo<Row[]>(() => source.map((f) => ({ f, s: featureSpan(f, n, circular) })).sort((a, b) => a.s.start - b.s.start), [source, n, circular])
+  const list = useMemo(() => (!ql ? sorted
+    : sorted.filter(({ f }) => featureName(f).toLowerCase().includes(ql) || f.type.toLowerCase().includes(ql) || featureTags(f).some((t) => t.toLowerCase().includes(ql)))), [sorted, ql])
+  // The context menu of a row needs the document as it is when the menu opens. The rows get one handler that
+  // stays the same function across renders (so it does not defeat their memoization) and reads the document
+  // committed last, which is the one the handler of the original per-row closure would have seen.
+  const docRef = useRef(d)
+  useLayoutEffect(() => { docRef.current = d })
+  const onMenu = useCallback((e: RMouseEvent, f: Feature) => featureMenu(e, docRef.current, f, onEdit), [onEdit])
   const picked = d.feature ? d.record.features.find((f) => f.id === d.feature) : undefined
   const hasRange = !!d.sel && d.sel.end > d.sel.start
   const hidden = d.record.features.length - feats.length
@@ -1175,19 +1442,7 @@ function Inspector({ d, feats, onEdit, onCreate }: { d: Doc; feats: Feature[]; o
       <input className="input side-search" placeholder="Поиск: название, тип, метка" value={q} onChange={(e) => setQ(e.target.value)} />
       {picked && <FeatureCard d={d} f={picked} onEdit={onEdit} />}
       <div className="col" style={{ gap: 1 }}>
-        {list.map(({ f, s }) => {
-          const strand = featureStrand(f)
-          return (
-            <button key={f.id} className={`side-row feat ${d.feature === f.id ? 'on' : ''}`} onClick={() => setSel(s, f.id)} onDoubleClick={() => onEdit(f)} onContextMenu={(e) => featureMenu(e, d, f, onEdit)}>
-              <span className="swatch" style={{ background: featureColor(f) }} />
-              <span className="grow" style={{ minWidth: 0 }}>
-                <span className="ellipsis" style={{ display: 'block' }}>{featureName(f)}</span>
-                <span className="sub">{typeLabel(f.type)} · {rangeText(s.start, s.end, n)}</span>
-              </span>
-              {strand > 0 ? <ArrowRight size={12} className="muted" /> : strand < 0 ? <ArrowLeft size={12} className="muted" /> : null}
-            </button>
-          )
-        })}
+        <FeatureRows list={list} n={n} picked={d.feature} onEdit={onEdit} onMenu={onMenu} />
         {feats.length === 0 && (
           <div className="muted small" style={{ padding: 8 }}>
             В записи нет размеченных признаков.
@@ -1199,6 +1454,36 @@ function Inspector({ d, feats, onEdit, onCreate }: { d: Doc; feats: Feature[]; o
     </aside>
   )
 }
+
+type MenuFor = (e: RMouseEvent, f: Feature) => void
+
+/** The rows of the feature list (up to a thousand on a big record). Memoized as a whole: a caret move or a drag
+ *  changes the document but none of these props (the picked feature stays null), so the list is skipped without
+ *  visiting its rows. Picking a feature changes `picked`, and then only the two rows whose highlight changes
+ *  render again; the others keep equal props and are skipped. */
+const FeatureRows = memo(function FeatureRows({ list, n, picked, onEdit, onMenu }: { list: Row[]; n: number; picked: string | null; onEdit: (f: Feature) => void; onMenu: MenuFor }) {
+  return list.map(({ f, s }) => <FeatureRow key={f.id} f={f} s={s} n={n} on={picked === f.id} onEdit={onEdit} onMenu={onMenu} />)
+})
+
+// The strand arrows are the same in every row, so each is made once. When all rows render again (an edit gives every
+// feature a new object), a row hands React this very element, and React skips the icon instead of running lucide's two
+// components and rebuilding the SVG description for each of up to a thousand rows. The DOM they produce is unchanged.
+const ROW_ARROW_RIGHT = <ArrowRight size={12} className="muted" />
+const ROW_ARROW_LEFT = <ArrowLeft size={12} className="muted" />
+
+const FeatureRow = memo(function FeatureRow({ f, s, n, on, onEdit, onMenu }: { f: Feature; s: Sel; n: number; on: boolean; onEdit: (f: Feature) => void; onMenu: MenuFor }) {
+  const strand = featureStrand(f)
+  return (
+    <button className={`side-row feat ${on ? 'on' : ''}`} onClick={() => setSel(s, f.id)} onDoubleClick={() => onEdit(f)} onContextMenu={(e) => onMenu(e, f)}>
+      <span className="swatch" style={{ background: featureColor(f) }} />
+      <span className="grow" style={{ minWidth: 0 }}>
+        <span className="ellipsis" style={{ display: 'block' }}>{featureName(f)}</span>
+        <span className="sub">{typeLabel(f.type)} · {rangeText(s.start, s.end, n)}</span>
+      </span>
+      {strand > 0 ? ROW_ARROW_RIGHT : strand < 0 ? ROW_ARROW_LEFT : null}
+    </button>
+  )
+})
 
 function FeatureCard({ d, f, onEdit }: { d: Doc; f: Feature; onEdit: (f: Feature) => void }) {
   const n = d.record.bases.length

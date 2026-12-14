@@ -25,13 +25,13 @@ import { AboutSheet, FileDoc, SettingsSheet, Start } from './screens/Other'
 
 const tabs: { id: TabId; title: string; label: string; icon: LucideIcon }[] = [
   { id: 'map', title: 'Карта, линейный вид и последовательность', label: 'Карта', icon: CircleDot },
+  { id: 'analysis', title: 'Анализ: разметка, клоны, выравнивание, профили, укладка РНК', label: 'Анализ', icon: Activity },
   { id: 'restriction', title: 'Рестрикция: сайты, буферы, метилирование', label: 'Рестрикция', icon: Scissors },
   { id: 'primers', title: 'Праймеры и ПЦР, мутагенез, qPCR', label: 'Праймеры', icon: MoveHorizontal },
   { id: 'crispr', title: 'CRISPR: подбор гидов', label: 'CRISPR', icon: Crosshair },
   { id: 'genes', title: 'Гены и белок: ORF, поиск генов, свойства белка, кодоны', label: 'Гены и белок', icon: Dna },
   { id: 'assembly', title: 'Сборка: Гибсон, лигирование, Golden Gate, оверлап-ПЦР, стратегия', label: 'Сборка', icon: Layers },
   { id: 'sequencing', title: 'Секвенирование: прочтения и план', label: 'Секвенир.', icon: AudioWaveform },
-  { id: 'analysis', title: 'Анализ: разметка, клоны, выравнивание, профили, укладка РНК', label: 'Анализ', icon: Activity },
   { id: 'project', title: 'Поиск по всем файлам проекта', label: 'Поиск', icon: FolderSearch },
 ]
 

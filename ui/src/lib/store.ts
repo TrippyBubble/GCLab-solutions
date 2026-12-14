@@ -34,6 +34,8 @@ export interface Doc {
   sel: Sel | null
   /** id of the feature picked in the list or on the map */
   feature: string | null
+  /** the cut picked on the map (an enzyme's label): drawn with its real shape while the caret stays at its top cut */
+  cut?: CutPick | null
   cutters?: Cutters
   orfs?: Orf[]
   /** CDS translations: feature id → [[middle base index, amino acid], …] */
@@ -42,6 +44,10 @@ export interface Doc {
   gc?: number
   analyzing: boolean
 }
+
+/** One cut of one site: `top` and `bottom` are where the two strands are cut (bases before the cut, unwrapped as the
+ *  core gives them), `site`/`length` the recognition site it belongs to. */
+export interface CutPick { enzyme: string; top: number; bottom: number; site: number; length: number }
 
 export interface Toast { id: number; text: string; kind: '' | 'error' | 'ok' }
 export interface View { orfs: boolean; complement: boolean; translation: boolean; enzymes: EnzymeDisplay; mapMode: MapMode; inspector: boolean }
@@ -149,7 +155,24 @@ export function setTheme(theme: 'light' | 'dark') {
 
 export function setSel(sel: Sel | null, feature: string | null = null) {
   const d = currentDoc(state)
-  if (d) patchDoc(d.id, { sel, feature })
+  if (d && (d.sel !== sel || d.feature !== feature || d.cut)) patchDoc(d.id, { sel, feature, cut: null })
+}
+
+/** Picks one cut of an enzyme: the caret goes to its top cut and the maps draw that cut's shape, the others dimmed. */
+export function setCut(cut: CutPick) {
+  const d = currentDoc(state)
+  if (!d) return
+  const n = d.record.bases.length || 1
+  const at = ((cut.top % n) + n) % n
+  patchDoc(d.id, { sel: { start: at, end: at }, feature: null, cut })
+}
+
+/** The picked cut while it still holds: the caret is still at its top cut (any other selection drops it). */
+export function activeCut(d: Doc): CutPick | null {
+  const c = d.cut
+  if (!c || !d.sel || d.sel.start !== d.sel.end) return null
+  const n = d.record.bases.length || 1
+  return d.sel.start === ((c.top % n) + n) % n ? c : null
 }
 
 let toastSeq = 0
@@ -554,9 +577,11 @@ export function usePanel<T extends object>(docId: string | null, key: string, in
 
 // MARK: Which enzymes the map and the sequence show
 
-/** The sites picker: isoschizomers are not repeated (one enzyme per site), except in the user's own set;
- *  enzymes that cut only methylated DNA are shown only when picked by hand. */
-export function shownEnzymes(d: Doc, display: EnzymeDisplay, chosen: string[]): Cutter[] {
+/** The site picker: isoschizomers are not repeated (one enzyme per site), except in the user's own set;
+ *  enzymes that cut only methylated DNA are shown only when picked by hand.
+ *  It reads nothing of the document but its cutters, and the parameter type says so: a caller may then memoize the
+ *  result on `d.cutters` alone, which stays the same object when only the selection changes. */
+export function shownEnzymes(d: Pick<Doc, 'cutters'>, display: EnzymeDisplay, chosen: string[]): Cutter[] {
   if (display === 'none' || !d.cutters) return []
   return d.cutters.enzymes.filter((e) => {
     if (e.count <= 0 || e.omitted) return false
