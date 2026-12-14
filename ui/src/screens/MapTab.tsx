@@ -606,11 +606,13 @@ function RingMap(p: Shared) {
             {fits && longest && (() => {
               const a0 = ang(longest.s)
               const a1 = ang(longest.e)
-              // text runs clockwise on the top half and anticlockwise on the bottom half, so it is never upside down
+              // text runs clockwise on the top half and anticlockwise on the bottom half, so it is never upside down; its
+              // baseline sits 4 units (about half the letter height) inward on the top half and outward on the bottom
+              // half, where the letters stand toward the centre, so the name lies in the middle of the band
               const bottom = Math.sin((a0 + a1) / 2) > 0.15
               return (
                 <>
-                  <path id={id} d={bottom ? arcPath(CX, cy, r - 3.6, a1, a0, true) : arcPath(CX, cy, r + 3.6, a0, a1, false)} fill="none" stroke="none" />
+                  <path id={id} d={bottom ? arcPath(CX, cy, r + 4, a1, a0, true) : arcPath(CX, cy, r - 4, a0, a1, false)} fill="none" stroke="none" />
                   <text className="map-arc-text"><textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{featureName(f)}</textPath></text>
                 </>
               )
