@@ -612,7 +612,7 @@ function RingMap(p: Shared) {
               const bottom = Math.sin((a0 + a1) / 2) > 0.15
               return (
                 <>
-                  <path id={id} d={bottom ? arcPath(CX, cy, r + 4, a1, a0, true) : arcPath(CX, cy, r - 4, a0, a1, false)} fill="none" stroke="none" />
+                  <path id={id} d={bottom ? arcPath(CX, cy, r + 4, a1, a0, true) : arcPath(CX, cy, r - 4, a0, a1, false)} className="map-text-path" />
                   <text className="map-arc-text"><textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{featureName(f)}</textPath></text>
                 </>
               )

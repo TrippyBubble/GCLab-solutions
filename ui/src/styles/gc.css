@@ -70,7 +70,7 @@
 .map-backbone.thin { stroke-width: 0.7; opacity: 0.4; }
 .map-tick line { stroke: var(--muted); stroke-width: 1; }
 .map-tick text { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
-.map-feature path, .map-feature polygon { stroke: color-mix(in srgb, black 18%, transparent); stroke-width: 0.6; stroke-linejoin: round; cursor: pointer; }
+.map-feature path, .map-feature polygon { stroke: color-mix(in srgb, black 18%, transparent); stroke-width: 0.6; cursor: pointer; }
 .map-feature:hover path, .map-feature:hover polygon { filter: brightness(1.1); }
 .map-arc-text { fill: #fff; font-size: 11.5px; font-weight: 600; pointer-events: none; }
 .map-label { cursor: pointer; }
@@ -334,3 +334,7 @@ body.resizing-y, body.resizing-y * { cursor: row-resize !important; user-select:
    bands (blue CDS, a picked feature with its light outline). */
 :root[data-theme="dark"] .map-arc-text, :root[data-theme="dark"] .map-aa { paint-order: stroke; stroke: rgba(8, 12, 28, 0.6); stroke-width: 2.6px; stroke-linejoin: round; }
 :root[data-theme="dark"] .seq-feature span, :root[data-theme="dark"] .seq-feature i { text-shadow: 0 0 2px rgba(8, 12, 28, 0.85); }
+
+/* The invisible path a feature's name runs along: the band rules above would otherwise stroke it as a line through
+   the whole feature. */
+.map-feature path.map-text-path, :root:not([data-theme="dark"]) .map-feature path.map-text-path { fill: none; stroke: none; }
