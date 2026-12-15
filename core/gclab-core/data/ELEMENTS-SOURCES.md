@@ -1,0 +1,121 @@
+# elements.json — sources, method and licences
+
+Version of 2026-12-15. 3,305 entries (924 before), of which 2,381 are new. Nothing in this file was
+generated or guessed: every entry is an exact stretch of a real public sequence record, and every new
+entry carries where it came from — `acc`, up to three accessions of records in which the form was seen,
+or `ref`, the reference record and the coordinates of the feature.
+
+## Why it was extended
+
+The annotator covered laboratory cloning vectors well and gene-therapy vectors badly, because the viral
+parts those are built from were missing. Measured on 400 patent gene-therapy vector records that were not
+used to build the database (held out on purpose): 6.4 elements per record and 14.9 % of the molecule
+covered, with no element at all found in 210 of the 400. The missing elements were the AAV inverted
+terminal repeats, the lentiviral long terminal repeats and their accessory parts (psi, RRE, cPPT, WPRE),
+and the adenoviral regions that helper plasmids carry (E1, E2, E3, E4, pIX, VA RNA).
+
+## What was added
+
+| Layer | Entries | Source |
+|---|---|---|
+| Elements of vectors, harvested from annotated records | 1,356 | GenBank synthetic-construct division |
+| Canonical viral elements | 380 | NCBI reference records of 41 viruses |
+| Genes of natural plasmids, for the protein-level search | 645 | NCBI RefSeq plasmid records |
+
+### Elements harvested from annotated records
+
+51,997 records of the GenBank synthetic-construct division, 1–300 kb, found by 25 searches for the
+viruses and transposons that vectors are built from (adeno-associated virus, lentivirus, adenovirus,
+retrovirus, woodchuck hepatitis virus, Epstein-Barr virus, herpes simplex virus, baculovirus, vesicular
+stomatitis virus, piggyBac, Sleeping Beauty, Tol2). Fetched through the public NCBI E-utilities on
+2026-12-15.
+
+The method is the one already used for the att sites: a feature's name is read from its qualifiers
+(`label`, `gene`, `standard_name`, `product`, `rpt_family`, `note`, `regulatory_class`), its bases are
+extracted exactly as annotated, identical sequences are one form, and the form kept for a name is the
+one seen in most records.
+
+Our own decisions, which is what this layer consists of beyond the public records:
+
+- **Frequency is counted over distinct molecules, not records.** A single patent application deposits the
+  same construct thousands of times; counted by records, five elements of one Gateway collection came out
+  at a frequency of 12,500 and would have outranked everything else in the file. Each record is reduced to
+  a strand-independent fingerprint of its whole sequence first.
+- **Names.** Entries whose only name is a feature type (`promoter`, `terminator`, `other`, `transposon`)
+  or a disclaimer (`hypothetical protein`, `derived from …`) are dropped; prefixes other programs leave in
+  a note (`label:`, `Region:`) are stripped; a single letter is not a name.
+- **How many forms one name keeps.** At most three, and one for the hypervariable HIV genes (*env*, *vpu*,
+  *tat*, *rev*, *nef*, *vif*, *gag*, *pol*), of which GenBank holds hundreds of isolate variants that would
+  bloat the file and add nothing: 1,930 forms were dropped by this rule.
+- **Nothing shorter than 15 bases** (the annotator never looks for anything shorter) and nothing that is a
+  piece of an element already in the database: a 17-base fragment of a Gateway site would only ever be
+  shown on top of the whole site.
+- **Cassettes are marked.** 350 added entries wholly contain another element of the database and carry
+  `composite: true`, so the core shows their parts instead of one overlapping hit.
+
+### Canonical viral elements
+
+Where a part is rarely annotated in vector records but is annotated in the virus itself, it was taken from
+the virus's own reference record: 41 genomes, among them AAV-1, 2, 4, 5, 6, 8, 9 and rh10, HIV-1 (HXB2
+K03455 and NC_001802), HIV-2, SIVmac239, EIAV, FIV, Moloney MLV, MSCV, MPSV, Rous sarcoma virus, MMTV,
+HTLV-1, human adenovirus 2, 5 and 35, woodchuck hepatitis virus, hepatitis B, SV40, BK polyomavirus,
+HSV-1, Epstein-Barr virus, human cytomegalovirus, EMCV, foot-and-mouth disease virus, Thosea asigna virus,
+porcine teschovirus 1, AcMNPV and VSV. This is where the AAV-2 inverted terminal repeat (145 bp), Rep 78,
+68, 52 and 40, VP1–VP3 and AAP, the adenoviral E1A, E1B 19K and 55K, E3 and E4 reading frames, pIX, IVa2,
+hexon, penton, fibre and protease, the VSV glycoprotein, baculoviral polyhedrin and gp64, and the 2A
+peptides of foot-and-mouth disease virus and porcine teschovirus come from. Only the parts that end up in
+vectors and helper plasmids were taken; the rest of each genome was left out.
+
+### Genes of natural plasmids
+
+The core can find a gene through its protein when the DNA has diverged too far for a nucleotide search,
+but only for genes that are in this file. Those were laboratory genes only, so natural plasmid genes were
+added from a sample of 8,000 RefSeq plasmid records (an even sample across all 139,050, so that it is not
+one genus). Coding features were grouped by their **protein**, not by their bases: identical proteins are
+one gene, and the commonest DNA form of that protein is kept. Kept are the genes found in at least 30
+distinct molecules, at most two per name, excluding names that say nothing (`… family protein`,
+`… domain-containing protein`, `DUF…`) and genes already in the file under another DNA form. This brings
+in conjugal transfer (*tra*, *trb*, *trh*), mobilisation, replication and partition (*repA*, *parM*,
+*stbA*), toxin–antitoxin systems (*pemI/pemK*, RelE/ParE, Hok/Gef), insertion-sequence transposases and
+resistance genes.
+
+Lowering the threshold from 30 to 15 molecules would add about 650 more genes; it was not done, because
+the file and the time the annotator takes grow with it.
+
+## Measured effect
+
+Two held-out sets of 400 records each, neither used to build the database. The patent set is from the
+patent division, which the harvest never read; from the construct set every accession used in the harvest
+was removed.
+
+| Held-out set | Elements per record | Molecule covered | Records with at least one element |
+|---|---|---|---|
+| Patent gene-therapy vectors, before | 6.4 | 14.9 % | 190 / 400 |
+| Patent gene-therapy vectors, after | 13.3 | 57.4 % | 372 / 400 |
+| Ordinary deposited vectors, before | 21.4 | 53.7 % | 400 / 400 |
+| Ordinary deposited vectors, after | 24.7 | 61.5 % | 400 / 400 |
+
+The core's test suite passes unchanged (122 tests). The cost: the file grows from 662 kB to 2.96 MB, and
+annotating one record takes 0.23 s instead of 0.05 s on the patent set and 0.36 s instead of 0.16 s on the
+construct set (one core, release build).
+
+## Licences and conditions
+
+| Source | Used | Licence | Condition |
+|---|---|---|---|
+| GenBank / RefSeq nucleotide records (NCBI) | yes, the whole file | Public domain: NLM holds no copyright and asks only for acknowledgement | None that restricts use. |
+| UniProt / Swiss-Prot | **no** | CC BY 4.0 | Would oblige attribution in anything derived. Not needed: the protein layer is built from RefSeq, which is public domain. Downloaded nothing. |
+| Pfam / InterPro | **no** | CC0 1.0 | No conditions at all. Available if profile-based annotation is ever added. |
+| Addgene | **no, and must not be** | Site terms | Forbid automated extraction and any commercial reuse of site content. Cannot go into a database that may be registered or sold. |
+| SnapGene common features | **no, and must not be** | Proprietary | Same. Note that where a submitter annotated their own deposited record with SnapGene, the note text is part of the public GenBank record and is used as such — the database is read from GenBank, never from SnapGene. |
+| REBASE (`enzymes.json`, `methylation.json`) | in other files, not this one | Citation asked, NEB site terms otherwise | Unchanged by this work; still waiting on NEB. |
+
+## Still open
+
+- **Frequencies are on two scales.** The 924 entries that were already here were counted on the earlier,
+  much smaller corpus (their maximum is 134); the new ones were counted over 51,997 records and 8,000
+  plasmids. `seen` decides the order of the file and which name of a shared sequence is preferred, so it
+  should be recounted for every entry over one corpus before the database is filed. The old values were
+  left exactly as they were rather than quietly rescaled.
+- The sample of RefSeq plasmids is 8,000 of 139,050. Over the full corpus the gene layer would be both
+  larger and better measured.
