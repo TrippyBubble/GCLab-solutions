@@ -355,7 +355,13 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
             // `BAC/F/repE`, `trfA` rather than `RK2 trfa(no Esp3I)` — and it is the name the record itself uses
             // (measured over 649 records). The protein hit then takes the place of the region instead of being
             // dropped. Below that identity the DNA hit stays and the protein hit is dropped.
-            if over.iter().any(|&i| coding(&out[i])) { continue; }
+            // Only a `misc_feature` gives way: it is the type a submitter uses for "this stretch is such and
+            // such a gene". An origin, an origin of transfer, a mobile element or a regulatory region is not a
+            // protein, so a protein hit inside it is the gene that region is built around and not another name
+            // for it — the region stays and the protein hit is dropped (`origin of transfer for conjugation,
+            // contains traJ`, `replication origin identified in pTT8`, `E. Coli IS5 Transposon`).
+            let gives_way = |o: &AnnotationHit| o.element.kind == "misc_feature";
+            if over.iter().any(|&i| coding(&out[i]) || !gives_way(&out[i])) { continue; }
             if !over.is_empty() {
                 if hit.identity < PROTEIN_OVER_REGION { continue; }
                 for &i in over.iter().rev() { out.remove(i); }
