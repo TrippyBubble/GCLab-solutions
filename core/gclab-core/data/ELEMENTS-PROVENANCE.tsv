@@ -67,7 +67,6 @@ pBluescript II SK(-) backbone	misc_feature	2204	7	already in the database
 pBluescript II SK(-) backbone	misc_feature	657	7	already in the database	
 promoter for the E. coli lac operon; label: lac promoter	regulatory	31	7	already in the database	
 pVS1 RepA	gene	1176	7	already in the database	
-rep\(pMB1)	misc_feature	15	7	already in the database	
 ribosome_binding_site	regulatory	23	7	already in the database	
 RRE	misc_feature	234	7	already in the database	
 RSV	misc_feature	230	7	already in the database	
@@ -378,7 +377,7 @@ rps14	gene	303	2	already in the database
 rps14	gene	303	2	already in the database	
 rRNA operon promoter from N. tabacum	regulatory	92	2	already in the database	
 similar to citrine protein; enhanced variant of YFP	misc_feature	714	2	already in the database	
-SP6 promoter	regulatory	17	2	already in the database	
+SP6 promoter	regulatory	18	2	already in the database	
 SPnat-Cel8A-His6	CDS	1362	2	already in the database	
 strong bacterial ribosome binding site	regulatory	12	2	already in the database	
 SV40 early promoter	regulatory	283	2	already in the database	
@@ -427,7 +426,7 @@ Actin	misc_feature	1153	1	already in the database
 aminoglycoside 3'-phosphotransferase II	CDS	795	1	already in the database	
 aminoglycoside phosphotransferase	CDS	795	1	already in the database	
 amp promoter	regulatory	96	1	already in the database	
-AP\r	CDS	861	1	already in the database	
+AP r	CDS	861	1	already in the database	
 AraC* Transcription Unit	misc_feature	968	1	already in the database	
 AraC* Transcription Unit; AraC* Transcription Unit	misc_feature	968	1	already in the database	
 AtaPT	misc_feature	21	1	already in the database	
@@ -704,13 +703,13 @@ pSa replication origin	regulatory	472	1	already in the database
 pUC ori	regulatory	589	1	already in the database	
 pUC replication origin	regulatory	589	1	already in the database	
 pUC18/19 multiple cloning site; MCS	misc_feature	57	1	already in the database	
-pUC\ori	misc_feature	790	1	already in the database	
+pUC ori	misc_feature	790	1	already in the database	
 pVS1 RepA	CDS	1107	1	already in the database	
 pVS1 replication origin	rep_origin	195	1	already in the database	
 PXQ-ASU36_00490	regulatory	128	1	already in the database	
 R6K	rep_origin	392	1	already in the database	
 RB T-DNA repeat	misc_feature	25	1	already in the database	
-RB\short	misc_feature	128	1	already in the database	
+RB short	misc_feature	128	1	already in the database	
 RbGlob_terminator	regulatory	544	1	already in the database	
 RbGlob_terminator	regulatory	544	1	already in the database	
 RbGlob_terminator	regulatory	544	1	already in the database	
@@ -738,7 +737,7 @@ Rho-independent transcription terminator from phage lambda	regulatory	95	1	alrea
 ribosome_binding_site	regulatory	26	1	already in the database	
 ribosome_binding_site	regulatory	20	1	already in the database	
 rifampin ADP-ribosylating transferase	CDS	792	1	already in the database	
-RK2\trfa\(no\Esp3I)	misc_feature	1482	1	already in the database	
+RK2 trfa(no Esp3I)	misc_feature	1482	1	already in the database	
 ROK family transcriptional regulator	CDS	1122	1	already in the database	
 Rop family plasmid primer RNA-binding protein	CDS	192	1	already in the database	
 ROP protein	CDS	192	1	already in the database	
@@ -928,10 +927,10 @@ T2 terminator	regulatory	28	12508	GenBank vector records	JX310866.1,LT732698.1,L
 T1 terminator	regulatory	44	12507	GenBank vector records	LT732698.1,LT732699.1,LT732700.1
 Gateway recombination site attL2	regulatory	98	12506	GenBank vector records	LT732698.1,LT732699.1,LT732700.1
 Gateway recombination site attL1	regulatory	98	12505	GenBank vector records	LT732698.1,LT732699.1,LT732700.1
-vpu	CDS	83	2245	GenBank vector records	MT484339.1,MT484340.1,MT484341.1
-tat	CDS	46	1573	GenBank vector records	PX498898.1,PX498899.1,PX498900.1
-nef	CDS	167	1255	GenBank vector records	PX727509.1,PX727511.1,PX727512.1
-rev	CDS	275	537	GenBank vector records	PX498898.1,PX498900.1,PX498901.1
+vpu	misc_feature	83	2245	GenBank vector records	MT484339.1,MT484340.1,MT484341.1
+tat	misc_feature	46	1573	GenBank vector records	PX498898.1,PX498899.1,PX498900.1
+nef	misc_feature	167	1255	GenBank vector records	PX727509.1,PX727511.1,PX727512.1
+rev	misc_feature	275	537	GenBank vector records	PX498898.1,PX498900.1,PX498901.1
 vpr	CDS	306	347	GenBank vector records	KU958484.1,KU958485.1,KU958486.1
 vpx	CDS	339	340	GenBank vector records	KU958484.1,KU958485.1,KU958486.1
 pol	CDS	300	331	GenBank vector records	MW484951.1,MW484952.1,MW484953.1
@@ -946,33 +945,23 @@ Escherichia coli rrnB T1	regulatory	98	67	GenBank vector records	AY599227.1,AY59
 R-ITR	misc_feature	141	64	GenBank vector records	MK801287.1,PQ678919.1,PZ036121.1
 L-ITR	misc_feature	130	63	GenBank vector records	MK801287.1,PZ036121.1,PZ036122.1
 FRT; Flp recombinase target site	misc_feature	48	59	GenBank vector records	AB375112.1,AY599231.1,AY599232.2
-f1 ori	misc_feature	456	57	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
 WPRE3	misc_feature	246	56	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
 3' LTR repeat region	repeat_region	663	55	GenBank vector records	MW508160.1,MW508161.1,MW508162.1
 10aa	misc_feature	30	54	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
-SYFP2	misc_feature	717	54	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
-kanamycin resistance protein	CDS	816	54	GenBank vector records	AB158755.1,AB183146.1,AB526841.1
-H2B	misc_feature	378	53	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
 SYFP2-10aa-H2B	CDS	1125	53	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
 Beta globin minimal promoter	misc_feature	53	44	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
-aphII	CDS	795	42	GenBank vector records	AB971581.1,AF411123.1,AY115560.1
 gag	CDS	1533	41	GenBank vector records	MK686120.1,MK686121.1,MK686124.1
 L200 (an essential Tol2-transposon sequence)	misc_feature	200	40	GenBank vector records	AB609715.1,AB609716.1,AB609717.1
 FRT site; Flp recognition site	misc_recomb	34	39	GenBank vector records	AB673330.1,AB673331.1,AB673332.1
-Neo	CDS	804	39	GenBank vector records	AB242435.1,AB281497.1,AB673330.1
-EMCV-IRES; The internal ribosomal entry site from encephalomyocarditis virus	misc_feature	587	36	GenBank vector records	AB673330.1,AB673331.1,AB673332.1
-EMCV-IRES; The internal ribosomal entry site from encephalomyocarditis virus	misc_feature	587	36	GenBank vector records	AB673330.1,AB673331.1,AB673332.1
-three synthetic ATG codons in different reading frames	misc_feature	17	36	GenBank vector records	AB673330.1,AB673331.1,AB673332.1
 R175 (an essential Tol2-transposon sequence)	misc_feature	175	35	GenBank vector records	AB673330.1,AB673331.1,AB673332.1
 lox5171	misc_recomb	34	35	GenBank vector records	AB673330.1,AB673331.1,AB673332.1
 FRT; Flp recombinase target site	misc_feature	48	33	GenBank vector records	AY599231.1,AY599233.1,AY599234.1
-HIV-1 Rev response element	misc_feature	234	33	GenBank vector records	KF486506.1,KT368137.1,LT009438.1
 ITR	repeat_region	103	33	GenBank vector records	AF323988.1,AY046510.1,EU048698.1
 human cytomegalovirus immediate early enhancer; CMV enhancer	regulatory	380	31	GenBank vector records	KX529075.1,KX589554.1,LC744045.1
 CEN4 of Saccharomyces cerevisiae Chr IV (Saccharomyces Genome Database)	misc_feature	111	29	GenBank vector records	MK416190.1,MT522186.1,ON366540.1
+URA3 promoter region	regulatory	216	29	GenBank vector records	MK416190.1,MT522186.1,ON366540.1
 polyA_signal_sequence	regulatory	49	29	GenBank vector records	MH325109.1,MH325110.1,MH325112.1
 ARS1 of yCP50 (Genbank: X70276.1)	misc_feature	745	28	GenBank vector records	MK416190.1,ON366540.1,ON366541.1
-WPRE	misc_feature	589	26	GenBank vector records	JN898959.1,JN898962.1,MH749464.1
 downstream sequence of Cluster Integration Site (I-SceI)	misc_feature	120	26	GenBank vector records	ON366541.1,ON366542.1,ON366543.1
 downstream sequence of marker slot (SalI/PI-PspI)	misc_feature	40	26	GenBank vector records	ON366541.1,ON366542.1,ON366543.1
 downstream sequence of promoter slot (AsiSI/PI-SceI)	misc_feature	40	26	GenBank vector records	ON366541.1,ON366542.1,ON366543.1
@@ -981,18 +970,12 @@ upstream sequence of Cluster Integration Site (I-SceI)	misc_feature	120	26	GenBa
 upstream sequence of marker slot (SalI/PI-PspI)	misc_feature	40	26	GenBank vector records	ON366541.1,ON366542.1,ON366543.1
 upstream sequence of promoter slot (AsiSI/PI-SceI)	misc_feature	40	26	GenBank vector records	ON366541.1,ON366542.1,ON366543.1
 upstream sequence of reporter slot (MauBI/I-CeuI)	misc_feature	40	26	GenBank vector records	ON366541.1,ON366542.1,ON366543.1
-woodchuck hepatitis virus posttranscriptional regulatory element; WPRE	misc_feature	589	26	GenBank vector records	LC744045.1,MH325102.1,MH325103.1
 10X CS1	misc_feature	22	25	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
-piggyBac 5' flank	misc_feature	313	24	GenBank vector records	OR236195.1,OR236196.1,OR236197.1
-3' piggyBac end	misc_feature	249	23	GenBank vector records	OR236195.1,OR236196.1,OR236197.1
 5' LTR	repeat_region	818	23	GenBank vector records	KU958484.1,KU958485.1,KU958486.1
 5' LTR U5 region	repeat_region	124	23	GenBank vector records	KU958484.1,KU958485.1,KU958486.1
 5' R repeat	repeat_region	176	23	GenBank vector records	KU958484.1,KU958485.1,KU958486.1
-bla	CDS	861	23	GenBank vector records	AB041927.1,AB041928.1,AB086384.1
 RSV/HIV-1 5' LTR	regulatory	329	22	GenBank vector records	LT009438.1,LT009439.1,LT009440.1
 RSV/HIV-1 dU3/3' LTR	regulatory	235	22	GenBank vector records	LT009438.1,LT009439.1,LT009440.1
-TetR	CDS	624	22	GenBank vector records	AF170483.1,AF217317.1,FJ859896.1
-promoter eukaryotic; MIE	misc_feature	527	22	GenBank vector records	PP442582.1,PP442584.1,PP442585.1
 puromycin N-acetyltransferase	CDS	600	22	GenBank vector records	AB593377.1,AB593378.1,AB593379.1
 sacB	CDS	1422	22	GenBank vector records	AB183144.1,FJ347161.1,FJ347163.1
 tnsA	CDS	822	22	GenBank vector records	FJ797680.1,JQ436536.1,JQ436537.1
@@ -1007,22 +990,15 @@ U6 promoter	misc_feature	241	21	GenBank vector records	PZ036121.1,PZ036122.1,PZ0
 U6 start	misc_feature	33	21	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
 U6 terminator	misc_feature	21	21	GenBank vector records	PZ036121.1,PZ036122.1,PZ036123.1
 green fluorescent protein/2A peptide/luciferase	CDS	1341	21	GenBank vector records	PP442584.1,PP442585.1,PP442586.1
-hygromycin phosphotransferase	CDS	1026	21	GenBank vector records	AB609713.1,AB609714.1,AB609715.1
-outside end sequence of transposon Tn5 (Reznikoff, 2008, PMID:18680433)	misc_feature	19	21	GenBank vector records	AY364166.1,DQ059989.1,GQ371204.1
-sopB	CDS	972	21	GenBank vector records	AY192024.1,FJ593289.1,KY792989.1
 synthetic bacterial promoter; EM7 promoter	regulatory	48	21	GenBank vector records	MH290813.1,MH325115.1,MK356269.1
 incC	misc_feature	251	20	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 3' deltaLTR	repeat_region	234	19	GenBank vector records	KX757238.1,KX757239.1,KX757240.1
 6xHis affinity tag; 6xHis	misc_feature	21	19	GenBank vector records	PP539712.1,PP539713.1,PP539714.1
 sopC	misc_feature	474	19	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
-5' LTR-DeltaU3	repeat_region	181	18	GenBank vector records	FR822201.1,KF486506.1,KT368137.1
 DsRed2	CDS	678	18	GenBank vector records	AB557594.1,AB713995.1,AB779766.1
-HIV LTR	repeat_region	180	18	GenBank vector records	KX757238.1,KX757239.1,KX757240.1
-bsr	CDS	399	18	GenBank vector records	GU937109.1,HQ683721.1,LC089712.1
 env	CDS	2637	18	GenBank vector records	MW484951.1,MW484952.1,MW484953.1
 epitope tag from simian virus 5; V5 tag	misc_feature	42	18	GenBank vector records	AY682091.1,LT009441.1,LT009447.1
-hybrid RSV/5'LTR promoter	regulatory	227	18	GenBank vector records	KX757238.1,KX757239.1,KX757240.1
-pX	CDS	243	18	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
+pX	misc_feature	243	18	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 DBP	CDS	1590	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 E4 ORF4	CDS	345	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 E4 ORFB	CDS	393	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
@@ -1030,7 +1006,7 @@ E4 orf 1	CDS	387	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 E4 orf 3	CDS	351	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 E4 orf 6	CDS	885	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 E4 orf 6/7	CDS	453	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
-EBNA1	CDS	1926	17	GenBank vector records	AY192024.1,LT727191.1,LT727192.1
+EBNA1	misc_feature	1926	17	GenBank vector records	AY192024.1,LT727191.1,LT727192.1
 cPPT	regulatory	118	17	GenBank vector records	KX757239.1,KX757240.1,KX757241.1
 fiber	CDS	1746	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 hEF1a-HTLV promoter	regulatory	544	17	GenBank vector records	KX757239.1,KX757240.1,KX757241.1
@@ -1038,12 +1014,7 @@ mob	CDS	1020	17	GenBank vector records	ON366549.1,ON366550.1,ON366551.1
 pIIIa	CDS	1758	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 pVI	CDS	753	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 pVII	CDS	597	17	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
-tRNA (Lys) primer binding site	primer_bind	23	17	GenBank vector records	MT509359.1,MW410732.1,MW410733.1
 DLX2.0	misc_feature	392	16	GenBank vector records	PZ036136.1,PZ036142.1,PZ036143.1
-Tn5 inverted repeat	repeat_region	18	16	GenBank vector records	AF061918.1,AF061919.1,AF061920.1
-WPRE	misc_feature	591	16	GenBank vector records	KX757238.1,KX757239.1,KX757240.1
-f1	rep_origin	456	16	GenBank vector records	AY598466.1,EF199842.1,EF456740.1
-neo	CDS	804	16	GenBank vector records	AB609713.1,AB609714.1,AB609715.1
 rare-cutting endonuclease multiple cloning site I	misc_feature	34	16	GenBank vector records	AF061918.1,AF061919.1,AF061920.1
 IX	CDS	429	15	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 RP4 origin of transfer	misc_feature	1484	15	GenBank vector records	AF061918.1,AF061919.1,AF061920.1
@@ -1056,7 +1027,7 @@ transposon:pBAC 3'	mobile_element	779	15	GenBank vector records	KT749916.1,KT749
 E2A	CDS	1539	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 L1	CDS	1173	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 L2	CDS	1608	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
-L2	CDS	582	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
+L2	misc_feature	582	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 L2	CDS	1026	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 L3	CDS	621	14	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 L4	CDS	684	14	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
@@ -1080,36 +1051,30 @@ L1	CDS	1767	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 L3	CDS	753	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 L3	CDS	2835	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 L4	CDS	2487	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
-L4	CDS	874	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
+L4	misc_feature	874	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 L6	CDS	510	13	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 Mo-MuLV 3' long terminal repeat	repeat_region	594	13	GenBank vector records	AF010170.1,AF132210.1,AF132211.1
 Ptnp - transposon Tn5 transposase promoter sequence	regulatory	31	13	GenBank vector records	MK416190.1,ON366540.1,ON366555.1
-RSV promoter	regulatory	227	13	GenBank vector records	MH325102.1,ON262564.1,ON262565.1
 ZsGreen	CDS	696	13	GenBank vector records	KP272131.1,KT749916.1,KT897708.1
 bla	CDS	861	13	GenBank vector records	HQ908071.1,HQ908072.1,JQ663863.1
-pUC ori	rep_origin	674	13	GenBank vector records	AB794659.1,DQ236098.1,DQ266433.1
 11.5 kDa early protein	CDS	321	12	GenBank vector records	PP442596.1,PP442597.1,PP442598.1
 14.1 kDa early protein	CDS	675	12	GenBank vector records	PP442596.1,PP442597.1,PP442598.1
 19.4 kDa early protein	CDS	570	12	GenBank vector records	PP442596.1,PP442597.1,PP442598.1
-E1A	CDS	880	12	GenBank vector records	PP442581.1,PP442582.1,PP442584.1
+E1A	misc_feature	880	12	GenBank vector records	PP442581.1,PP442582.1,PP442584.1
 E1A	CDS	786	12	GenBank vector records	PP442581.1,PP442582.1,PP442584.1
 E1A	CDS	693	12	GenBank vector records	PP442581.1,PP442582.1,PP442584.1
 E1B	CDS	537	12	GenBank vector records	PP442581.1,PP442582.1,PP442584.1
-E1B	CDS	1372	12	GenBank vector records	PP442596.1,PP442597.1,PP442598.1
-I-SceI recognition site	misc_feature	18	12	GenBank vector records	AF060239.1,AF060240.1,AF060241.1
-IRES	misc_feature	589	12	GenBank vector records	KX757238.1,KX757239.1,KX757240.1
+E1B	misc_feature	1372	12	GenBank vector records	PP442596.1,PP442597.1,PP442598.1
 ITR	repeat_region	137	12	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 IVa2	CDS	1347	12	GenBank vector records	OR085317.1,PP442596.1,PP442597.1
-IVa2	CDS	1625	12	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
+IVa2	misc_feature	1625	12	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 IVa2	CDS	1347	12	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 IX	CDS	417	12	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
 L5	CDS	1278	12	GenBank vector records	OR085316.1,OR085317.1,PP442596.1
 Mo-MuSV 5' long terminal repeat	repeat_region	589	12	GenBank vector records	AF113968.2,D88622.1,FJ756409.1
 agnoprotein	CDS	594	12	GenBank vector records	PP442596.1,PP442597.1,PP442598.1
-hCMV-IE promoter and enhancer	regulatory	517	12	GenBank vector records	AY468486.1,LT009449.1,LT009450.1
 ori2	rep_origin	220	12	GenBank vector records	KY792989.1,MW893240.1,OZ497361.1
 lox2272	misc_feature	34	12	GenBank vector records	AB609713.1,AB609714.1,AB609715.1
-ori-pBR322; origin of replication of pBR322	rep_origin	674	12	GenBank vector records	AB713995.1,AB794658.1,KM017876.1
 pac	CDS	603	12	GenBank vector records	LT009443.1,LT009444.1,LT009445.1
 phiC31 attP	misc_recomb	258	12	GenBank vector records	KT749916.1,KT749917.1,KT749918.1
 piggyBac end	mobile_element	684	12	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
@@ -1119,45 +1084,30 @@ tat protein	CDS	306	12	GenBank vector records	JN011175.1,JN011176.1,JN011188.1
 Drosophila melanogaster hsp70 polyA region	misc_feature	246	11	GenBank vector records	KY800903.1,PP373646.1,PP373647.1
 K10 3'UTR	regulatory	782	11	GenBank vector records	OR236195.1,OR236196.1,OR236197.1
 L5	CDS	960	11	GenBank vector records	PP442581.1,PP442582.1,PP442583.1
-Tn5 neomycin resistance	CDS	789	11	GenBank vector records	LT726800.1,LT726801.1,LT726802.1
-Tn7R	mobile_element	199	11	GenBank vector records	OR047831.1,OR453947.1,OR453948.1
 UL45	CDS	519	11	GenBank vector records	FJ593289.1,MF156581.1,MF156582.1
 extended packaging signal	regulatory	810	11	GenBank vector records	AB183485.1,AB375112.1,AF113968.2
-f1 origin	rep_origin	457	11	GenBank vector records	AF098284.1,JQ692169.1,KC710227.1
 green fluorescent protein	CDS	720	11	GenBank vector records	MN224158.1,MN224159.1,MN224160.1
 hCMVTRE promoter	regulatory	268	11	GenBank vector records	LT009438.1,LT009439.1,LT009440.1
 cos	misc_feature	399	11	GenBank vector records	KY792989.1,MW893240.1,OZ497361.1
-mCherry	CDS	711	11	GenBank vector records	MH325113.1,MH325115.1,MK044345.1
 pMB1 narrow-host-range origin of replication	rep_origin	711	11	GenBank vector records	AF061918.1,AF061919.1,AF061920.1
 pMB1 oriP	rep_origin	1772	11	GenBank vector records	LT727192.1,LT727193.1,LT727422.1
-repA101	CDS	951	11	GenBank vector records	AY048715.1,AY048718.1,AY048721.1
-sopA	CDS	1176	11	GenBank vector records	KY792989.1,MW893240.1,OZ497361.1
 trfA	CDS	1149	11	GenBank vector records	AB526839.1,AB526840.1,FJ949107.1
 8xHis affinity tag; 8xHis	misc_feature	27	10	GenBank vector records	OP697985.1,OP697986.1,OP697987.1
 CMV IE enhancer	regulatory	466	10	GenBank vector records	AB041927.1,AB041928.1,AB086384.1
-ColE1 origin	rep_origin	683	10	GenBank vector records	EU919739.1,MH286798.1,MH286799.1
 DSCP; Drosophila synthetic core promoter	regulatory	78	10	GenBank vector records	PP373646.1,PP373647.1,PP373648.1
 HAdV-C5 packaging signal (psi sequence)	misc_feature	151	10	GenBank vector records	KX529075.1,PQ540283.1,PQ540284.1
 Hr5-IE1 promoter	regulatory	1202	10	GenBank vector records	JQ352759.1,JX242584.1,JX242585.1
 Human serum albumin secretion signal; Human serum albumin	misc_feature	54	10	GenBank vector records	OP697985.1,OP697986.1,OP697987.1
-R6K gamma	rep_origin	392	10	GenBank vector records	KJ939358.1,KP125890.1,KP698385.1
 TagRFP	CDS	714	10	GenBank vector records	KC800699.1,OM859270.1,OM859271.1
 UL33	CDS	393	10	GenBank vector records	FJ593289.1,MF156581.1,MF156582.1
-WPRE	misc_feature	588	10	GenBank vector records	FR822201.1,MH458078.1,MH458080.1
 adeno associated virus inverted terminal repeat	stem_loop	167	10	GenBank vector records	MH282423.1,MH282424.1,MH282425.1
 cI	CDS	714	10	GenBank vector records	AY048715.1,AY048718.1,AY048721.1
-hygromycin resistance	CDS	1038	10	GenBank vector records	LT727422.1,LT727423.1,LT727499.1
 mob	CDS	999	10	GenBank vector records	MT522186.1,ON366541.1,ON366542.1
 mobA	CDS	2130	10	GenBank vector records	AB526841.1,AB526842.1,AF100173.1
 mobB	CDS	414	10	GenBank vector records	AB526841.1,AB526842.1,AF100173.1
 mobC	CDS	285	10	GenBank vector records	AB526841.1,AB526842.1,AF100173.1
-pBR322 ori	rep_origin	620	10	GenBank vector records	KX757040.1,MK225671.1,MK225672.1
-ribosome_binding_site	regulatory	587	10	GenBank vector records	MG550106.1,OQ427867.1,PP539712.1
 sacB	misc_feature	87	10	GenBank vector records	OR453947.1,OR453948.1,OR453949.1
-sacB	misc_feature	1332	10	GenBank vector records	OR453947.1,OR453948.1,OR453949.1
 synthetic EM7 promoter	regulatory	66	10	GenBank vector records	LT009438.1,LT009439.1,LT009440.1
-tnpA	CDS	1047	10	GenBank vector records	AY115560.1,EU146228.1,EU626135.1
-transposon:PiggyBac	mobile_element	314	10	GenBank vector records	KC710227.1,KC710228.1,KC710229.1
 100K	CDS	2424	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 121_promoter	regulatory	1333	9	GenBank vector records	PX994929.1,PX994930.1,PX994932.1
 22K	CDS	585	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
@@ -1165,8 +1115,6 @@ transposon:PiggyBac	mobile_element	314	10	GenBank vector records	KC710227.1,KC71
 33K	CDS	684	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 3xP3	regulatory	229	9	GenBank vector records	OR242270.1,OR242271.1,OR242273.1
 52K	CDS	1248	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
-Chlor-R	CDS	660	9	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
-Col E1 origin	rep_origin	441	9	GenBank vector records	KC710227.1,KC710228.1,KC710229.1
 Csy4 rpt	misc_feature	28	9	GenBank vector records	KJ796487.1,KJ796493.1,KJ796494.1
 DsRed	CDS	681	9	GenBank vector records	AY569779.1,AY569780.1,HQ159398.1
 E2B pTP 75K	CDS	1962	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
@@ -1182,12 +1130,13 @@ SV40 poly(A) signal	regulatory	232	9	GenBank vector records	MH282423.1,MH282424.
 U5 region	misc_feature	124	9	GenBank vector records	AF038398.1,AF038399.1,AF217181.1
 UL49A	CDS	276	9	GenBank vector records	MF156581.1,MF156582.1,MF156583.1
 attP50	misc_feature	50	9	GenBank vector records	OR829553.1,PQ260745.1,PQ260746.1
-b-globin	CDS	573	9	GenBank vector records	OM859270.1,OM859271.1,OM859272.1
+b-globin	misc_feature	573	9	GenBank vector records	OM859270.1,OM859271.1,OM859272.1
 cac	CDS	207	9	GenBank vector records	AB526841.1,AB526842.1,AF100173.1
 chicken beta-actin promoter	regulatory	278	9	GenBank vector records	PQ540283.1,PQ540284.1,PQ540285.1
 hok-sok toxin-antitoxin system	misc_feature	580	9	GenBank vector records	PV784127.1,PV784128.1,PV784132.1
 Hexon	CDS	2859	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 PIX promoter	regulatory	33	9	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
+lacUV5 promoter	regulatory	53	9	GenBank vector records	LT726797.1,LT726798.1,LT726799.1
 loxP	misc_feature	34	9	GenBank vector records	AY192024.1,LT009443.1,LT009444.1
 mob RP4	misc_feature	774	9	GenBank vector records	AY364166.1,KF765532.1,KJ939358.1
 mouse phosphoglycerate kinase 1 promoter	regulatory	500	9	GenBank vector records	LC744045.1,MH325102.1,MH325103.1
@@ -1216,88 +1165,43 @@ TK	regulatory	248	8	GenBank vector records	LT727191.1,LT727422.1,LT727423.1
 Tn7 left end	repeat_region	232	8	GenBank vector records	KU973693.1,KU973694.1,KU973695.1
 Tn7 right end	repeat_region	212	8	GenBank vector records	KU973693.1,KU973694.1,KU973695.1
 US9	CDS	273	8	GenBank vector records	FJ593289.1,MF959544.1,MH616632.1
-Venus	CDS	720	8	GenBank vector records	HQ456314.1,HQ456315.1,HQ456316.1
 cbh2; Trichoderma reesei cellobiohydrolase II terminator; accession CP016238	regulatory	730	8	GenBank vector records	MH286798.1,MH286799.1,MH286800.1
 chicken beta-actin promoter	regulatory	276	8	GenBank vector records	OK413188.1,OK413189.1,OP697986.1
 chim intron	misc_feature	133	8	GenBank vector records	LC519595.1,LC658349.1,LC658350.1
-constitutive pc promotor	regulatory	225	8	GenBank vector records	OP566392.1,OP566394.1,OP566395.1
+constitutive pc promoter	regulatory	225	8	GenBank vector records	OP566392.1,OP566394.1,OP566395.1
 enhancer for the SV40 early promoter	regulatory	192	8	GenBank vector records	PP539712.1,PP539713.1,PP539714.1
 hSyn promoter	misc_feature	448	8	GenBank vector records	PZ036140.1,PZ036173.1,PZ036174.1
 hexon	CDS	2859	8	GenBank vector records	OR810921.1,OR810922.1,OR810923.1
-kanamycin and geneticin resistance gene	CDS	810	8	GenBank vector records	AF515459.1,AJ002680.1,AJ002682.1
 deleted Pol (var)	CDS	2598	8	GenBank vector records	MH325113.1,MH325114.1,MH325115.1
 oriS	rep_origin	266	8	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 tetracycline response element (fragment)	protein_bind	21	8	GenBank vector records	OZ497361.1,OZ497373.1,OZ497378.1
 oriT; origin of transfer	regulatory	268	8	GenBank vector records	OP566392.1,OP566393.1,OP566394.1
 pSC101 temperature-sensitive origin of replication	rep_origin	1371	8	GenBank vector records	KU973693.1,KU973694.1,KU973695.1
 pTP	CDS	2016	8	GenBank vector records	OR810921.1,OR810922.1,OR810923.1
-pUC Ori	rep_origin	668	8	GenBank vector records	AB762399.1,AF264696.2,AY640625.1
 pVIII	CDS	684	8	GenBank vector records	OR810921.1,OR810922.1,OR810923.1
 psi+; extended packaging signal	regulatory	905	8	GenBank vector records	AB086384.1,AB086385.1,AB086386.1
-sopA	CDS	1176	8	GenBank vector records	FJ593289.1,MH325112.1,MH325113.1
 tRNA-Pyl	misc_RNA	69	8	GenBank vector records	OQ818029.1,OQ818030.1,OQ818031.1
 tTAo	CDS	1017	8	GenBank vector records	KT749916.1,KT749919.1,KX278431.1
-tetR	CDS	624	8	GenBank vector records	JQ283944.1,JQ283945.1,JQ283946.1
 21 kDa precursor protein	CDS	549	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 3' LTR	repeat_region	634	7	GenBank vector records	AY468486.1,MH325103.1,MH325104.1
 39 kDa core protein	CDS	846	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 54bp repeat	misc_feature	54	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 6 kDa intracellular viral protein	CDS	234	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-A-type inclusion body protein; Provisional; Region: PHA02629	misc_feature	48	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-A-type inclusion like protein; Provisional; Region: PHA02896	misc_feature	1122	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-A-type inclusion protein; Provisional;Region:PHA02676	misc_feature	1413	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-A2L zinc ribbon domain; Region:A2L_zn_ribbon;pfam08792	misc_feature	96	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-A9 protein conserved region; Region:Pox_A9;pfam04835	misc_feature	159	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 AAV ITR	repeat_region	145	7	GenBank vector records	AF383623.1,JX006096.1,MG786368.1
-ANK repeat [structural motif]; Region: ANK repeat	misc_feature	99	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ANK repeat [structural motif]; Region: ANK repeat	misc_feature	93	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ANK repeat [structural motif]; Region: ANK repeat	misc_feature	96	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ATP binding site [chemical binding]; other site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ATP binding site [chemical binding]; other site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ATP binding site [chemical binding]; other site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ATP cone domain; Region: ATP-cone; pfam03477	misc_feature	267	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ATPase	CDS	1896	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Ankyrin repeats (many copies); Region:Ank_5;pfam13857	misc_feature	153	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-BTB And C-terminal Kelch; Region: BACK; pfam07707	misc_feature	279	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-BTB And C-terminal Kelch; Region: BACK; pfam07707	misc_feature	291	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-BTB/POZ domain; Region: BTB; pfam00651	misc_feature	273	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-BTB/POZ domain; Region: BTB; pfam00651	misc_feature	312	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 BacMam seq1 primer	primer_bind	24	7	GenBank vector records	LC658349.1,LC658350.1,LC658351.1
-C-type lectin (CTL)/C-type lectin-like (CTLD)domain; Region: CLECT; cl02432	misc_feature	180	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 C-type lectin-like type-II membrane protein	CDS	507	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-C2C2 Zinc finger; Region: ZnF_C2C2; smart00440	misc_feature	117	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 CAG_enhancer	regulatory	288	7	GenBank vector records	LC658349.1,LC658350.1,LC658351.1
-CD47 immunoglobulin-like domain; Region: V-set_CD47; pfam08204	misc_feature	303	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-CD47 transmembrane region; Region: CD47; pfam04549	misc_feature	432	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 CD47-like putative membrane protein	CDS	834	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 CMV_immearly_promoter	regulatory	553	7	GenBank vector records	LC658349.1,LC658350.1,LC658351.1
 CMV_promoter	regulatory	82	7	GenBank vector records	LC658349.1,LC658350.1,LC658351.1
-CRD2 [structural motif]; Region: CRD2	misc_feature	120	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirinae D3 protein; Region:Pox_D3;pfam04580	misc_feature	711	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirus A13L protein; Region: Chordopox_A13L; pfam05961	misc_feature	204	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirus A15 protein; Region: Chordopox_A15; pfam05846	misc_feature	270	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirus A20R protein; Region: Chordopox_A20R; pfam05941	misc_feature	996	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirus A30L protein; Region: Chordopox_A30L; pfam06015	misc_feature	231	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirus A35R protein; Region: Chordopox_A35R; pfam05989	misc_feature	504	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Chordopoxvirus protein G2; Region: Chordopox_G2; pfam05796	misc_feature	642	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Class I ribonucleotide reductase; Region:RNR_I;cd01679	misc_feature	1719	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Concatemer Resolution Site	misc_feature	20	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Cytb-AS; partial human cytochrome B antisense sequence	misc_feature	132	7	GenBank vector records	AY640625.1,AY640626.1,AY640628.1
-D5 N terminal like; Region: D5_N; pfam08706	misc_feature	423	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DEAD-like helicases superfamily; Region: DEXDc; smart00487	misc_feature	567	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DHFR gene cassette	misc_feature	781	7	GenBank vector records	KJ939358.1,KP698385.1,KP698386.1
 DNA helicase	CDS	1482	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA ligase	CDS	1659	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA ligase I, ATP-dependent (dnl1); Region: dnl1; TIGR00574	misc_feature	1500	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA ligase N terminus; Region:DNA_ligase_A_N;pfam04675	misc_feature	483	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA polymerase	CDS	3018	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA polymerase family B viral insert; Region: DNA_pol_B_3; pfam08408	misc_feature	441	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA polymerase; Provisional; Region: PHA03036	misc_feature	3003	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA topoisomerase IB, C-terminal catalytic domain; Region: Topo_IB_C; cd00659	misc_feature	615	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA topoisomerase type I; Provisional;Region:PHA03101	misc_feature	939	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA-binding core protein	CDS	939	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA-binding virion core protein; Provisional;Region: PHA02995	misc_feature	300	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA-binding virion core protein; Provisional;Region: PHA03070	misc_feature	747	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA-dependent RNA polymerase subunit rpo132	CDS	3495	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA-dependent RNA polymerase subunit rpo147	CDS	3861	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA-dependent RNA polymerase subunit rpo18	CDS	486	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
@@ -1305,194 +1209,56 @@ DNA-dependent RNA polymerase subunit rpo19	CDS	495	7	GenBank vector records	MW96
 DNA-dependent RNA polymerase subunit rpo22	CDS	558	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA-dependent RNA polymerase subunit rpo35	CDS	918	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 DNA-dependent RNA polymerase subunit rpo7	CDS	192	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA-dependent RNA polymerase subunit; Provisional; Region: PHA03082	misc_feature	189	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-DNA-directed RNA polymerase subunit B;Region:rpoB_arch; TIGR03670	misc_feature	1788	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Double-stranded RNA binding motif; Region: DSRM; smart00358	misc_feature	195	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Dual specificity phosphatase, catalyticdomain;Region: DSPc; pfam00782	misc_feature	399	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-EEV glycoprotein; Provisional; Region: PHA03093	misc_feature	555	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-EEV membrane glycoprotein; Provisional;Region:PHA02954	misc_feature	951	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 EEV membrane phosphoglycoprotein	CDS	558	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 EEV type-I membrane glycoprotein	CDS	954	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Eukaryotic-type carbonic anhydrase; Region: Carb_anhydrase; smart01057	misc_feature	675	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 GA_LITR_ACAM2000	misc_feature	379	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Guanylate kinase-like protein; Region:GuKc;smart00072	misc_feature	432	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-HSV	CDS	450	7	GenBank vector records	KJ796491.1,KJ796492.1,KJ796496.1
+HSV	misc_feature	450	7	GenBank vector records	KJ796491.1,KJ796492.1,KJ796496.1
 HSV-TK promoter	regulatory	753	7	GenBank vector records	AF025846.2,AF362545.1,AF362547.1
 HaloTag	misc_feature	891	7	GenBank vector records	OQ200484.1,OQ200485.1,OQ200486.1
-Helicase conserved C-terminal domain;Region:Helicase_C; pfam00271	misc_feature	339	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-IEV and EEV membrane glycoprotein;Provisional;Region: PHA02953	misc_feature	504	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IEV transmembrane phosphoprotein	CDS	666	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IFN-alpha/beta-receptor- likesecretedglycoprotein	CDS	798	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IL-1 convertase	CDS	381	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IL-1 convertase	CDS	669	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IL-1-beta-inhibitor	CDS	981	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-IL-beta-binding protein; Provisional;Region:PHA02785	misc_feature	978	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV heparin binding surface protein	CDS	975	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV membrane protein	CDS	915	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV membrane protein	CDS	327	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV membrane protein	CDS	213	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-IMV membrane protein; Provisional; Region: PHA03045	misc_feature	351	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-IMV membrane protein; Provisional; Region: PHA03054	misc_feature	150	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV protein	CDS	234	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV protein VP13	CDS	240	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 IMV surface protein	CDS	333	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Immunoglobulin C-2 Type; Region: IGc2; smart00408	misc_feature	141	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Immunoglobulin domain; Region: Ig; cl11960	misc_feature	270	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Immunoglobulin domain; Region: Ig; cl11960	misc_feature	267	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Immunoglobulin like; Region: IG_like; smart00410	misc_feature	255	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Interferon gamma receptor (IFNGR1); Region: IFNGR1; pfam07140	misc_feature	330	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-KELCH repeat [structural motif]; Region:KELCHrepeat	misc_feature	120	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-KELCH repeat [structural motif]; Region:KELCHrepeat	misc_feature	141	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-KELCH repeat [structural motif]; Region:KELCHrepeat	misc_feature	135	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch domain; Region: Kelch; smart00612	misc_feature	141	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch domain; Region: Kelch; smart00612	misc_feature	141	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch domain; Region: Kelch; smart00612	misc_feature	132	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch motif; Region: Kelch_1; pfam01344	misc_feature	144	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch motif; Region: Kelch_1; pfam01344	misc_feature	117	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch motif; Region: Kelch_1; pfam01344	misc_feature	144	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch motif; Region: Kelch_6; pfam13964	misc_feature	153	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Kelch-like protein; Provisional; Region: PHA02790	misc_feature	1440	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-KilA-N domain; Region: KilA-N; pfam04383	misc_feature	216	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Late protein H7; Region: Pox_H7; pfam04787	misc_feature	429	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-MWO-fw; forward sequencing primer	primer_bind	18	7	GenBank vector records	JQ283944.1,JQ283945.1,JQ283946.1
-MYM-type Zinc finger with FCS sequence motif;Region: zf-FCS; pfam06467	misc_feature	126	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Metallopeptidase from vaccinia pox; Region: Peptidase_M44; pfam03410	misc_feature	1767	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Mo-MuLV pol region containing splice acceptor	misc_feature	378	7	GenBank vector records	AB086384.1,AB086385.1,AB086386.1
 NTPase	CDS	2358	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-NUDIX domain; Region: NUDIX; pfam00293	misc_feature	492	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-NlpC/P60 family; Region: NLPC_P60; cl21534	misc_feature	414	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Nucleopolyhedrovirus p26 protein; Region:Baculo_p26; pfam04766	misc_feature	519	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Nucleoside triphosphatase I C-terminal;Region:NPHI_C; pfam08469	misc_feature	444	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ORF078 thioredoxin-like protein; Provisional;Region: PHA02683	misc_feature	228	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus A26L/A30L protein;Region:Pox_A30L_A26L; pfam06086	misc_feature	660	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus A36R protein; Region: Orthopox_A36R; pfam05950	misc_feature	474	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus A43R protein; Region: Orthopox_A43R; pfam06517	misc_feature	579	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus A47 protein; Region: Orthopox_A47; pfam06334	misc_feature	732	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus A49R protein; Region: Orthopox_A49R; pfam06489	misc_feature	486	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus A5L protein-like; Region:Orthopox_A5L; pfam06193	misc_feature	843	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus B11R protein; Region: Orthopox_B11R; pfam07033	misc_feature	213	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus F14 protein; Region: Orthopox_F14; pfam06076	misc_feature	219	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Orthopoxvirus interleukin 18 binding protein;Region: Pox_vIL-18BP; cl23951	misc_feature	369	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 P10 3'UTR	regulatory	666	7	GenBank vector records	OR829553.1,PQ260746.1,PQ260748.1
 PGK	regulatory	509	7	GenBank vector records	HQ456314.1,HQ456315.1,HQ456316.1
-PRANC domain; Region: PRANC; pfam09372	misc_feature	273	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-PRANC domain; Region: PRANC; pfam09372	misc_feature	285	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-PRANC domain; Region: PRANC; pfam09372	misc_feature	237	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Polyhedrin promoter	regulatory	128	7	GenBank vector records	LC658349.1,LC658350.1,LC658351.1
 Pox E/L Promoter	repeat_region	40	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Pox virus D2 protein; Region: Pox_D2; pfam04701	misc_feature	393	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Pox virus E6 protein; Region: Pox_E6; pfam04656	misc_feature	1701	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Pox virus entry-fusion-complex G9/A16; Region: Pox_G9-A16; pfam03003	misc_feature	333	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Pox virus entry-fusion-complex G9/A16; Region: Pox_G9-A16; pfam03003	misc_feature	381	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxviridae B3 protein; Region: B3R; pfam17057	misc_feature	369	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A11 Protein; Region: Pox_A11; pfam05061	misc_feature	954	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A12 protein; Region: Pox_A12; pfam04651	misc_feature	555	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A22 protein; Region: Pox_A22; pfam04848	misc_feature	432	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A28 family; Region: Pox_A28; pfam04584	misc_feature	438	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A31 protein; Region: Pox_A31; pfam05771	misc_feature	333	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A32 protein; Region: Pox_A32; pfam04665	misc_feature	723	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A51 protein; Region: Pox_A51; pfam04948	misc_feature	204	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A51 protein; Region: Pox_A51; pfam04948	misc_feature	777	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus A6 protein; Region: Pox_A6; pfam04924	misc_feature	1107	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus B22R protein N-terminal; Region: Poxvirus_B22R_N; pfam13169	misc_feature	96	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus D5 protein-like; Region: Pox_D5; pfam03288	misc_feature	288	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus F12L protein; Region: Pox_F12L; pfam03337	misc_feature	1890	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus F16 protein; Region: Pox_F16; pfam04708	misc_feature	678	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus G7-like; Region: Pox_G7; pfam05503	misc_feature	1104	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus I3 ssDNA-binding protein; Region: Pox_I3; pfam04661	misc_feature	765	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus I6-like family; Region: Pox_I6; pfam04595	misc_feature	951	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus J1 protein; Region: Pox_J1; pfam03338	misc_feature	438	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus L3/FP4 protein; Region:Pox_L3_FP4;pfam03339	misc_feature	945	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus L5 protein family; Region:Pox_L5;pfam04872	misc_feature	237	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus Late Transcription Factor VLTF3like;Region: Pox_VLTF3; pfam04947	misc_feature	483	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus P21 membrane protein; Region: Pox_P21; pfam05313	misc_feature	576	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus P35 protein; Region: Pox_P35; pfam03213	misc_feature	960	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus P4A protein; Region: Pox_P4A; pfam03395	misc_feature	2628	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus P4B major core protein; Region: Pox_P4B; pfam03292	misc_feature	1932	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus RNA polymerase 22 kDa subunit; Region: Pox_RNA_Pol_22; pfam05273	misc_feature	549	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus intermediate transcription factor; Region: Pox_int_trans; pfam05718	misc_feature	1143	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus mRNA capping enzyme, small subunit; Region: Pox_mRNA-cap; pfam03341	misc_feature	858	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus poly(A) polymerase C-terminaldomain;Region: Pox_polyA_pol_C; pfam12629	misc_feature	591	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus poly(A) polymerase N-terminaldomain;Region: Pox_polyA_pol_N; pfam12630	misc_feature	303	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus protein I1; Region: Pox_I1; pfam03289	misc_feature	918	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus rifampicin resistance protein;Region:Pox_Rif; pfam03340	misc_feature	1629	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus trans-activator protein A1C-terminal;Region: Pox_TAA1; pfam03295	misc_feature	189	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Poxvirus virion envelope protein A14;Region:Pox_A14; pfam05767	misc_feature	270	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Profilin; Region: PROF; smart00392	misc_feature	396	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Protein Kinases, catalytic domain; Region: PKc_like; cl21453	misc_feature	816	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 R-U5 region of MuLV 5' LTR	repeat_region	296	7	GenBank vector records	AB041927.1,AB041928.1,AB086384.1
 RAP94	CDS	2388	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RNA helicase NPH-II; Provisional; Region: PHA02653	misc_feature	2013	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RNA polymerase I subunit A N-terminus;Region:RPOLA_N; smart00663	misc_feature	837	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RNA polymerase Rpb2, domain 4;Region:RNA_pol_Rpb2_4; pfam04566	misc_feature	147	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RNA polymerase subunit; Provisional;Region:PHA02998	misc_feature	579	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 RNA-helicase	CDS	2031	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RPB1 interaction site [polypeptide binding];othersite	misc_feature	18	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RPB1 interaction site [polypeptide binding];othersite	misc_feature	18	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-RPB3 interaction site [polypeptide binding];othersite	misc_feature	24	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 RRE	misc_feature	858	7	GenBank vector records	EF186078.1,EF186079.1,EF205034.1
 iG6PSnFR	misc_feature	1632	7	GenBank vector records	QB044440.1,QB044441.1,QB044442.1
 iG6PSnFR-D	misc_feature	1638	7	GenBank vector records	QB044437.1,QB044438.1,QB044439.1
-Rossmann-fold NAD(P)(+)-binding proteins; Region: NADB_Rossmann; cl21454	misc_feature	1017	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 S-S bond formation pathway protein	CDS	639	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 S-S bond formation pathway protein	CDS	288	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 S-S bond formation pathway protein	CDS	375	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-S-S bond formation pathway protein;Provisional;Region: PHA02947	misc_feature	636	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-SERine Proteinase INhibitors; Region:SERPIN;smart00093	misc_feature	1068	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-SNF2 family N-terminal domain; Region:SNF2_N;pfam00176	misc_feature	771	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Ser/Thr kinase; Provisional; Region: PHA03111	misc_feature	1317	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Sushi repeat (SCR repeat); Region: Sushi; pfam00084	misc_feature	153	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 TEF	regulatory	344	7	GenBank vector records	AJ002680.1,AJ002681.1,AJ002682.1
 TFIIS-like; similar to VACWR060, VACCP-E4L; synVACV_070	CDS	780	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 TNF-alpha-receptor-like	CDS	441	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 TNF-alpha-receptor-like	CDS	369	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Thymidylate kinase; Region:Thymidylate_kin;pfam02223	misc_feature	522	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Tn7R	misc_recomb	220	7	GenBank vector records	FJ664127.1,FJ664128.1,FJ664129.1
-Toll/IL-receptor-like protein; Provisional; Region: PHA02711	misc_feature	570	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Toll/IL1-receptor [TIR]-like	CDS	723	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 Toll/IL1-receptor [TIR]-like	CDS	573	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Tumor necrosis factor receptor superfamily (TNFRSF); Region: TNFRSF; cl22855	misc_feature	267	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 UL23	CDS	1131	7	GenBank vector records	AB242435.1,AB453181.1,AB762399.1
 UL35	CDS	339	7	GenBank vector records	FJ593289.1,MF156581.1,MF156582.1
-UL45 protein; Region: Herpes_UL45; pfam05473	misc_feature	231	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 US8A	CDS	480	7	GenBank vector records	FJ593289.1,MF959544.1,OK030826.1
-Uracil-DNA glycosylases (UDG) and related enzymes; Region: UDG_like; cl00483	misc_feature	507	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-VITF-3 subunit protein; Region: Pox_A8; pfam04745	misc_feature	864	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Vaccinia virus I7 processing peptidase; Region: Peptidase_C57; pfam03290	misc_feature	1260	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Viral A-type inclusion protein repeat; Region: Pox_A_type_inc; pfam04508	misc_feature	66	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Viral A-type inclusion protein repeat; Region: Pox_A_type_inc; pfam04508	misc_feature	66	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Viral D10 N-terminal; Region: VD10_N; pfam08476	misc_feature	123	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Viral DNA topoisomerase I, N-terminal; Region: VirDNA-topo-I_N; pfam09266	misc_feature	174	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Viral late protein H2; Region: Pox_LP_H2; pfam03356	misc_feature	564	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Virulence-associated protein E; Region:VirE;cl23993	misc_feature	663	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 WR Duplex (Hairpin extenstion)	misc_feature	58	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 YFP/gpt cassette	misc_feature	1221	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-Z-DNA-binding domain in adenosine deaminases;Region: Zalpha; smart00550	misc_feature	204	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-activation loop (A-loop); other site	misc_feature	39	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-activation loop (A-loop); other site	misc_feature	36	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-active site; active site	misc_feature	18	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-active site; active site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 alpha-amanitin target	CDS	528	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-alpha/beta hydrolases; Region: Abhydrolase; cl21494	misc_feature	324	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-alpha/beta hydrolases; Region: Abhydrolase; cl21494	misc_feature	225	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyin-like protein; Provisional; Region: PHA02946	misc_feature	1332	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyrin repeat protein; Provisional;Region:PHA03100	misc_feature	1170	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ankyrin-like	CDS	336	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ankyrin-like	CDS	387	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ankyrin-like	CDS	414	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyrin-like protein; Provisional; Region: PHA02791	misc_feature	852	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyrin-like protein; Provisional; Region: PHA02917	misc_feature	186	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyrin-like protein; Provisional; Region: PHA02917	misc_feature	384	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyrin-like protein; Provisional; Region: PHA03095	misc_feature	1404	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ankyrin-like protein; Provisional; Region: PHA03095	misc_feature	237	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-chemokine binding protein; Provisional;Region:PHA02823	misc_feature	621	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-chemokine binding protein; Provisional;Region:PHA02823	misc_feature	723	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 chemokine-binding protein	CDS	726	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-clamp; other site	misc_feature	33	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-clamp; other site	misc_feature	33	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-clamp; other site	misc_feature	45	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-cleft; other site	misc_feature	78	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-cleft; other site	misc_feature	36	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 core protein	CDS	579	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 core protein 4a precursor	CDS	2676	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 core protein 4b precursor	CDS	1935	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
@@ -1501,57 +1267,32 @@ cowpox A-type inclusion protein	CDS	198	7	GenBank vector records	MW960418.1,MW96
 cowpox A-type inclusion protein	CDS	465	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 cowpox A-type inclusion protein	CDS	684	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 dUTPase	CDS	444	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-dUTPase; Provisional; Region: PHA03094	misc_feature	429	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-dimer interface [polypeptide binding]; other site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-double-strand RNA-binding protein;Provisional;Region: PHA03103	misc_feature	570	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 double-stranded RNA binding protein	CDS	573	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-dsDNA Poxvirus; Region: Poxvirus; pfam06227	misc_feature	351	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-dsDNA Poxvirus; Region: Poxvirus; pfam06227	misc_feature	294	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-dsDNA Poxvirus; Region: Poxvirus; pfam06227	misc_feature	429	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-eYFP	CDS	720	7	GenBank vector records	HE654700.1,JX668229.1,ON366546.1
 early gene transcription factor VETF 70 kDa small subunit	CDS	1914	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 early gene transcription factor VETF 82 kDa large subunit	CDS	2133	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ermC	CDS	84	7	GenBank vector records	GQ483464.1,GQ483465.1,GQ483466.1
-f1 ori	rep_origin	457	7	GenBank vector records	LC658349.1,LC658350.1,LC658351.1
+ermC	misc_feature	84	7	GenBank vector records	GQ483464.1,GQ483465.1,GQ483466.1
 gRNA1	misc_feature	104	7	GenBank vector records	KJ796487.1,KJ796493.1,KJ796494.1
-glutaredoxin-like protein; Provisional;Region:PHA03075	misc_feature	369	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-glutaredoxin; Provisional; Region: PHA03050	misc_feature	324	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-green fluorescent protein	CDS	726	7	GenBank vector records	OR810920.1,OR810926.1,OR810927.1
 guanylate kinase	CDS	456	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-helicase superfamily c-terminal domain;Region:HELICc; smart00490	misc_feature	258	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-helicase superfamily c-terminal domain;Region:HELICc; smart00490	misc_feature	246	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 hemagglutinin	CDS	930	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-hydrophobic IMV membrane protein;Provisional;Region: PHA02724	misc_feature	159	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 hydroxysteroid dehydrogenase	CDS	1041	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 iActA-like proline repeat-containing protein	CDS	198	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 inactive Cu-Zn superoxide dismutase-like	CDS	378	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 insulin metalloproteinase-like	CDS	1776	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 interferon resistance protein	CDS	267	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-interferon resistance protein; Provisional; Region: PHA02945	misc_feature	264	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 interleukin-18-binding protein	CDS	375	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 intermediate gene transcription factor VITF-345kDa large subunit	CDS	1149	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 kelch-like	CDS	1521	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 kelch-like	CDS	1443	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 kelch-like	CDS	1695	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-kelch-like protein; Provisional; Region: PHA03098	misc_feature	1614	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-kelch-like protein; Provisional; Region: PHA03098	misc_feature	486	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-oriV	rep_origin	615	7	GenBank vector records	OZ497361.1,OZ497373.1,OZ497399.1
-large subunit interface [polypeptide binding]; other site	misc_feature	24	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 late 16 kDa putative membrane protein	CDS	402	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 late gene transcription factor VLTF-1	CDS	783	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 late gene transcription factor VLTF-2	CDS	453	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 late gene transcription factor VLTF-3	CDS	675	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 late gene transcription factor VLTF-4	CDS	612	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 late transcription elongation factor	CDS	663	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-late transcription factor VLTF-1;Provisional;Region: PHA03071	misc_feature	780	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-late transcription factor VLTF-2;Provisional;Region: PHA03073	misc_feature	450	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-late transcription factor VLTF-3;Provisional;Region: PHA03074	misc_feature	672	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-late transcription factor VLTF-4;Provisional;Region: PHA03089	misc_feature	567	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ligand binding site [chemical binding]; other site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 linker 1	misc_feature	30	7	GenBank vector records	KJ939358.1,KP698385.1,KP698386.1
 mRNA capping enzyme large subunit	CDS	2535	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 mRNA capping enzyme small subunit	CDS	864	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-mRNA capping enzyme; Region: Pox_MCEL; pfam03291	misc_feature	831	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 membrane protein	CDS	822	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 multiple cloning site	misc_feature	63	7	GenBank vector records	AB086384.1,AB086385.1,AB086386.1
 myristylprotein	CDS	501	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
@@ -1559,39 +1300,24 @@ myristylprotein	CDS	1023	7	GenBank vector records	MW960418.1,MW960419.1,MW960420
 neutralizing antibody IMV membrane proteintarget	CDS	753	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 nonessential glutaredoxin	CDS	327	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 nonessential hydrophobic IV/IMV membrane protein	CDS	162	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-nudix motif; other site	misc_feature	27	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-nudix motif; other site	misc_feature	27	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 oriT; RK2	misc_feature	246	7	GenBank vector records	JQ663863.1,JQ663864.1,JQ663865.1
 pUC ori	misc_feature	671	7	GenBank vector records	ON681671.1,ON681675.1,ON681688.1
 palmitylprotein	CDS	564	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-palmytilated EEV membrane glycoprotein; Provisional; Region: PHA03003	misc_feature	1113	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 palmytilated EEV membrane protein	CDS	1119	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 phospholipase-D-like	CDS	1275	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-phospholipase-D-like protein; Provisional; Region: PHA02820	misc_feature	1272	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 phosphorylated IMV membrane protein	CDS	273	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 piggyBac	misc_feature	827	7	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
 piggyBac left arm (long)	misc_recomb	1430	7	GenBank vector records	PP373647.1,PP373648.1,PP373649.1
 piggyBac right (3') inverted repeat	repeat_region	63	7	GenBank vector records	PX262386.1,PX262387.1,PX262388.1
-pmCMV	regulatory	589	7	GenBank vector records	KJ796487.1,KJ796494.1,KJ796495.1
-poly(A) polymerase large subunit;Provisional;Region: PHA02996	misc_feature	1401	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-poly(A) polymerase small subunit;Provisional;Region: PHA03108	misc_feature	900	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 poly-A polymerase catalytic subunit VP55	CDS	1440	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 possible host defense modulator	CDS	453	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-poxvirus myristoylprotein; Provisional;Region:PHA03083	misc_feature	1020	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 profilin-like	CDS	402	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 putative ATPase	CDS	813	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 putative DNA-binding phosphoprotein	CDS	306	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-putative alpha aminitin-sensitiveprotein;Provisional; Region: PHA03091	misc_feature	525	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 putative membrane protein	CDS	387	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-putative membrane protein; Provisional;Region:PHA03004	misc_feature	813	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 putative monoglyceride lipase	CDS	411	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 putative monoglyceride lipase	CDS	246	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-putative myristoylated protein; Provisional; Region: PHA03056	misc_feature	498	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 putative type-I membrane glycoprotein	CDS	585	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-putative virion core protein; Provisional; Region: PHA03001	misc_feature	381	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-putative virulence factor; Provisional;Region:PHA02920	misc_feature	351	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-reactive center loop; other site	misc_feature	18	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-ribonucleoside--diphosphate reductase large subunit; Region: PLN02437	misc_feature	2271	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ribonucleotide reductase large subunit	CDS	2316	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ribonucleotide reductase small subunit	CDS	960	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 rifampicin target	CDS	1656	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
@@ -1601,24 +1327,21 @@ secreted epidermal growth factor-like	CDS	420	7	GenBank vector records	MW960418.
 secreted glycoprotein	CDS	660	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 semaphorin-like	CDS	399	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 semaphorin-like	CDS	429	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-semaphorin-like protein; Provisional;Region:PHA03092	misc_feature	321	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 serine protease inhibitor-like	CDS	1110	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 serine protease inhibitor-like SPI-1	CDS	1074	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-serine protease inhibitor-like protein; Provisional; Region: PHA02948	misc_feature	1107	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 serine/threonine kinase	CDS	1320	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 serine/threonine kinase	CDS	903	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 serine/threonine protein kinase-like	CDS	852	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 soluble interferon-gamma receptor-like	CDS	819	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 soluble myristylprotein	CDS	1137	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 ssDNA-binding phosphoprotein	CDS	810	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-sulfhydryl oxidase; Provisional; Region: PHA03005	misc_feature	285	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 sv40	regulatory	229	7	GenBank vector records	PX262386.1,PX262387.1,PX262388.1
 synVACV_009	CDS	546	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_010	CDS	270	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_011	CDS	156	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_012	CDS	573	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_015	CDS	996	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-synVACV_025	CDS	168	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
+synVACV_025	misc_feature	168	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_027	CDS	534	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_029	CDS	456	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_030	CDS	615	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
@@ -1669,29 +1392,24 @@ synVACV_188.1	CDS	801	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_195	CDS	660	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_196	CDS	375	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_203	CDS	501	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-synVACV_204	CDS	219	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
+synVACV_204	misc_feature	219	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_208	CDS	450	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 synVACV_210	CDS	1023	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 thymidylate kinase	CDS	615	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-thymidylate kinase; Region: PLN02924	misc_feature	606	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 topoisomerase type IB	CDS	945	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 transcription factor VITF-3 32 kDa small subunit	CDS	867	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-trimer interface [polypeptide binding]; other site	misc_feature	15	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-trimer interface [polypeptide binding]; other site	misc_feature	18	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 tyrosine/serine protein phosphatase	CDS	516	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-unchracterized protein; Provisional;Region:PHA02933	misc_feature	447	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 uracil-DNA glycosylase	CDS	657	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 viral DNA polymerase processivity factor	CDS	1281	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 viral core cysteine proteinase	CDS	1272	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virion core protein	CDS	390	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virion core protein	CDS	441	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virion core protein	CDS	714	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-virion core protein; Provisional; Region: PHA03041	misc_feature	186	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virion structural protein	CDS	1116	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virokine	CDS	354	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virosome component	CDS	570	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 virosome component	CDS	450	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-zinc finger-like	CDS	135	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
+zinc finger-like	misc_feature	135	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 zinc finger-like	CDS	252	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 zinc finger-like	CDS	189	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 3Flag	misc_feature	66	6	GenBank vector records	JN049642.1,OQ427856.1,OQ427858.1
@@ -1702,15 +1420,12 @@ AmpR	misc_feature	997	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 AttB	misc_recomb	56	6	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
 CAG	regulatory	935	6	GenBank vector records	QB044437.1,QB044438.1,QB044439.1
 CMV	regulatory	585	6	GenBank vector records	EU048697.1,KC262216.1,KJ697750.1
-DHFR	CDS	459	6	GenBank vector records	KP698385.1,KP698386.1,KP698387.1
 DsRed	CDS	759	6	GenBank vector records	OR242268.1,OR242271.1,OR961088.1
 DsRedexpress2	CDS	678	6	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
 Gal4 delta	CDS	786	6	GenBank vector records	PP373648.1,PP373651.1,PP373652.1
-H2B	misc_feature	378	6	GenBank vector records	PZ036174.1,PZ036175.1,PZ036176.1
-HSV	CDS	453	6	GenBank vector records	KJ796487.1,KJ796493.1,KJ796494.1
+HSV	misc_feature	453	6	GenBank vector records	KJ796487.1,KJ796493.1,KJ796494.1
 LNCX_primer	primer_bind	25	6	GenBank vector records	LC658350.1,LC658351.1,LC658352.1
 Lchsp70	regulatory	289	6	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
-Lipid membrane protein of large eukaryoticDNAviruses; Region: L1R_F9L; pfam02442	misc_feature	603	6	GenBank vector records	MW960419.1,MW960420.1,MW960421.1
 MCS'; multiple cloning site	misc_feature	20	6	GenBank vector records	AY640625.1,AY640626.1,AY640627.1
 PhiC31 attB	misc_recomb	70	6	GenBank vector records	PP373650.1,PP373651.1,PP373652.1
 R region of Moloney Murine Leukemia Virus	misc_feature	68	6	GenBank vector records	AB609713.1,AB609714.1,EF394360.1
@@ -1720,13 +1435,8 @@ RPBSA	regulatory	612	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 3xGGGGS	misc_feature	42	6	GenBank vector records	QB044437.1,QB044438.1,QB044440.1
 3xGGGGS	misc_feature	42	6	GenBank vector records	QB044439.1,QB044442.1,QB044443.1
 NLS	misc_feature	48	6	GenBank vector records	MK801288.1,MN019114.1,MN548085.1
-linker	misc_feature	15	6	GenBank vector records	QB044439.1,QB044442.1,QB044443.1
 miRFP670nano3	misc_feature	441	6	GenBank vector records	QB044439.1,QB044442.1,QB044443.1
 Rho basal promoter	misc_feature	120	6	GenBank vector records	PZ036129.1,PZ036138.1,PZ036139.1
-SB-Li (left inner binding site)	misc_feature	33	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
-SB-Lo (left outer binding site)	misc_feature	34	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
-SB-Ri (right inner binding site)	misc_feature	29	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
-SB-Ro (right outer binding site)	misc_feature	34	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 SV40	regulatory	230	6	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
 SV40 polyA region	misc_feature	228	6	GenBank vector records	PP373647.1,PP373648.1,PP373649.1
 SYFP2	misc_feature	717	6	GenBank vector records	PZ036174.1,PZ036175.1,PZ036176.1
@@ -1737,15 +1447,10 @@ UL18	CDS	957	6	GenBank vector records	MF156581.1,MF156582.1,MF156583.1
 UL31	CDS	921	6	GenBank vector records	FJ593289.1,OK030826.1,OR428170.1
 UL40	CDS	1023	6	GenBank vector records	MF156581.1,MF156582.1,MF156583.1
 US12	CDS	267	6	GenBank vector records	MF156581.1,MF156582.1,MF156583.1
-aadA	CDS	789	6	GenBank vector records	AF424805.2,AF489904.1,AJ311874.1
 aminoglycoside 3-N-acetyltransferase type IV	CDS	804	6	GenBank vector records	MH290812.1,MH976504.1,MH976505.1
-blasticidin S deaminase	CDS	399	6	GenBank vector records	OQ123895.1,OQ123896.1,OQ123897.1
-colE1 ori	rep_origin	683	6	GenBank vector records	KC800697.1,KC800698.1,KC800699.1
-cre	CDS	1119	6	GenBank vector records	AF169416.1,EU530626.1,EU530627.1
 cre	CDS	1053	6	GenBank vector records	AF169416.1,EU530626.1,EU530627.1
 cytosine deaminase; CodA	misc_feature	1284	6	GenBank vector records	MN542793.1,MN604081.1,MT086573.2
 herpesvirus thymidine kinase polyadenylation signal; HSV TK, poly(A) signal	regulatory	270	6	GenBank vector records	MN542793.1,MN604081.1,MT086573.2
-human cytomegalovirus (CMV) immediate early promoter	regulatory	589	6	GenBank vector records	AF525447.1,AF525448.1,AF525449.1
 insulator (CTFC)	misc_feature	53	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 left side of integron landing pad sequence	misc_feature	500	6	GenBank vector records	ON366549.1,ON366550.1,ON366551.1
 luciferase	CDS	1653	6	GenBank vector records	OM859279.1,OM859280.1,OM859281.1
@@ -1753,33 +1458,26 @@ luciferase signal peptide from Gaussia princeps	misc_feature	51	6	GenBank vector
 mScarlet_I	CDS	699	6	GenBank vector records	PX262386.1,PX262387.1,PX262388.1
 mouse Igk signal peptide	misc_feature	54	6	GenBank vector records	KX757238.1,KX757243.1,KX757244.1
 multiple cloning site from pBluescript II KS+	misc_feature	143	6	GenBank vector records	JQ283944.1,JQ283946.1,JQ283947.1
-ori; high-copy-number ColE1/pMB1/pBR322/pUC origin of replication	rep_origin	619	6	GenBank vector records	MH282423.1,MH282424.1,MH282425.1
 origin of replication	rep_origin	673	6	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
 p2A	misc_feature	66	6	GenBank vector records	ON681696.1,ON681698.1,PP719192.1
 p36	misc_feature	91	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 p9	misc_feature	91	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 pBlueBac Primer 1	primer_bind	25	6	GenBank vector records	LC658350.1,LC658351.1,LC658352.1
 pCEP_fwd_primer	primer_bind	20	6	GenBank vector records	LC658350.1,LC658351.1,LC658352.1
-pUC	rep_origin	644	6	GenBank vector records	AF525447.1,AF525448.1,AF525449.1
 packaging signal	regulatory	810	6	GenBank vector records	HQ456314.1,HQ456315.1,HQ456316.1
 product of CodA::upp recombinant fusion gene	CDS	2052	6	GenBank vector records	MN542793.1,MN604081.1,MT086573.2
 puro-delta-tk	CDS	1602	6	GenBank vector records	AB609713.1,AB609714.1,AB609715.1
-repAts	CDS	699	6	GenBank vector records	AB084784.1,AB084785.1,AF061336.1
 rev protein	CDS	351	6	GenBank vector records	AB266485.1,AF324493.2,GQ452298.1
 ribosome_binding_site	regulatory	610	6	GenBank vector records	AB086384.1,AB086386.1,AB086388.1
-ribosome_binding_site	regulatory	18	6	GenBank vector records	MN542793.1,MN604081.1,MT086573.2
 right side of integron landing pad sequence	misc_feature	500	6	GenBank vector records	ON366549.1,ON366550.1,ON366551.1
 rtTA3	CDS	699	6	GenBank vector records	LT009443.1,LT009444.1,LT009445.1
 sleeping beauty transposon site	misc_feature	231	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 sleeping beauty transposon site	misc_feature	228	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 stem loop	misc_feature	31	6	GenBank vector records	PZ036146.1,PZ036147.1,PZ036150.1
-tRNA (Lys) primer binding site	primer_bind	28	6	GenBank vector records	KU958484.1,KU958485.1,KU958486.1
-tetA	CDS	1206	6	GenBank vector records	OZ497361.1,OZ497373.1,OZ497378.1
 transcriptional_cis_regulatory_region	regulatory	43	6	GenBank vector records	MN542793.1,MN604081.1,MT086573.2
 transposon:3'PBAC	mobile_element	780	6	GenBank vector records	MZ328882.1,OP948128.1,OP948129.1
 virion protein	CDS	462	6	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 white	CDS	2064	6	GenBank vector records	AY831681.1,HQ888844.1,HQ888845.1
-14 Gal4 binding sites	misc_feature	347	5	GenBank vector records	KC710227.1,KC710228.1,KC710229.1
 3' LTR of Mo-MuLV	repeat_region	592	5	GenBank vector records	AB086384.1,AB086385.1,AB086386.1
 3' long terminal repeat	repeat_region	818	5	GenBank vector records	JN560959.1,JN560960.1,JN560961.1
 3xP3	regulatory	251	5	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
@@ -1790,8 +1488,7 @@ AAV2 ITR	repeat_region	144	5	GenBank vector records	KC152481.1,KC152482.1,KC1524
 Anopheles gambiae U6 RNA polymerase III promoter	regulatory	143	5	GenBank vector records	KU189142.1,MH541847.1,MT270141.1
 BGH-pA	misc_feature	204	5	GenBank vector records	PZ036154.1,PZ036169.1,PZ036180.1
 CEN/ARS	misc_feature	504	5	GenBank vector records	KY792989.1,MW893240.1,OR043009.1
-CMV imm early promoter	regulatory	577	5	GenBank vector records	BK068617.1,FR822201.1,MF693179.1
-Chtra	CDS	2973	5	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
+Chtra	misc_feature	2973	5	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
 ColE1 Ori	rep_origin	881	5	GenBank vector records	HQ335166.1,HQ335167.1,HQ335168.1
 EF-1-alpha promoter	regulatory	1179	5	GenBank vector records	LC921242.1,MH782475.1,MK801288.1
 EMCV-IRES; internal ribosomal entry site from encephalomyocarditis virus	misc_feature	576	5	GenBank vector records	KC710227.1,KC710228.1,KC710229.1
@@ -1799,27 +1496,22 @@ GFP	CDS	720	5	GenBank vector records	AF383623.1,EF408805.1,EU048698.1
 Gal4	CDS	2646	5	GenBank vector records	AM711972.1,EU594544.1,HQ888845.1
 Gluc-T2A-GFP fusion protein	CDS	1407	5	GenBank vector records	MG786368.1,MG786369.1,MG786370.1
 HSYN-promoter; human synapsin 1 gene promoter (-422 to +53)	regulatory	470	5	GenBank vector records	AY640628.1,AY640629.1,AY640633.1
-Homo sapiens soluble neuropilin-1 gene polyA signal	misc_feature	18	5	GenBank vector records	KC710227.1,KC710228.1,KC710229.1
 Hr5ie1	regulatory	1199	5	GenBank vector records	MN720706.1,MT533613.1,MT533614.1
-IRES	misc_feature	591	5	GenBank vector records	KX757241.1,KX757248.1,KX757249.1
 J23119 promoter	regulatory	35	5	GenBank vector records	MN623113.1,MN623114.1,MN623115.1
 MALAT1_3 triplex	misc_feature	110	5	GenBank vector records	KJ796496.1,KJ796500.1,KJ796503.1
 MHC splice acceptor site	misc_feature	100	5	GenBank vector records	GU370067.1,JN222910.1,JN222911.1
 Myc epitope tag	misc_feature	30	5	GenBank vector records	OQ348122.1,OQ348123.1,OQ348124.1
 NLS	misc_feature	36	5	GenBank vector records	OR242268.1,OR242271.1,OR829553.1
 Opie2	regulatory	541	5	GenBank vector records	JQ352760.1,MN720705.1,MT533614.1
-R+ HQN	CDS	999	5	GenBank vector records	PX738386.1,PX738420.1,PX738424.1
 R6K origin of replication	rep_origin	328	5	GenBank vector records	AY619006.1,DQ153108.1,DQ227505.1
 RK2 oriV	rep_origin	526	5	GenBank vector records	PV784132.1,PV784133.1,PV786255.1
-Rep ts replication protein	CDS	951	5	GenBank vector records	AF170482.1,AF170483.1,JQ436536.1
 SV40 late promoter	regulatory	268	5	GenBank vector records	LT727422.1,LT727423.1,LT727504.1
 SarJ	misc_feature	79	5	GenBank vector records	PX738386.1,PX738420.1,PX738424.1
+T7 promoter	regulatory	21	5	GenBank vector records	AY640625.1,AY640626.1,AY640627.1
 TEF	regulatory	195	5	GenBank vector records	AJ002680.1,AJ002684.1,AJ132965.1
 TP901	CDS	1560	5	GenBank vector records	PX738386.1,PX738420.1,PX738424.1
-TRP1	CDS	675	5	GenBank vector records	AB526841.1,LT726927.1,LT726928.1
 TSO	misc_feature	30	5	GenBank vector records	PZ036174.1,PZ036175.1,PZ036176.1
 Tribolium castaneum hsp68 basic promoter	regulatory	151	5	GenBank vector records	PP373652.1,PP373653.1,PP373654.1
-U exon	CDS	164	5	GenBank vector records	MH325112.1,MH325113.1,MH325114.1
 UL10	CDS	1422	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 UL11	CDS	291	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 UL12	CDS	1881	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
@@ -1848,7 +1540,7 @@ UL54	CDS	1539	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 UL55	CDS	561	5	GenBank vector records	MF959544.1,MH616632.1,PP803678.1
 UL7	CDS	891	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 US10	CDS	912	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
-US11	CDS	459	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
+US11	misc_feature	459	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 US3	CDS	1446	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 US4	CDS	717	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 US5	CDS	279	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
@@ -1856,19 +1548,16 @@ US6	CDS	1185	5	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 bet	CDS	786	5	GenBank vector records	FJ347161.1,FJ347162.1,FJ347163.1
 bovine growth hormone polyA signal: bGH pA	misc_feature	211	5	GenBank vector records	KC152481.1,KC152482.1,KC152483.1
 contains phosphoglycerate kinase 1 polyA signal	misc_feature	211	5	GenBank vector records	AB609713.1,AB609714.1,AB609715.1
-eYFP	CDS	720	5	GenBank vector records	DQ493879.2,DQ493883.2,DQ493887.2
 f1 Origin	misc_feature	307	5	GenBank vector records	PZ036154.1,PZ036169.1,PZ036180.1
 from human cytomegalovirus immediate-early region	regulatory	752	5	GenBank vector records	AJ318512.1,AJ318513.1,AJ318514.1
 gam	CDS	417	5	GenBank vector records	FJ347161.1,FJ347162.1,FJ347163.1
 hCas9	CDS	4272	5	GenBank vector records	KU189142.1,MH541847.1,MN019114.1
 hRluc reporter	CDS	936	5	GenBank vector records	AF362545.1,AF362547.1,AF362551.1
 hSyn	regulatory	481	5	GenBank vector records	MH458076.1,MH458077.1,MH458078.1
-high-copy-number ColE1/pMB1/pBR322/pUC origin of replication; ori	rep_origin	589	5	GenBank vector records	MH782475.1,MN177722.1,PQ846732.1
 human U6 (RNU6-1) RNA polymerase III promoter	regulatory	241	5	GenBank vector records	ON417752.1,ON417753.1,PZ267687.1
 insulator (CTFC)	misc_feature	57	5	GenBank vector records	ON681688.1,ON681693.1,ON681694.1
 intron 16S mRNA of SV40 VP1	misc_feature	938	5	GenBank vector records	LT727422.1,LT727499.1,LT727500.1
-kanamycin resistance protein	CDS	810	5	GenBank vector records	AB794659.1,AB838596.1,HQ386859.1
-repE	CDS	756	5	GenBank vector records	OZ497399.1,OZ497401.1,OZ497408.1
+repE	misc_feature	756	5	GenBank vector records	OZ497399.1,OZ497401.1,OZ497408.1
 lacI promoter	regulatory	78	5	GenBank vector records	PX738386.1,PX738420.1,PX738424.1
 linker 2	misc_feature	30	5	GenBank vector records	KJ939358.1,KP698387.1,KP698388.1
 mariner end	repeat_region	28	5	GenBank vector records	EU626135.1,HM049175.1,HM049177.1
@@ -1876,21 +1565,17 @@ miR30-shRNA	misc_RNA	348	5	GenBank vector records	HQ456315.1,HQ456316.1,HQ456317
 phiC31 attB site	misc_recomb	100	5	GenBank vector records	JN222909.1,JN222910.1,JN222911.1
 phosphoglycerate kinase 1 promoter	regulatory	512	5	GenBank vector records	AB609713.1,AB609714.1,AB609715.1
 piggyBac right arm (long)	misc_recomb	1049	5	GenBank vector records	PP373651.1,PP373652.1,PP373653.1
-pmCMV	regulatory	590	5	GenBank vector records	AF323988.1,KJ796496.1,KJ796497.1
-post-transcriptional regulatory element: WPRE	misc_RNA	597	5	GenBank vector records	KC152481.1,KC152482.1,KC152483.1
 promoter EF-1alpha	misc_feature	1184	5	GenBank vector records	MT612428.1,MT612429.1,MT612430.1
-replication_regulatory_region	regulatory	589	5	GenBank vector records	OQ108569.1,OQ253286.1,OQ253287.1
-rnaI transciptional terminator	regulatory	46	5	GenBank vector records	PV784127.1,PV784128.1,PV786249.1
+rnaI transcriptional terminator	regulatory	46	5	GenBank vector records	PV784127.1,PV784128.1,PV786249.1
 rrnB T2 transcriptional terminator	regulatory	44	5	GenBank vector records	PV784132.1,PV784133.1,PV786255.1
-ttg Operator 1	misc_feature	17	5	GenBank vector records	PX738386.1,PX738420.1,PX738424.1
 ttg Operator 2	misc_feature	20	5	GenBank vector records	PX738386.1,PX738420.1,PX738424.1
 vpu protein	CDS	246	5	GenBank vector records	AB266485.1,AF324493.2,M19921.2
 10aa	misc_feature	30	4	GenBank vector records	PZ036174.1,PZ036175.1,PZ036176.1
 12xUAS	regulatory	228	4	GenBank vector records	PP373652.1,PP373653.1,PP373654.1
 2mu ori	rep_origin	981	4	GenBank vector records	LT726927.1,LT726928.1,LT726929.1
 3' ITR	misc_feature	190	4	GenBank vector records	MT586119.1,MT612428.1,MT612429.1
-38.3 UL113 P	CDS	1097	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
-42.8 UL89 (CHS)	CDS	1126	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
+38.3 UL113 P	misc_feature	1097	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
+42.8 UL89 (CHS)	misc_feature	1126	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 5' LTR	repeat_region	186	4	GenBank vector records	EF143813.2,EF143814.2,EF467047.1
 5' long terminal repeat	repeat_region	530	4	GenBank vector records	JN560959.1,JN560960.1,JN560961.1
 5UTR	misc_feature	207	4	GenBank vector records	LT727422.1,LT727504.1,LT727540.1
@@ -1902,40 +1587,31 @@ ADH1 terminator	regulatory	102	4	GenBank vector records	LT726927.1,LT726928.1,LT
 Adenovirus tripartite leader and major late promoter	regulatory	486	4	GenBank vector records	MF174870.1,MF174871.1,MF174872.1
 AmCyan	CDS	705	4	GenBank vector records	OR236195.1,OR236196.1,OR236197.1
 BBR1 oriV	rep_origin	770	4	GenBank vector records	PV784127.1,PV784128.1,PV786249.1
-BGH-pA	misc_feature	228	4	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 BORG	misc_feature	23	4	GenBank vector records	PZ036142.1,PZ036143.1,PZ036144.1
 CAG	regulatory	1592	4	GenBank vector records	EF591488.1,EF591489.1,EF591490.1
 CAG promoter	regulatory	1740	4	GenBank vector records	KM279352.1,KM279353.1,KT923468.1
 CCR5TC	misc_feature	522	4	GenBank vector records	MT612429.1,MT612430.1,MT612431.1
 CMV promoter	regulatory	655	4	GenBank vector records	MN224154.1,MN224159.1,OR085316.1
-CMVp	regulatory	407	4	GenBank vector records	AF525447.1,AF525448.1,AF525449.1
 CaMV35S; 35S promoter from CaMV	regulatory	781	4	GenBank vector records	DQ989355.1,MW653811.1,MW653812.1
-ColE1	rep_origin	682	4	GenBank vector records	MF174870.1,MF174871.1,MF174872.1
 DsRed	CDS	681	4	GenBank vector records	KC733875.1,OM372429.1,PP373646.1
 DsRed.T3	CDS	678	4	GenBank vector records	MT453110.1,MZ328882.1,MZ328883.1
 E1b 19K	CDS	531	4	GenBank vector records	OR810921.1,OR810922.1,OR810923.1
-EGFP	CDS	717	4	GenBank vector records	MH458076.1,MH458077.1,MH458078.1
 EGFP	CDS	789	4	GenBank vector records	LT009438.1,LT009443.1,LT009449.1
 EM7	regulatory	80	4	GenBank vector records	L37432.1,L37440.1,L37441.1
-F1 ori	rep_origin	454	4	GenBank vector records	L37432.1,L37440.1,L37441.1
 GA repeat	misc_feature	717	4	GenBank vector records	OP697987.1,OP697989.1,OP697991.1
 GALbd	CDS	441	4	GenBank vector records	LT726927.1,LT726928.1,LT726929.1
-GFP	CDS	720	4	GenBank vector records	EF143813.2,EF143814.2,EF467047.1
-GFP	misc_feature	712	4	GenBank vector records	MT612429.1,MT612430.1,MT612431.1
 GSSG-StrepTag linker	misc_feature	171	4	GenBank vector records	MK689353.1,MK689354.1,MK689356.1
 Gal4 DBD	misc_feature	440	4	GenBank vector records	KC800697.1,KC800698.1,KC800699.1
 Gensat intron	misc_feature	69	4	GenBank vector records	PZ036174.1,PZ036175.1,PZ036178.1
-Gm(R)	CDS	534	4	GenBank vector records	EF199842.1,EF456740.1,JF682518.1
 HA epitope	misc_feature	27	4	GenBank vector records	LT009439.1,LT009445.1,LT009453.1
 HIV-1 packaging signal	regulatory	116	4	GenBank vector records	GU253312.1,GU253313.1,GU253315.1
 HSV-TK promoter	regulatory	111	4	GenBank vector records	LT727192.1,LT727193.1,LT727503.1
 Human cytomegalovirus immediate-early enhancer and promoter	regulatory	602	4	GenBank vector records	MF174870.1,MF174871.1,MF174872.1
 I-SceI	CDS	702	4	GenBank vector records	AF170481.1,AF170482.1,AF170483.1
 IL6ST	misc_feature	829	4	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
-IRES	misc_feature	588	4	GenBank vector records	EF143813.2,EF143814.2,EF467047.1
 Lchsp83	regulatory	2214	4	GenBank vector records	KT897709.1,KT897710.1,KX278430.1
 LoxP RE	misc_feature	34	4	GenBank vector records	AY569779.1,AY569780.1,KP272130.1
-M112	CDS	1415	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
+M112	misc_feature	1415	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 MCS; multiple cloning site	misc_feature	49	4	GenBank vector records	MH976504.1,MH976505.1,MK213338.1
 MWO-rv-1; reverse sequencing primer	primer_bind	23	4	GenBank vector records	JQ283944.1,JQ283945.1,JQ283948.1
 Mob	CDS	999	4	GenBank vector records	AF286457.1,AF286458.1,OL449774.1
@@ -1951,20 +1627,14 @@ PlacUV5	regulatory	126	4	GenBank vector records	FJ347161.1,FJ347162.1,FJ347163.1
 Psi+; extended viral packaging signal	misc_feature	1287	4	GenBank vector records	AF132210.1,AF132211.1,AF264696.2
 R6K origin of replication	rep_origin	433	4	GenBank vector records	AF061929.1,AF061930.1,AF061931.1
 R; 3' copy	repeat_region	98	4	GenBank vector records	AF324493.2,GQ853402.1,M19921.2
-RL1	CDS	747	4	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
-6xHis	misc_feature	18	4	GenBank vector records	QB044437.1,QB044440.1,QB044451.1
+RL1	misc_feature	747	4	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 HaloTag	misc_feature	891	4	GenBank vector records	QB044437.1,QB044440.1,QB044451.1
-SV40 pA	regulatory	848	4	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
 SV40 polyA region	misc_feature	244	4	GenBank vector records	PP373652.1,PP373653.1,PP373654.1
 SV40 polyA signal	regulatory	135	4	GenBank vector records	OQ123895.1,OQ123896.1,OQ123897.1
 SV40pA	misc_feature	243	4	GenBank vector records	FJ493252.1,FJ493253.1,FJ493254.1
 SYFP2-AAV	CDS	753	4	GenBank vector records	PV784128.1,PV784133.1,PV786249.1
 Scarlet-I3-AAV	CDS	723	4	GenBank vector records	PV784128.1,PV784133.1,PV786249.1
-Sp6 promoter	regulatory	18	4	GenBank vector records	MK909075.1,MK909077.1,U75991.1
 TRE promoter	regulatory	440	4	GenBank vector records	HQ456314.1,HQ456315.1,HQ456316.1
-Tn5 neomycin	CDS	795	4	GenBank vector records	LT726927.1,LT726928.1,LT726929.1
-Tol2 3' TIR	repeat_region	17	4	GenBank vector records	KC800697.1,KC800698.1,KC800699.1
-Tol2 5' TIR	repeat_region	19	4	GenBank vector records	KC800697.1,KC800698.1,KC800699.1
 U3	misc_feature	229	4	GenBank vector records	JN560959.1,JN560960.1,JN560961.1
 UL1	CDS	675	4	GenBank vector records	OK030826.1,OR428170.1,PP803678.1
 UL102 (HP)	CDS	2439	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
@@ -2051,10 +1721,8 @@ ZsGreen	CDS	792	4	GenBank vector records	MN720706.1,OK145566.1,OK145567.1
 ampR	CDS	861	4	GenBank vector records	AY738230.1,DQ487213.1,GQ229577.1
 bGH poly(A) signal	misc_feature	112	4	GenBank vector records	PZ036174.1,PZ036175.1,PZ036178.1
 beta-galactosidase	CDS	3063	4	GenBank vector records	AF062997.1,AF455027.1,AY260553.1
-beta-globin	CDS	573	4	GenBank vector records	AJ318512.1,AJ318513.1,AJ318514.1
-beta_lactamase	misc_feature	789	4	GenBank vector records	PP719192.1,PP719193.1,PP719194.1
+beta-globin	misc_feature	573	4	GenBank vector records	AJ318512.1,AJ318513.1,AJ318514.1
 carp beta-actin trx start	misc_feature	32	4	GenBank vector records	KC800697.1,KC800698.1,KC800699.1
-cat	CDS	660	4	GenBank vector records	AF061788.1,HQ670402.1,JQ429759.1
 cloning vector pBR322	misc_feature	1938	4	GenBank vector records	FJ493252.1,FJ493253.1,FJ493254.1
 cmlc2 promoter	regulatory	899	4	GenBank vector records	KC800697.1,KC800698.1,KC800699.1
 codA:upp	CDS	1941	4	GenBank vector records	L37432.1,L37440.1,L37441.1
@@ -2063,15 +1731,12 @@ contains SV40 polyA signal	misc_feature	457	4	GenBank vector records	DQ349228.1,
 copia promoter	regulatory	247	4	GenBank vector records	OQ123895.1,OQ123896.1,OQ123897.1
 dTomato	misc_feature	702	4	GenBank vector records	PP719192.1,PP719193.1,PP719194.1
 dihydrofolate reductase	CDS	564	4	GenBank vector records	KY682701.1,MW187855.1,MW187856.1
-ecfp	CDS	720	4	GenBank vector records	DQ493878.2,DQ493882.2,DQ493886.2
 encephalomyocarditis virus internal ribosome entry site; IRES	misc_feature	581	4	GenBank vector records	DQ520290.1,DQ520291.1,EU082004.1
 exonuclease	CDS	1686	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 fcr1 Fc receptor glycoprotein	CDS	1710	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 from Himar1	repeat_region	29	4	GenBank vector records	DQ236098.1,EU919403.1,MH644834.1
-gRNA backbone	misc_feature	77	4	GenBank vector records	KU189142.1,MT270141.1,MT270142.1
 glycoprotein	CDS	1038	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 glycoprotein M	CDS	1116	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
-high-copy-number ColE1/pMB1/pBR322/pUC origin of replication	rep_origin	586	4	GenBank vector records	MH325103.1,MH325104.1,MH325109.1
 his terminator	regulatory	38	4	GenBank vector records	PV784127.1,PV784128.1,PV786249.1
 human cytomegalovirus (hCMV) promoter	regulatory	619	4	GenBank vector records	L37432.1,L37440.1,L37441.1
 human downstream homology	misc_feature	450	4	GenBank vector records	MK689352.1,MK689353.1,MK689354.1
@@ -2082,8 +1747,6 @@ internal ribosome entry site; IRES	misc_feature	624	4	GenBank vector records	DQ3
 intracellular domain	misc_feature	836	4	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 attB site	misc_feature	285	4	GenBank vector records	OP728004.1,OR236196.1,OR236197.1
 E. Coli IS5 Transposon	mobile_element	1195	4	GenBank vector records	OZ497399.1,OZ497401.1,OZ497413.1
-lac promoter	regulatory	84	4	GenBank vector records	LT726927.1,LT726928.1,LT726929.1
-lacI	CDS	1083	4	GenBank vector records	FJ347161.1,FJ347162.1,FJ347163.1
 lacZ	CDS	3075	4	GenBank vector records	ON366545.1,ON366550.1,ON366552.1
 mKate2	CDS	708	4	GenBank vector records	KJ796496.1,KJ796497.1,KJ796500.1
 mammalian codon-optimized; AcGFP1	CDS	720	4	GenBank vector records	PX994928.1,PX994930.1,PX994935.1
@@ -2091,13 +1754,11 @@ modified bacterial dehalogenase	CDS	894	4	GenBank vector records	PX994928.1,PX99
 monomeric red fluorescent protein	CDS	675	4	GenBank vector records	HQ335167.1,HQ335168.1,HQ335169.1
 neomycin	misc_feature	983	4	GenBank vector records	FJ493252.1,FJ493253.1,FJ493254.1
 nluc	misc_feature	513	4	GenBank vector records	ON681696.1,ON681698.1,PZ267687.1
-orfC	CDS	162	4	GenBank vector records	AB084784.1,AB084785.1,AF061336.1
-ori ColE1	rep_origin	784	4	GenBank vector records	L37432.1,L37440.1,L37441.1
-pMB1 ori (pUC)	rep_origin	713	4	GenBank vector records	EF394360.1,EU424172.1,EU424173.1
+orfC	misc_feature	162	4	GenBank vector records	AB084784.1,AB084785.1,AF061336.1
 phosphotransferase	CDS	1932	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 piggyBac	CDS	1785	4	GenBank vector records	EF591491.1,EF591492.1,OP948130.1
 piggybac flank	misc_feature	677	4	GenBank vector records	EF591488.1,EF591489.1,OK145566.1
-prfA	CDS	359	4	GenBank vector records	GQ483464.1,GQ483465.1,GQ483468.1
+prfA	misc_feature	359	4	GenBank vector records	GQ483464.1,GQ483465.1,GQ483468.1
 puro-deltaTK	CDS	1602	4	GenBank vector records	HQ683721.1,HQ683722.1,KU179219.1
 puromycin N-acetyltransferase	CDS	600	4	GenBank vector records	DQ520290.1,DQ520291.1,EU082004.1
 putative MGP	CDS	957	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
@@ -2105,33 +1766,25 @@ putative glycoprotein	CDS	492	4	GenBank vector records	PP391871.1,PP391872.1,PP3
 putative glycoprotein	CDS	918	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 putative glycoprotein	CDS	936	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 rabbit beta-globin exon	misc_feature	53	4	GenBank vector records	OP697986.1,OP697988.1,OP697989.1
-region containing p15A origin of replication	misc_feature	905	4	GenBank vector records	JQ283946.1,JQ283947.1,JQ283949.1
 region containing pSC101 origin of replication	misc_feature	1946	4	GenBank vector records	JQ283944.1,JQ283945.1,JQ283948.1
 region derived from transposon Tn903, GenBank Accession Number J01839	misc_feature	1699	4	GenBank vector records	AF100174.1,AF100175.1,AF100176.1
-replication_regulatory_region	regulatory	689	4	GenBank vector records	OP566392.1,OP566393.1,OP566394.1
 right end of Tol2	mobile_element	200	4	GenBank vector records	AB262448.1,AB262449.1,AB262450.1
 right end of Tol2	misc_feature	150	4	GenBank vector records	AB609715.1,AB609716.1,AB609717.1
 rox	misc_feature	32	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 rpS terminator	regulatory	38	4	GenBank vector records	PV784127.1,PV784128.1,PV786249.1
 rre	misc_feature	242	4	GenBank vector records	KJ697750.1,KJ697751.1,KJ697752.1
 rsv	regulatory	230	4	GenBank vector records	KJ697750.1,KJ697751.1,KJ697752.1
-rtTA-M2.alt	CDS	747	4	GenBank vector records	DQ349228.1,DQ349229.1,DQ349230.1
 sffv	regulatory	483	4	GenBank vector records	KJ697750.1,KJ697751.1,KJ697752.1
 tPA prepro (secretory signal peptide)	misc_feature	105	4	GenBank vector records	MT086573.2,MT086574.1,MT086575.1
 tTA	CDS	1017	4	GenBank vector records	KT897710.1,KX278430.1,OP948128.1
 tTA	CDS	1008	4	GenBank vector records	MK674482.1,MN735455.1,MT453110.1
 tdTomato	CDS	1500	4	GenBank vector records	LT009440.1,LT009446.1,LT009455.1
 tetO(x21)	regulatory	709	4	GenBank vector records	KT749917.1,KT749918.1,KT749919.1
-tetracycline resistance protein	CDS	1191	4	GenBank vector records	AF061924.1,AF061925.1,AF061927.1
-tnp	CDS	1047	4	GenBank vector records	DQ236098.1,EU919403.1,EU919404.1
-tnpA	CDS	1047	4	GenBank vector records	JQ088279.1,KJ933396.1,KY767032.1
 transmembrane	misc_feature	69	4	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
-transposase	CDS	1047	4	GenBank vector records	AY680862.1,KF861545.1,MH644834.1
 transposon:Tol2	mobile_element	192	4	GenBank vector records	HQ335166.1,HQ335168.1,HQ335169.1
 transposon:mariner	mobile_element	3699	4	GenBank vector records	HM049175.1,HM049177.1,HM049181.1
 u exon	CDS	168	4	GenBank vector records	OR810921.1,OR810923.1,OR810924.1
 uracil phosphoribosyltransferase; upp	misc_feature	624	4	GenBank vector records	MT086573.2,MT086574.1,MT086575.1
-vector backbone	misc_feature	2182	4	GenBank vector records	OR242268.1,OR242269.1,OR242270.1
 viral inhibitor of RIP activation	CDS	2739	4	GenBank vector records	PP391871.1,PP391872.1,PP391873.1
 3' LTR	repeat_region	594	3	GenBank vector records	EF143813.2,EF143814.2,EF467047.1
 3' LTR	repeat_region	634	3	GenBank vector records	AF324493.2,M19921.2,MK435310.1
@@ -2166,12 +1819,10 @@ Human adenovirus type 5 fiber protein; amino-terminus	misc_feature	249	3	GenBank
 P2A peptide	misc_feature	57	3	GenBank vector records	PP481455.1,PP481456.1,PP498839.1
 TK poly_A	regulatory	272	3	GenBank vector records	MK909075.1,MK909076.1,MK909077.1
 UL23	CDS	1131	3	GenBank vector records	MF156581.1,MF156582.1,MF156583.1
-WPRE from pNL-EGFP/CMV/WPREdU3	misc_RNA	588	3	GenBank vector records	MK909075.1,MK909076.1,MK909077.1
 aden associated virus inverted terminal repeat	stem_loop	177	3	GenBank vector records	MH282426.1,MH282427.1,MH282430.1
 copia LTR	repeat_region	285	3	GenBank vector records	AY727853.1,EU663570.1,EU663571.1
 gp41	CDS	1230	3	GenBank vector records	KF022001.1,KY792989.1,MW893240.1
 gp41 peptide	misc_feature	45	3	GenBank vector records	ON053114.1,QB044451.1,QB044452.1
-internal ribosomal entry site; IRES; from the encephalomyocarditis virus	misc_feature	585	3	GenBank vector records	EF591488.1,EF591489.1,EF591490.1
 nef protein	CDS	621	3	GenBank vector records	AB266485.1,AF324493.2,M19921.2
 packaging signal	misc_feature	810	3	GenBank vector records	EF143813.2,EF143814.2,EF467048.1
 piggyBac left arm	misc_feature	679	3	GenBank vector records	AB713995.1,AB779766.1,AB779767.1
@@ -2179,7 +1830,6 @@ piggyBac right arm (long)	misc_recomb	1050	3	GenBank vector records	PP373647.1,P
 piggybac flank	misc_feature	984	3	GenBank vector records	MN720706.1,OK145566.1,OK145567.1
 transposon:piggyBac transposable element	mobile_element	610	3	GenBank vector records	AY196823.1,AY196824.1,AY196825.1
 transposon:piggyBac transposable element	mobile_element	450	3	GenBank vector records	AY196823.1,AY196824.1,AY196825.1
-woodchuck hepatitis virus posttranscriptional regulatory element; WPRE	misc_feature	589	3	GenBank vector records	LC921242.1,OQ919491.1,OR551243.1
 yellow	regulatory	667	3	GenBank vector records	KT749919.1,PX402256.1,PX402257.1
 3' LTR U3 region	repeat_region	429	2	GenBank vector records	MW410741.1,MW410742.1
 3' LTR U3 repeat region	repeat_region	518	2	GenBank vector records	MW507904.1,MW507969.1
@@ -2200,9 +1850,9 @@ AcOrf-137	CDS	285	2	GenBank vector records	KY792989.1,MW893240.1
 BmNPV p10 gene recombination sequence	misc_feature	232	2	GenBank vector records	MN702625.1,MN702626.1
 BmNPV p10 gene recombination sequence	misc_feature	118	2	GenBank vector records	MN702625.1,MN702626.1
 CRU5 chimeric CMV promoter, MoMLV and MSCV 5' LTR	repeat_region	746	2	GenBank vector records	EU424172.1,EU424173.1
-E1Adelta24	CDS	962	2	GenBank vector records	JF745946.1,KM037757.1
+E1Adelta24	misc_feature	962	2	GenBank vector records	JF745946.1,KM037757.1
 E1Adelta24	CDS	846	2	GenBank vector records	JF745946.1,KM037757.1
-E3-10.2K	CDS	209	2	GenBank vector records	JQ278022.1,JQ278023.1
+E3-10.2K	misc_feature	209	2	GenBank vector records	JQ278022.1,JQ278023.1
 E3B	CDS	234	2	GenBank vector records	JQ278022.1,PP442581.1
 E4 ORF6/7	CDS	426	2	GenBank vector records	OR085316.1,OR085317.1
 EBNA-1	CDS	1239	2	GenBank vector records	OP697988.1,OP697992.1
@@ -2211,7 +1861,6 @@ ECMV IRES	misc_feature	601	2	GenBank vector records	EF205034.1,EF205035.1
 FMDV 2A self-cleaving linker region	misc_feature	85	2	GenBank vector records	EU424172.1,EU424173.1
 Geneious type: primer_bind_reverse; p1502 MreI rev	misc_feature	31	2	GenBank vector records	MK801286.1,MK801287.1
 Geneious type: primer_bind_reverse; p1856 SmaI PTB rev	misc_feature	37	2	GenBank vector records	MK801286.1,MK801287.1
-H2B	misc_feature	375	2	GenBank vector records	PZ036154.1,PZ036169.1
 HSV thymidine kinase	CDS	1131	2	GenBank vector records	HQ670402.1,HQ670403.1
 HSV-TK	CDS	1131	2	GenBank vector records	LT727296.1,LT727535.1
 His-CifA-T2A-CifB (wAlbB TIV)	CDS	3636	2	GenBank vector records	OR961088.1,OR961089.1
@@ -2252,7 +1901,7 @@ p10	regulatory	117	2	GenBank vector records	JN596959.1,JN596960.1
 p10+5'UTR	regulatory	115	2	GenBank vector records	KC991095.1,KT351864.1
 p1867 T2A PTB	primer_bind	60	2	GenBank vector records	MK801286.1,MK801288.1
 p2a	misc_feature	82	2	GenBank vector records	ON681675.1,ON681693.1
-pIX	CDS	99	2	GenBank vector records	AF217317.1,AY598820.1
+pIX	misc_feature	99	2	GenBank vector records	AF217317.1,AY598820.1
 packaging signal for adenovirus serotype 5; misc_signal	regulatory	151	2	GenBank vector records	MK044345.1,MK044346.1
 packaging signal of Moloney Murine Leukemia Virus	misc_feature	1281	2	GenBank vector records	AB609713.1,AB609714.1
 packaging signal of SARS-CoV-2	misc_feature	1092	2	GenBank vector records	OQ749644.1,OQ749645.1
@@ -2267,14 +1916,12 @@ pol protein	CDS	2220	2	GenBank vector records	AF426288.2,AF430344.1
 pol region containing splice accetor site	misc_feature	376	2	GenBank vector records	AB041927.1,AB041928.1
 polh	regulatory	122	2	GenBank vector records	JN596959.1,JN596961.1
 polyhedrin promoter	regulatory	93	2	GenBank vector records	JN029539.1,PX241539.1
-post-transcriptional regulatory element:WPRE	misc_RNA	598	2	GenBank vector records	GQ202119.1,GQ202120.1
 psi+; MuLV extended packaging signal	misc_feature	911	2	GenBank vector records	AB041927.1,AB041928.1
 psi+; chimeric MoMLV/MSCV extended packaging signal	misc_feature	918	2	GenBank vector records	EU424172.1,EU424173.1
 tTA2-P2A-mRuby3	CDS	1539	2	GenBank vector records	MT891330.1,MT891331.1
 transmembrane domain and cytoplasmic tail domain of VSV-G	misc_feature	210	2	GenBank vector records	GQ202119.1,GQ202120.1
 transposon:Piggybac	mobile_element	673	2	GenBank vector records	MT533613.1,MT533614.1
 transposon:Tol2	mobile_element	262	2	GenBank vector records	HQ335166.1,HQ335170.1
-transposon:pBac 5'	mobile_element	309	2	GenBank vector records	MZ328883.1,PV267745.1
 transposon:piggyBac 3'	mobile_element	1049	2	GenBank vector records	JQ352759.1,JQ352761.1
 transposon:piggyBac 5'	mobile_element	675	2	GenBank vector records	JQ352759.1,JQ352761.1
 truncated 5' long terminal repeat (LTR) from HIV-1	repeat_region	258	2	GenBank vector records	MH325099.2,MH325100.2
@@ -2302,17 +1949,17 @@ AcMNPV Ac-env-prot	CDS	2073	1	reference genome, AcMNPV baculovirus	NC_001623.1:[
 AcMNPV Ac-39K/pp31	CDS	828	1	reference genome, AcMNPV baculovirus	NC_001623.1:[29241:30069](-)
 AcMNPV Ac-ORF603	CDS	606	1	reference genome, AcMNPV baculovirus	NC_001623.1:[3758:4364](-)
 Adenovirus ITR	repeat_region	102	1	reference genome, Adenovirus 2	NC_001405.1:[0:102](+)
-Adenovirus VAI	CDS	157	1	reference genome, Adenovirus 2	NC_001405.1:[10609:10766](+)
-Adenovirus VAII	CDS	158	1	reference genome, Adenovirus 2	NC_001405.1:[10865:11023](+)
+Adenovirus VAI	misc_feature	157	1	reference genome, Adenovirus 2	NC_001405.1:[10609:10766](+)
+Adenovirus VAII	misc_feature	158	1	reference genome, Adenovirus 2	NC_001405.1:[10865:11023](+)
 Adenovirus L2	CDS	1716	1	reference genome, Adenovirus 2	NC_001405.1:[14150:15866](+)
-Adenovirus E1B	CDS	2393	1	reference genome, Adenovirus 2	NC_001405.1:[1668:4061](+)
+Adenovirus E1B	misc_feature	2393	1	reference genome, Adenovirus 2	NC_001405.1:[1668:4061](+)
 Adenovirus E1B	CDS	528	1	reference genome, Adenovirus 2	NC_001405.1:[1710:2238](+)
 Adenovirus L3	CDS	753	1	reference genome, Adenovirus 2	NC_001405.1:[18000:18753](+)
 Adenovirus L3	CDS	2907	1	reference genome, Adenovirus 2	NC_001405.1:[18837:21744](+)
 Adenovirus E1B	CDS	1488	1	reference genome, Adenovirus 2	NC_001405.1:[2015:3503](+)
 Adenovirus L3	CDS	615	1	reference genome, Adenovirus 2	NC_001405.1:[21777:22392](+)
-Adenovirus E2A-L	CDS	3566	1	reference genome, Adenovirus 2	NC_001405.1:[22419:25985](-)
-Adenovirus E2A	CDS	4702	1	reference genome, Adenovirus 2	NC_001405.1:[22419:27121](-)
+Adenovirus E2A-L	misc_feature	3566	1	reference genome, Adenovirus 2	NC_001405.1:[22419:25985](-)
+Adenovirus E2A	misc_feature	4702	1	reference genome, Adenovirus 2	NC_001405.1:[22419:27121](-)
 Adenovirus E2A	CDS	1590	1	reference genome, Adenovirus 2	NC_001405.1:[22489:24079](-)
 Adenovirus L4	CDS	2418	1	reference genome, Adenovirus 2	NC_001405.1:[24107:26525](+)
 Adenovirus E3A	CDS	324	1	reference genome, Adenovirus 2	NC_001405.1:[27898:28222](+)
@@ -2323,16 +1970,16 @@ Adenovirus E3B	CDS	276	1	reference genome, Adenovirus 2	NC_001405.1:[29780:30056
 Adenovirus E3B	CDS	393	1	reference genome, Adenovirus 2	NC_001405.1:[30058:30451](+)
 Adenovirus E3B	CDS	387	1	reference genome, Adenovirus 2	NC_001405.1:[30443:30830](+)
 Adenovirus L5	CDS	1749	1	reference genome, Adenovirus 2	NC_001405.1:[31029:32778](+)
-Adenovirus E4	CDS	2840	1	reference genome, Adenovirus 2	NC_001405.1:[32801:35641](-)
+Adenovirus E4	misc_feature	2840	1	reference genome, Adenovirus 2	NC_001405.1:[32801:35641](-)
 Adenovirus E4	CDS	885	1	reference genome, Adenovirus 2	NC_001405.1:[33192:34077](-)
 Adenovirus E4	CDS	345	1	reference genome, Adenovirus 2	NC_001405.1:[33997:34342](-)
 Adenovirus E4	CDS	351	1	reference genome, Adenovirus 2	NC_001405.1:[34355:34706](-)
 Adenovirus E4	CDS	393	1	reference genome, Adenovirus 2	NC_001405.1:[34702:35095](-)
 Adenovirus E4	CDS	387	1	reference genome, Adenovirus 2	NC_001405.1:[35145:35532](-)
-Adenovirus IX	CDS	517	1	reference genome, Adenovirus 2	NC_001405.1:[3544:4061](+)
+Adenovirus IX	misc_feature	517	1	reference genome, Adenovirus 2	NC_001405.1:[3544:4061](+)
 Adenovirus IX	CDS	423	1	reference genome, Adenovirus 2	NC_001405.1:[3599:4022](+)
-Adenovirus IVa2	CDS	1777	1	reference genome, Adenovirus 2	NC_001405.1:[4049:5826](-)
-Adenovirus E1A	CDS	1164	1	reference genome, Adenovirus 2	NC_001405.1:[466:1630](+)
+Adenovirus IVa2	misc_feature	1777	1	reference genome, Adenovirus 2	NC_001405.1:[4049:5826](-)
+Adenovirus E1A	misc_feature	1164	1	reference genome, Adenovirus 2	NC_001405.1:[466:1630](+)
 Adenovirus E2B	CDS	3597	1	reference genome, Adenovirus 2	NC_001405.1:join{[14105:14114](-), [5186:8774](-)}
 Adenovirus E2B	CDS	2016	1	reference genome, Adenovirus 2	NC_001405.1:join{[14105:14114](-), [8572:10579](-)}
 Adenovirus E4	CDS	453	1	reference genome, Adenovirus 2	NC_001405.1:join{[33903:34077](-), [32913:33192](-)}
@@ -2385,10 +2032,10 @@ EBV BILF2	CDS	747	1	reference genome, EBV	NC_007605.1:[137489:138236](-)
 EBV BALF5	CDS	3048	1	reference genome, EBV	NC_007605.1:[153240:156288](-)
 EBV BALF4	CDS	2574	1	reference genome, EBV	NC_007605.1:[156290:158864](-)
 EBV BALF3	CDS	2058	1	reference genome, EBV	NC_007605.1:[158850:160908](-)
-EBV LMP-1	CDS	2606	1	reference genome, EBV	NC_007605.1:[166482:169088](-)
+EBV LMP-1	misc_feature	2606	1	reference genome, EBV	NC_007605.1:[166482:169088](-)
 EBV LMP-2A	repeat_region	176	1	reference genome, EBV	NC_007605.1:[167940:168116](+)
 EBV TR	repeat_region	2137	1	reference genome, EBV	NC_007605.1:[169635:171772](+)
-EBV EBNA-2	CDS	1464	1	reference genome, EBV	NC_007605.1:[36215:37679](+)
+EBV EBNA-2	misc_feature	1464	1	reference genome, EBV	NC_007605.1:[36215:37679](+)
 EBV EBNA-LP	repeat_region	123	1	reference genome, EBV	NC_007605.1:[36389:36512](+)
 EBV EBNA-LP	repeat_region	54	1	reference genome, EBV	NC_007605.1:[37236:37290](+)
 EBV EBNA-3A	repeat_region	1538	1	reference genome, EBV	NC_007605.1:[38289:39827](+)
@@ -2418,14 +2065,13 @@ EBV EBNA-1	repeat_region	177	1	reference genome, EBV	NC_007605.1:[85233:85410](+
 EBV EBNA-1	repeat_region	183	1	reference genome, EBV	NC_007605.1:[87833:88016](+)
 EBV EBNA-1	repeat_region	117	1	reference genome, EBV	NC_007605.1:[88376:88493](+)
 EBV BZLF2	CDS	672	1	reference genome, EBV	NC_007605.1:[89156:89828](-)
-EBV BZLF1	CDS	1106	1	reference genome, EBV	NC_007605.1:[89837:90943](-)
-EBV dyad symmetry, binding site for EBNA-1 (site II)	repeat_region	115	1	reference genome, EBV	NC_007605.1:[9020:9135](+)
+EBV BZLF1	misc_feature	1106	1	reference genome, EBV	NC_007605.1:[89837:90943](-)
 EBV EBNA-1	repeat_region	72	1	reference genome, EBV	NC_007605.1:[90292:90364](+)
 EBV BRLF1	CDS	1818	1	reference genome, EBV	NC_007605.1:[91077:92895](-)
 EBV EBNA-1	repeat_region	708	1	reference genome, EBV	NC_007605.1:[95928:96636](+)
 EBV BKRF2	CDS	414	1	reference genome, EBV	NC_007605.1:[97669:98083](+)
 EBV BGRF1/BDRF1	CDS	2073	1	reference genome, EBV	NC_007605.1:join{[112649:113585](+), [116926:118063](+)}
-EBV EBNA-LP	CDS	1521	1	reference genome, EBV	NC_007605.1:join{[14408:14410](+), [14558:14619](+), [14700:14832](+), [17625:17691](+), [17772:17904](+), [20697:20763](+), [20844:20976](+), [23769:23835](+), [23916:24048](+), [26841:26907](+), [26988:27120](+), [29913:29979](+), [30060:30192](+), [32985:33051](+), [33132:33264](+), [35472:35505](+), [35589:35694](+)}
+EBV EBNA-LP	misc_feature	1521	1	reference genome, EBV	NC_007605.1:join{[14408:14410](+), [14558:14619](+), [14700:14832](+), [17625:17691](+), [17772:17904](+), [20697:20763](+), [20844:20976](+), [23769:23835](+), [23916:24048](+), [26841:26907](+), [26988:27120](+), [29913:29979](+), [30060:30192](+), [32985:33051](+), [33132:33264](+), [35472:35505](+), [35589:35694](+)}
 EBV LMP-2A	CDS	1494	1	reference genome, EBV	NC_007605.1:join{[166102:166458](+), [57:272](+), [359:458](+), [539:788](+), [870:951](+), [1025:1196](+), [1279:1495](+), [1573:1680](+)}
 EBV LMP-1	CDS	1161	1	reference genome, EBV	NC_007605.1:join{[168748:169016](-), [168583:168670](-), [167701:168507](-)}
 EBV LMP-2B	CDS	1137	1	reference genome, EBV	NC_007605.1:join{[58:272](+), [359:458](+), [539:788](+), [870:951](+), [1025:1196](+), [1279:1495](+), [1573:1680](+)}
@@ -2437,7 +2083,7 @@ EIAV pol	CDS	3417	1	reference genome, EIAV	NC_001450.1:[1765:5182](+)
 EIAV gag	CDS	1461	1	reference genome, EIAV	NC_001450.1:[524:1985](+)
 EMCV protein 2A	misc_feature	429	1	reference genome, EMCV	NC_001479.1:[3536:3965](+)
 FIV 5' LTR	repeat_region	355	1	reference genome, FIV	NC_001482.1:[0:355](+)
-FIV pol	CDS	2993	1	reference genome, FIV	NC_001482.1:[2250:5243](+)
+FIV pol	misc_feature	2993	1	reference genome, FIV	NC_001482.1:[2250:5243](+)
 FIV env	CDS	2571	1	reference genome, FIV	NC_001482.1:[6265:8836](+)
 FIV gag	CDS	1353	1	reference genome, FIV	NC_001482.1:[627:1980](+)
 FIV env	CDS	207	1	reference genome, FIV	NC_001482.1:[6711:6918](+)
@@ -2508,27 +2154,25 @@ HIV-1 p6	misc_feature	156	1	reference genome, HIV-1 reference	NC_001802.1:[1679:
 HIV-1 gag-pol	misc_feature	297	1	reference genome, HIV-1 reference	NC_001802.1:[1798:2095](+)
 HIV-1 gag-pol	misc_feature	1320	1	reference genome, HIV-1 reference	NC_001802.1:[2095:3415](+)
 HIV-1 gag-pol	misc_feature	1680	1	reference genome, HIV-1 reference	NC_001802.1:[2095:3775](+)
-HIV-1 gag-pol	CDS	4307	1	reference genome, HIV-1 reference	NC_001802.1:[335:4642](+)
+HIV-1 gag-pol	misc_feature	4307	1	reference genome, HIV-1 reference	NC_001802.1:[335:4642](+)
 HIV-1 gag	misc_feature	396	1	reference genome, HIV-1 reference	NC_001802.1:[335:731](+)
 HIV-1 gag-pol	misc_feature	864	1	reference genome, HIV-1 reference	NC_001802.1:[3775:4639](+)
 HIV-1 vif	CDS	579	1	reference genome, HIV-1 reference	NC_001802.1:[4586:5165](+)
-HIV-1 vpr	CDS	292	1	reference genome, HIV-1 reference	NC_001802.1:[5104:5396](+)
-HIV-1 tat	CDS	2594	1	reference genome, HIV-1 reference	NC_001802.1:[5376:7970](+)
-HIV-1 rev	CDS	2684	1	reference genome, HIV-1 reference	NC_001802.1:[5515:8199](+)
+HIV-1 tat	misc_feature	2594	1	reference genome, HIV-1 reference	NC_001802.1:[5376:7970](+)
+HIV-1 rev	misc_feature	2684	1	reference genome, HIV-1 reference	NC_001802.1:[5515:8199](+)
 HIV-1 vpu	CDS	249	1	reference genome, HIV-1 reference	NC_001802.1:[5607:5856](+)
 HIV-1 env	misc_feature	84	1	reference genome, HIV-1 reference	NC_001802.1:[5770:5854](+)
 HIV-1 env	CDS	2571	1	reference genome, HIV-1 reference	NC_001802.1:[5770:8341](+)
 HIV-1 env	misc_feature	1449	1	reference genome, HIV-1 reference	NC_001802.1:[5854:7303](+)
 HIV-1 env	misc_feature	1035	1	reference genome, HIV-1 reference	NC_001802.1:[7303:8338](+)
 HIV-1 gag	misc_feature	693	1	reference genome, HIV-1 reference	NC_001802.1:[731:1424](+)
-HIV-1 nef	CDS	621	1	reference genome, HIV-1 reference	NC_001802.1:[8342:8963](+)
+HIV-1 nef	misc_feature	621	1	reference genome, HIV-1 reference	NC_001802.1:[8342:8963](+)
 HIV-1 gag-pol	misc_feature	168	1	reference genome, HIV-1 reference	NC_001802.1:join{[1631:1637](+), [1636:1798](+)}
 HIV-1 gag-pol	CDS	4308	1	reference genome, HIV-1 reference	NC_001802.1:join{[335:1637](+), [1636:4642](+)}
 HIV-1 vpr	CDS	291	1	reference genome, HIV-1 reference	NC_001802.1:join{[5104:5319](+), [5320:5396](+)}
 HIV-1 rev	CDS	351	1	reference genome, HIV-1 reference	NC_001802.1:join{[5515:5591](+), [7924:8199](+)}
 HIV-2 5' LTR	repeat_region	855	1	reference genome, HIV-2	NC_001722.1:[0:855](+)
 HIV-2 gag-pol	CDS	1566	1	reference genome, HIV-2	NC_001722.1:[1102:2668](+)
-HIV-2 gag-pol	CDS	4652	1	reference genome, HIV-2	NC_001722.1:[1102:5754](+)
 HIV-2 vif protein	CDS	648	1	reference genome, HIV-2	NC_001722.1:[5422:6070](+)
 HIV-2 vpx protein	CDS	342	1	reference genome, HIV-2	NC_001722.1:[5897:6239](+)
 HIV-2 vpr protein	CDS	264	1	reference genome, HIV-2	NC_001722.1:[6238:6502](+)
@@ -2540,7 +2184,7 @@ HIV-2 rev protein	CDS	312	1	reference genome, HIV-2	NC_001722.1:join{[6627:6697]
 HSV-1 UL48	CDS	1473	1	reference genome, HSV-1	NC_001806.2:[103607:105080](-)
 HSV-1 UL49A	CDS	276	1	reference genome, HSV-1	NC_001806.2:[106718:106994](-)
 HSV-1 UL53	CDS	1017	1	reference genome, HSV-1	NC_001806.2:[112179:113196](+)
-HSV-1 RL1	CDS	747	1	reference genome, HSV-1	NC_001806.2:[125114:125861](-)
+HSV-1 RL1	misc_feature	747	1	reference genome, HSV-1	NC_001806.2:[125114:125861](-)
 HSV-1 RS1	CDS	3897	1	reference genome, HSV-1	NC_001806.2:[127234:131131](-)
 HSV-1 US4	CDS	717	1	reference genome, HSV-1	NC_001806.2:[136746:137463](+)
 HSV-1 US5	CDS	279	1	reference genome, HSV-1	NC_001806.2:[137733:138012](+)
@@ -2576,10 +2220,10 @@ HTLV-1 gag-pro-pol	CDS	4389	1	reference genome, HTLV-1	NC_001436.1:join{[449:171
 HTLV-1 gag-pro	CDS	1956	1	reference genome, HTLV-1	NC_001436.1:join{[449:1718](+), [1717:2404](+)}
 MLV gag	misc_feature	789	1	reference genome, MLV Moloney	NC_001501.1:[1001:1790](+)
 MLV gag	misc_feature	168	1	reference genome, MLV Moloney	NC_001501.1:[1790:1958](+)
-MLV pol	CDS	3604	1	reference genome, MLV Moloney	NC_001501.1:[1969:5573](+)
+MLV pol	misc_feature	3604	1	reference genome, MLV Moloney	NC_001501.1:[1969:5573](+)
 MLV p80 RT	misc_feature	2013	1	reference genome, MLV Moloney	NC_001501.1:[2336:4349](+)
 MLV gag	CDS	1617	1	reference genome, MLV Moloney	NC_001501.1:[356:1973](+)
-MLV gag-pol	CDS	5217	1	reference genome, MLV Moloney	NC_001501.1:[356:5573](+)
+MLV gag-pol	misc_feature	5217	1	reference genome, MLV Moloney	NC_001501.1:[356:5573](+)
 MLV gag	misc_feature	390	1	reference genome, MLV Moloney	NC_001501.1:[359:749](+)
 MLV p46 IN	misc_feature	1221	1	reference genome, MLV Moloney	NC_001501.1:[4349:5570](+)
 MLV env	CDS	1998	1	reference genome, MLV Moloney	NC_001501.1:[5512:7510](+)
@@ -2591,7 +2235,7 @@ MLV gag	misc_feature	252	1	reference genome, MLV Moloney	NC_001501.1:[749:1001](
 MLV p14 PR	misc_feature	375	1	reference genome, MLV Moloney	NC_001501.1:join{[1958:1970](+), [1973:2336](+)}
 MLV Pr180	CDS	5214	1	reference genome, MLV Moloney	NC_001501.1:join{[356:1970](+), [1973:5573](+)}
 MMTV gag	misc_feature	732	1	reference genome, MMTV	NC_001503.1:[1068:1800](+)
-MMTV pol	CDS	2689	1	reference genome, MMTV	NC_001503.1:[2890:5579](+)
+MMTV pol	misc_feature	2689	1	reference genome, MMTV	NC_001503.1:[2890:5579](+)
 MMTV gag	CDS	1776	1	reference genome, MMTV	NC_001503.1:[312:2088](+)
 MMTV gag	misc_feature	294	1	reference genome, MMTV	NC_001503.1:[315:609](+)
 MMTV env	CDS	2067	1	reference genome, MMTV	NC_001503.1:[5363:7430](+)
@@ -2612,7 +2256,7 @@ MPSV gag polypeptide	CDS	1605	1	reference genome, MPSV	AF019230.1:[620:2225](+)
 MPSV U5 region of LTR	misc_feature	76	1	reference genome, MPSV	AF019230.1:[69:145](+)
 MPSV U3 region of LTR	misc_feature	372	1	reference genome, MPSV	AF019230.1:[7815:8187](+)
 MPSV 3' LTR	repeat_region	441	1	reference genome, MPSV	AF019230.1:[7815:8256](+)
-MPSV pol polypeptide	CDS	3615	1	reference genome, MPSV	AF019230.1:[<2210:5825](+)
+MPSV pol polypeptide	misc_feature	3615	1	reference genome, MPSV	AF019230.1:[<2210:5825](+)
 MSCV/MESV p14 PR	misc_feature	378	1	reference genome, MSCV/MESV	AF033811.1:[1958:2336](+)
 Measles P/V/C	CDS	1524	1	reference genome, Measles virus	NC_001498.1:[1806:3330](+)
 Measles matrix protein	CDS	1008	1	reference genome, Measles virus	NC_001498.1:[3437:4445](+)
@@ -2631,14 +2275,13 @@ RSV p15 PR	misc_feature	402	1	reference genome, RSV Schmidt-Ruppin	NC_001407.1:j
 RSV gag-pol	CDS	4812	1	reference genome, RSV Schmidt-Ruppin	NC_001407.1:join{[379:2482](+), [2481:5190](+)}
 RSV env	CDS	1806	1	reference genome, RSV Schmidt-Ruppin	NC_001407.1:join{[379:397](+), [5077:6865](+)}
 SIVmac239 gag	CDS	1533	1	reference genome, SIVmac239	M33262.1:[1308:2841](+)
-SIVmac239 pol	misc_feature	16	1	reference genome, SIVmac239	M33262.1:[5339:5355](+)
 SIVmac239 vif	CDS	645	1	reference genome, SIVmac239	M33262.1:[5595:6240](+)
 SIVmac239 vpx	CDS	339	1	reference genome, SIVmac239	M33262.1:[6067:6406](+)
 SIVmac239 vpr	CDS	306	1	reference genome, SIVmac239	M33262.1:[6406:6712](+)
-SIVmac239 tat	CDS	2601	1	reference genome, SIVmac239	M33262.1:[6557:9158](+)
-SIVmac239 rev	CDS	2532	1	reference genome, SIVmac239	M33262.1:[6783:9315](+)
+SIVmac239 tat	misc_feature	2601	1	reference genome, SIVmac239	M33262.1:[6557:9158](+)
+SIVmac239 rev	misc_feature	2532	1	reference genome, SIVmac239	M33262.1:[6783:9315](+)
 SIVmac239 env	CDS	2640	1	reference genome, SIVmac239	M33262.1:[6859:9499](+)
-SIVmac239 nef	CDS	792	1	reference genome, SIVmac239	M33262.1:[9332:10124](+)
+SIVmac239 nef	misc_feature	792	1	reference genome, SIVmac239	M33262.1:[9332:10124](+)
 SIVmac239 nef	CDS	279	1	reference genome, SIVmac239	M33262.1:[9332:9611](+)
 SIVmac239 pol	CDS	3183	1	reference genome, SIVmac239	M33262.1:[<2483:5666](+)
 SIVmac239 tat	CDS	393	1	reference genome, SIVmac239	M33262.1:join{[6557:6853](+), [9061:9158](+)}
@@ -2660,13 +2303,10 @@ porcine VP1 protein	misc_feature	786	1	reference genome, porcine teschovirus 1	N
 porcine 2A protein	misc_feature	63	1	reference genome, porcine teschovirus 1	NC_003985.1:[3260:3323](+)
 porcine VP2 protein	misc_feature	837	1	reference genome, porcine teschovirus 1	NC_003985.1:[911:1748](+)
 IS6-like element IS26 family transposase	CDS	705	925	RefSeq plasmid records	NC_003905.1,NC_009141.1,NC_019116.1
-sul1	CDS	840	450	RefSeq plasmid records	NC_009131.1,NC_009141.1,NC_020994.1
 IS6-like element IS6100 family transposase	CDS	765	343	RefSeq plasmid records	NC_009131.1,NC_021199.1,NZ_AP019382.1
 intI1	CDS	1014	331	RefSeq plasmid records	NC_009141.1,NC_021199.1,NZ_AP019382.1
-sul2	CDS	816	269	RefSeq plasmid records	NC_009141.1,NC_019116.1,NC_021199.1
 IS6-like element IS26 family transposase	CDS	705	260	RefSeq plasmid records	NC_019116.1,NZ_AP019667.1,NZ_AP021934.1
 IS1-like element IS1B family transposase	CDS	699	260	RefSeq plasmid records	NC_009131.1,NZ_AP019382.1,NZ_AP021952.1
-aph(3'')-Ib	CDS	804	251	RefSeq plasmid records	NC_009131.1,NC_009141.1,NC_019116.1
 mphR(A)	CDS	585	215	RefSeq plasmid records	NC_009131.1,NZ_AP023236.1,NZ_AP045738.1
 mrx(A)	CDS	1239	206	RefSeq plasmid records	NC_009131.1,NZ_AP023236.1,NZ_AP039440.1
 pemK-mt	CDS	333	206	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022483.1,NZ_AP023236.1
@@ -2675,9 +2315,7 @@ pemI	CDS	258	204	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022483.1,NZ_AP023236.
 CPBP family intramembrane glutamic endopeptidase	CDS	654	192	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022483.1,NZ_AP023236.1
 ltrA	CDS	1488	191	RefSeq plasmid records	NC_021199.1,NZ_AP021952.1,NZ_CP008933.1
 IS110-like element IS5075 family transposase	CDS	1005	191	RefSeq plasmid records	NC_021199.1,NZ_AP024573.1,NZ_CP020855.1
-tet(A)	CDS	1200	189	RefSeq plasmid records	NC_021199.1,NZ_AP021934.1,NZ_AP022483.1
 pcoR	CDS	681	183	RefSeq plasmid records	NZ_ACBBNP020000002.1,NZ_AP024573.1,NZ_AP040900.1
-type I toxin-antitoxin system Hok/Gef family toxin	CDS	126	182	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022072.1,NZ_AP022483.1
 pcoC	CDS	381	178	RefSeq plasmid records	NZ_AP040900.1,NZ_AP040975.1,NZ_AP050814.1
 transposase	CDS	243	171	RefSeq plasmid records	NC_019116.1,NZ_AP022356.1,NZ_AP022483.1
 fluoroquinolone-acetylating aminoglycoside 6'-N-acetyltransferase AAC(6')-Ib-cr5	CDS	555	171	RefSeq plasmid records	NC_021199.1,NZ_AP023318.1,NZ_AP045135.1
@@ -2737,7 +2375,6 @@ traQ	CDS	240	101	RefSeq plasmid records	NZ_CP009115.1,NZ_CP009879.1,NZ_CP020855.
 tnpB	CDS	348	101	RefSeq plasmid records	NZ_ACBBNP020000002.1,NZ_AP040183.1,NZ_AP040212.1
 vapB	CDS	231	101	RefSeq plasmid records	NZ_AP021952.1,NZ_AP023456.1,NZ_CP009115.1
 type II toxin-antitoxin system RelE/ParE family toxin	CDS	330	101	RefSeq plasmid records	NC_010726.1,NZ_AP021952.1,NZ_AP024573.1
-repE	CDS	756	100	RefSeq plasmid records	NZ_AP022121.1,NZ_AP022483.1,NZ_AP024113.1
 ANT(3'')-Ia family aminoglycoside nucleotidyltransferase AadA2	CDS	792	98	RefSeq plasmid records	NZ_AP045785.1,NZ_CP008933.1,NZ_CP014775.1
 ISNCY-like element ISKpn21 family transposase	CDS	1404	98	RefSeq plasmid records	NZ_AP021952.1,NZ_CP008933.1,NZ_CP011617.1
 terW	CDS	468	97	RefSeq plasmid records	NZ_AP023318.1,NZ_AP023448.1,NZ_AP025768.1
@@ -2881,7 +2518,6 @@ arsR	CDS	351	61	RefSeq plasmid records	NZ_CP009879.1,NZ_CP020072.1,NZ_CP020499.1
 ABC transporter permease	CDS	921	61	RefSeq plasmid records	NZ_AP024573.1,NZ_CP020072.1,NZ_CP020499.1
 IS3 family transposase	CDS	1209	61	RefSeq plasmid records	NZ_CP009879.1,NZ_CP020072.1,NZ_CP020499.1
 VirB4 family type IV secretion/conjugal transfer ATPase	CDS	2754	61	RefSeq plasmid records	NZ_CP051221.1,NZ_CP052754.1,NZ_CP089987.1
-subclass B1 metallo-beta-lactamase NDM-5	CDS	813	61	RefSeq plasmid records	NZ_AP023236.1,NZ_CP041948.1,NZ_CP043230.1
 uilS	CDS	861	61	RefSeq plasmid records	NZ_AP023236.1,NZ_AP025947.1,NZ_CP041948.1
 traA	CDS	318	60	RefSeq plasmid records	NC_009141.1,NC_019116.1,NZ_AP050694.1
 msr(E)	CDS	1476	60	RefSeq plasmid records	NZ_CP008933.1,NZ_CP016764.1,NZ_CP021709.1
@@ -2892,13 +2528,11 @@ conjugal transfer protein TraH	CDS	1434	59	RefSeq plasmid records	NC_009141.1,NC
 single-stranded DNA-binding protein	CDS	528	59	RefSeq plasmid records	NZ_AP022072.1,NZ_AP023236.1,NZ_CP026589.1
 traT	CDS	732	59	RefSeq plasmid records	NZ_AP022483.1,NZ_AP023314.1,NZ_AP024116.1
 sul3	CDS	792	59	RefSeq plasmid records	NZ_AP023314.1,NZ_AP023318.1,NZ_AP027770.1
-extended-spectrum class A beta-lactamase SHV-12	CDS	861	58	RefSeq plasmid records	NZ_AP022501.1,NZ_AP026394.1,NZ_AP031376.1
 traB	CDS	1428	58	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022483.1,NZ_AP031376.1
 site-specific integrase	CDS	777	58	RefSeq plasmid records	NZ_AP023456.1,NZ_AP045142.1,NZ_CP021761.1
 DNA cytosine methyltransferase	CDS	1428	58	RefSeq plasmid records	NZ_AP023318.1,NZ_AP023448.1,NZ_AP027770.1
 sitC	CDS	858	58	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022121.1,NZ_AP022483.1
 traP	CDS	591	58	RefSeq plasmid records	NZ_AP022121.1,NZ_AP022483.1,NZ_AP024113.1
-aminoglycoside O-phosphotransferase APH(6)-Id	CDS	837	58	RefSeq plasmid records	NZ_AP021934.1,NZ_AP040951.1,NZ_AP045738.1
 groES	CDS	291	57	RefSeq plasmid records	NZ_CP008933.1,NZ_CP021962.1,NZ_CP030876.1
 traJ	CDS	690	57	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022483.1,NZ_AP031376.1
 hsp20	CDS	570	57	RefSeq plasmid records	NZ_AP024573.1,NZ_CP020072.1,NZ_CP020499.1
@@ -2919,9 +2553,7 @@ transporter substrate-binding protein	CDS	1128	55	RefSeq plasmid records	NZ_AP02
 fecC	CDS	999	55	RefSeq plasmid records	NZ_AP024573.1,NZ_CP020072.1,NZ_CP020499.1
 type II toxin-antitoxin system Phd/YefM family antitoxin	CDS	156	55	RefSeq plasmid records	NZ_AP021952.1,NZ_CP020072.1,NZ_CP020499.1
 PcoE/SilE family metal-binding protein	CDS	435	55	RefSeq plasmid records	NZ_AP024573.1,NZ_CP023479.1,NZ_CP025577.1
-ParB/RepB/Spo0J family plasmid partition protein	CDS	972	55	RefSeq plasmid records	NZ_AP040183.1,NZ_AP040212.1,NZ_AP041118.1
 tnpA	CDS	678	55	RefSeq plasmid records	NZ_AP022483.1,NZ_AP040183.1,NZ_AP040212.1
-type I toxin-antitoxin system Hok/Gef family toxin	CDS	126	54	RefSeq plasmid records	NZ_AP022121.1,NZ_AP024113.1,NZ_AP029606.1
 IS1182-like element ISKpn6 family transposase	CDS	1320	54	RefSeq plasmid records	NZ_CP010362.1,NZ_CP011580.1,NZ_CP011582.1
 type A-2 chloramphenicol O-acetyltransferase CatII	CDS	642	54	RefSeq plasmid records	NZ_CP021761.1,NZ_CP026152.1,NZ_CP042541.1
 methyltransferase	CDS	564	54	RefSeq plasmid records	NZ_CP022698.1,NZ_CP031883.1,NZ_CP039796.1
@@ -2963,6 +2595,7 @@ ardB	CDS	426	51	RefSeq plasmid records	NC_009131.1,NZ_AP022356.1,NZ_AP040951.1
 omptin family outer membrane protease	CDS	954	51	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022121.1,NZ_AP022483.1
 Na(+)-translocating NADH-quinone reductase subunit C	CDS	762	51	RefSeq plasmid records	NZ_AP040183.1,NZ_AP040212.1,NZ_AP041118.1
 protein disulfide oxidoreductase	CDS	507	51	RefSeq plasmid records	NZ_AP040183.1,NZ_AP040212.1,NZ_AP041118.1
+ParB/RepB/Spo0J family plasmid partition protein	CDS	972	51	RefSeq plasmid records	NZ_AP050814.1,NZ_CP011617.1,NZ_CP027063.3
 iutA	CDS	2202	51	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 iucC	CDS	1734	51	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 iucB	CDS	948	51	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
@@ -3013,6 +2646,7 @@ KAP family P-loop NTPase fold protein	CDS	2226	47	RefSeq plasmid records	NZ_AP05
 MFS transporter	CDS	1200	47	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 IS5 family transposase	CDS	969	47	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 3'-5' exonuclease	CDS	870	46	RefSeq plasmid records	NC_009141.1,NC_019116.1,NZ_AP019688.1
+type I toxin-antitoxin system Hok/Gef family toxin	CDS	162	46	RefSeq plasmid records	NZ_CP009879.1,NZ_CP020072.1,NZ_CP020499.1
 repC	CDS	852	46	RefSeq plasmid records	NZ_AP041118.1,NZ_CM017033.1,NZ_CP022451.1
 traJ	CDS	1149	46	RefSeq plasmid records	NZ_AP027158.1,NZ_AP027928.1,NZ_AP028854.1
 16S rRNA (guanine(1405)-N(7))-methyltransferase RmtB1	CDS	756	46	RefSeq plasmid records	NZ_AP023236.1,NZ_CP026589.1,NZ_CP034125.1
@@ -3025,7 +2659,6 @@ ABC transporter substrate-binding protein	CDS	1527	45	RefSeq plasmid records	NZ_
 dihydroorotase	CDS	1347	45	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
 cadR	CDS	435	45	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
 tet(A)	CDS	1200	45	RefSeq plasmid records	NC_019116.1,NZ_AP042669.1,NZ_AP045785.1
-sugE	CDS	318	44	RefSeq plasmid records	NC_019116.1,NZ_AP050694.1,NZ_AP050737.1
 PilI type IV pilus biogenesis protein	CDS	255	44	RefSeq plasmid records	NZ_AP021945.1,NZ_AP039440.1,NZ_AP040206.1
 division plane positioning ATPase MipZ	CDS	645	44	RefSeq plasmid records	NZ_AP021945.1,NZ_AP023314.1,NZ_AP024116.1
 aac(3)-IVa	CDS	777	44	RefSeq plasmid records	NZ_AP023318.1,NZ_AP039440.1,NZ_AP045142.1
@@ -3051,7 +2684,6 @@ DotD/TraH family lipoprotein	CDS	501	43	RefSeq plasmid records	NZ_AP019667.1,NZ_
 VirB3 family type IV secretion system protein	CDS	318	43	RefSeq plasmid records	NC_009131.1,NZ_AP022356.1,NZ_CP035387.1
 SDR family oxidoreductase	CDS	1110	43	RefSeq plasmid records	NZ_AP021934.1,NZ_AP022483.1,NZ_AP031376.1
 stbA	CDS	387	43	RefSeq plasmid records	NZ_AP045142.1,NZ_CP010362.1,NZ_CP031883.1
-tet(B)	CDS	1206	43	RefSeq plasmid records	NZ_AP041118.1,NZ_CP033514.1,NZ_CP035871.1
 iucB	CDS	948	43	RefSeq plasmid records	NZ_AP022121.1,NZ_AP022483.1,NZ_AP024113.1
 iutA	CDS	2202	43	RefSeq plasmid records	NZ_AP022121.1,NZ_AP022483.1,NZ_AP024113.1
 IS4-like element IS421 family transposase	CDS	1113	43	RefSeq plasmid records	NZ_AP042638.1,NZ_AP045738.1,NZ_AP045785.1
@@ -3099,7 +2731,6 @@ CobW family GTP-binding protein	CDS	1200	40	RefSeq plasmid records	NZ_AP050814.1
 IS3 family transposase	CDS	1071	40	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
 ABC transporter permease subunit	CDS	1776	40	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
 MDR family MFS transporter	CDS	1245	40	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
-aph(3'')-Ib	CDS	804	40	RefSeq plasmid records	NZ_AP040951.1,NZ_CP053732.1,NZ_CP061931.1
 IS91 family transposase	CDS	1200	40	RefSeq plasmid records	NZ_AP021945.1,NZ_AP045759.1,NZ_AP045785.1
 yacB	CDS	279	39	RefSeq plasmid records	NZ_AP027158.1,NZ_AP040994.1,NZ_AP045785.1
 ptxD	CDS	1011	39	RefSeq plasmid records	NZ_CP020072.1,NZ_CP020855.1,NZ_CP021752.1
@@ -3138,12 +2769,10 @@ dksA	CDS	423	38	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
 MSMEG_0572/Sll0783 family nitrogen starvation response protein	CDS	483	38	RefSeq plasmid records	NZ_AP050814.1,NZ_CP011617.1,NZ_CP032241.1
 TonB-dependent receptor, heme/hemoglobin family	CDS	1971	38	RefSeq plasmid records	NZ_AP040183.1,NZ_AP040212.1,NZ_CP054215.1
 trhU	CDS	1056	37	RefSeq plasmid records	NZ_AP019382.1,NZ_AP023448.1,NZ_AP025768.1
-blyA	CDS	204	37	RefSeq plasmid records	NC_000949.1,NC_011847.1,NC_011972.1
 traW	CDS	1209	37	RefSeq plasmid records	NZ_CP032174.1,NZ_CP039944.1,NZ_CP039956.1
 universal stress protein	CDS	828	37	RefSeq plasmid records	NZ_CP025145.1,NZ_CP031723.1,NZ_CP042507.1
 repA	CDS	858	37	RefSeq plasmid records	NZ_CP026152.1,NZ_CP026589.1,NZ_CP030133.1
 copM	CDS	351	37	RefSeq plasmid records	NZ_CP031939.1,NZ_CP035209.1,NZ_CP041645.1
-chloramphenicol efflux MFS transporter CmlA1	CDS	1260	37	RefSeq plasmid records	NZ_AP027961.1,NZ_AP039440.1,NZ_CP010362.1
 type II toxin-antitoxin system HicB family antitoxin	CDS	459	37	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 terA	CDS	1152	37	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 IS66-like element ISEc23 family transposase	CDS	1614	37	RefSeq plasmid records	NZ_AP040183.1,NZ_AP040212.1,NZ_AP042702.1
@@ -3155,7 +2784,6 @@ traI	CDS	819	36	RefSeq plasmid records	NZ_AP021945.1,NZ_AP039440.1,NZ_AP040206.1
 extended-spectrum class A beta-lactamase CTX-M-65	CDS	876	36	RefSeq plasmid records	NZ_AP021934.1,NZ_AP045738.1,NZ_CP016411.1
 phnE	CDS	828	36	RefSeq plasmid records	NZ_CP020072.1,NZ_CP020855.1,NZ_CP021752.1
 fosfomycin resistance glutathione transferase FosA3	CDS	417	36	RefSeq plasmid records	NZ_AP045738.1,NZ_CP019394.1,NZ_CP022451.1
-sul2	CDS	816	36	RefSeq plasmid records	NZ_AP041118.1,NZ_CM017033.1,NZ_CP022451.1
 HNH endonuclease	CDS	534	36	RefSeq plasmid records	NZ_AP027770.1,NZ_CM017033.1,NZ_CP019394.1
 metalloregulator ArsR/SmtB family transcription factor	CDS	354	36	RefSeq plasmid records	NZ_CP025145.1,NZ_CP031723.1,NZ_CP042507.1
 SulP family inorganic anion transporter	CDS	1479	36	RefSeq plasmid records	NZ_CP025145.1,NZ_CP031723.1,NZ_CP042507.1
@@ -3213,11 +2841,10 @@ S-(hydroxymethyl)glutathione dehydrogenase/class III alcohol dehydrogenase	CDS	1
 TniB family NTP-binding protein	CDS	861	33	RefSeq plasmid records	NC_009141.1,NZ_AP051967.1,NZ_CP011580.1
 fecB	CDS	903	33	RefSeq plasmid records	NZ_CP020072.1,NZ_CP020499.1,NZ_CP020855.1
 lacY	CDS	1254	33	RefSeq plasmid records	NZ_CP020072.1,NZ_CP020499.1,NZ_CP021752.1
-tetR(A)	CDS	651	33	RefSeq plasmid records	NZ_AP039440.1,NZ_AP042669.1,NZ_AP045738.1
+repE	CDS	756	33	RefSeq plasmid records	NZ_CP030316.1,NZ_CP035201.1,NZ_CP055399.1
 translesion error-prone DNA polymerase V subunit UmuC	CDS	1266	33	RefSeq plasmid records	NZ_CP032174.1,NZ_CP039944.1,NZ_CP039956.1
 secretion/conjugation apparatus DotM-related subunit	CDS	1308	33	RefSeq plasmid records	NZ_CP020502.1,NZ_CP032174.1,NZ_CP039956.1
 plasmid segregation protein ParM	CDS	975	33	RefSeq plasmid records	NZ_CP033775.1,NZ_CP064244.1,NZ_CP068447.1
-extended-spectrum class A beta-lactamase CTX-M-55	CDS	876	33	RefSeq plasmid records	NZ_AP021945.1,NZ_AP022483.1,NZ_AP045778.1
 PP2C family serine/threonine-protein phosphatase	CDS	1734	33	RefSeq plasmid records	NZ_AP050814.1,NZ_CP027063.3,NZ_CP032241.1
 trbA	CDS	345	33	RefSeq plasmid records	NZ_AP023236.1,NZ_CP041948.1,NZ_CP054381.1
 pcoB	CDS	891	33	RefSeq plasmid records	NZ_AP050814.1,NZ_CP032241.1,NZ_CP063834.1
@@ -3266,7 +2893,6 @@ repC	CDS	231	31	RefSeq plasmid records	NZ_CP032174.1,NZ_CP039944.1,NZ_CP039956.1
 frmR	CDS	276	31	RefSeq plasmid records	NC_003905.1,NZ_AP019382.1,NZ_AP025768.1
 IS6-like element ISS1N family transposase	CDS	681	31	RefSeq plasmid records	NZ_CP041212.1,NZ_CP062266.1,NZ_CP064418.1
 arsB	CDS	1290	31	RefSeq plasmid records	NZ_AP024573.1,NZ_CP025577.1,NZ_CP041248.1
-NAD(+)--rifampin ADP-ribosyltransferase Arr-2	CDS	453	31	RefSeq plasmid records	NZ_AP019688.1,NZ_CP036193.1,NZ_CP050416.1
 Tn3-like element ISPa38 family transposase	CDS	2967	31	RefSeq plasmid records	NZ_ACBBNP020000002.1,NZ_CP011580.1,NZ_CP011649.1
 Y-family DNA polymerase	CDS	1272	31	RefSeq plasmid records	NZ_CP009115.1,NZ_CP036193.1,NZ_CP091753.1
 non-heme ferritin-like protein	CDS	501	31	RefSeq plasmid records	NZ_CP010380.1,NZ_CP038278.1,NZ_CP041248.1
@@ -3301,6 +2927,5 @@ rsp	CDS	4305	30	RefSeq plasmid records	NZ_AP019382.1,NZ_AP023448.1,NZ_AP025768.1
 trhN	CDS	3189	30	RefSeq plasmid records	NZ_AP019382.1,NZ_AP023448.1,NZ_AP025768.1
 trypsin-like serine protease	CDS	657	30	RefSeq plasmid records	NZ_AP019382.1,NZ_AP023448.1,NZ_AP025768.1
 iroN	CDS	2178	30	RefSeq plasmid records	NZ_AP045778.1,NZ_CP053732.1,NZ_CP069894.1
-cutA	CDS	135	30	RefSeq plasmid records	NZ_CP051221.1,NZ_CP089987.1,NZ_CP090321.1
 threonine--tRNA ligase	CDS	1002	30	RefSeq plasmid records	NZ_AP050814.1,NZ_CP063834.1,NZ_CP064212.1
 type I restriction endonuclease subunit R	CDS	3258	30	RefSeq plasmid records	NZ_CP009115.1,NZ_CP091753.1,NZ_CP102547.1

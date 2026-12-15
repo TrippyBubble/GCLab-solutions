@@ -27,7 +27,7 @@ Built from the REBASE methylation sensitivity tables; cite the REBASE review abo
 motifs themselves are from the primary literature: Marinus & Morris 1973, May & Hattman 1975, Kelleher et al.
 1991, Dryden et al. 2001.
 
-### `elements.json` — known sequence elements for automatic annotation (3,305 elements)
+### `elements.json` — known sequence elements for automatic annotation (2,931 elements)
 
 Compiled from annotated GenBank records of vectors, from the reference records of the viruses that vectors are
 built from, and from RefSeq plasmid records. All of these are in the public domain; GCLab keeps the element name,

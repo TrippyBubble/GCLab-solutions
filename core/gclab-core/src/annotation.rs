@@ -192,6 +192,11 @@ const GAPPED_MAX_ELEMENT: usize = 8000;
 pub const GAPPED_MIN_ELEMENT: usize = 50;
 /// A single-diagonal hit with an identity below this (%) does not cancel the gapped search at the same place.
 pub const GAPPED_RECHECK_BELOW: f64 = 98.0;
+/// An element shorter than this must match without a single mismatch. At 15–19 nt the identity threshold of 90 %
+/// still allows one mismatch, and a 15–19 nt word with one free mismatch turns up in element-free sequence by
+/// probability alone: on 14.9 Mb of generated background every chance call came from an entry of that length. Such
+/// an entry is worth keeping — it is a real promoter or tag — but only as an exact word.
+pub const EXACT_BELOW: usize = 20;
 /// A nested short hit replaces a long one only if the extra part of the long one matches worse than this, %
 /// (see `best`).
 pub const NESTED_EXTRA_BELOW: f64 = 99.0;
@@ -266,6 +271,8 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
             let identity = same as f64 / compared as f64 * 100.0;
             let coverage = compared as f64 / probe.len() as f64 * 100.0;
             if identity < s.min_identity || coverage < s.min_coverage { continue; }
+            // A short element counts only as an exact word (see `EXACT_BELOW`).
+            if probe.len() < EXACT_BELOW && (compared < probe.len() || same < probe.len()) { continue; }
             hits.push(AnnotationHit { element: (*element).clone(), start: offset % n as i64, length: compared as i64, strand: *strand, identity,
                 missing: (probe.len() - compared) as i64, gapped: false, protein: false });
             // A weak single-diagonal hit does not cancel the gapped search nearby: an indel throws the diagonal off, and
@@ -325,7 +332,16 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
         for h in crate::homology::search(&extra, n, &pool, s.min_protein_identity, longest.max(0) as usize) {
             let hit = AnnotationHit { element: pool[h.element].clone(), start: h.start, length: h.length, strand: h.strand, identity: h.identity,
                 missing: h.missing, gapped: true, protein: true };
-            if out.iter().any(|o| coding(o) && 2 * shared_span(o, &hit, ring) > o.length.min(hit.length)) { continue; }
+            // A hit of any other type explains the place too when the two cover substantially the same stretch
+            // (more than half of each): a `misc_feature` named after the gene, found through the DNA, and the
+            // coding sequence of the same gene, found through the protein, were being shown one on top of the
+            // other (`H2B` beside `histone_H2B`, `HaloTag` beside `modified bacterial dehalogenase`). Half of
+            // each, not of the shorter, so that a long region cannot hide a short gene inside it.
+            let covered = |o: &AnnotationHit| {
+                let shared = shared_span(o, &hit, ring);
+                if coding(o) { 2 * shared > o.length.min(hit.length) } else { 2 * shared > o.length && 2 * shared > hit.length }
+            };
+            if out.iter().any(covered) { continue; }
             out.push(hit);
         }
         out.sort_by(|a, b| a.start.cmp(&b.start).then_with(|| b.length.cmp(&a.length)));

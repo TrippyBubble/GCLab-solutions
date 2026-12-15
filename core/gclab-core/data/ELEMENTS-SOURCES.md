@@ -1,6 +1,6 @@
 # elements.json — sources, method and licences
 
-Version of 2026-12-15. 3,305 entries (924 before), of which 2,381 are new. Nothing in this file was
+Version of 2026-12-15. 2,931 entries (924 before), of which 2,008 are new. Nothing in this file was
 generated or guessed: every entry is an exact stretch of a real public sequence record, and every new
 entry carries where it came from — `acc`, up to three accessions of records in which the form was seen,
 or `ref`, the reference record and the coordinates of the feature.
@@ -18,9 +18,12 @@ and the adenoviral regions that helper plasmids carry (E1, E2, E3, E4, pIX, VA R
 
 | Layer | Entries | Source |
 |---|---|---|
-| Elements of vectors, harvested from annotated records | 1,356 | GenBank synthetic-construct division |
-| Canonical viral elements | 380 | NCBI reference records of 41 viruses |
-| Genes of natural plasmids, for the protein-level search | 645 | NCBI RefSeq plasmid records |
+| Elements of vectors, harvested from annotated records | 1,010 | GenBank synthetic-construct division |
+| Canonical viral elements | 378 | NCBI reference records of 41 viruses |
+| Genes of natural plasmids, for the protein-level search | 627 | NCBI RefSeq plasmid records |
+
+The counts are what is left after the checks in "What is left out" below; 923 of the original 924 entries
+are kept unchanged, and two are corrected (see the same section).
 
 ### Elements harvested from annotated records
 
@@ -47,11 +50,13 @@ Our own decisions, which is what this layer consists of beyond the public record
 - **How many forms one name keeps.** At most three, and one for the hypervariable HIV genes (*env*, *vpu*,
   *tat*, *rev*, *nef*, *vif*, *gag*, *pol*), of which GenBank holds hundreds of isolate variants that would
   bloat the file and add nothing: 1,930 forms were dropped by this rule.
-- **Nothing shorter than 15 bases** (the annotator never looks for anything shorter) and nothing that is a
-  piece of an element already in the database: a 17-base fragment of a Gateway site would only ever be
-  shown on top of the whole site.
-- **Cassettes are marked.** 350 added entries wholly contain another element of the database and carry
-  `composite: true`, so the core shows their parts instead of one overlapping hit.
+- **Nothing shorter than 20 bases** and nothing that is a piece of an element already in the database: a
+  17-base fragment of a Gateway site would only ever be shown on top of the whole site. A cassette does not
+  count as covering an element — a clean short element inside a backbone entry is exactly what is wanted,
+  and the annotator skips the cassette anyway.
+- **Cassettes are marked.** 184 added entries wholly contain another element of the database and carry
+  `composite: true`, so the core shows their parts instead of one overlapping hit. Entries that were already
+  in the file keep the flag they had.
 
 ### Canonical viral elements
 
@@ -80,9 +85,54 @@ in conjugal transfer (*tra*, *trb*, *trh*), mobilisation, replication and partit
 resistance genes.
 
 Lowering the threshold from 30 to 15 molecules would add about 650 more genes; it was not done, because
-the file and the time the annotator takes grow with it. These 645 genes are 0.64 MB of the file's 2.96 MB
+the file and the time the annotator takes grow with it. These 627 genes are 0.6 MB of the file's 2.7 MB
 and they are what lifts the coverage of a natural plasmid from 2.9 % to 26.8 % (see below), so the layer
 earns its size.
+
+## What is left out
+
+An entry that is correct but useless, or that hides a better one, costs more than it adds. Everything below
+was measured on records the database was not built from, and the cost of leaving it out was measured too:
+the share of the molecule covered moved by at most 0.2 points on any of the three held-out sets.
+
+- **Nothing shorter than 20 bases among the new entries.** Below that length the identity threshold of 90 %
+  still allows one mismatch, and a 15–19 base word with one free mismatch occurs in element-free sequence by
+  probability alone. Forty such entries were already in the file — real promoters, operators and tags — and
+  they are kept, because the core now looks for a short entry as an exact word (see below).
+- **No names from conserved-domain notes.** 229 candidates were named after the notes that the NCBI pipeline
+  attaches to parts of a protein (`…; Provisional; Region: PHA03111`, `active site; active site`, `dimer
+  interface [polypeptide binding]; other site`). They name a domain or a residue, not an element, and they
+  sit on the coding sequence of the same gene, so 51 stretches were getting two labels.
+- **No second copy of an element already in the file.** 97 candidates were the same element as an existing
+  one under a different name — 98 % identical or wholly contained, at a greater frequency, so the
+  established name was being pushed aside (`kanR` shown as `kanamycin resistance protein`).
+- **No double labels.** Seven more entries said in their own name that they were the same thing as an entry
+  already here and were 95 % or more identical to it over nine tenths of their length (`H2B` beside
+  `histone_H2B`, `sacB` beside `SacB`). The names have to agree: close DNA is not enough on its own, since
+  `SYFP2` and `mTurquoise2` are 98 % identical and are two different fluorescent proteins.
+- **Only real reading frames are typed `CDS`.** 50 entries were a fragment of a gene or a span across
+  introns; they mislead a consumer that trusts the type and they feed the protein-level search sequence that
+  is not a protein. They are `misc_feature` and are still found through the DNA.
+- **Low-complexity proteins are out of the protein search.** 11 entries whose protein is a repeat (the
+  Gly-Ala stretch of EBNA1, EBNA-LP, HSV RL1) scored about 30 % against random reading frames. They are
+  `misc_feature` for the same reason.
+
+Two entries of the original 924 are corrected rather than left as they were. `SP6 promoter` is extended from
+17 to the published 18 bases: in all 51,997 vector records read for this database the 17-base word is
+followed by G in every one of the 100 places where a next base exists, and the 18-base form is annotated as
+`SP6 promoter` in records of its own (MK909075, MK909077). `rep(pMB1)`, 15 bases, is dropped as a fragment:
+the replication origin of pMB1 is in the file in its real lengths of 403, 589 and 620 bases.
+
+## Two rules in the annotator that this database needs
+
+- **A short element counts only as an exact word** (`EXACT_BELOW`, 20 bases). This is what makes the forty
+  short entries of the original file safe to keep: on 15 Mb of uniform random sequence the library gives one
+  chance call instead of three.
+- **A protein-level hit is not shown on top of a DNA-level hit of the same stretch.** The rule was there for
+  a DNA hit typed `CDS` or `gene`; a `misc_feature` named after the gene did not count, and that is where
+  the double labels came from — `H2B` found through the DNA beside `histone_H2B` found through the protein,
+  the same gene twice. A hit of any type now explains the place, provided the two cover more than half of
+  each other, so that a long region cannot hide a short gene inside it.
 
 ## Measured effect
 
@@ -93,19 +143,19 @@ was removed; the plasmid set was drawn from the RefSeq plasmids left out of the 
 | Held-out set | Elements per record | Molecule covered | Records with at least one element |
 |---|---|---|---|
 | Patent gene-therapy vectors, before | 6.4 | 14.9 % | 190 / 400 |
-| Patent gene-therapy vectors, after | 13.3 | 57.4 % | 372 / 400 |
+| Patent gene-therapy vectors, after | 13.0 | 57.5 % | 371 / 400 |
 | Ordinary deposited vectors, before | 21.4 | 53.7 % | 400 / 400 |
-| Ordinary deposited vectors, after | 24.7 | 61.5 % | 400 / 400 |
+| Ordinary deposited vectors, after | 23.7 | 61.6 % | 400 / 400 |
 | Natural plasmids (RefSeq), before | 3.2 | 2.9 % | 132 / 250 |
-| Natural plasmids (RefSeq), after | 21.2 | 26.8 % | 184 / 250 |
+| Natural plasmids (RefSeq), after | 21.2 | 26.8 % | 183 / 250 |
 
 The third set is 250 RefSeq plasmid records drawn from the 131,050 that the gene layer was not built from.
 It is what that layer is for, and it is where the database was weakest: 2.9 % of a natural plasmid covered
 before, 26.8 % after.
 
-The core's test suite passes unchanged (122 tests). The cost: the file grows from 662 kB to 2.96 MB, and
-annotating one record takes 0.23 s instead of 0.05 s on the patent set and 0.36 s instead of 0.16 s on the
-construct set (one core, release build).
+The core's test suite passes unchanged (122 tests). The cost: the file grows from 662 kB to 2.69 MB, and
+annotating one record takes about 0.25 s instead of 0.05 s on the patent set and 0.37 s instead of 0.16 s
+on the construct set (one core, release build).
 
 ## Licences and conditions
 
