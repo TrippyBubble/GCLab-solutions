@@ -80,13 +80,15 @@ in conjugal transfer (*tra*, *trb*, *trh*), mobilisation, replication and partit
 resistance genes.
 
 Lowering the threshold from 30 to 15 molecules would add about 650 more genes; it was not done, because
-the file and the time the annotator takes grow with it.
+the file and the time the annotator takes grow with it. These 645 genes are 0.64 MB of the file's 2.96 MB
+and they are what lifts the coverage of a natural plasmid from 2.9 % to 26.8 % (see below), so the layer
+earns its size.
 
 ## Measured effect
 
-Two held-out sets of 400 records each, neither used to build the database. The patent set is from the
+Three held-out sets, none of whose records were used to build the database. The patent set is from the
 patent division, which the harvest never read; from the construct set every accession used in the harvest
-was removed.
+was removed; the plasmid set was drawn from the RefSeq plasmids left out of the sample.
 
 | Held-out set | Elements per record | Molecule covered | Records with at least one element |
 |---|---|---|---|
@@ -94,6 +96,12 @@ was removed.
 | Patent gene-therapy vectors, after | 13.3 | 57.4 % | 372 / 400 |
 | Ordinary deposited vectors, before | 21.4 | 53.7 % | 400 / 400 |
 | Ordinary deposited vectors, after | 24.7 | 61.5 % | 400 / 400 |
+| Natural plasmids (RefSeq), before | 3.2 | 2.9 % | 132 / 250 |
+| Natural plasmids (RefSeq), after | 21.2 | 26.8 % | 184 / 250 |
+
+The third set is 250 RefSeq plasmid records drawn from the 131,050 that the gene layer was not built from.
+It is what that layer is for, and it is where the database was weakest: 2.9 % of a natural plasmid covered
+before, 26.8 % after.
 
 The core's test suite passes unchanged (122 tests). The cost: the file grows from 662 kB to 2.96 MB, and
 annotating one record takes 0.23 s instead of 0.05 s on the patent set and 0.36 s instead of 0.16 s on the
