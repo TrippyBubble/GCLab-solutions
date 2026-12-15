@@ -139,9 +139,10 @@ the replication origin of pMB1 is in the file in its real lengths of 403, 589 an
   than `RK2 trfa(no Esp3I)` — takes the place of the description of the region; below that identity the DNA
   hit stays and the protein hit is dropped. Only a `misc_feature` gives way like this, because that is the
   type a submitter uses for "this stretch is such and such a gene". An origin, an origin of transfer, a
-  mobile element or a regulatory region is not a protein, so a protein hit inside it is the gene that region
-  is built around rather than another name for it, and the region keeps its label (`origin of transfer for
-  conjugation, contains traJ`, `replication origin identified in pTT8`, `E. Coli IS5 Transposon`).
+  mobile element or a regulatory region is not a protein, so the gene found inside it is what that region is
+  built around rather than another name for it: the two are different things and both are shown, as the
+  records themselves annotate them (`BAC/F/repE` with `repE`, `origin of transfer for conjugation, contains
+  traJ and oriT` with `traJ`, `E. Coli IS5 Transposon` with the transposase).
 
 ## Measured effect
 

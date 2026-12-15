@@ -355,16 +355,18 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
             // `BAC/F/repE`, `trfA` rather than `RK2 trfa(no Esp3I)` — and it is the name the record itself uses
             // (measured over 649 records). The protein hit then takes the place of the region instead of being
             // dropped. Below that identity the DNA hit stays and the protein hit is dropped.
+            if over.iter().any(|&i| coding(&out[i])) { continue; }
             // Only a `misc_feature` gives way: it is the type a submitter uses for "this stretch is such and
-            // such a gene". An origin, an origin of transfer, a mobile element or a regulatory region is not a
-            // protein, so a protein hit inside it is the gene that region is built around and not another name
-            // for it — the region stays and the protein hit is dropped (`origin of transfer for conjugation,
-            // contains traJ`, `replication origin identified in pTT8`, `E. Coli IS5 Transposon`).
-            let gives_way = |o: &AnnotationHit| o.element.kind == "misc_feature";
-            if over.iter().any(|&i| coding(&out[i]) || !gives_way(&out[i])) { continue; }
-            if !over.is_empty() {
+            // such a gene", so a protein hit there is the same gene under another name. An origin, an origin
+            // of transfer, a mobile element or a regulatory region is not a protein: the gene found inside it
+            // is what that region is built around, the two are different things, and both are shown
+            // (`BAC/F/repE` with `repE`, `origin of transfer for conjugation, contains traJ` with `traJ`,
+            // `E. Coli IS5 Transposon` with the transposase — in each of those the record itself names the
+            // gene as well as the region).
+            let regions: Vec<usize> = over.iter().copied().filter(|&i| out[i].element.kind == "misc_feature").collect();
+            if !regions.is_empty() {
                 if hit.identity < PROTEIN_OVER_REGION { continue; }
-                for &i in over.iter().rev() { out.remove(i); }
+                for &i in regions.iter().rev() { out.remove(i); }
             }
             out.push(hit);
         }
