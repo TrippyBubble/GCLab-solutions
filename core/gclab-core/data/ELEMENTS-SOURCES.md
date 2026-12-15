@@ -1,6 +1,6 @@
 # elements.json — sources, method and licences
 
-Version of 2026-12-15. 2,931 entries (924 before), of which 2,008 are new. Nothing in this file was
+Version of 2026-12-15. 2,929 entries (924 before), of which 2,006 are new. Nothing in this file was
 generated or guessed: every entry is an exact stretch of a real public sequence record, and every new
 entry carries where it came from — `acc`, up to three accessions of records in which the form was seen,
 or `ref`, the reference record and the coordinates of the feature.
@@ -18,7 +18,7 @@ and the adenoviral regions that helper plasmids carry (E1, E2, E3, E4, pIX, VA R
 
 | Layer | Entries | Source |
 |---|---|---|
-| Elements of vectors, harvested from annotated records | 1,010 | GenBank synthetic-construct division |
+| Elements of vectors, harvested from annotated records | 1,008 | GenBank synthetic-construct division |
 | Canonical viral elements | 378 | NCBI reference records of 41 viruses |
 | Genes of natural plasmids, for the protein-level search | 627 | NCBI RefSeq plasmid records |
 
@@ -106,6 +106,8 @@ the share of the molecule covered moved by at most 0.2 points on any of the thre
 - **No second copy of an element already in the file.** 97 candidates were the same element as an existing
   one under a different name — 98 % identical or wholly contained, at a greater frequency, so the
   established name was being pushed aside (`kanR` shown as `kanamycin resistance protein`).
+- **Nothing whose name says no more than its type**, such as `origin of replication` or `multiple cloning
+  site`: the file holds the named forms of both, and the generic entry was being shown on top of `pUC ori`.
 - **No double labels.** Seven more entries said in their own name that they were the same thing as an entry
   already here and were 95 % or more identical to it over nine tenths of their length (`H2B` beside
   `histone_H2B`, `sacB` beside `SacB`). The names have to agree: close DNA is not enough on its own, since
@@ -125,14 +127,17 @@ the replication origin of pMB1 is in the file in its real lengths of 403, 589 an
 
 ## Two rules in the annotator that this database needs
 
-- **A short element counts only as an exact word** (`EXACT_BELOW`, 20 bases). This is what makes the forty
-  short entries of the original file safe to keep: on 15 Mb of uniform random sequence the library gives one
-  chance call instead of three.
-- **A protein-level hit is not shown on top of a DNA-level hit of the same stretch.** The rule was there for
-  a DNA hit typed `CDS` or `gene`; a `misc_feature` named after the gene did not count, and that is where
-  the double labels came from — `H2B` found through the DNA beside `histone_H2B` found through the protein,
-  the same gene twice. A hit of any type now explains the place, provided the two cover more than half of
-  each other, so that a long region cannot hide a short gene inside it.
+- **A short element counts only as an exact word** (`EXACT_BELOW`, 20 bases): not one mismatch, while a piece
+  cut off by the end of a linear record is still found, down to `min_length` bases of it. This is what makes
+  the forty short entries of the original file safe to keep: on 15 Mb of uniform random sequence the library
+  gives one chance call instead of three.
+- **One label per stretch where the DNA and the protein find the same gene.** A `misc_feature` named after a
+  gene, found through the DNA, and the coding sequence of that gene, found through the protein, were both
+  being shown. Now, where two hits cover more than half of each other and one of them is a protein-level hit:
+  if the protein is 95 % identical or more (`PROTEIN_OVER_REGION`) it is the same gene, and the coding
+  sequence's own name — the one the record itself uses, `lacZalpha` rather than `Lac-Operon`, `trfA` rather
+  than `RK2 trfa(no Esp3I)` — takes the place of the description of the region; below that identity the DNA
+  hit stays and the protein hit is dropped.
 
 ## Measured effect
 
@@ -143,9 +148,9 @@ was removed; the plasmid set was drawn from the RefSeq plasmids left out of the 
 | Held-out set | Elements per record | Molecule covered | Records with at least one element |
 |---|---|---|---|
 | Patent gene-therapy vectors, before | 6.4 | 14.9 % | 190 / 400 |
-| Patent gene-therapy vectors, after | 13.0 | 57.5 % | 371 / 400 |
+| Patent gene-therapy vectors, after | 12.9 | 57.5 % | 371 / 400 |
 | Ordinary deposited vectors, before | 21.4 | 53.7 % | 400 / 400 |
-| Ordinary deposited vectors, after | 23.7 | 61.6 % | 400 / 400 |
+| Ordinary deposited vectors, after | 23.7 | 61.5 % | 400 / 400 |
 | Natural plasmids (RefSeq), before | 3.2 | 2.9 % | 132 / 250 |
 | Natural plasmids (RefSeq), after | 21.2 | 26.8 % | 183 / 250 |
 

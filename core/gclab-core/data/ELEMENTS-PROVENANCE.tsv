@@ -1294,7 +1294,6 @@ linker 1	misc_feature	30	7	GenBank vector records	KJ939358.1,KP698385.1,KP698386
 mRNA capping enzyme large subunit	CDS	2535	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 mRNA capping enzyme small subunit	CDS	864	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 membrane protein	CDS	822	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
-multiple cloning site	misc_feature	63	7	GenBank vector records	AB086384.1,AB086385.1,AB086386.1
 myristylprotein	CDS	501	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 myristylprotein	CDS	1023	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
 neutralizing antibody IMV membrane proteintarget	CDS	753	7	GenBank vector records	MW960418.1,MW960419.1,MW960420.1
@@ -1458,7 +1457,6 @@ luciferase signal peptide from Gaussia princeps	misc_feature	51	6	GenBank vector
 mScarlet_I	CDS	699	6	GenBank vector records	PX262386.1,PX262387.1,PX262388.1
 mouse Igk signal peptide	misc_feature	54	6	GenBank vector records	KX757238.1,KX757243.1,KX757244.1
 multiple cloning site from pBluescript II KS+	misc_feature	143	6	GenBank vector records	JQ283944.1,JQ283946.1,JQ283947.1
-origin of replication	rep_origin	673	6	GenBank vector records	KU189142.1,MH541846.1,MH541847.1
 p2A	misc_feature	66	6	GenBank vector records	ON681696.1,ON681698.1,PP719192.1
 p36	misc_feature	91	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
 p9	misc_feature	91	6	GenBank vector records	ON681675.1,ON681688.1,ON681693.1
