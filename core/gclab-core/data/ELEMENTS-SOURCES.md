@@ -140,9 +140,11 @@ the replication origin of pMB1 is in the file in its real lengths of 403, 589 an
   hit stays and the protein hit is dropped. Only a `misc_feature` gives way like this, because that is the
   type a submitter uses for "this stretch is such and such a gene". An origin, an origin of transfer, a
   mobile element or a regulatory region is not a protein, so the gene found inside it is what that region is
-  built around rather than another name for it: the two are different things and both are shown, as the
-  records themselves annotate them (`BAC/F/repE` with `repE`, `origin of transfer for conjugation, contains
-  traJ and oriT` with `traJ`, `E. Coli IS5 Transposon` with the transposase).
+  built around rather than another name for it: the two are different things and both are shown
+  (`BAC/F/repE` with `repE`, `origin of transfer for conjugation, contains traJ and oriT` with `traJ`,
+  `E. Coli IS5 Transposon` with the transposase). The gene carries the name the records use; the region is
+  the label added on top of it, and of these three only the origin of transfer says in its own name that it
+  holds the gene.
 
 ## Measured effect
 

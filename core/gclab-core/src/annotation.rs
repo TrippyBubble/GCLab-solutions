@@ -361,8 +361,8 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
             // of transfer, a mobile element or a regulatory region is not a protein: the gene found inside it
             // is what that region is built around, the two are different things, and both are shown
             // (`BAC/F/repE` with `repE`, `origin of transfer for conjugation, contains traJ` with `traJ`,
-            // `E. Coli IS5 Transposon` with the transposase — in each of those the record itself names the
-            // gene as well as the region).
+            // `E. Coli IS5 Transposon` with the transposase). The gene is the name the records use; the region
+            // is the extra label, and only the origin of transfer says in its own name that it holds the gene.
             let regions: Vec<usize> = over.iter().copied().filter(|&i| out[i].element.kind == "misc_feature").collect();
             if !regions.is_empty() {
                 if hit.identity < PROTEIN_OVER_REGION { continue; }
