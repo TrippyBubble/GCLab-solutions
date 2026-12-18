@@ -28,6 +28,7 @@
 
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.25375704"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25375704.svg" alt="DOI"></a>
+  <a href="https://orcid.org/0009-0002-7807-4619"><img src="https://img.shields.io/badge/ORCID-0009--0002--7807--4619-A6CE39?logo=orcid&logoColor=white" alt="ORCID"></a>
 </p>
 
 <br>
@@ -195,7 +196,8 @@ GCLab saves your work as GenBank and can export to all of these formats.
 <br>
 Use the <b>Cite this repository</b> button on the right of this page, or see <a href="CITATION.cff">CITATION.cff</a>.
 Every release is archived on Zenodo; the DOI that always points at the newest version is
-<a href="https://doi.org/10.5281/zenodo.25375704">10.5281/zenodo.25375704</a>.
+<a href="https://doi.org/10.5281/zenodo.25375704">10.5281/zenodo.25375704</a>. The author is
+Kirill Kutiavin, <a href="https://orcid.org/0009-0002-7807-4619">ORCID 0009-0002-7807-4619</a>.
 </details>
 
 ## Speed and accuracy
@@ -229,7 +231,7 @@ The data and published parameter sets GCLab relies on are listed in [docs/THIRD-
 
 ## Licence
 
-Copyright © 2026 Kirill Kutiavin. GCLab is free software under the GNU General Public License v3 or later
+Copyright © 2026 Kirill Kutiavin ([ORCID 0009-0002-7807-4619](https://orcid.org/0009-0002-7807-4619)). GCLab is free software under the GNU General Public License v3 or later
 ([LICENSE](LICENSE)), with one additional term on author attribution ([ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md)).
 
 ---
