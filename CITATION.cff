@@ -9,9 +9,10 @@ type: software
 authors:
   - family-names: "Kutiavin"
     given-names: "Kirill"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # fill in before the first release
-version: "1.0.0"
-date-released: "2026-12-14"
+    orcid: "https://orcid.org/0009-0002-7807-4619"
+    affiliation: "Independent researcher"
+version: "1.0.1"
+date-released: "2026-12-18"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/TrippyBubble/GCLab-solutions"
 keywords:

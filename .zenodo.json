@@ -5,7 +5,7 @@
   "license": "GPL-3.0-or-later",
   "access_right": "open",
   "creators": [
-    { "name": "Kutiavin, Kirill" }
+    { "name": "Kutiavin, Kirill", "orcid": "0009-0002-7807-4619", "affiliation": "Independent researcher" }
   ],
   "keywords": [
     "bioinformatics",
