@@ -192,6 +192,15 @@ const GAPPED_MAX_ELEMENT: usize = 8000;
 pub const GAPPED_MIN_ELEMENT: usize = 50;
 /// A single-diagonal hit with an identity below this (%) does not cancel the gapped search at the same place.
 pub const GAPPED_RECHECK_BELOW: f64 = 98.0;
+/// An element shorter than this must match without a single mismatch. At 15–19 nt the identity threshold of 90 %
+/// still allows one mismatch, and a 15–19 nt word with one free mismatch turns up in element-free sequence by
+/// probability alone: on 14.9 Mb of generated background every chance call came from an entry of that length. Such
+/// an entry is worth keeping — it is a real promoter or tag — but only as an exact word.
+pub const EXACT_BELOW: usize = 20;
+/// A protein-level hit replaces a DNA hit of another type at the same place when the protein identity is at least
+/// this (%): at 95-100 % it is the same gene, and the coding sequence's own name is the one the record uses, while
+/// the DNA hit of a `misc_feature` carries a description of the region.
+pub const PROTEIN_OVER_REGION: f64 = 95.0;
 /// A nested short hit replaces a long one only if the extra part of the long one matches worse than this, %
 /// (see `best`).
 pub const NESTED_EXTRA_BELOW: f64 = 99.0;
@@ -266,6 +275,11 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
             let identity = same as f64 / compared as f64 * 100.0;
             let coverage = compared as f64 / probe.len() as f64 * 100.0;
             if identity < s.min_identity || coverage < s.min_coverage { continue; }
+            // A short element counts only as an exact word (see `EXACT_BELOW`): not one mismatch, and never
+            // below `min_length` bases of it, so that a piece cut off by the end of a linear record is still
+            // found (four records end in the middle of the SP6 promoter) while a short piece of a short word,
+            // which would match by chance, is not.
+            if probe.len() < EXACT_BELOW && (same < compared || (compared as i64) < s.min_length) { continue; }
             hits.push(AnnotationHit { element: (*element).clone(), start: offset % n as i64, length: compared as i64, strand: *strand, identity,
                 missing: (probe.len() - compared) as i64, gapped: false, protein: false });
             // A weak single-diagonal hit does not cancel the gapped search nearby: an indel throws the diagonal off, and
@@ -325,7 +339,35 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
         for h in crate::homology::search(&extra, n, &pool, s.min_protein_identity, longest.max(0) as usize) {
             let hit = AnnotationHit { element: pool[h.element].clone(), start: h.start, length: h.length, strand: h.strand, identity: h.identity,
                 missing: h.missing, gapped: true, protein: true };
-            if out.iter().any(|o| coding(o) && 2 * shared_span(o, &hit, ring) > o.length.min(hit.length)) { continue; }
+            // A hit of any other type explains the place too when the two cover substantially the same stretch
+            // (more than half of each): a `misc_feature` named after the gene, found through the DNA, and the
+            // coding sequence of the same gene, found through the protein, were being shown one on top of the
+            // other (`H2B` beside `histone_H2B`, `HaloTag` beside `modified bacterial dehalogenase`). Half of
+            // each, not of the shorter, so that a long region cannot hide a short gene inside it.
+            let covered = |o: &AnnotationHit| {
+                let shared = shared_span(o, &hit, ring);
+                if coding(o) { 2 * shared > o.length.min(hit.length) } else { 2 * shared > o.length && 2 * shared > hit.length }
+            };
+            let over: Vec<usize> = out.iter().enumerate().filter(|(_, o)| covered(o)).map(|(i, _)| i).collect();
+            // Where the DNA hit is not a gene or a coding sequence and the protein is nearly the same one
+            // (`PROTEIN_OVER_REGION`), the two are the same gene and the gene's own name says more than a
+            // description of the region around it: `lacZalpha` rather than `Lac-Operon`, `repE` rather than
+            // `BAC/F/repE`, `trfA` rather than `RK2 trfa(no Esp3I)` — and it is the name the record itself uses
+            // (measured over 649 records). The protein hit then takes the place of the region instead of being
+            // dropped. Below that identity the DNA hit stays and the protein hit is dropped.
+            if over.iter().any(|&i| coding(&out[i])) { continue; }
+            // Only a `misc_feature` gives way: it is the type a submitter uses for "this stretch is such and
+            // such a gene", so a protein hit there is the same gene under another name. An origin, an origin
+            // of transfer, a mobile element or a regulatory region is not a protein: the gene found inside it
+            // is what that region is built around, the two are different things, and both are shown
+            // (`BAC/F/repE` with `repE`, `origin of transfer for conjugation, contains traJ` with `traJ`,
+            // `E. Coli IS5 Transposon` with the transposase). The gene is the name the records use; the region
+            // is the extra label, and only the origin of transfer says in its own name that it holds the gene.
+            let regions: Vec<usize> = over.iter().copied().filter(|&i| out[i].element.kind == "misc_feature").collect();
+            if !regions.is_empty() {
+                if hit.identity < PROTEIN_OVER_REGION { continue; }
+                for &i in regions.iter().rev() { out.remove(i); }
+            }
             out.push(hit);
         }
         out.sort_by(|a, b| a.start.cmp(&b.start).then_with(|| b.length.cmp(&a.length)));
