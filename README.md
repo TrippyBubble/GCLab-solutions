@@ -68,6 +68,10 @@
   </tr>
 </table>
 
+<p align="center">
+  <img src=".github/readme/formats.png" alt="Opens and saves GenBank, FASTA, SnapGene .dna, EMBL, GFF3, Sanger traces .ab1, and downloads from NCBI by accession" width="100%">
+</p>
+
 **And more:** sequence view with translation · restriction–ligation, Golden Gate, Gibson and overlap PCR
 assembly, also from your own primers · Sanger reads (.ab1) checked against your plasmid · open reading frames,
 gene finding and protein properties · codon optimisation · alignment and comparison of clones · RNA folding ·
@@ -148,10 +152,6 @@ machine when it needs one.
 The full description, the protocol versions and the layout of the server are in [docs/mcp.md](docs/mcp.md).
 
 </details>
-
-<p align="center">
-  <img src=".github/readme/formats.png" alt="Opens and saves GenBank, FASTA, SnapGene .dna, EMBL, GFF3, Sanger traces .ab1, and downloads from NCBI by accession" width="100%">
-</p>
 
 ## Install in three steps
 
