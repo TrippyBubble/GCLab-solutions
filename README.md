@@ -82,7 +82,7 @@ lab calculators (mass, ligation, dilutions) · search across every file in your 
 <img src=".github/readme/mcp.png" alt="Your AI assistant can run GCLab directly" width="100%">
 
 GCLab can work as a tool for an AI assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) —
-Claude Desktop, Claude Code, Cursor, Zed and others. You ask in plain words, *"which enzymes cut pUC19 once, and design
+Claude Desktop, Claude Code, Cursor, VS Code and others. You ask in plain words, *"which enzymes cut pUC19 once, and design
 primers for the insert"*, and the assistant calls GCLab for the answer, so the numbers are the ones the app itself would
 show. Open **Settings → AI assistant** in GCLab, press **Copy settings**, paste the block into your AI app and restart it.
 

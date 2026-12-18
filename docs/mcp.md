@@ -5,8 +5,7 @@ itself — where an enzyme cuts, what a primer pair would amplify, which element
 answers with the same numbers its own window shows, because it is the same core doing the work.
 
 The connection follows the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). Any assistant that
-can start a local MCP server can use GCLab: Claude Desktop, Claude Code, Cursor, Zed, VS Code with an MCP
-extension, and others.
+can start a local MCP server can use GCLab: Claude Desktop, Claude Code, Cursor, VS Code with an MCP extension, and others.
 
 ## How it works
 
@@ -49,7 +48,7 @@ The command is the GCLab program itself:
 folder (`Documents/GCLab`). Point it somewhere else to give the assistant a smaller set of files.
 
 Where the block goes depends on the app: `claude_desktop_config.json` for Claude Desktop, `.mcp.json` for Claude
-Code, the MCP settings panel in Cursor or Zed. **Restart the AI app afterwards** — assistants read their MCP
+Code, the MCP settings panel in Cursor or VS Code. **Restart the AI app afterwards** — assistants read their MCP
 settings only when they start.
 
 To check the server without an assistant, ask it for its tools from a terminal:
