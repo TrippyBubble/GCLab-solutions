@@ -1,9 +1,10 @@
 # elements.json — sources, method and licences
 
-Version of 2026-12-15. 2,929 entries (924 before), of which 2,006 are new. Nothing in this file was
+Version of 2026-12-18. 2,929 entries (924 before), of which 2,006 are new. Nothing in this file was
 generated or guessed: every entry is an exact stretch of a real public sequence record, and every new
 entry carries where it came from — `acc`, up to three accessions of records in which the form was seen,
-or `ref`, the reference record and the coordinates of the feature.
+or `ref`, the reference record and the coordinates of the feature. The `seen` field of every entry is a
+frequency measured over one corpus (see "What the frequencies mean").
 
 ## Why it was extended
 
@@ -180,12 +181,39 @@ on the construct set (one core, release build).
 | SnapGene common features | **no, and must not be** | Proprietary | Same. Note that where a submitter annotated their own deposited record with SnapGene, the note text is part of the public GenBank record and is used as such — the database is read from GenBank, never from SnapGene. |
 | REBASE (`enzymes.json`, `methylation.json`) | in other files, not this one | Citation asked, NEB site terms otherwise | Unchanged by this work; still waiting on NEB. |
 
+## What the frequencies mean
+
+The `seen` field of every entry is the number of **distinct molecules** of one reference corpus in which
+that element occurs. The corpus is 239,578 GenBank and RefSeq nucleotide records — laboratory vectors and
+constructs, patent sequence listings and RefSeq plasmids — which reduce to **186,629 distinct molecules**
+once records that deposit the same molecule are grouped by a strand-independent fingerprint of the whole
+sequence. Every record of the corpus was annotated with this database and the occurrences of each element
+counted; the annotation settings were the defaults.
+
+Three things follow from how the core reads the file, and they are worth stating because they are easy to
+get wrong:
+
+- The core groups entries that share a sequence, strand-independently, and takes the element's frequency
+  as the **sum** over the names of that sequence. The measured count therefore belongs to the sequence,
+  not to the name: it is split between the entries that share a sequence, in proportion to their previous
+  values, so that the sum the core computes is the number that was measured. Copying the sequence's count
+  onto each of its names would multiply the frequency of every element that has synonyms.
+- The sum of `seen` over the whole file is **2,926,961**, which is the total number of element occurrences
+  over the 186,629 distinct molecules. Summed per entry rather than per sequence the same run gives
+  3,494,708, which counts a shared sequence once for each of its names; that figure describes the table,
+  not the corpus.
+- **484 sequences (494 entries) carry 0.** A zero is honest and means "did not occur in these 186,629
+  molecules", not "not found in nature". By source they are 185 rare forms harvested from vector records,
+  185 parts of viral reference genomes that no vector in the corpus carries, 123 of the original 924
+  entries and one plasmid gene. A zero removes nothing from the search — frequency only decides the order
+  of the file, which name of a shared sequence is preferred, and which of two nested hits is kept.
+
+Earlier versions of this file carried frequencies on two scales: the 924 original entries had been counted
+on a much smaller corpus (their maximum was 134) and the new ones over the 51,997 vector records and 8,000
+plasmid records they were harvested from. Those numbers were left as they were rather than quietly
+rescaled, and they are now replaced throughout by this one measurement.
+
 ## Still open
 
-- **Frequencies are on two scales.** The 924 entries that were already here were counted on the earlier,
-  much smaller corpus (their maximum is 134); the new ones were counted over 51,997 records and 8,000
-  plasmids. `seen` decides the order of the file and which name of a shared sequence is preferred, so it
-  should be recounted for every entry over one corpus before the database is filed. The old values were
-  left exactly as they were rather than quietly rescaled.
 - The sample of RefSeq plasmids is 8,000 of 139,050. Over the full corpus the gene layer would be both
   larger and better measured.
