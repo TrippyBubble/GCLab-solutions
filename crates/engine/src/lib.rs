@@ -105,6 +105,9 @@ fn dispatch(method: &str, params: Value) -> Result<Value, CallError> {
             let (record, names, strain): (Value, Option<Vec<String>>, Vec<gclab_core::methylation::Methylase>) = args(method, params)?;
             methyl::scan(record, names, strain)
         }
+        // What an AI assistant needs to start GCLab as an MCP server: the path of this very program and the
+        // ready-made block for the assistant's configuration file. The Settings page shows it to copy.
+        "app.mcp" => Ok(mcp_config()),
         "app.bufferTemplate" => Ok(json!(include_str!("../../../core/gclab-core/data/digest_buffers_template.csv"))),
         "app.primer" => {
             let (seq, record, c): (String, Value, gclab_core::thermo::TmConditions) = args(method, params)?;
@@ -265,6 +268,27 @@ fn cutters(record: Value, keep: usize) -> Result<Value, CallError> {
         .collect();
     out.sort_by(|a, b| a["name"].as_str().unwrap_or("").to_lowercase().cmp(&b["name"].as_str().unwrap_or("").to_lowercase()));
     Ok(json!({ "enzymes": out, "suppliers": db.suppliers, "dbVersion": db.version, "reduced": reduced }))
+}
+
+/// The settings an AI assistant needs to run `GCLab --mcp`: the program's own path, the project folder, and
+/// the `mcpServers` block most assistants read, ready to paste. The folder is passed as `GCLAB_FOLDER` so the
+/// assistant reads the same folder as the window, wherever the user keeps it. The server itself lives in
+/// `crates/mcp`, which is built on this engine, so nothing here knows about it beyond the `--mcp` switch.
+fn mcp_config() -> Value {
+    let command = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_else(|_| "GCLab".into());
+    let folder = files::default_folder().display().to_string();
+    // Written out rather than built with json!, so that the block reads in the order a person expects
+    // (command, then arguments, then folder) instead of the alphabetical order a map would give.
+    let config = format!(
+        "{{\n  \"mcpServers\": {{\n    \"gclab\": {{\n      \"command\": {},\n      \"args\": [\"--mcp\"],\n      \"env\": {{ \"GCLAB_FOLDER\": {} }}\n    }}\n  }}\n}}",
+        Value::from(command.clone()), Value::from(folder.clone())
+    );
+    json!({
+        "command": command,
+        "args": ["--mcp"],
+        "folder": folder,
+        "config": config,
+    })
 }
 
 /// Every enzyme of the database with its notation, for pickers that do not depend on a molecule (sites to

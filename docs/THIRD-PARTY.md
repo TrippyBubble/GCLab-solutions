@@ -109,3 +109,9 @@ implementations for cross-checks, and the conventions where GCLab can follow eit
 The Rust dependencies (`serde`, `serde_json`, `quick-xml`, `uuid`, `memchr`, `base64`, `ureq`, `tiny_http`,
 `tauri`, `tauri-plugin-dialog`) and the JavaScript dependencies (`react`, `react-dom`, `lucide-react`, `vite`,
 `typescript`, `@tauri-apps/*`) are used unmodified under their own licences (MIT or Apache-2.0).
+
+## Marks
+
+The Model Context Protocol mark used in the interface (`ui/src/components/mcp.tsx`) and in the README image
+(`.github/readme/mcp.png`) is the icon published by [Simple Icons](https://simpleicons.org), whose icon files are
+released under CC0 1.0. It marks compatibility with the protocol and implies no endorsement.

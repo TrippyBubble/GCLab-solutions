@@ -2,13 +2,14 @@
 // tables, chromatograms), the settings sheet and the «about» sheet.
 
 import { useEffect, useRef, useState } from 'react'
-import { AudioWaveform, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { AudioWaveform, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { copyText, isDesktop, rpc } from '../lib/api'
 import { createSequence, fail, getState, openPath, setOrf, setPolicy, setState, toast, useApp, type Doc } from '../lib/store'
 import { openFiles } from '../lib/open'
 import type { FileNode } from '../lib/types'
 import { fmt, fmtInt } from '../lib/seq'
-import { Card, Empty, Help, Num, Select, Sheet, Switch } from '../components/ui'
+import { Card, Empty, Help, Num, Select, Sheet, Switch, type IconLike } from '../components/ui'
+import { McpMark, McpSettings } from '../components/mcp'
 import { ConditionsEditor } from '../components/conditions'
 import { Chromatogram, traceQuality, type Trace } from '../components/Chromatogram'
 import { recordOf } from '../components/tools'
@@ -278,13 +279,41 @@ function OrfEditor() {
   )
 }
 
+type SettingsTab = 'calculations' | 'mcp'
+
+const SETTINGS_TABS: { id: SettingsTab; label: string; hint: string; icon: IconLike }[] = [
+  { id: 'calculations', label: 'Calculations', hint: 'Tm, frames, core rules', icon: SlidersHorizontal },
+  { id: 'mcp', label: 'AI assistant', hint: 'Connect over MCP', icon: McpMark },
+]
+
 export function SettingsSheet() {
+  // A list of sections down the side rather than one long page: the calculation settings and the AI connection
+  // have nothing to do with each other, and neither should be scrolled past to reach the other.
+  const [tab, setTab] = useState<SettingsTab>(() => (localStorage.getItem('gc.settingsTab') as SettingsTab) ?? 'calculations')
+  const show = (t: SettingsTab) => { setTab(t); localStorage.setItem('gc.settingsTab', t) }
   return (
-    <Sheet title="Calculation settings" size="wide" onClose={() => setState({ sheet: null })}>
-      <div className="col" style={{ gap: 12 }}>
-        <Card title="Reaction conditions (primer Tm)"><ConditionsEditor /></Card>
-        <Card title="Open reading frames"><OrfEditor /></Card>
-        <Card title="Core calculation rules"><PolicyEditor /></Card>
+    <Sheet title="Settings" size="wide" onClose={() => setState({ sheet: null })}>
+      <div className="settings-layout">
+        <nav className="settings-nav" aria-label="Settings sections">
+          {SETTINGS_TABS.map(({ id, label, hint, icon: Icon }) => (
+            <button key={id} className={`settings-nav-item ${id === tab ? 'on' : ''}`} aria-current={id === tab} onClick={() => show(id)}>
+              <Icon size={16} />
+              <span className="col">
+                <span className="settings-nav-label">{label}</span>
+                <span className="settings-nav-hint">{hint}</span>
+              </span>
+            </button>
+          ))}
+        </nav>
+        <div className="col settings-page" style={{ gap: 12 }}>
+          {tab === 'calculations' ? (
+            <>
+              <Card title="Reaction conditions (primer Tm)"><ConditionsEditor /></Card>
+              <Card title="Open reading frames"><OrfEditor /></Card>
+              <Card title="Core calculation rules"><PolicyEditor /></Card>
+            </>
+          ) : <McpSettings />}
+        </div>
       </div>
     </Sheet>
   )

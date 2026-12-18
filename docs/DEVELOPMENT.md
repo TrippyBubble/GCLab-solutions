@@ -68,6 +68,7 @@ motif, primer annealing sites and the products of a primer pair.
 | `core/gclab-core` | the computational core, in Rust and self-contained (see [`core/README.md`](../core/README.md)) |
 | `crates/engine` | `call(method, params)`: the `app.*`, `doc.*`, `fs.*`, `search.*` methods; everything else goes to `gclab_core::api::call` |
 | `crates/devserver` | the same interface in a browser: `npm run web` → http://127.0.0.1:4318 |
+| `crates/mcp` | the Model Context Protocol server behind `GCLab --mcp`: the tools an AI assistant sees ([docs/mcp.md](mcp.md)) |
 | `src-tauri` | the desktop window: one `rpc` command and the menu |
 | `ui` | the interface (`ui/src`; `lib/api.ts` is the only door to the engine) and its Vite and TypeScript configs |
 | `tools` | build scripts for macOS and Linux, update packaging |
