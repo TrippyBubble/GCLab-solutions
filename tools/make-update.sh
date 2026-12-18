@@ -1,6 +1,7 @@
 #!/bin/bash
 # Prepares the files of an app update for the public release repo (TrippyBubble/GCLab-solutions):
-#   tools/make-update.sh VERSION [path/to/GCLab_VERSION_x64-setup.exe] [notes]
+#   tools/make-update.sh VERSION [path/to/GCLab_VERSION_x64-setup.exe] [notes] [path/to/GCLab_VERSION_amd64.AppImage]
+# (Linux: only the AppImage can update itself; a .deb is installed and updated by hand.)
 # Takes dist/GCLab.app (build it first with tools/build-mac.sh, notarized for a release), packs it the way the
 # updater expects (GCLab.app at the root of a .tar.gz), signs it and the Windows installer with the update key,
 # and writes latest.json. Everything lands in dist/update-VERSION/. Nothing is uploaded: attach the files to the
@@ -16,6 +17,7 @@ cd "$here"
 version="${1:?usage: tools/make-update.sh VERSION [windows-setup.exe] [notes]}"
 exe="${2:-}"
 notes="${3:-GCLab $version}"
+appimage="${4:-}"
 repo="https://github.com/TrippyBubble/GCLab-solutions/releases/download/v$version"
 key="${TAURI_SIGNING_PRIVATE_KEY_PATH:-$HOME/.tauri/gclab-updater.key}"
 [ -f "$key" ] || { echo "update key not found: $key" >&2; exit 1; }
@@ -36,6 +38,7 @@ app="dist/GCLab.app"
 have="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
 [ "$have" = "$version" ] || { echo "$app is version $have, not $version (change \"version\" in tauri.conf.json and Cargo.toml, rebuild)" >&2; exit 1; }
 xcrun stapler validate "$app" >/dev/null 2>&1 || echo "warning: $app is not notarized (fine for a test, not for a release)" >&2
+[ -z "$appimage" ] || [ -f "$appimage" ] || { echo "no such file: $appimage" >&2; exit 1; }
 if [ -n "$exe" ]; then
   [ -f "$exe" ] || { echo "no such file: $exe" >&2; exit 1; }
   case "$(basename "$exe")" in *"_${version}_"*) ;; *) echo "warning: $(basename "$exe") does not name version $version" >&2 ;; esac
@@ -57,14 +60,21 @@ if [ -n "$exe" ]; then
   cp "$exe" "$out/$win"
   npx tauri signer sign "$out/$win" >/dev/null
 fi
+if [ -n "$appimage" ]; then
+  lin="$(basename "$appimage")"
+  cp "$appimage" "$out/$lin"
+  npx tauri signer sign "$out/$lin" >/dev/null
+fi
 
-python3 - "$out" "$version" "$notes" "$repo" "$mac" "${win:-}" <<'PY'
+python3 - "$out" "$version" "$notes" "$repo" "$mac" "${win:-}" "${lin:-}" <<'PY'
 import json, sys, datetime
-out, version, notes, repo, mac, win = sys.argv[1:7]
+out, version, notes, repo, mac, win, lin = sys.argv[1:8]
 sig = lambda f: open(f"{out}/{f}.sig").read().strip()
 platforms = {"darwin-aarch64": {"url": f"{repo}/{mac}", "signature": sig(mac)}}
 if win:
     platforms["windows-x86_64"] = {"url": f"{repo}/{win}", "signature": sig(win)}
+if lin:
+    platforms["linux-x86_64"] = {"url": f"{repo}/{lin}", "signature": sig(lin)}
 feed = {
     "version": version,
     "notes": notes,

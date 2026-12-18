@@ -12,12 +12,11 @@ before it is installed. A file signed with another key, or changed after signing
 ## The update key (once)
 
 ```sh
-cd GCLab   # the repository folder
-npx tauri signer generate -w ~/.tauri/gclab-updater.key
-cp ~/.tauri/gclab-updater.key.pub src-tauri/updater.pub
+cd GCLab && tools/updater-key.sh
 ```
 
-Then paste the content of `src-tauri/updater.pub` into `plugins.updater.pubkey`.
+It runs `tauri signer generate -w ~/.tauri/gclab-updater.key` (asks for a password, which may be empty), copies the
+public half to `src-tauri/updater.pub` and into `plugins.updater.pubkey`.
 
 - `~/.tauri/gclab-updater.key` is the private key. It never goes into this folder, a repo, a chat or a cloud drive
   without encryption. Keep a copy offline (and its password, if one was set).
@@ -28,9 +27,10 @@ Then paste the content of `src-tauri/updater.pub` into `plugins.updater.pubkey`.
 
 1. Raise the version in `src-tauri/tauri.conf.json` (`version`) and in the root `Cargo.toml`
    (`workspace.package.version`). The updater only installs a higher version (semver).
-2. macOS: build and notarize as usual (`NOTARIZE=1 … tools/build-mac.sh N`), make the dmg for new users.
-3. Windows: build the NSIS installer (`GCLab_VERSION_x64-setup.exe`).
-4. On the Mac:
+2. Windows: build the NSIS installer (`GCLab_VERSION_x64-setup.exe`) from the same code.
+3. On the Mac, `tools/release-mac.sh N path/to/exe "What changed"` does steps 3 and 4 in one go: notarized app,
+   notarized dmg, update files. Or by hand: build and notarize (`NOTARIZE=1 … tools/build-mac.sh N`), make the dmg,
+4. then:
 
    ```sh
    tools/make-update.sh 1.0.1 path/to/GCLab_1.0.1_x64-setup.exe "What changed"
