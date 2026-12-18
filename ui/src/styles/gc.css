@@ -338,3 +338,26 @@ body.resizing-y, body.resizing-y * { cursor: row-resize !important; user-select:
 /* The invisible path a feature's name runs along: the band rules above would otherwise stroke it as a line through
    the whole feature. */
 .map-feature path.map-text-path, :root:not([data-theme="dark"]) .map-feature path.map-text-path { fill: none; stroke: none; }
+
+/* MARK: AI assistant settings (components/mcp.tsx) */
+.code-block { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--panel-fill); border: 1px solid var(--border); overflow: auto; max-height: 220px; line-height: 1.45; white-space: pre; }
+.mcp-steps li + li { margin-top: 4px; }
+
+/* MARK: Settings sheet — the list of sections down the side */
+
+.settings-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 16px; align-items: start; }
+.settings-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; }
+.settings-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 11px; border: 1px solid transparent; border-radius: 11px; background: none; color: var(--text); }
+.settings-nav-item:hover:not(.on) { background: var(--hover); }
+.settings-nav-item.on { background: var(--selected); border-color: color-mix(in srgb, var(--border) 70%, transparent); }
+.settings-nav-item svg { color: var(--muted); flex: 0 0 auto; }
+.settings-nav-item.on svg { color: var(--accent); }
+.settings-nav-item .col { gap: 1px; min-width: 0; }
+.settings-nav-label { font-size: 13px; font-weight: 600; }
+.settings-nav-hint { font-size: 11px; color: var(--muted); }
+.settings-page { min-width: 0; }
+@media (max-width: 720px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav { flex-direction: row; position: static; }
+  .settings-nav-item { flex: 1; }
+}

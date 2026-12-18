@@ -1,9 +1,12 @@
 // Small building blocks shared by all screens, in YourLab's visual language (taken from FlowLab).
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { LucideIcon } from 'lucide-react'
 import { X } from 'lucide-react'
+
+/** A lucide icon, or any small component that draws one at a given size (the MCP mark, for one). */
+export type IconLike = LucideIcon | ComponentType<{ size?: number }>
 
 /** A rounded square with an icon: rail items, page heads, list rows. */
 export function Tile({ icon: Icon, size = 30, active, color }: { icon: LucideIcon; size?: number; active?: boolean; color?: string }) {
@@ -201,7 +204,7 @@ export function Num({ label, value, onChange, unit, step = 1, min, max, width = 
 }
 
 /** A card with a title line: the frame of every tool's settings and results. */
-export function Card({ title, icon: Icon, actions, children, flush, result }: { title: ReactNode; icon?: LucideIcon; actions?: ReactNode; children: ReactNode; flush?: boolean; result?: boolean }) {
+export function Card({ title, icon: Icon, actions, children, flush, result }: { title: ReactNode; icon?: IconLike; actions?: ReactNode; children: ReactNode; flush?: boolean; result?: boolean }) {
   return (
     <section className={`tint-card ${result ? 'result' : ''}`}>
       <div className="head">

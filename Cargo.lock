@@ -1098,6 +1098,7 @@ name = "gclab"
 version = "1.0.1"
 dependencies = [
  "gclab-engine",
+ "gclab-mcp",
  "serde_json",
  "tauri",
  "tauri-build",
@@ -1136,6 +1137,14 @@ dependencies = [
  "serde",
  "serde_json",
  "ureq",
+]
+
+[[package]]
+name = "gclab-mcp"
+version = "1.0.1"
+dependencies = [
+ "gclab-engine",
+ "serde_json",
 ]
 
 [[package]]

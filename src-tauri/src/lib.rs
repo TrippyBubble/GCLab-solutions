@@ -13,6 +13,13 @@ async fn rpc(method: String, params: Option<Value>) -> Result<Value, gclab_engin
         .unwrap_or_else(|e| Err(gclab_engine::CallError { message: format!("The calculation stopped: {e}"), core: None }))
 }
 
+/// GCLab as a tool for AI assistants: the Model Context Protocol over stdin and stdout, no window. On Windows
+/// the release build is linked as a windows subsystem binary, which has no console attached when a parent
+/// process starts it; the standard handles the assistant gives it still work, which is all this needs.
+pub fn run_mcp() {
+    gclab_mcp::serve()
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())

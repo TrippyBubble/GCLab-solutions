@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["crates/engine", "crates/devserver", "src-tauri", "core/gclab-core"]
-default-members = ["crates/engine", "crates/devserver"]
+members = ["crates/engine", "crates/devserver", "crates/mcp", "src-tauri", "core/gclab-core"]
+default-members = ["crates/engine", "crates/devserver", "crates/mcp"]
 
 [workspace.package]
 version = "1.0.1"
@@ -12,6 +12,7 @@ publish = false
 
 [workspace.dependencies]
 gclab-engine = { path = "crates/engine" }
+gclab-mcp = { path = "crates/mcp" }
 # The computational core, in core/gclab-core (see core/README.md for what it carries).
 gclab-core = { path = "core/gclab-core" }
 serde = { version = "1", features = ["derive"] }
