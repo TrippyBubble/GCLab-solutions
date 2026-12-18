@@ -18,8 +18,7 @@
   <a href="https://github.com/TrippyBubble/GCLab-solutions/releases">All versions</a> ·
   <a href="#install-in-three-steps">How to install</a> ·
   <a href="#help-and-feedback">Report a problem</a> ·
-  <a href="#questions">Questions</a> ·
-  <a href="https://enzymed.tech">enzymed.tech</a>
+  <a href="#questions">Questions</a>
 </p>
 
 <p align="center"><sub>GCLab is developed and tested on macOS first. The Windows and Linux versions get less testing, so they may have bugs and rough edges in the interface: please <a href="#help-and-feedback">tell us</a> if you meet one.</sub></p>
@@ -30,13 +29,6 @@
   <a href="https://doi.org/10.5281/zenodo.25375704"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25375704.svg" alt="DOI"></a>
   <a href="https://orcid.org/0009-0002-7807-4619"><img src="https://img.shields.io/badge/ORCID-0009--0002--7807--4619-A6CE39?logo=orcid&logoColor=white" alt="ORCID"></a>
 </p>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/shot-map-dark.png">
-  <img src=".github/readme/shot-map.png" alt="GCLab window: circular map of pBR322 with genes, promoters and enzyme sites" width="100%">
-</picture>
 
 ## What you can do
 
@@ -81,17 +73,99 @@ assembly, also from your own primers · Sanger reads (.ab1) checked against your
 gene finding and protein properties · codon optimisation · alignment and comparison of clones · RNA folding ·
 lab calculators (mass, ligation, dilutions) · search across every file in your project folder.
 
+### Work with it from an AI assistant
+
+<img src=".github/readme/mcp.png" alt="Your AI assistant can run GCLab directly" width="100%">
+
+GCLab can work as a tool for an AI assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) —
+Claude Desktop, Claude Code, Cursor, Zed and others. You ask in plain words, *"which enzymes cut pUC19 once, and design
+primers for the insert"*, and the assistant calls GCLab for the answer, so the numbers are the ones the app itself would
+show. Open **Settings → AI assistant** in GCLab, press **Copy settings**, paste the block into your AI app and restart it.
+
+<details>
+<summary><b>How to connect it, what it can do, and what to watch out for</b></summary>
+<br>
+
+**Connecting.** The settings page in GCLab shows the block with the real paths already filled in. By hand it looks
+like this:
+
+```json
+{
+  "mcpServers": {
+    "gclab": {
+      "command": "/Applications/GCLab.app/Contents/MacOS/GCLab",
+      "args": ["--mcp"],
+      "env": { "GCLAB_FOLDER": "/Users/you/Documents/GCLab" }
+    }
+  }
+}
+```
+
+The command is the GCLab program itself: `/Applications/GCLab.app/Contents/MacOS/GCLab` on macOS,
+`%LOCALAPPDATA%\GCLab\GCLab.exe` on Windows, `/usr/bin/gclab` or the path of the AppImage on Linux. `GCLAB_FOLDER` is
+the folder of sequence files the assistant may read; left out, GCLab uses `Documents/GCLab`. Where the block goes
+depends on the app (`claude_desktop_config.json`, `.mcp.json`, an MCP settings panel). Restart the AI app afterwards:
+assistants read these settings only when they start.
+
+Started with `--mcp`, GCLab opens no window and talks to the assistant over its standard input and output. Nothing
+listens on a port, there is no account and no server of ours in the middle: the assistant starts its own copy on your
+machine when it needs one.
+
+**The sixteen tools.**
+
+| Tool | What it answers |
+|---|---|
+| `list_sequences` | the files in the project folder, with length and topology |
+| `read_sequence` | a molecule: length, topology, GC and its annotated features |
+| `get_region` | the bases of a region, either strand |
+| `restriction_sites` | where enzymes cut: positions, site, ends; by default the enzymes that cut once or twice |
+| `digest` | the fragments of a digest with their lengths and ends |
+| `design_primers` | a primer pair for a region: sequences, Tm, GC, product, warnings |
+| `analyze_primer` | one primer: length, GC, Tm, hairpin, self-dimers, where it binds |
+| `pcr` | the products of a primer pair on a molecule, with the primer-dimer |
+| `crispr_guides` | guides: spacer, PAM, cut position, GC, score, off-targets |
+| `annotate` | known elements found by GCLab's element library, annotated file or not |
+| `find_orfs` | open reading frames: position, strand, frame, length |
+| `find_motif` | a motif in bases (IUPAC, mismatches allowed) or amino acids |
+| `protein` | a CDS translated, with mass, pI, charge, extinction coefficient and GRAVY |
+| `enzyme_info` | a restriction enzyme in REBASE: site, cut, ends, suppliers, isoschizomers |
+| `dna_tools` | reverse complement, GC, melting temperature or mass of a pasted sequence |
+| `save_sequence` | writes a **new** GenBank file into the project folder |
+
+**What to watch out for.** GCLab is a desktop program with an MCP mode, not a hosted service, and that shows:
+
+- Everything the assistant reads through GCLab it sends to its own provider. With an online assistant, do not point it
+  at sequences you may not share.
+- Restart the AI app after changing these settings, and again after installing a new version of GCLab.
+- The assistant works beside the window, not inside it: it starts its own copy of GCLab, so save a file before asking
+  about it and reopen a file it has written.
+- It never edits your files. The tools read the project folder and can add new files; changing or deleting what is
+  there is left to you.
+- Only the project folder, unless the assistant is given a full path to a file elsewhere.
+- An assistant can misread an answer or call the wrong tool. Check what matters — a primer you are about to order — in
+  the GCLab window itself.
+
+The full description, the protocol versions and the layout of the server are in [docs/mcp.md](docs/mcp.md).
+
+</details>
+
 <p align="center">
   <img src=".github/readme/formats.png" alt="Opens and saves GenBank, FASTA, SnapGene .dna, EMBL, GFF3, Sanger traces .ab1, and downloads from NCBI by accession" width="100%">
 </p>
 
 ## Install in three steps
 
+- **Mac** — download the `.dmg`, drag GCLab into Applications, open it.
+- **Windows** — download the installer and run it; at the blue “Windows protected your PC” window click **More info → Run anyway**.
+- **Linux** — download the AppImage, allow it to run as a program (or install the `.deb`), open it.
+
+<details>
+<summary>Show it in pictures</summary>
+<br>
 <img src=".github/readme/install-mac.png" alt="Mac: 1 download, 2 drag GCLab to Applications, 3 open GCLab" width="100%">
-
 <img src=".github/readme/install-win.png" alt="Windows: 1 download, 2 if Windows protected your PC appears click More info then Run anyway, 3 open GCLab" width="100%">
-
 <img src=".github/readme/install-linux.png" alt="Linux: 1 download, 2 allow executing the file as a program, 3 open GCLab" width="100%">
+</details>
 
 <details>
 <summary><b>Why does Windows warn about the installer?</b></summary>
@@ -221,82 +295,6 @@ to within 0.0034 °C.
 
 How both figures were measured, the full table of timings and the program that produces them are in
 [docs/BENCHMARKS.md](docs/BENCHMARKS.md); you can repeat the measurement on your own machine with one command.
-
-## Use GCLab from an AI assistant
-
-<img src=".github/readme/mcp.png" alt="Your AI assistant can run GCLab directly" width="100%">
-
-GCLab can work as a tool for an AI assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) —
-Claude Desktop, Claude Code, Cursor, Zed and others. You ask in plain words, *"which enzymes cut pUC19 once, and design
-primers for the insert"*, and the assistant calls GCLab for the answer, so the numbers are the ones the app itself would
-show. Open **Settings → AI assistant** in GCLab, press **Copy settings**, paste the block into your AI app and restart it.
-
-<details>
-<summary><b>How to connect it, what it can do, and what to watch out for</b></summary>
-<br>
-
-**Connecting.** The settings page in GCLab shows the block with the real paths already filled in. By hand it looks
-like this:
-
-```json
-{
-  "mcpServers": {
-    "gclab": {
-      "command": "/Applications/GCLab.app/Contents/MacOS/GCLab",
-      "args": ["--mcp"],
-      "env": { "GCLAB_FOLDER": "/Users/you/Documents/GCLab" }
-    }
-  }
-}
-```
-
-The command is the GCLab program itself: `/Applications/GCLab.app/Contents/MacOS/GCLab` on macOS,
-`%LOCALAPPDATA%\GCLab\GCLab.exe` on Windows, `/usr/bin/gclab` or the path of the AppImage on Linux. `GCLAB_FOLDER` is
-the folder of sequence files the assistant may read; left out, GCLab uses `Documents/GCLab`. Where the block goes
-depends on the app (`claude_desktop_config.json`, `.mcp.json`, an MCP settings panel). Restart the AI app afterwards:
-assistants read these settings only when they start.
-
-Started with `--mcp`, GCLab opens no window and talks to the assistant over its standard input and output. Nothing
-listens on a port, there is no account and no server of ours in the middle: the assistant starts its own copy on your
-machine when it needs one.
-
-**The sixteen tools.**
-
-| Tool | What it answers |
-|---|---|
-| `list_sequences` | the files in the project folder, with length and topology |
-| `read_sequence` | a molecule: length, topology, GC and its annotated features |
-| `get_region` | the bases of a region, either strand |
-| `restriction_sites` | where enzymes cut: positions, site, ends; by default the enzymes that cut once or twice |
-| `digest` | the fragments of a digest with their lengths and ends |
-| `design_primers` | a primer pair for a region: sequences, Tm, GC, product, warnings |
-| `analyze_primer` | one primer: length, GC, Tm, hairpin, self-dimers, where it binds |
-| `pcr` | the products of a primer pair on a molecule, with the primer-dimer |
-| `crispr_guides` | guides: spacer, PAM, cut position, GC, score, off-targets |
-| `annotate` | known elements found by GCLab's element library, annotated file or not |
-| `find_orfs` | open reading frames: position, strand, frame, length |
-| `find_motif` | a motif in bases (IUPAC, mismatches allowed) or amino acids |
-| `protein` | a CDS translated, with mass, pI, charge, extinction coefficient and GRAVY |
-| `enzyme_info` | a restriction enzyme in REBASE: site, cut, ends, suppliers, isoschizomers |
-| `dna_tools` | reverse complement, GC, melting temperature or mass of a pasted sequence |
-| `save_sequence` | writes a **new** GenBank file into the project folder |
-
-**What to watch out for.** GCLab is a desktop program with an MCP mode, not a hosted service, and that shows:
-
-- Everything the assistant reads through GCLab it sends to its own provider. With an online assistant, do not point it
-  at sequences you may not share.
-- Restart the AI app after changing these settings, and again after installing a new version of GCLab.
-- The assistant works beside the window, not inside it: it starts its own copy of GCLab, so save a file before asking
-  about it and reopen a file it has written.
-- It never edits your files. The tools read the project folder and can add new files; changing or deleting what is
-  there is left to you.
-- Only the project folder, unless the assistant is given a full path to a file elsewhere.
-- An assistant can misread an answer or call the wrong tool. Check what matters — a primer you are about to order — in
-  the GCLab window itself.
-
-The full description, the protocol versions and the layout of the server are in [docs/mcp.md](docs/mcp.md).
-
-</details>
 
 ## For developers
 
