@@ -1,11 +1,11 @@
 #!/bin/bash
 # Prepares the files of an app update for the public release repo (TrippyBubble/GCLab-solutions):
-#   tools/make-update.sh VERSION [path/to/GCLab_VERSION_x64-setup.exe] [notes] [path/to/GCLab_VERSION_amd64.AppImage]
-# (Linux: only the AppImage can update itself; a .deb is installed and updated by hand.)
+#   tools/make-update.sh VERSION "notes" [installer or package ...]
 # Takes dist/GCLab.app (build it first with tools/build-mac.sh, notarized for a release), packs it the way the
-# updater expects (GCLab.app at the root of a .tar.gz), signs it and the Windows installer with the update key,
-# and writes latest.json. Everything lands in dist/update-VERSION/. Nothing is uploaded: attach the files to the
-# GitHub release vVERSION yourself (see docs/updates.md).
+# updater expects (GCLab.app at the root of a .tar.gz) and signs it with the update key. Every other file given is
+# copied beside it; Windows installers (*-setup.exe) and Linux AppImages are signed too and listed in latest.json,
+# for x86-64 or, when the file name says arm64/aarch64, for ARM64. A .deb is copied only (it is updated by hand).
+# Everything lands in dist/update-VERSION/. Nothing is uploaded (see docs/updates.md).
 #
 # The update key: TAURI_SIGNING_PRIVATE_KEY_PATH (default ~/.tauri/gclab-updater.key). Its password is asked once
 # unless TAURI_SIGNING_PRIVATE_KEY_PASSWORD is set. The key never goes into this folder or any repo.
@@ -14,10 +14,9 @@ export PATH="$HOME/.cargo/bin:$PATH"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$here"
 
-version="${1:?usage: tools/make-update.sh VERSION [windows-setup.exe] [notes]}"
-exe="${2:-}"
-notes="${3:-GCLab $version}"
-appimage="${4:-}"
+version="${1:?usage: tools/make-update.sh VERSION \"notes\" [files...]}"
+notes="${2:-GCLab $version}"
+shift $(( $# >= 2 ? 2 : $# ))
 repo="https://github.com/TrippyBubble/GCLab-solutions/releases/download/v$version"
 key="${TAURI_SIGNING_PRIVATE_KEY_PATH:-$HOME/.tauri/gclab-updater.key}"
 [ -f "$key" ] || { echo "update key not found: $key" >&2; exit 1; }
@@ -38,11 +37,10 @@ app="dist/GCLab.app"
 have="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
 [ "$have" = "$version" ] || { echo "$app is version $have, not $version (change \"version\" in tauri.conf.json and Cargo.toml, rebuild)" >&2; exit 1; }
 xcrun stapler validate "$app" >/dev/null 2>&1 || echo "warning: $app is not notarized (fine for a test, not for a release)" >&2
-[ -z "$appimage" ] || [ -f "$appimage" ] || { echo "no such file: $appimage" >&2; exit 1; }
-if [ -n "$exe" ]; then
-  [ -f "$exe" ] || { echo "no such file: $exe" >&2; exit 1; }
-  case "$(basename "$exe")" in *"_${version}_"*) ;; *) echo "warning: $(basename "$exe") does not name version $version" >&2 ;; esac
-fi
+for f in ${@+"$@"}; do
+  [ -f "$f" ] || { echo "no such file: $f" >&2; exit 1; }
+  case "$(basename "$f")" in *"_${version}_"*) ;; *) echo "warning: $(basename "$f") does not name version $version" >&2 ;; esac
+done
 
 if [ -z "${TAURI_SIGNING_PRIVATE_KEY_PASSWORD+x}" ]; then
   read -r -s -p "Password of the update key (empty if none): " TAURI_SIGNING_PRIVATE_KEY_PASSWORD; echo
@@ -51,30 +49,37 @@ fi
 
 out="dist/update-$version"
 rm -rf "$out" && mkdir -p "$out"
-mac="GCLab_${version}_aarch64.app.tar.gz"
+# one archive per app: a universal app serves both Mac platforms
+archs="$(lipo -archs "$app/Contents/MacOS/gclab" 2>/dev/null || echo arm64)"
+case "$archs" in
+  *x86_64*arm64*|*arm64*x86_64*) mac="GCLab_${version}_universal.app.tar.gz"; entries="darwin-aarch64=$mac darwin-x86_64=$mac" ;;
+  *x86_64*) mac="GCLab_${version}_x64.app.tar.gz"; entries="darwin-x86_64=$mac" ;;
+  *) mac="GCLab_${version}_aarch64.app.tar.gz"; entries="darwin-aarch64=$mac" ;;
+esac
 # no AppleDouble (._*) entries: the updater takes the first path part as the bundle name
 COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$out/$mac" -C dist GCLab.app
 npx tauri signer sign "$out/$mac" >/dev/null
-if [ -n "$exe" ]; then
-  win="$(basename "$exe")"
-  cp "$exe" "$out/$win"
-  npx tauri signer sign "$out/$win" >/dev/null
-fi
-if [ -n "$appimage" ]; then
-  lin="$(basename "$appimage")"
-  cp "$appimage" "$out/$lin"
-  npx tauri signer sign "$out/$lin" >/dev/null
-fi
 
-python3 - "$out" "$version" "$notes" "$repo" "$mac" "${win:-}" "${lin:-}" <<'PY'
+for f in ${@+"$@"}; do
+  name="$(basename "$f")"
+  cp "$f" "$out/$name"
+  case "$name" in *arm64*|*aarch64*) arch=aarch64 ;; *) arch=x86_64 ;; esac
+  case "$name" in
+    *-setup.exe) os=windows ;;
+    *.AppImage) os=linux ;;
+    *) continue ;;
+  esac
+  npx tauri signer sign "$out/$name" >/dev/null
+  entries="$entries $os-$arch=$name"
+done
+
+python3 - "$out" "$version" "$notes" "$repo" $entries <<'PY'
 import json, sys, datetime
-out, version, notes, repo, mac, win, lin = sys.argv[1:8]
-sig = lambda f: open(f"{out}/{f}.sig").read().strip()
-platforms = {"darwin-aarch64": {"url": f"{repo}/{mac}", "signature": sig(mac)}}
-if win:
-    platforms["windows-x86_64"] = {"url": f"{repo}/{win}", "signature": sig(win)}
-if lin:
-    platforms["linux-x86_64"] = {"url": f"{repo}/{lin}", "signature": sig(lin)}
+out, version, notes, repo = sys.argv[1:5]
+platforms = {}
+for e in sys.argv[5:]:
+    key, name = e.split("=", 1)
+    platforms[key] = {"url": f"{repo}/{name}", "signature": open(f"{out}/{name}.sig").read().strip()}
 feed = {
     "version": version,
     "notes": notes,
@@ -83,9 +88,8 @@ feed = {
 }
 json.dump(feed, open(f"{out}/latest.json", "w"), ensure_ascii=False, indent=2)
 open(f"{out}/latest.json", "a").write("\n")
+print("latest.json platforms:", ", ".join(sorted(platforms)))
 PY
 rm -f "$out"/*.sig
 echo "ready in $out:"
 ls -l "$out"
-echo "attach every file above to the release v$version of TrippyBubble/GCLab-solutions (with the dmg for new users)."
-[ -n "$exe" ] || echo "no Windows installer given: Windows copies will not see v$version (latest.json lists only macOS)."

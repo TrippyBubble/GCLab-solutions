@@ -24,7 +24,7 @@ body:
     id: version
     attributes:
       label: GCLab version
-      description: Shown at the bottom left of the window, for example 1.0.1.
+      description: Shown at the bottom left of the window, for example 1.0.2.
   - type: dropdown
     id: system
     attributes:

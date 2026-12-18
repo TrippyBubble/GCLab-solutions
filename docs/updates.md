@@ -12,7 +12,7 @@ before it is installed. A file signed with another key, or changed after signing
 ## The update key (once)
 
 ```sh
-cd GCLab && tools/updater-key.sh
+tools/updater-key.sh   # run from the repository root
 ```
 
 It runs `tauri signer generate -w ~/.tauri/gclab-updater.key` (asks for a password, which may be empty), copies the
@@ -25,24 +25,30 @@ public half to `src-tauri/updater.pub` and into `plugins.updater.pubkey`.
 
 ## Each release
 
-1. Raise the version in `src-tauri/tauri.conf.json` (`version`) and in the root `Cargo.toml`
-   (`workspace.package.version`). The updater only installs a higher version (semver).
-2. Windows: build the NSIS installer (`GCLab_VERSION_x64-setup.exe`) from the same code.
-3. On the Mac, `tools/release-mac.sh N path/to/exe "What changed"` does steps 3 and 4 in one go: notarized app,
-   notarized dmg, update files. Or by hand: build and notarize (`NOTARIZE=1 … tools/build-mac.sh N`), make the dmg,
-4. then:
+1. Raise the version in `src-tauri/tauri.conf.json` (`version`), the root `Cargo.toml`
+   (`workspace.package.version`) and `package.json`. The updater only installs a higher version (semver).
+2. Build the Windows installers (`GCLab_VERSION_x64-setup.exe`, `GCLab_VERSION_arm64-setup.exe`) and the Linux
+   packages (`.AppImage` and `.deb`, x86-64 and arm64) from the same code, and put them in `dist/`.
+3. On the Mac:
 
    ```sh
-   tools/make-update.sh 1.0.1 path/to/GCLab_1.0.1_x64-setup.exe "What changed"
+   tools/release-mac.sh N "What changed" dist/GCLab_VERSION_x64-setup.exe dist/GCLab_VERSION_arm64-setup.exe \
+     dist/GCLab_VERSION_amd64.AppImage dist/GCLab_VERSION_amd64.deb \
+     dist/GCLab_VERSION_aarch64.AppImage dist/GCLab_VERSION_arm64.deb
    ```
 
-   It checks that the built app has that version and that the key matches the public key in the config, then
-   writes `dist/update-1.0.1/`: `GCLab_1.0.1_aarch64.app.tar.gz`, the Windows installer and `latest.json` with
-   both signatures.
-5. Create release `v1.0.1` in TrippyBubble/GCLab-solutions and attach the dmg plus every file of `dist/update-1.0.1/`.
+   It builds the app as a universal binary (Apple silicon and Intel; set `MAC_TARGET` for one architecture only),
+   notarizes it, packs the dmg in the EnzyMed layout (`tools/dmg/`), notarizes and staples the dmg, then runs
+   `tools/make-update.sh`. That script checks the app's version and that the key matches the public key in the
+   config, signs the Mac archive, the Windows installers and the AppImages, and writes `latest.json`. A file
+   whose name says `arm64` or `aarch64` is treated as ARM64. A `.deb` is copied but not signed, because it is
+   updated by hand. Everything lands in `dist/update-VERSION/`, together with copies under the fixed names used by
+   the README's download buttons (`GCLab-mac.dmg`, `GCLab-windows[-arm64]-setup.exe`,
+   `GCLab-linux[-arm64].AppImage`, `GCLab-linux[-arm64].deb`) and `SHA256SUMS.txt`.
+4. Create release `vVERSION` in TrippyBubble/GCLab-solutions and attach every file of `dist/update-VERSION/`.
    Installed copies see the update as soon as the release is published (not while it is a draft).
 
-Leaving out the Windows installer writes a `latest.json` without Windows: Windows copies then find no update for
+A platform whose file is left out is missing from `latest.json`: copies on that platform then find no update for
 that version.
 
 ## Platform notes

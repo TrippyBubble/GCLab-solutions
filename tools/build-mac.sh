@@ -46,8 +46,15 @@ fi
 echo "signing identity: $ident"
 export APPLE_SIGNING_IDENTITY="$ident"
 
-npx tauri build --bundles app
-app="target/release/bundle/macos/GCLab.app"
+# MAC_TARGET=universal-apple-darwin (default) gives one app for Apple silicon and Intel; aarch64-apple-darwin or
+# x86_64-apple-darwin give a single-architecture app.
+mac_target="${MAC_TARGET:-universal-apple-darwin}"
+case "$mac_target" in
+  universal-apple-darwin) rustup target add aarch64-apple-darwin x86_64-apple-darwin >/dev/null ;;
+  *) rustup target add "$mac_target" >/dev/null ;;
+esac
+npx tauri build --target "$mac_target" --bundles app
+app="target/$mac_target/release/bundle/macos/GCLab.app"
 mkdir -p dist && rm -rf dist/GCLab.app && cp -R "$app" dist/GCLab.app
 codesign --verify --deep --strict dist/GCLab.app && echo "signature: ok"
 # Notarization needs the hardened runtime and a secure timestamp: both must show up here.
