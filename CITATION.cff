@@ -24,4 +24,4 @@ keywords:
   - CRISPR
   - RNA secondary structure
   - Rust
-# doi: "10.5281/zenodo.0000000"   # Zenodo assigns this on the first release; add it here afterwards
+doi: "10.5281/zenodo.25375704"   # the concept DOI: it always resolves to the newest version

@@ -26,6 +26,10 @@
 
 <p align="center"><sub>Mac: Apple silicon (M1 and newer), macOS 13 or later. Windows: 10 or 11, 64-bit. Linux: 64-bit (x86-64), AppImage or .deb.</sub></p>
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25375704"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25375704.svg" alt="DOI"></a>
+</p>
+
 <br>
 
 <picture>
@@ -190,6 +194,8 @@ GCLab saves your work as GenBank and can export to all of these formats.
 <summary><b>How do I cite GCLab?</b></summary>
 <br>
 Use the <b>Cite this repository</b> button on the right of this page, or see <a href="CITATION.cff">CITATION.cff</a>.
+Every release is archived on Zenodo; the DOI that always points at the newest version is
+<a href="https://doi.org/10.5281/zenodo.25375704">10.5281/zenodo.25375704</a>.
 </details>
 
 ## For developers
