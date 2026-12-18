@@ -81,9 +81,9 @@ impl RepeatCopy {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum RepeatKind {
-    #[serde(rename = "Прямой")] Direct,
-    #[serde(rename = "Инвертированный")] Inverted,
-    #[serde(rename = "Тандемный")] Tandem,
+    #[serde(rename = "Direct")] Direct,
+    #[serde(rename = "Inverted")] Inverted,
+    #[serde(rename = "Tandem")] Tandem,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]

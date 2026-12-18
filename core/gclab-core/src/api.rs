@@ -1,8 +1,7 @@
 //! External entry point of the core: a method by name, the arguments a positional JSON array, the result JSON.
 //! An error is JSON {"domain": the error type, "value": the case in its Codable encoding, "message": text}.
 //!
-//! Sequences in the arguments are strings ("ACGT"), binary data is base64 (that is how the caller's JSON encoder
-//! encodes it).
+//! Sequences in the arguments are strings ("ACGT"); binary data is base64 (as JSONEncoder encodes it).
 
 use crate::model::{dna, SeqFeature, SeqRecord};
 use crate::{annotation, assembly, consensus, fold, gel, genefinder, msa, num, primers, repeats, rnafold, sanger, thermo, thermo::TmConditions};
@@ -69,14 +68,14 @@ fn err_json(e: &Error) -> Vec<u8> {
 fn args<T: DeserializeOwned>(method: &str, a: &[u8]) -> Result<T, Vec<u8>> {
     // No arguments: "[]" is the empty tuple ().
     let a: &[u8] = if a.iter().filter(|c| !c.is_ascii_whitespace()).eq(b"[]".iter()) { b"null" } else { a };
-    crate::lenient::from_slice(a).map_err(|e| err_json(&Error::msg(&format!("{method}: аргументы не разобрать: {e}"))))
+    crate::lenient::from_slice(a).map_err(|e| err_json(&Error::msg(&format!("{method}: cannot parse the arguments: {e}"))))
 }
 
 thread_local! { static BINARY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
 
 fn out<T: Serialize>(v: &T) -> Result<Vec<u8>, Vec<u8>> {
     let r = if BINARY.with(|b| b.get()) { crate::bin::to_vec(v) } else { crate::json::to_vec(v) };
-    r.map_err(|e| err_json(&Error::msg(&format!("результат не записать: {e}"))))
+    r.map_err(|e| err_json(&Error::msg(&format!("cannot write the result: {e}"))))
 }
 
 macro_rules! api {
@@ -88,7 +87,7 @@ macro_rules! api {
                 $( let r: Result<_, Error> = $body_t; let r = r.map_err(|e| err_json(&e))?; out(&r) )?
                 $( let r = $body; out(&r) )?
             } )*
-            _ => Err(err_json(&Error::msg(&format!("нет такого метода ядра: {}", $method)))),
+            _ => Err(err_json(&Error::msg(&format!("no such core method: {}", $method)))),
         }
     };
 }
@@ -238,6 +237,8 @@ pub fn call(method: &str, a: &[u8]) -> Result<Vec<u8>, Vec<u8>> {
         "pcr.target"(site: primers::PrimerSite, r: SeqRecord) => { Seq(primers::target(&site, &r)) }
         "pcr.products"(f: Seq, rv: Seq, r: SeqRecord, min3: i64, mm: i64, max_len: i64) => { primers::products(&f.0, &rv.0, &r, min3, mm, max_len) }
         "pcr.closedCircle"(p: primers::Product, r: SeqRecord) => { primers::closed_circle(&p, &r) }
+        "primers.parseList"(text: String) => { primers::parse_list(&text) }
+        "primers.parsePairs"(text: String) => { primers::parse_pairs(&text) }
         "primerDesign.candidates"(t: Seq, s: primers::PrimerDesignSettings, c: TmConditions) => { primers::candidates(&t.0, &s, &c) }
         "primerDesign.pair"(region: Seq, s: primers::PrimerDesignSettings, c: TmConditions) => { primers::pair(&region.0, &s, &c) }
 
@@ -292,6 +293,7 @@ pub fn call(method: &str, a: &[u8]) -> Result<Vec<u8>, Vec<u8>> {
         "assembly.cloneByOverlap"(parts: Vec<assembly::AssemblyPart>, lo: i64, hi: i64, c: TmConditions) => { assembly::clone_by_overlap(&parts, lo, hi, &c) }
         "assembly.overlap"(parts: Vec<assembly::AssemblyPart>, lo: i64, hi: i64, c: TmConditions) => { assembly::overlap(&parts, lo, hi, &c) }
         "assembly.goldenGate"(inputs: Vec<SeqRecord>, e: enzymes::Enzyme) => { assembly::golden_gate(&inputs, &e) }
+        "assembly.partsByPcr"(rows: Vec<assembly::PcrPart>, min3: i64, mismatches: i64, max_length: i64) => { assembly::parts_by_pcr(&rows, min3, mismatches, max_length) }
         "assembly.canonical"(s: Seq, circular: bool) => { Seq(assembly::canonical(&s.0, circular)) }
         "assembly.piece"(r: SeqRecord, start: i64, length: i64) => { assembly::piece(&r, start, length) }
         "assembly.ligation"(a: assembly::DnaEnd, b: assembly::DnaEnd) => { assembly::ligation(&a, &b) }
@@ -302,7 +304,7 @@ pub fn call(method: &str, a: &[u8]) -> Result<Vec<u8>, Vec<u8>> {
         "sanger.reference"(r: SeqRecord, longest: i64) => { crate::handles::put(sanger::Reference::new(&r, longest)) }
         "sanger.dropReference"(id: u64) => { crate::handles::drop_handle(id); Unit {} }
         "sanger.align"(t: sanger::SangerTrace, reference: u64, threshold: Option<i64>) -> ? {
-            crate::handles::get::<sanger::Reference>(reference).ok_or_else(|| Error::msg("указатель последовательности уже освобождён"))
+            crate::handles::get::<sanger::Reference>(reference).ok_or_else(|| Error::msg("the sequence handle has already been released"))
                 .map(|rf| match threshold { Some(t0) => sanger::align_trimmed(&t, &rf, t0), None => sanger::align(&t, &rf) })
         }
         "sanger.alignOnce"(t: sanger::SangerTrace, r: SeqRecord, threshold: Option<i64>) => {

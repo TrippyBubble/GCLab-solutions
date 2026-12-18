@@ -38,30 +38,30 @@ pub struct Segment { pub start: i64, pub length: i64, pub forward: i64, pub reve
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum Obstacle {
-    #[serde(rename = "садится на молекулу не один раз")] NotUnique,
-    #[serde(rename = "неоднозначные основания")] Ambiguous,
-    #[serde(rename = "Tm вне допуска")] Tm,
-    #[serde(rename = "GC вне диапазона")] Gc,
-    #[serde(rename = "повтор одного основания")] PolyX,
-    #[serde(rename = "на 3'-конце не G/C")] GcClamp,
-    #[serde(rename = "димер с 3'-концом")] EndDimer,
-    #[serde(rename = "самодимер")] SelfDimer,
-    #[serde(rename = "шпилька")] Hairpin,
-    #[serde(rename = "другое замечание подбора")] Other,
+    #[serde(rename = "anneals to the molecule more than once")] NotUnique,
+    #[serde(rename = "ambiguous bases")] Ambiguous,
+    #[serde(rename = "Tm out of tolerance")] Tm,
+    #[serde(rename = "GC out of range")] Gc,
+    #[serde(rename = "single-base run")] PolyX,
+    #[serde(rename = "at the 3'-end is not G/C")] GcClamp,
+    #[serde(rename = "dimer with the 3'-end")] EndDimer,
+    #[serde(rename = "self-dimer")] SelfDimer,
+    #[serde(rename = "hairpin")] Hairpin,
+    #[serde(rename = "another design remark")] Other,
 }
 impl Obstacle {
     fn from_issue(s: &str) -> Obstacle {
-        if s.starts_with("Tm ") { Obstacle::Tm } else if s.starts_with("GC ") { Obstacle::Gc } else if s.starts_with("повтор") { Obstacle::PolyX }
-        else if s.starts_with("на 3'-конце") { Obstacle::GcClamp } else if s.starts_with("димер с 3'") { Obstacle::EndDimer }
-        else if s.starts_with("самодимер") { Obstacle::SelfDimer } else if s.starts_with("шпилька") { Obstacle::Hairpin } else { Obstacle::Other }
+        if s.starts_with("Tm ") { Obstacle::Tm } else if s.starts_with("GC ") { Obstacle::Gc } else if s.starts_with("a run of") { Obstacle::PolyX }
+        else if s.starts_with("at the 3'-end") { Obstacle::GcClamp } else if s.starts_with("dimer with the 3'") { Obstacle::EndDimer }
+        else if s.starts_with("self-dimer") { Obstacle::SelfDimer } else if s.starts_with("hairpin") { Obstacle::Hairpin } else { Obstacle::Other }
     }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ProblemKind {
-    #[serde(rename = "нет приемлемого праймера")] NoPrimer,
-    #[serde(rename = "перекрытие меньше заданного")] ShortOverlap,
-    #[serde(rename = "край линейной молекулы")] MoleculeEnd,
+    #[serde(rename = "no acceptable primer")] NoPrimer,
+    #[serde(rename = "overlap smaller than requested")] ShortOverlap,
+    #[serde(rename = "edge of a linear molecule")] MoleculeEnd,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -420,7 +420,7 @@ mod tests {
         // The set must touch both the primers that were designed and the gaps with a rejection count for every kind.
         assert!(primers > 300 && flagged > 60 && gaps > 40 && none > 3, "{primers} {flagged} {gaps} {none}");
         for o in [Obstacle::NotUnique, Obstacle::Ambiguous, Obstacle::Tm, Obstacle::Gc, Obstacle::PolyX, Obstacle::GcClamp, Obstacle::EndDimer, Obstacle::SelfDimer, Obstacle::Hairpin] {
-            assert!(seen.get(&o).copied().unwrap_or(0) > 0, "{o:?} не встретился: {seen:?}");
+            assert!(seen.get(&o).copied().unwrap_or(0) > 0, "{o:?} not found: {seen:?}");
         }
     }
 

@@ -1,17 +1,17 @@
-﻿# Шаблон таблицы активности ферментов рестрикции в буферах для GCLab.
-# Заполните его числами из таблицы производителя ваших ферментов: в самой программе этих чисел нет.
+﻿# Template of the restriction enzyme activity table in buffers for GCLab.
+# Fill it in with the figures from your enzyme supplier's table: the program itself has none of these figures.
 #
-# После слова source с двоеточием укажите производителя и версию или дату таблицы. Подпись показывается рядом с ответом.
+# After the word source and a colon, give the supplier and the version or date of the table. This label is shown next to the answer.
 # source:
 #
-# Столбцы:
-#   Enzyme - название фермента. Регистр и пробелы не важны: HindIII и Hind III - одна строка.
-#   Буфер 1 и Буфер 2 - замените названиями буферов. Столбцов буферов может быть сколько угодно.
-#     В клетке - активность фермента в этом буфере в процентах: 100 или 75 % или <10 или 50-100.
-#     Пустая клетка значит «данных нет». Это не ноль: такой буфер программа не посоветует и не отвергнет.
-#   Recommended - рекомендуемый буфер фермента. Столбец необязателен.
-#   Temperature - температура инкубации в градусах Цельсия. Столбец необязателен.
-#   Notes - примечания: BSA и SAM и прочее. Столбец необязателен.
+# Columns:
+#   Enzyme - the enzyme name. Case and spaces do not matter: HindIII and Hind III are the same row.
+#   Buffer 1 and Buffer 2 - replace with the names of your buffers. There can be any number of buffer columns.
+#     A cell holds the enzyme's activity in that buffer in percent: 100 or 75 % or <10 or 50-100.
+#     An empty cell means "no data". It is not zero: the program will neither advise nor reject such a buffer.
+#   Recommended - the enzyme's recommended buffer. Optional column.
+#   Temperature - incubation temperature in degrees Celsius. Optional column.
+#   Notes - notes: BSA, SAM and so on. Optional column.
 #
-# Разделитель - точка с запятой или запятая или табуляция. Строки с решёткой в начале - комментарии.
-Enzyme;Буфер 1;Буфер 2;Recommended;Temperature;Notes
+# The separator is a semicolon, a comma or a tab. Lines starting with a hash are comments.
+Enzyme;Buffer 1;Buffer 2;Recommended;Temperature;Notes

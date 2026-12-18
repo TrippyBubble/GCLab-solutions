@@ -1,6 +1,6 @@
 //! Primers for site-directed mutagenesis and for assembling constructs.
 
-use crate::assembly::AssemblyPart;
+use crate::assembly::{self, AssemblyPart};
 use crate::codon;
 use crate::enzymes::Enzyme;
 use crate::fold;
@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct Edit { pub start: i64, pub end: i64, pub insert: Vec<u8> }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Scheme { #[serde(rename = "Перекрывающиеся (QuikChange)")] Overlapping, #[serde(rename = "Спина к спине (обратная ПЦР)")] BackToBack }
+pub enum Scheme { #[serde(rename = "Overlapping (QuikChange)")] Overlapping, #[serde(rename = "Back to back (inverse PCR)")] BackToBack }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -62,13 +62,13 @@ pub fn design(r: &SeqRecord, edit: &Edit, s: &Settings, c: &TmConditions) -> Opt
             let reverse = dna::reverse_complement(&forward);
             let mut warnings = vec![];
             if (t - s.target_tm).abs() > s.tm_tolerance {
-                warnings.push(format!("Tm посадки {} °C вне окна {}–{} °C — измените длину плеч", nf(t, 1), nf(s.target_tm - s.tm_tolerance, 0), nf(s.target_tm + s.tm_tolerance, 0)));
+                warnings.push(format!("Annealing Tm {} °C outside the window {}–{} °C — change the arm length", nf(t, 1), nf(s.target_tm - s.tm_tolerance, 0), nf(s.target_tm + s.tm_tolerance, 0)));
             }
             if edit.insert.len() > 20 {
-                warnings.push(format!("вставка {} нт в перекрывающихся праймерах — такие длинные вставки лучше вносить схемой «спина к спине»", edit.insert.len()));
+                warnings.push(format!("an insertion of {} nt in overlapping primers — such long insertions are better made with the back-to-back scheme", edit.insert.len()));
             }
             if let Some(d) = fold::dimer(&forward, Some(&reverse), c).0.filter(|d| d.dg37 < DIMER_LIMIT) {
-                warnings.push(format!("праймеры перекрываются полностью (так устроена схема) — димер ΔG {} ккал/моль; если реакция не идёт, возьмите схему «спина к спине»", nf(d.dg37, 1)));
+                warnings.push(format!("the primers overlap completely (this is how the scheme works) — dimer ΔG {} kcal/mol; if the reaction fails, use the back-to-back scheme", nf(d.dg37, 1)));
             }
             let mutant_tm = tm(&forward);
             Some(Pair { forward, reverse, scheme: Scheme::Overlapping, edit: edit.clone(), forward_tm: Some(t), reverse_tm: Some(t), mutant_tm, left_arm: l, right_arm: rr, warnings })
@@ -91,13 +91,13 @@ pub fn design(r: &SeqRecord, edit: &Edit, s: &Settings, c: &TmConditions) -> Opt
             }
             let (f, rv) = (best_f?, best_r?);
             let mut warnings = vec![];
-            for (name, t) in [("прямого", f.2), ("обратного", rv.2)] {
-                if (t - s.target_tm).abs() > s.tm_tolerance { warnings.push(format!("Tm {} праймера {} °C вне окна — измените длину плеча", name, nf(t, 1))); }
+            for (name, t) in [("forward", f.2), ("reverse", rv.2)] {
+                if (t - s.target_tm).abs() > s.tm_tolerance { warnings.push(format!("Tm of the {} primer {} °C outside the window — change the arm length", name, nf(t, 1))); }
             }
-            if (f.2 - rv.2).abs() > 5.0 { warnings.push(format!("Tm праймеров различаются на {} °C", nf((f.2 - rv.2).abs(), 1))); }
-            warnings.push("продукт линейный: перед трансформацией концы нужно фосфорилировать (киназа) и сшить лигазой".into());
+            if (f.2 - rv.2).abs() > 5.0 { warnings.push(format!("Primer Tm differ by {} °C", nf((f.2 - rv.2).abs(), 1))); }
+            warnings.push("the product is linear: before transformation phosphorylate the ends (kinase) and ligate them".into());
             if let Some(d) = fold::dimer(&f.0, Some(&rv.0), c).1.filter(|d| d.dg37 < END_DIMER_LIMIT) {
-                warnings.push(format!("димер пары с 3'-концом ΔG {} ккал/моль — риск праймер-димеров", nf(d.dg37, 1)));
+                warnings.push(format!("pair dimer with the 3'-end ΔG {} kcal/mol — risk of primer dimers", nf(d.dg37, 1)));
             }
             Some(Pair { forward: f.0, reverse: rv.0, scheme: Scheme::BackToBack, edit: edit.clone(), forward_tm: Some(f.2), reverse_tm: Some(rv.2), mutant_tm: None,
                 left_arm: rv.1, right_arm: f.1, warnings })
@@ -185,15 +185,22 @@ pub fn assembly_primers(parts: &[AssemblyPart], style: &PrimerStyle, c: &TmCondi
             PrimerStyle::Overlap { length } => {
                 let k = 15.max((*length).min(prev.record.length())) as usize;
                 let pb = &prev.record.bases;
-                ftail = pb[pb.len().saturating_sub(k)..].to_vec();
-                note = format!("перекрытие {} п.н. с «{}»", k, prev.name);
+                // The fragment may already carry this homology (tails on the user's primers): then no tail is
+                // added, otherwise the overlap would appear twice in the product.
+                let have = assembly::shared_ends(pb, &part.record.bases, 15, 200);
+                if have > 0 {
+                    note = format!("overlap {} bp with “{}” is already in the fragment — no tail needed", have, prev.name);
+                } else {
+                    ftail = pb[pb.len().saturating_sub(k)..].to_vec();
+                    note = format!("overlap {} bp with “{}”", k, prev.name);
+                }
             }
             PrimerStyle::GoldenGate { enzyme, overhangs } if !overhangs.is_empty() => {
                 let lo = &overhangs[i % overhangs.len()][..];
                 let ro = &overhangs[(i + 1) % overhangs.len()][..];
                 ftail = [b"TT".as_slice(), &enzyme.site, b"A", lo].concat();
                 rtail = [b"TT".as_slice(), &enzyme.site, b"A", &dna::reverse_complement(ro)].concat();
-                note = format!("сайт {}, выступ {} / {}", enzyme.name, String::from_utf8_lossy(lo), String::from_utf8_lossy(ro));
+                note = format!("site {}, overhang {} / {}", enzyme.name, String::from_utf8_lossy(lo), String::from_utf8_lossy(ro));
             }
             _ => {}
         }

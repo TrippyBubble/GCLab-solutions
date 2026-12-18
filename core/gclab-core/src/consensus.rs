@@ -53,19 +53,19 @@ impl Finding {
     pub fn needs_confirmation(&self, min_reads: i64) -> bool { self.is_supported() && self.reads < min_reads }
     /// 'k of n reads' when the depth is known, otherwise just the number of reads.
     pub fn support_text(&self) -> String {
-        if self.depth > 0 { format!("{} из {}", self.reads, self.depth.max(self.reads)) } else { self.reads.to_string() }
+        if self.depth > 0 { format!("{} of {}", self.reads, self.depth.max(self.reads)) } else { self.reads.to_string() }
     }
     pub fn confidence_text(&self, min_reads: i64) -> String {
-        if self.quality.unwrap_or(99) < 20 { return "сомнительное (слабый сигнал)".into(); }
-        if self.doubtful { return "сомнительное (основание не определено)".into(); }
-        if !self.has_majority() { return format!("сомнительное (видно в {} ридах)", self.support_text()); }
+        if self.quality.unwrap_or(99) < 20 { return "doubtful (weak signal)".into(); }
+        if self.doubtful { return "doubtful (base not called)".into(); }
+        if !self.has_majority() { return format!("doubtful (seen in {} reads)", self.support_text()); }
         if self.reads < min_reads {
-            return if self.reads == 1 { "не подтверждено (видно только в одном риде)".into() }
-                else { format!("не подтверждено (видно в {} ридах, нужно {})", self.reads, min_reads) };
+            return if self.reads == 1 { "not confirmed (seen in only one read)".into() }
+                else { format!("not confirmed (seen in {} reads, need {})", self.reads, min_reads) };
         }
-        if self.both_strands() { return "подтверждено с обеих цепей".into(); }
-        if self.reads > 1 { return format!("подтверждено {} ридами одной цепи", self.reads); }
-        "видно в одном риде".into()
+        if self.both_strands() { return "confirmed on both strands".into(); }
+        if self.reads > 1 { return format!("confirmed by {} reads of one strand", self.reads); }
+        "seen in one read".into()
     }
 }
 
@@ -178,63 +178,63 @@ pub fn positions(reads: &[ReadInput], r: &SeqRecord, lo: i64, hi: i64) -> Vec<Co
     }).collect()
 }
 
-const MONTHS: [&str; 12] = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /// The construct verification report in Markdown. `date` — (year, month 1–12, day) in the application's local time.
 pub fn markdown(report: &ConsensusReport, r: &SeqRecord, reads: &[ReadInput], date: (i64, i64, i64)) -> String {
-    let mut out = format!("# Проверка конструкции «{}»\n\n", r.name);
+    let mut out = format!("# Construct check “{}”\n\n", r.name);
     out += &format!("{} {} {} · GCLab\n\n", date.2, MONTHS[(date.1.clamp(1, 12) - 1) as usize], date.0);
-    out += "## Молекула\n\n";
-    out += &format!("- Длина: {} п.н., {}\n", grouped(r.length()), if r.circular { "кольцевая" } else { "линейная" });
+    out += "## Molecule\n\n";
+    out += &format!("- Length: {} bp, {}\n", grouped(r.length()), if r.circular { "circular" } else { "linear" });
     out += &format!("- GC: {}%\n", nf(dna::gc_percent(&r.bases), 1));
     let features: Vec<_> = r.features.iter().filter(|f| f.kind != "source").collect();
     if !features.is_empty() {
-        out += &format!("- Признаков: {}", features.len());
+        out += &format!("- Features: {}", features.len());
         let named: Vec<&str> = features.iter().filter_map(|f| f.qualifier("label").or_else(|| f.qualifier("gene"))).take(8).collect();
         if !named.is_empty() { out += &format!(" ({}{})", named.join(", "), if features.len() > 8 { ", …" } else { "" }); }
         out += "\n";
     }
-    out += "\n## Чем проверяли\n\n";
-    out += "| Рид | Длина | Цепь | Участок | Совпадение | Расхождения |\n|---|---|---|---|---|---|\n";
+    out += "\n## What was used\n\n";
+    out += "| Read | Length | Strand | Region | Identity | Discrepancies |\n|---|---|---|---|---|---|\n";
     for read in reads {
         let name = if read.name.is_empty() { "—" } else { &read.name };
         let Some(a) = &read.alignment else {
-            out += &format!("| {} | {} нт | — | не выровнен | — | — |\n", name, read.trace.bases.len());
+            out += &format!("| {} | {} nt | — | not aligned | — | — |\n", name, read.trace.bases.len());
             continue;
         };
         let end = (a.start + a.length) % r.length().max(1);
-        out += &format!("| {} | {} нт | {} | ", name, read.trace.bases.len(), if a.strand > 0 { "прямая" } else { "обратная" });
+        out += &format!("| {} | {} nt | {} | ", name, read.trace.bases.len(), if a.strand > 0 { "forward" } else { "reverse" });
         out += &format!("{}..{} | {}% | {} |\n", grouped(a.start + 1), grouped(if end == 0 { r.length() } else { end }), nf(a.identity(), 1), a.confirmed().len());
     }
-    out += "\n## Покрытие\n\n";
-    out += &format!("- Прочитано: {}% молекулы", nf(report.covered, 1));
-    out += &if report.both_strands > 0.0 { format!(", с обеих цепей {}%\n", nf(report.both_strands, 1)) } else { "\n".to_string() };
-    if report.gaps.is_empty() { out += "- Пропусков нет\n"; } else {
-        out += &format!("- Не прочитано ({}): ", report.gaps.len());
+    out += "\n## Coverage\n\n";
+    out += &format!("- Read: {}% of the molecule", nf(report.covered, 1));
+    out += &if report.both_strands > 0.0 { format!(", on both strands {}%\n", nf(report.both_strands, 1)) } else { "\n".to_string() };
+    if report.gaps.is_empty() { out += "- No gaps\n"; } else {
+        out += &format!("- Not read ({}): ", report.gaps.len());
         out += &report.gaps.iter().take(10).map(|g| format!("{}..{}", grouped(g.start + 1), grouped(g.start + g.length))).collect::<Vec<_>>().join(", ");
         out += if report.gaps.len() > 10 { ", …\n" } else { "\n" };
     }
-    out += "\n## Расхождения\n\n";
-    if report.findings.is_empty() { out += "Расхождений с ожидаемой последовательностью нет.\n"; } else {
-        out += "| Место | Что | В молекуле | В ридах | Ридов | Надёжность |\n|---|---|---|---|---|---|\n";
+    out += "\n## Discrepancies\n\n";
+    if report.findings.is_empty() { out += "No discrepancies with the expected sequence.\n"; } else {
+        out += "| Position | What | In the molecule | In the reads | Reads | Confidence |\n|---|---|---|---|---|---|\n";
         for f in &report.findings {
             let was = if f.reference.is_empty() { "—".to_string() } else { String::from_utf8_lossy(&f.reference).into_owned() };
             let now = if f.read.is_empty() { "—".to_string() } else { String::from_utf8_lossy(&f.read).into_owned() };
             out += &format!("| {} | {} | {} | {} | {} | {} |\n", grouped(f.position + 1), f.kind.raw(), was, now, f.support_text(), f.confidence_text(report.min_reads));
         }
     }
-    out += "\n## Вывод\n\n";
-    if report.is_clean() { out += "Конструкция прочитана целиком и совпадает с ожидаемой последовательностью.\n"; }
+    out += "\n## Conclusion\n\n";
+    if report.is_clean() { out += "The construct is read in full and matches the expected sequence.\n"; }
     else if report.findings.iter().any(|f| f.is_reliable(report.min_reads) || f.needs_confirmation(report.min_reads)) {
         let solid = report.findings.iter().filter(|f| f.is_reliable(report.min_reads)).count();
         let pending = report.findings.iter().filter(|f| f.needs_confirmation(report.min_reads)).count();
-        if solid > 0 { out += &format!("Найдены расхождения, которым можно верить: {solid}. Их стоит проверить отдельно или взять другой клон.\n"); }
+        if solid > 0 { out += &format!("Discrepancies found that can be trusted: {solid}. Check them separately or take another clone.\n"); }
         if pending > 0 {
             if solid > 0 { out += "\n"; }
-            out += &format!("Не подтверждены, потому что их видит слишком мало ридов: {pending}. Эти места стоит прочитать ещё одним ридом.\n");
+            out += &format!("Not confirmed because too few reads see them: {pending}. Read these places with one more read.\n");
         }
     } else {
-        out += &format!("Надёжных расхождений нет, но прочитано {}% молекулы — непрочитанные участки стоит досеквенировать.\n", nf(report.covered, 1));
+        out += &format!("No reliable discrepancies, but only {}% of the molecule is read — sequence the unread regions.\n", nf(report.covered, 1));
     }
     out
 }

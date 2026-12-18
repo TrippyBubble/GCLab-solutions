@@ -44,7 +44,7 @@ fn regular_size(p: &Path) -> std::io::Result<Option<u64>> {
 
 fn list(folder: &Path, s: &Settings) -> Listing {
     let mut out = Listing { files: vec![], skipped: vec![], limits: vec![], left_out: 0 };
-    if !folder.is_dir() { out.skipped.push(skip(folder, "Это не папка")); return out; }
+    if !folder.is_dir() { out.skipped.push(skip(folder, "This is not a folder")); return out; }
     let mut found: Vec<PathBuf> = vec![];
     let mut seen = 0usize;
     let mut stack = vec![folder.to_path_buf()];
@@ -54,7 +54,7 @@ fn list(folder: &Path, s: &Settings) -> Listing {
             if entry.file_name().to_string_lossy().starts_with('.') { continue; }
             seen += 1;
             if seen > s.max_entries {
-                out.limits.push(format!("Папка слишком велика: просмотрено {} объектов, дальше обход не шёл", s.max_entries));
+                out.limits.push(format!("The folder is too large: looked through {} items, the walk stopped there", s.max_entries));
                 break 'walk;
             }
             let p = entry.path();
@@ -64,7 +64,7 @@ fn list(folder: &Path, s: &Settings) -> Listing {
     }
     found.sort();
     if found.len() > s.max_files {
-        out.limits.push(format!("Файлов последовательностей больше {0}: взяты первые {0}", s.max_files));
+        out.limits.push(format!("There are more sequence files than {0}: the first {0} are taken", s.max_files));
         out.left_out += found.len() - s.max_files;
         found.truncate(s.max_files);
     }
@@ -74,7 +74,7 @@ fn list(folder: &Path, s: &Settings) -> Listing {
         let bytes = match regular_size(&p) { Ok(Some(b)) => b, Ok(None) => continue, Err(_) => { out.files.push(p); continue } };
         if bytes > s.max_file_bytes { out.files.push(p); continue; }
         if total + bytes > s.max_total_bytes {
-            out.limits.push(format!("Суммарный размер файлов больше {} байт: взята только часть", s.max_total_bytes));
+            out.limits.push(format!("The total size of the files is over {} bytes: only part is taken", s.max_total_bytes));
             out.left_out += count - k;
             break;
         }
@@ -94,9 +94,9 @@ fn walk(listed: &[PathBuf], s: &Settings, skipped: &mut Vec<Value>, visit: &mut 
     let mut visited = 0;
     for file in listed {
         match regular_size(file) {
-            Ok(None) => { skipped.push(skip(file, "Это не обычный файл")); continue }
+            Ok(None) => { skipped.push(skip(file, "This is not a regular file")); continue }
             Ok(Some(bytes)) if bytes > s.max_file_bytes => {
-                skipped.push(skip(file, format!("Файл слишком велик: {bytes} байт при ограничении {}", s.max_file_bytes)));
+                skipped.push(skip(file, format!("The file is too large: {bytes} bytes with a limit of {}", s.max_file_bytes)));
                 continue;
             }
             Err(e) => { skipped.push(skip(file, e.to_string())); continue }
@@ -109,12 +109,12 @@ fn walk(listed: &[PathBuf], s: &Settings, skipped: &mut Vec<Value>, visit: &mut 
         })();
         let (records, expected) = match loaded { Ok(v) => v, Err(e) => { skipped.push(skip(file, e.message)); continue } };
         if s.all_records && records.len() < expected {
-            skipped.push(skip(file, format!("Разобрано записей: {} из {expected}", records.len())));
+            skipped.push(skip(file, format!("Records parsed: {} of {expected}", records.len())));
         }
         let in_file = expected.max(records.len());
         for (ordinal, r) in records.iter().enumerate() {
             if r.bases.len() > s.max_record_length {
-                skipped.push(skip(file, format!("Запись «{}» слишком длинна: {} оснований при ограничении {}", r.name, r.bases.len(), s.max_record_length)));
+                skipped.push(skip(file, format!("Record “{}” is too long: {} bases with a limit of {}", r.name, r.bases.len(), s.max_record_length)));
                 continue;
             }
             visit(info(file, ordinal, in_file, r), r);
@@ -223,7 +223,7 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
             });
             Ok(done(groups, n, listing, skipped))
         }
-        _ => Err(CallError::msg(format!("нет такого метода: {method}"))),
+        _ => Err(CallError::msg(format!("no such method: {method}"))),
     }
 }
 

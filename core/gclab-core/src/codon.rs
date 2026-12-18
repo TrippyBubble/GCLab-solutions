@@ -98,7 +98,7 @@ impl CodonProblem {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Style { #[serde(rename = "Самый частый кодон")] Frequent, #[serde(rename = "По частотам организма")] MatchUsage }
+pub enum Style { #[serde(rename = "Most frequent codon")] Frequent, #[serde(rename = "By the organism’s frequencies")] MatchUsage }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -215,8 +215,8 @@ fn failure(case: &str, message: &str) -> Error { Error::typed("Failure", serde_j
 
 pub fn optimize(cds: &[u8], s: &OptimizerSettings) -> Result<CodonOptimization, Error> {
     let seq: Vec<u8> = cds.iter().map(|b| b & !0x20).collect();
-    if seq.is_empty() || seq.len() % 3 != 0 { return Err(failure("notCodons", "Длина последовательности не кратна трём")); }
-    if s.usage.counts.is_empty() { return Err(failure("emptyTable", "Нет таблицы частот кодонов")); }
+    if seq.is_empty() || seq.len() % 3 != 0 { return Err(failure("notCodons", "The sequence length is not a multiple of three")); }
+    if s.usage.counts.is_empty() { return Err(failure("emptyTable", "No codon usage table")); }
     let code = GeneticCode::with(s.code);
     let patterns = s.patterns();
     let count = seq.len() / 3;
@@ -322,7 +322,7 @@ pub fn optimize(cds: &[u8], s: &OptimizerSettings) -> Result<CodonOptimization, 
             }
         }
     }
-    if code.translate(&result, false) != protein { return Err(failure("proteinChanged", "Перезапись изменила белок — результат отброшен")); }
+    if code.translate(&result, false) != protein { return Err(failure("proteinChanged", "The rewrite changed the protein — result discarded")); }
     let after = problems_with(&result, s, &patterns);
     let changed = (0..count).filter(|&i| result[i * 3..i * 3 + 3] != seq[i * 3..i * 3 + 3]).count() as i64;
     let left: HashSet<_> = after.iter().map(|p| p.key()).collect();

@@ -83,10 +83,10 @@ pub mod lab_math {
     pub fn resuspend(nanomoles: f64, concentration: f64) -> Option<f64> { if concentration > 0.0 { Some(nanomoles * 1000.0 / concentration) } else { None } }
     pub fn concentration(a260: f64, factor: f64, dilution: f64) -> f64 { a260 * factor * dilution }
     pub fn purity_note(ratio: f64) -> &'static str {
-        if ratio < 1.6 { "ниже 1,6 — в пробе белок или фенол" }
-        else if ratio < 1.75 { "немного ниже обычного (1,8)" }
-        else if ratio <= 2.05 { "в норме" }
-        else { "выше 2,05 — похоже на РНК" }
+        if ratio < 1.6 { "below 1.6 — protein or phenol in the sample" }
+        else if ratio < 1.75 { "slightly below normal (1.8)" }
+        else if ratio <= 2.05 { "normal" }
+        else { "above 2.05 — looks like RNA" }
     }
     pub fn copies(nanograms_: f64, length: i64, ds: bool) -> f64 { picomoles(nanograms_, length, ds) * 6.02214076e11 }
 }

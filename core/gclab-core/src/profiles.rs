@@ -7,8 +7,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum ProfileKind {
-    #[serde(rename = "GC, %")] Gc, #[serde(rename = "GC-перекос")] Skew, #[serde(rename = "Накопленный GC-перекос")] CumulativeSkew,
-    #[serde(rename = "Сложность")] Complexity, #[serde(rename = "Tm, °C")] Tm,
+    #[serde(rename = "GC, %")] Gc, #[serde(rename = "GC-skew")] Skew, #[serde(rename = "Cumulative GC skew")] CumulativeSkew,
+    #[serde(rename = "Complexity")] Complexity, #[serde(rename = "Tm, °C")] Tm,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -46,8 +46,8 @@ impl SeqProfile {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Reason {
-    #[serde(rename = "Низкий GC")] LowGc, #[serde(rename = "Высокий GC")] HighGc, #[serde(rename = "Низкая сложность")] LowComplexity,
-    #[serde(rename = "Низкая Tm")] LowTm, #[serde(rename = "Высокая Tm")] HighTm,
+    #[serde(rename = "Low GC")] LowGc, #[serde(rename = "High GC")] HighGc, #[serde(rename = "Low complexity")] LowComplexity,
+    #[serde(rename = "Low Tm")] LowTm, #[serde(rename = "High Tm")] HighTm,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

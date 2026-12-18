@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum QpcrMode { #[serde(rename = "С зондом (TaqMan)")] Probe, #[serde(rename = "Без зонда (SYBR Green)")] Dye }
+pub enum QpcrMode { #[serde(rename = "With a probe (TaqMan)")] Probe, #[serde(rename = "Without a probe (SYBR Green)")] Dye }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -179,11 +179,11 @@ fn design(r: &SeqRecord, origin: i64, t: &[u8], forward_limit: i64, whole_circle
         if let Some(k) = structures.get(p) { return k.clone(); }
         let mut penalty = 0.0;
         let mut issues = vec![];
-        if ps.gc_clamp { if let Some(&last) = p.last() { if last != 71 && last != 67 { issues.push("на 3'-конце не G/C".to_string()); } } }
+        if ps.gc_clamp { if let Some(&last) = p.last() { if last != 71 && last != 67 { issues.push("at the 3'-end is not G/C".to_string()); } } }
         let (any, end) = fold::dimer(p, None, c);
-        if let Some(d) = &end { if d.dg37 < ps.end_dimer_dg { penalty += ps.end_dimer_dg - d.dg37; issues.push(format!("димер с 3'-концом ΔG {} ккал/моль", nf(d.dg37, 1))); } }
-        if let Some(d) = &any { if d.dg37 < ps.dimer_dg { penalty += 0.5 * (ps.dimer_dg - d.dg37); issues.push(format!("самодимер ΔG {} ккал/моль", nf(d.dg37, 1))); } }
-        if ps.avoid_hairpins { if let Some(h) = fold::hairpin(p, c) { if h.dg37 < if h.blocks_3end { -2.0 } else { -3.0 } { penalty += 4.0; issues.push(format!("шпилька ΔG {} ккал/моль", nf(h.dg37, 1))); } } }
+        if let Some(d) = &end { if d.dg37 < ps.end_dimer_dg { penalty += ps.end_dimer_dg - d.dg37; issues.push(format!("dimer with the 3'-end ΔG {} kcal/mol", nf(d.dg37, 1))); } }
+        if let Some(d) = &any { if d.dg37 < ps.dimer_dg { penalty += 0.5 * (ps.dimer_dg - d.dg37); issues.push(format!("self-dimer ΔG {} kcal/mol", nf(d.dg37, 1))); } }
+        if ps.avoid_hairpins { if let Some(h) = fold::hairpin(p, c) { if h.dg37 < if h.blocks_3end { -2.0 } else { -3.0 } { penalty += 4.0; issues.push(format!("hairpin ΔG {} kcal/mol", nf(h.dg37, 1))); } } }
         structures.insert(p.to_vec(), (penalty, issues.clone()));
         (penalty, issues)
     };
@@ -199,8 +199,8 @@ fn design(r: &SeqRecord, origin: i64, t: &[u8], forward_limit: i64, whole_circle
         let rc = structure(&reverse);
         penalty += fc.0 + rc.0;
         let (any, end) = fold::dimer(&forward, Some(&reverse), c);
-        if let Some(d) = end.as_ref().filter(|d| d.dg37 < ps.end_dimer_dg) { penalty += ps.end_dimer_dg - d.dg37; notes.push(format!("димер пары с 3'-концом ΔG {} ккал/моль", nf(d.dg37, 1))); }
-        else if let Some(d) = any.as_ref().filter(|d| d.dg37 < ps.dimer_dg) { penalty += 0.5 * (ps.dimer_dg - d.dg37); notes.push(format!("димер пары ΔG {} ккал/моль", nf(d.dg37, 1))); }
+        if let Some(d) = end.as_ref().filter(|d| d.dg37 < ps.end_dimer_dg) { penalty += ps.end_dimer_dg - d.dg37; notes.push(format!("pair dimer with the 3'-end ΔG {} kcal/mol", nf(d.dg37, 1))); }
+        else if let Some(d) = any.as_ref().filter(|d| d.dg37 < ps.dimer_dg) { penalty += 0.5 * (ps.dimer_dg - d.dg37); notes.push(format!("pair dimer ΔG {} kcal/mol", nf(d.dg37, 1))); }
         let mut probe_oligo = None;
         if with_probe {
             let Some((po, pp)) = probe(&amplicon, &forward, &reverse, &s.probe, c) else { continue };
@@ -214,10 +214,10 @@ fn design(r: &SeqRecord, origin: i64, t: &[u8], forward_limit: i64, whole_circle
         if products.len() > 1 {
             penalty += s.multi_product_penalty;
             let lengths = products.iter().map(|q| q.length().to_string()).collect::<Vec<_>>().join(", ");
-            notes.push(format!("пара даёт {} на молекуле ({} п.н.) — сигнал будет не только от нужного", plural(products.len() as i64, "продукт", "продукта", "продуктов"), lengths));
+            notes.push(format!("the pair gives {} on the molecule ({} bp) — the signal will not come only from the intended one", plural(products.len() as i64, "product", "products", "products"), lengths));
         } else if !expected {
             penalty += s.multi_product_penalty;
-            notes.push(format!("проверка посадки не нашла ожидаемый продукт {} п.н.", p.product));
+            notes.push(format!("the annealing check did not find the expected product {} bp", p.product));
         }
         let (fa, ra) = (locate(f.start as i64, f.end() as i64), locate(x.start as i64, x.end() as i64));
         out.push(QpcrAssay {
@@ -266,7 +266,7 @@ pub fn probe(amplicon: &[u8], forward: &[u8], reverse: &[u8], s: &QpcrProbeSetti
                 let (gh, ch) = if strand > 0 { (g, cy) } else { (cy, g) };
                 let mut penalty = (tm - center).abs() * 0.1;
                 let mut issues = vec![];
-                if s.prefer_more_c && gh > ch { penalty += 0.5; issues.push(format!("G больше, чем C ({gh} против {ch})")); }
+                if s.prefer_more_c && gh > ch { penalty += 0.5; issues.push(format!("G more than C ({gh} versus {ch})")); }
                 local.push(Opt { start, length, strand, sequence, tm, penalty, issues });
             }
         }
@@ -275,7 +275,7 @@ pub fn probe(amplicon: &[u8], forward: &[u8], reverse: &[u8], s: &QpcrProbeSetti
     options.sort_by(|a, b| (a.penalty, a.length, a.start, -a.strand).partial_cmp(&(b.penalty, b.length, b.start, -b.strand)).unwrap_or(std::cmp::Ordering::Equal));
     let mut best = options.into_iter().next()?;
     if let Some(h) = fold::hairpin(&best.sequence, c) {
-        if h.dg37 < s.hairpin_dg { best.penalty += 4.0; best.issues.push(format!("шпилька ΔG {} ккал/моль", nf(h.dg37, 1))); }
+        if h.dg37 < s.hairpin_dg { best.penalty += 4.0; best.issues.push(format!("hairpin ΔG {} kcal/mol", nf(h.dg37, 1))); }
     }
     let gc = dna::gc_percent(&best.sequence);
     Some((QpcrOligo { start: best.start, end: best.start + best.length, strand: best.strand, tm: best.tm, gc, issues: best.issues, sequence: best.sequence }, best.penalty))

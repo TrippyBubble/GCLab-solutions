@@ -9,13 +9,13 @@ use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EffectKind {
-    #[serde(rename = "синонимичная замена")] Synonymous,
-    #[serde(rename = "замена аминокислоты")] Missense,
-    #[serde(rename = "стоп-кодон")] Stop,
-    #[serde(rename = "потеря стоп-кодона")] StopLost,
-    #[serde(rename = "сдвиг рамки")] Frameshift,
-    #[serde(rename = "без сдвига рамки")] InFrame,
-    #[serde(rename = "затронута граница CDS")] Boundary,
+    #[serde(rename = "synonymous substitution")] Synonymous,
+    #[serde(rename = "amino-acid substitution")] Missense,
+    #[serde(rename = "stop codon")] Stop,
+    #[serde(rename = "loss of the stop codon")] StopLost,
+    #[serde(rename = "frameshift")] Frameshift,
+    #[serde(rename = "in frame")] InFrame,
+    #[serde(rename = "touches the CDS boundary")] Boundary,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -41,12 +41,12 @@ impl CloneDifference {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Status {
-    #[serde(rename = "сравнён")] Compared,
-    #[serde(rename = "слишком длинный для выравнивания")] TooLong,
-    #[serde(rename = "не похож на эталон")] Unrelated,
-    #[serde(rename = "пустая последовательность")] Empty,
+    #[serde(rename = "compared")] Compared,
+    #[serde(rename = "too long to align")] TooLong,
+    #[serde(rename = "does not resemble the reference")] Unrelated,
+    #[serde(rename = "empty sequence")] Empty,
 }
-impl Status { fn raw(&self) -> &'static str { match self { Status::Compared => "сравнён", Status::TooLong => "слишком длинный для выравнивания", Status::Unrelated => "не похож на эталон", Status::Empty => "пустая последовательность" } } }
+impl Status { fn raw(&self) -> &'static str { match self { Status::Compared => "compared", Status::TooLong => "too long to align", Status::Unrelated => "does not resemble the reference", Status::Empty => "empty sequence" } } }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -109,7 +109,7 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
     let skipped = |status: Status, identity: f64, notes: Vec<String>| CloneRow { id: index, name: clone.name.clone(), length: m, circular: clone.circular, status,
         flipped: false, identity, differences: vec![], covered_start: 0, covered_length: 0, reference_length: n, overhang_start: 0, overhang_end: 0, ambiguous: 0, notes };
     if n <= 0 || m <= 0 { return skipped(Status::Empty, 0.0, vec![]); }
-    let too_long = format!("длина {} нт больше предела выравнивания ({} нт)", grouped(n.max(m)), grouped(s.max_length));
+    let too_long = format!("length {} nt is over the alignment limit ({} nt)", grouped(n.max(m)), grouped(s.max_length));
     if n > s.max_length || m > s.max_length { return skipped(Status::TooLong, 0.0, vec![too_long]); }
 
     let mut notes: Vec<String> = vec![];
@@ -121,7 +121,7 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
             if turned { y = dna::reverse_complement(&y); }
             if let Some(c) = anchor.cut.filter(|_| !clone.circular) {
                 cut = c;
-                notes.push("клон подходит к нескольким копиям повтора эталона: место выбрано выравниванием по наименьшему числу отличий".into());
+                notes.push("the clone fits several copies of a repeat in the reference: the place was chosen by the alignment with the fewest differences".into());
             } else if clone.circular {
                 cut = anchor.reference;
                 y = rotate(&y, anchor.clone as usize);
@@ -132,16 +132,16 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
                 if anchor.clone == 0 { cut = start; }
                 else if anchor.last_clone == m - s.anchor_length { cut = end; }
                 else {
-                    notes.push(format!("края клона не привязаны к кольцу точно (отличия или повторы в первых и последних {} нт): отличия у самых концов клона проверьте вручную", s.anchor_length));
+                    notes.push(format!("the clone’s ends are not tied to the ring exactly (differences or repeats in the first and last {} nt): check differences at the very ends of the clone by hand", s.anchor_length));
                     if m >= n { cut = start; } else { let free = (start - end).rem_euclid(n); cut = (end + free / 2) % n; }
                 }
             }
             if cut > 0 { x = rotate(&x, cut as usize); }
         } else {
-            notes.push(format!("привязать клон к кольцу не удалось (нет точных совпадений по {} нт): сравнён от начала координат эталона, переход через начало не учтён", s.anchor_length));
+            notes.push(format!("the clone could not be tied to the ring (no exact matches of {} nt): compared from the reference’s origin, crossing the origin is not taken into account", s.anchor_length));
         }
     } else if clone.circular {
-        notes.push("эталон линейный, клон кольцевой: клон сравнён как записан, от своего начала координат".into());
+        notes.push("the reference is linear and the clone circular: the clone is compared as written, from its own origin".into());
     }
 
     // A circular clone anchored to the circle covers the whole reference — a global alignment. A linear clone may
@@ -170,7 +170,7 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
         pieces.drain(..start);
     }
     let (Some(head), Some(tail)) = (pieces.first().cloned(), pieces.last().cloned()) else {
-        notes.push("ни одно основание клона не легло на эталон".into());
+        notes.push("not a single base of the clone aligned to the reference".into());
         return skipped(Status::Unrelated, 0.0, notes);
     };
 
@@ -205,8 +205,8 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
     let pairs = matches + mismatches;
     let density = if pairs > 0 { raw.len() as f64 / pairs as f64 * 100.0 } else { 0.0 };
     if !(pairs > 0 && density <= s.max_differences_per100) {
-        let count = plural(raw.len() as i64, "отличие", "отличия", "отличий");
-        notes.push(format!("{} на {} сопоставленных оснований — больше порога {} на 100", count, grouped(pairs), nf(s.max_differences_per100, 1)));
+        let count = plural(raw.len() as i64, "difference", "differences", "differences");
+        notes.push(format!("{} per {} aligned bases — above the threshold {} per 100", count, grouped(pairs), nf(s.max_differences_per100, 1)));
         return skipped(Status::Unrelated, identity, notes);
     }
 
@@ -221,10 +221,10 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
     numbered.sort_by(|a, b| (a.1.position, a.0).cmp(&(b.1.position, b.0)));
 
     if overhang_start + overhang_end > 0 {
-        notes.push(format!("по краям клона есть основания без пары в эталоне: {} перед покрытым участком и {} после него", overhang_start, overhang_end));
+        notes.push(format!("the clone has bases at its edges with no partner in the reference: {} before the covered region and {} after it", overhang_start, overhang_end));
     }
     if ambiguous > 0 {
-        notes.push(format!("неоднозначных оснований, совместимых с эталоном (N и другие коды IUPAC): {} — отличиями не считаются", ambiguous));
+        notes.push(format!("ambiguous bases compatible with the reference (N and other IUPAC codes): {} — not counted as differences", ambiguous));
     }
     CloneRow { id: index, name: clone.name.clone(), length: m, circular: clone.circular, status: Status::Compared, flipped, identity,
         differences: numbered.into_iter().map(|x| x.1).collect(),
@@ -235,8 +235,8 @@ fn build(clone: &SeqRecord, index: i64, r: &SeqRecord, frames: &[Frame], s: &Set
 
 fn make_label(d: &Raw, n: i64) -> String {
     match d.kind {
-        Kind::Insertion => format!("вставка {} нт после {}", d.clone.len(), if d.position == 0 { n } else { d.position }),
-        Kind::Deletion => format!("делеция {} нт с {}", d.reference.len(), d.position + 1),
+        Kind::Insertion => format!("insertion of {} nt after {}", d.clone.len(), if d.position == 0 { n } else { d.position }),
+        Kind::Deletion => format!("deletion of {} nt from {}", d.reference.len(), d.position + 1),
         _ => format!("{}{}{}", String::from_utf8_lossy(&d.reference), d.position + 1, String::from_utf8_lossy(&d.clone)),
     }
 }
@@ -408,7 +408,7 @@ fn protein_effect(d: &Raw, f: &Frame, substituted: &[u8], n: i64) -> Option<Prot
             let count = d.reference.len();
             let offsets: Vec<usize> = (0..count).filter_map(|k| f.offset.get(&((d.position + k as i64) % n)).copied()).collect();
             let (low, high) = (*offsets.iter().min()?, *offsets.iter().max()?);
-            if offsets.len() != count || high - low + 1 != count { return eff(EffectKind::Boundary, "выходит за границу CDS".into()); }
+            if offsets.len() != count || high - low + 1 != count { return eff(EffectKind::Boundary, "crosses the CDS boundary".into()); }
             let mut cds = f.bases.clone();
             cds.drain(low..=high);
             Some(indel_effect(f, &cds, -(count as i64)))
@@ -431,12 +431,12 @@ fn indel_effect(f: &Frame, cds: &[u8], shift: i64) -> ProteinEffect {
     while i < f.protein.len().min(now.len()) && f.protein[i] == now[i] { i += 1; }
     let eff = |kind, label: String| ProteinEffect { feature: f.name.clone(), kind, label };
     if shift % 3 != 0 {
-        return eff(EffectKind::Frameshift, if i < f.protein.len() { format!("{}{}fs", amino_name(f.protein[i]), i + 1) } else { "сдвиг рамки у конца CDS".into() });
+        return eff(EffectKind::Frameshift, if i < f.protein.len() { format!("{}{}fs", amino_name(f.protein[i]), i + 1) } else { "frameshift near the end of the CDS".into() });
     }
     let old_stop = f.protein.iter().position(|&c| c == b'*').unwrap_or(f.protein.len()) as i64;
     let new_stop = now.iter().position(|&c| c == b'*').unwrap_or(now.len()) as i64;
-    if new_stop < old_stop + shift / 3 { return eff(EffectKind::Stop, format!("стоп-кодон (кодон {})", new_stop + 1)); }
-    eff(EffectKind::InFrame, format!("{} {} а.к. (с кодона {})", if shift < 0 { "делеция" } else { "вставка" }, shift.abs() / 3, i + 1))
+    if new_stop < old_stop + shift / 3 { return eff(EffectKind::Stop, format!("stop codon (codon {})", new_stop + 1)); }
+    eff(EffectKind::InFrame, format!("{} {} aa (from codon {})", if shift < 0 { "deletion" } else { "insertion" }, shift.abs() / 3, i + 1))
 }
 
 // MARK: report
@@ -450,56 +450,56 @@ pub fn span(start: i64, length: i64, n: i64) -> String {
 
 fn cell(t: &str) -> String { t.replace('|', "/").replace('\n', " ") }
 
-const MONTHS: [&str; 12] = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /// Markdown report. `date` is (year, month 1–12, day).
 pub fn markdown(summary: &CloneSummary, date: (i64, i64, i64)) -> String {
     let (r, s) = (&summary.reference, &summary.settings);
     let n = r.length();
-    let mut out = format!("# Сравнение клонов с эталоном «{}»\n\n", r.name);
+    let mut out = format!("# Clones compared with the reference “{}”\n\n", r.name);
     out += &format!("{} {} {} · GCLab\n\n", date.2, MONTHS[(date.1.clamp(1, 12) - 1) as usize], date.0);
-    out += "## Эталон\n\n";
-    out += &format!("- Длина: {} п.н., {}\n", grouped(n), if r.circular { "кольцевой" } else { "линейный" });
+    out += "## Reference\n\n";
+    out += &format!("- Length: {} bp, {}\n", grouped(n), if r.circular { "circular" } else { "linear" });
     let coding: Vec<_> = r.features.iter().filter(|f| f.kind == "CDS").collect();
-    if coding.is_empty() { out += "- CDS не размечены: что отличия делают с белком, не оценивалось\n"; }
+    if coding.is_empty() { out += "- CDS not annotated: the effect of the differences on the protein was not assessed\n"; }
     else {
         let names = coding.iter().take(8).map(|f| cell(&f.name())).collect::<Vec<_>>().join(", ");
         out += &format!("- CDS: {} ({}{})\n", coding.len(), names, if coding.len() > 8 { ", …" } else { "" });
     }
-    out += "\n## Клоны\n\n";
-    out += &format!("- Всего: {}, сравнено: {}\n", summary.rows.len(), summary.compared());
-    out += &format!("- Без отличий: {}, из них покрывают эталон целиком: {}\n\n", summary.clean_count(), summary.clean_whole());
-    out += "| Клон | Длина | Цепь | Участок эталона | Совпадение | Отличия |\n|---|---|---|---|---|---|\n";
+    out += "\n## Clones\n\n";
+    out += &format!("- Total: {}, compared: {}\n", summary.rows.len(), summary.compared());
+    out += &format!("- Without differences: {}, of them covering the whole reference: {}\n\n", summary.clean_count(), summary.clean_whole());
+    out += "| Clone | Length | Strand | Reference region | Identity | Differences |\n|---|---|---|---|---|---|\n";
     let limit = s.list_limit.max(1) as usize;
     for line in &summary.rows {
         let name = if line.name.is_empty() { "—".to_string() } else { cell(&line.name) };
         if line.status != Status::Compared {
-            out += &format!("| {} | {} нт | — | {} | — | — |\n", name, grouped(line.length), line.status.raw());
+            out += &format!("| {} | {} nt | — | {} | — | — |\n", name, grouped(line.length), line.status.raw());
             continue;
         }
-        let mut found = "нет".to_string();
+        let mut found = "no".to_string();
         if !line.differences.is_empty() {
             found = line.differences.iter().take(limit).map(|d| cell(&d.full_label())).collect::<Vec<_>>().join("; ");
-            if line.differences.len() > limit { found += &format!("; … (всего {})", line.differences.len()); }
+            if line.differences.len() > limit { found += &format!("; … (total {})", line.differences.len()); }
         }
-        out += &format!("| {} | {} нт | {} | ", name, grouped(line.length), if line.flipped { "обратная" } else { "прямая" });
+        out += &format!("| {} | {} nt | {} | ", name, grouped(line.length), if line.flipped { "reverse" } else { "forward" });
         out += &format!("{} | {}% | {} |\n", span(line.covered_start, line.covered_length, n), nf(line.identity, 3), found);
     }
-    out += "\n## Общие отличия\n\n";
-    if summary.shared.is_empty() { out += "Отличий, которые повторяются у нескольких клонов, нет.\n"; }
+    out += "\n## Shared differences\n\n";
+    if summary.shared.is_empty() { out += "No difference repeats across several clones.\n"; }
     else {
-        out += "| Отличие | В белке | Клонов | Клоны |\n|---|---|---|---|\n";
+        out += "| Difference | In the protein | Clones | Which |\n|---|---|---|---|\n";
         for item in &summary.shared {
             let d = &item.difference;
             let in_protein = if d.effects.is_empty() { "—".to_string() } else { d.effects.iter().map(|e| cell(&format!("{}: {}", e.feature, e.label))).collect::<Vec<_>>().join("; ") };
             let names = item.clones.iter().map(|c| cell(c)).collect::<Vec<_>>().join(", ");
             out += &format!("| {} | {} | {} | {} |\n", cell(&d.label), in_protein, item.clones.len(), names);
         }
-        out += "\nОдно и то же отличие у нескольких клонов чаще означает ошибку в эталоне или общего предка клонов (матрицу), чем независимые мутации.\n";
+        out += "\nThe same difference in several clones more often means an error in the reference or a common ancestor of the clones (the template) than independent mutations.\n";
     }
-    out += "\n## Что проверить вручную\n\n";
+    out += "\n## What to check by hand\n\n";
     let mut checks: Vec<String> = vec![];
-    if !summary.shared.is_empty() { checks.push(format!("Общие отличия ({}): сверьте эталон с исходной картой и с матрицей, от которой получены клоны.", summary.shared.len())); }
+    if !summary.shared.is_empty() { checks.push(format!("Shared differences ({}): compare the reference with the original map and with the template the clones came from.", summary.shared.len())); }
     let mut linear_diff = false;
     for line in &summary.rows {
         let name = format!("«{}»", if line.name.is_empty() { "—".to_string() } else { cell(&line.name) });
@@ -507,32 +507,32 @@ pub fn markdown(summary: &CloneSummary, date: (i64, i64, i64)) -> String {
         match line.status {
             Status::Compared => {
                 if !line.covers_all() {
-                    checks.push(format!("{}: прочитан участок {} ({}% эталона) — остальное этим клоном не проверено.", name, span(line.covered_start, line.covered_length, n), nf(line.coverage(), 1)));
+                    checks.push(format!("{}: read the region {} ({}% of the reference) — the rest was not checked by this clone.", name, span(line.covered_start, line.covered_length, n), nf(line.coverage(), 1)));
                 }
                 let mut broken = vec![];
                 for d in &line.differences { for e in &d.effects {
                     if matches!(e.kind, EffectKind::Frameshift | EffectKind::Stop | EffectKind::StopLost | EffectKind::Boundary) { broken.push(format!("{} ({}: {})", d.label, e.feature, e.label)); }
                 } }
                 if !broken.is_empty() {
-                    checks.push(format!("{}: белок нарушен — {}. Убедитесь, что это не ошибка прочтения.", name, cell(&broken.iter().take(limit).cloned().collect::<Vec<_>>().join("; "))));
+                    checks.push(format!("{}: protein broken — {}. Make sure it is not a reading error.", name, cell(&broken.iter().take(limit).cloned().collect::<Vec<_>>().join("; "))));
                 }
                 if !line.circular && !line.differences.is_empty() { linear_diff = true; }
                 for note in &line.notes { checks.push(format!("{}: {}.", name, note)); }
             }
-            Status::Unrelated => checks.push(format!("{}: не похож на эталон{}. Проверьте, тот ли это файл и та ли колония.", name, why())),
-            Status::TooLong => checks.push(format!("{}: не сравнивался — слишком длинный для выравнивания{}.", name, why())),
-            Status::Empty => checks.push(format!("{}: пустая последовательность.", name)),
+            Status::Unrelated => checks.push(format!("{}: does not resemble the reference{}. Check that this is the right file and the right colony.", name, why())),
+            Status::TooLong => checks.push(format!("{}: not compared — too long to align{}.", name, why())),
+            Status::Empty => checks.push(format!("{}: empty sequence.", name)),
         }
     }
-    if linear_diff { checks.push("Отличия в линейных прочтениях, особенно у их краёв, сверьте с хроматограммой: сравнение идёт по готовой последовательности и качества сигнала не видит.".into()); }
-    if checks.is_empty() { out += "Замечаний нет.\n"; } else { for c in &checks { out += &format!("- {}\n", c); } }
-    out += "\n## Как считалось\n\n";
-    out += "- Каждый клон выровнен на эталон целиком, на обеих цепях; «Совпадение» — доля совпавших позиций на покрытом участке, вставки и делеции считаются несовпадением.\n";
-    out += &format!("- Клон считается другой последовательностью, если отличий больше {} на 100 сопоставленных оснований; молекулы длиннее {} нт не сравниваются.\n", nf(s.max_differences_per100, 1), grouped(s.max_length));
+    if linear_diff { checks.push("Check differences in linear reads, especially near their ends, against the chromatogram: the comparison uses the finished sequence and does not see the signal quality.".into()); }
+    if checks.is_empty() { out += "No remarks.\n"; } else { for c in &checks { out += &format!("- {}\n", c); } }
+    out += "\n## How it was calculated\n\n";
+    out += "- Each clone is aligned to the whole reference on both strands; “Identity” is the share of matching positions in the covered region, insertions and deletions count as mismatches.\n";
+    out += &format!("- A clone counts as a different sequence if it has more than {} differences per 100 aligned bases; molecules longer than {} nt are not compared.\n", nf(s.max_differences_per100, 1), grouped(s.max_length));
     if r.circular {
-        out += &format!("- Эталон кольцевой: перед выравниванием он разрезается вне участка, покрытого клоном (место клона находится по точным совпадениям длиной {} нт), так что другое начало координат у клона и прочтение через начало учтены. Не учтено: линейный клон длиннее кольца (больше одного оборота) — лишнее показано свисающим концом.\n", s.anchor_length);
-    } else { out += "- Эталон линейный: кольцевой клон сравнивается как записан, от своего начала координат.\n"; }
-    out += "- Вставки и делеции в повторах стоят там, куда их поставило выравнивание.\n";
-    if !coding.is_empty() { out += "- Белок: замены в одном кодоне оценены вместе, каждая вставка и делеция — отдельно; две вставки или делеции, вместе возвращающие рамку, показаны как два сдвига.\n"; }
+        out += &format!("- The reference is circular: before alignment it is cut outside the region covered by the clone (the clone’s place is found from exact matches of {} nt), so a different origin in the clone and reads across the origin are handled. Not handled: a linear clone longer than the ring (more than one turn) — the excess is shown as an overhanging end.\n", s.anchor_length);
+    } else { out += "- The reference is linear: a circular clone is compared as written, from its own origin.\n"; }
+    out += "- Insertions and deletions in repeats stand where the alignment put them.\n";
+    if !coding.is_empty() { out += "- Protein: substitutions in one codon are assessed together, each insertion and deletion separately; two insertions or deletions that restore the frame together are shown as two frameshifts.\n"; }
     out
 }

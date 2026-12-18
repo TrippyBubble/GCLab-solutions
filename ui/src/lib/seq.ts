@@ -3,7 +3,9 @@
 
 import type { Feature, Segment } from './types'
 
-const NAME_KEYS = ['label', 'gene', 'product', 'standard_name', 'locus_tag', 'note']
+// Same order as the core's `SeqFeature::name` (label -> gene -> product -> locus_tag -> standard_name -> note),
+// so a feature is not named one thing on the map and another in a report.
+const NAME_KEYS = ['label', 'gene', 'product', 'locus_tag', 'standard_name', 'note']
 
 export function featureName(f: Feature): string {
   for (const k of NAME_KEYS) {
@@ -16,11 +18,11 @@ export function featureName(f: Feature): string {
 /** Russian name of a feature type, for lists. */
 export function typeLabel(t: string): string {
   return ({
-    CDS: 'белок (CDS)', gene: 'ген', promoter: 'промотор', terminator: 'терминатор', rep_origin: 'начало репликации',
-    primer_bind: 'посадка праймера', misc_feature: 'элемент', protein_bind: 'сайт связывания белка', RBS: 'RBS',
-    regulatory: 'регуляторный', source: 'источник', mRNA: 'мРНК', enhancer: 'энхансер', polyA_signal: 'сигнал polyA',
-    LTR: 'LTR', intron: 'интрон', exon: 'экзон', sig_peptide: 'сигнальный пептид', misc_binding: 'сайт связывания',
-    oriT: 'oriT', mobile_element: 'мобильный элемент', ncRNA: 'нкРНК', tRNA: 'тРНК', rRNA: 'рРНК',
+    CDS: 'protein (CDS)', gene: 'gene', promoter: 'promoter', terminator: 'terminator', rep_origin: 'origin of replication',
+    primer_bind: 'primer binding site', misc_feature: 'element', protein_bind: 'protein binding site', RBS: 'RBS',
+    regulatory: 'regulatory', source: 'source', mRNA: 'mRNA', enhancer: 'enhancer', polyA_signal: 'polyA signal',
+    LTR: 'LTR', intron: 'intron', exon: 'exon', sig_peptide: 'signal peptide', misc_binding: 'binding site',
+    oriT: 'oriT', mobile_element: 'mobile element', ncRNA: 'ncRNA', tRNA: 'tRNA', rRNA: 'rRNA',
   } as Record<string, string>)[t] ?? t
 }
 
@@ -59,19 +61,23 @@ export function drawable(fs: Feature[]): Feature[] {
   return fs.filter((f) => f.segments.length > 0 && f.type !== 'source' && !EDITORIAL.has(f.type) && !(f.type === 'gene' && products.has(key(f))))
 }
 
-// MARK: Tags of a feature: kept in its /note as "теги: a, b", so they stay in the GenBank file
+// MARK: Tags of a feature: kept in its /note as "tags: a, b", so they stay in the GenBank file
 
-const TAG_PREFIX = 'теги:'
+const TAG_PREFIX = 'tags:'
+/** Files written by the earlier Russian interface keep their tags under «теги:»; they are read as well. */
+const TAG_PREFIXES = [TAG_PREFIX, 'теги:']
+const tagPrefix = (t: string) => TAG_PREFIXES.find((p) => t.toLowerCase().startsWith(p))
 export function featureTags(f: Feature): string[] {
   const note = qualifier(f, 'note')
   for (const line of note.split(';')) {
     const t = line.trim()
-    if (t.toLowerCase().startsWith(TAG_PREFIX)) return t.slice(TAG_PREFIX.length).split(',').map((x) => x.trim()).filter(Boolean)
+    const p = tagPrefix(t)
+    if (p) return t.slice(p.length).split(',').map((x) => x.trim()).filter(Boolean)
   }
   return []
 }
 export function withTags(f: Feature, tags: string[]): Feature {
-  const rest = qualifier(f, 'note').split(';').map((x) => x.trim()).filter((x) => x && !x.toLowerCase().startsWith(TAG_PREFIX))
+  const rest = qualifier(f, 'note').split(';').map((x) => x.trim()).filter((x) => x && !tagPrefix(x))
   const clean = tags.map((x) => x.trim()).filter(Boolean)
   return withQualifier(f, 'note', [...rest, ...(clean.length ? [`${TAG_PREFIX} ${clean.join(', ')}`] : [])].join('; '))
 }
@@ -126,18 +132,18 @@ export function slice(bases: string, start: number, end: number): string {
   return bases.slice(start) + bases.slice(0, end - n)
 }
 
-/** 2686 → «2 686» (a thin no-break space between thousands, as in the Russian UI). */
+/** 2686 → "2,686" (a comma between thousands). */
 export function fmtInt(v: number): string {
-  return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
 export function fmt(v: number | null | undefined, digits = 1): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return '—'
-  return v.toFixed(digits).replace('.', ',').replace('-', '−')
+  return v.toFixed(digits).replace('-', '−')
 }
 
-/** A length with its unit spelled for the size: bp, and kb for big ones. */
+/** n bp with the unit spelled for the size: "2,686 bp", "32.1 kb" for big ones. */
 export function bp(n: number): string {
-  return n >= 10000 ? `${fmt(n / 1000, 1)} т.п.н.` : `${fmtInt(n)} п.н.`
+  return n >= 10000 ? `${fmt(n / 1000, 1)} kb` : `${fmtInt(n)} bp`
 }
 
 /** Bases the core sends as an array of ASCII codes (its `Vec<u8>` fields) as a string. */
@@ -157,12 +163,11 @@ export function bytes(s: string): number[] {
   return out
 }
 
-/** Russian plural of "read": 1 рид, 2 рида, 5 ридов. */
+/** "1 read", "2 reads". `few` stays in the signature for callers written for three-form languages; English uses
+ *  `one` for exactly one and `many` otherwise. */
 export function plural(n: number, one: string, few: string, many: string): string {
-  const a = Math.abs(n) % 100
-  const b = a % 10
-  const word = a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many
-  return `${fmtInt(n)} ${word}`
+  void few
+  return `${fmtInt(n)} ${Math.abs(n) === 1 ? one : many}`
 }
 
 /** A new feature id, in the form the core writes (an upper-case UUID). */

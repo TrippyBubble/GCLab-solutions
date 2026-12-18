@@ -100,7 +100,7 @@ export function Chromatogram({ trace, height = 190, marks, focus, range, onPick,
       g.fillStyle = muted
       g.textAlign = 'left'
       g.font = '12px ui-sans-serif, system-ui'
-      g.fillText('В файле нет сигнала: только буквы и качество.', 8, top + 24)
+      g.fillText('The file has no signal: only letters and quality.', 8, top + 24)
     }
   }, [trace, left, width, scale, height, marks, range, picked, signal]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -119,10 +119,10 @@ export function Chromatogram({ trace, height = 190, marks, focus, range, onPick,
         <canvas ref={canvas} style={{ width, height, position: 'sticky', left: 0, display: 'block', cursor: onPick ? 'pointer' : undefined }} onClick={(e) => pick(e.clientX)} />
       </div>
       <div className="row small muted" style={{ gap: 10, marginTop: 4 }}>
-        <span>{trace.bases.length} оснований{signal ? '' : ' · без сигнала'}</span>
+        <span>{trace.bases.length} bases{signal ? '' : ' · no signal'}</span>
         <span className="grow" />
         <span><b style={{ color: COLORS.A }}>A</b> <b style={{ color: COLORS.C }}>C</b> <b>G</b> <b style={{ color: COLORS.T }}>T</b></span>
-        <span>масштаб</span>
+        <span>scale</span>
         <input type="range" min={0.5} max={5} step={0.1} value={scale} onChange={(e) => setScale(Number(e.target.value))} style={{ width: 110 }} />
       </div>
     </div>

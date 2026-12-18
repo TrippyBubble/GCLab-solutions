@@ -4,7 +4,8 @@ Thank you for your interest in GCLab. Issues and pull requests are welcome.
 
 ## Building and testing
 
-Requirements: Rust 1.89 or newer and Node 22 or newer.
+Requirements: Rust 1.89 or newer and Node 22 or newer. See [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md) for the
+layout of the code and the platform builds.
 
 ```sh
 npm install
@@ -22,13 +23,12 @@ Please make sure `cargo test`, `npm run typecheck` and `npm run test:ui` pass be
   to move into the core.
 - **Numbers need a source.** Any constant that comes from the literature must carry a comment with the paper,
   table and value; any claim about accuracy or speed must say what was measured, on how much data, and what was
-  not checked. Parameter data taken from an external source must also be entered in `THIRD-PARTY.md`.
+  not checked. Parameter data taken from an external source must also be entered in `docs/THIRD-PARTY.md`.
 - **Behaviour changes need a test.** The core's suite lives in `core/gclab-core/tests` and in the modules
   themselves; a fix should come with the case that used to fail.
 - **Conventions that differ between established programs** (Primer3, Biopython, EMBOSS, ViennaRNA) are not decided
   silently: add a switch in `core/gclab-core/src/policy.rs` with both behaviours documented.
-- Code, comments, documentation and commit messages are written in English. The user interface strings are
-  currently Russian; leave them as they are unless the change is about the interface language.
+- Code, comments, documentation, commit messages and the user interface are written in English.
 
 ## Licensing of contributions
 

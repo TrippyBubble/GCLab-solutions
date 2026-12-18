@@ -104,12 +104,12 @@ function ZoomBox({ zoom, max, out, into, reset, idle, focus, children }: {
   return (
     <div className="map-controls">
       {children}
-      <button className="pill icon ghost" title="Уменьшить (⌘ и прокрутка, щипок на трекпаде)" disabled={zoom <= 1} onClick={out}>{ICON_ZOOM_OUT}</button>
+      <button className="pill icon ghost" title="Zoom out (⌘ and scroll, pinch on the trackpad)" disabled={zoom <= 1} onClick={out}>{ICON_ZOOM_OUT}</button>
       <span className="tiny mono num">{zoom < 10 ? zoom.toFixed(1) : Math.round(zoom)}×</span>
-      <button className="pill icon ghost" title="Увеличить (⌘ и прокрутка, щипок на трекпаде)" disabled={zoom >= max - 0.001} onClick={into}>{ICON_ZOOM_IN}</button>
-      {focus && <><span className="map-sep" /><button className="pill icon ghost" title="Показать выделенное" onClick={focus}>{ICON_FOCUS}</button></>}
+      <button className="pill icon ghost" title="Zoom in (⌘ and scroll, pinch on the trackpad)" disabled={zoom >= max - 0.001} onClick={into}>{ICON_ZOOM_IN}</button>
+      {focus && <><span className="map-sep" /><button className="pill icon ghost" title="Show the selection" onClick={focus}>{ICON_FOCUS}</button></>}
       <span className="map-sep" />
-      <button className="pill ghost small" title="Вернуть исходный вид" disabled={idle} onClick={reset}>Сброс</button>
+      <button className="pill ghost small" title="Back to the original view" disabled={idle} onClick={reset}>Reset</button>
     </div>
   )
 }
@@ -137,17 +137,17 @@ export function MapTab({ d }: { d: Doc }) {
   return (
     <div className="col" style={{ flex: 1, minHeight: 0, gap: 0 }}>
       <div className="groupbar">
-        <Segmented value={mode} onChange={(m) => setView({ mapMode: m })} items={[{ id: 'map', label: d.record.circular ? 'Кольцо' : 'Карта' }, { id: 'line', label: 'Линия' }, { id: 'sequence', label: 'Последовательность' }]} />
+        <Segmented value={mode} onChange={(m) => setView({ mapMode: m })} items={[{ id: 'map', label: d.record.circular ? 'Ring' : 'Map' }, { id: 'line', label: 'Line' }, { id: 'sequence', label: 'Sequence' }]} />
         <span className="grow" />
         {mode === 'sequence'
-          ? <><Check checked={view.complement} onChange={(v) => setView({ complement: v })} label="Комплемент" /><Check checked={view.translation} onChange={(v) => setView({ translation: v })} label="Трансляция" /></>
-          : <Check checked={view.orfs} onChange={(v) => setView({ orfs: v })} label="ORF" title="Открытые рамки считывания; настройки поиска — на вкладке «Гены и белок»" />}
-        <Select value={view.enzymes} onChange={(v) => setView({ enzymes: v })} items={ENZYME_DISPLAYS} title="Какие сайты рестрикции показывать" width={190} />
-        <button className={`pill icon ${view.inspector ? 'tinted' : 'ghost'}`} title="Список признаков" onClick={() => setView({ inspector: !view.inspector })}><PanelRight size={15} /></button>
+          ? <><Check checked={view.complement} onChange={(v) => setView({ complement: v })} label="Complement" /><Check checked={view.translation} onChange={(v) => setView({ translation: v })} label="Translation" /></>
+          : <Check checked={view.orfs} onChange={(v) => setView({ orfs: v })} label="ORF" title="Open reading frames; search settings are on the “Genes” tab" />}
+        <Select value={view.enzymes} onChange={(v) => setView({ enzymes: v })} items={ENZYME_DISPLAYS} title="Which restriction sites to show" width={190} />
+        <button className={`pill icon ${view.inspector ? 'tinted' : 'ghost'}`} title="Feature list" onClick={() => setView({ inspector: !view.inspector })}><PanelRight size={15} /></button>
       </div>
       <div className="map-split" style={{ gridTemplateColumns: view.inspector ? `minmax(0, 1fr) ${sideW}px` : 'minmax(0, 1fr)' }}>
         {n === 0
-          ? <div className="empty"><h3>Пустая последовательность</h3><div>Вставьте основания: «Правка» → «Вставить последовательность…», или печатайте в режиме «Последовательность».</div></div>
+          ? <div className="empty"><h3>Empty sequence</h3><div>Insert bases: “Edit” → “Insert sequence…”, or type in the “Sequence” view.</div></div>
           : mode === 'sequence' ? <SequenceView {...shared} complementShown={view.complement} translationShown={view.translation} />
             : <div className="map-host" onContextMenu={(e) => selectionMenu(e, d, () => setCreating(true))}>{mode === 'map' && d.record.circular ? <RingMap {...shared} /> : <LineMap {...shared} />}</div>}
         {view.inspector && <Inspector d={d} feats={feats} onEdit={setEditing} onCreate={() => setCreating(true)} />}
@@ -166,16 +166,16 @@ function selectionMenu(e: RMouseEvent, d: Doc, create: () => void) {
   const n = d.record.bases.length
   const has = !!d.sel && d.sel.end > d.sel.start
   menu(e, [
-    { label: 'Новый признак из выделения…', disabled: !has, onClick: create },
-    { label: 'Праймеры для выделенного', disabled: !has, onClick: () => { setTab('primers'); setGroup('primers', 'primers'); setState((s) => ({ designRequest: s.designRequest + 1 })) } },
-    { label: 'Копировать', disabled: !has, onClick: async () => { if (await copyText(selectedBases(d))) toast('Скопировано', 'ok') } },
-    { label: 'Копировать обратный комплемент', disabled: !has, onClick: async () => { try { if (await copyText(await rpc<string>('dna.reverseComplement', [selectedBases(d)]))) toast('Скопировано', 'ok') } catch (x) { fail(x) } } },
+    { label: 'New feature from the selection…', disabled: !has, onClick: create },
+    { label: 'Primers for the selection', disabled: !has, onClick: () => { setTab('primers'); setGroup('primers', 'primers'); setState((s) => ({ designRequest: s.designRequest + 1 })) } },
+    { label: 'Copy', disabled: !has, onClick: async () => { if (await copyText(selectedBases(d))) toast('Copied', 'ok') } },
+    { label: 'Copy the reverse complement', disabled: !has, onClick: async () => { try { if (await copyText(await rpc<string>('dna.reverseComplement', [selectedBases(d)]))) toast('Copied', 'ok') } catch (x) { fail(x) } } },
     { label: '', sep: true },
-    { label: 'Обратный комплемент выделенного', disabled: !has || d.sel!.end > n, onClick: () => reverseComplementSelection(d.id) },
-    { label: 'Вставить последовательность…', onClick: async () => { const t = await ask({ title: has ? 'Заменить выделенное' : 'Вставить последовательность', mono: true, multiline: true, ok: 'Вставить' }); if (t) void insertBases(d.id, t) } },
-    { label: 'Удалить выделенное', disabled: !has, onClick: () => deleteSelection(d.id) },
+    { label: 'Reverse complement the selection', disabled: !has || d.sel!.end > n, onClick: () => reverseComplementSelection(d.id) },
+    { label: 'Insert sequence…', onClick: async () => { const t = await ask({ title: has ? 'Replace the selection' : 'Insert sequence', mono: true, multiline: true, ok: 'Paste' }); if (t) void insertBases(d.id, t) } },
+    { label: 'Delete the selection', disabled: !has, onClick: () => deleteSelection(d.id) },
     { label: '', sep: true },
-    { label: 'Сделать началом координат', disabled: !d.record.circular || !d.sel || d.sel.start === 0, onClick: () => d.sel && setOrigin(d.id, d.sel.start) },
+    { label: 'Make it the origin', disabled: !d.record.circular || !d.sel || d.sel.start === 0, onClick: () => d.sel && setOrigin(d.id, d.sel.start) },
   ])
 }
 
@@ -185,13 +185,13 @@ function featureMenu(e: RMouseEvent, d: Doc, f: Feature, onEdit: (f: Feature) =>
   const s = featureSpan(f, d.record.bases.length, d.record.circular)
   setSel(s, f.id)
   const items: MenuItem[] = [
-    { label: `Изменить «${featureName(f)}»…`, onClick: () => onEdit(f) },
-    { label: 'Удалить признак', danger: true, onClick: async () => { if (await confirm({ title: `Удалить признак «${featureName(f)}»?`, text: 'Последовательность не меняется. Отменить — ⌘Z.', ok: 'Удалить', danger: true })) removeFeature(d.id, f.id) } },
+    { label: `Edit “${featureName(f)}”…`, onClick: () => onEdit(f) },
+    { label: 'Delete feature', danger: true, onClick: async () => { if (await confirm({ title: `Delete the feature “${featureName(f)}”?`, text: 'The sequence does not change. Undo with ⌘Z.', ok: 'Delete', danger: true })) removeFeature(d.id, f.id) } },
     { label: '', sep: true },
-    { label: 'Праймеры для этого участка', onClick: () => { setTab('primers'); setGroup('primers', 'primers'); setState((x) => ({ designRequest: x.designRequest + 1 })) } },
-    { label: 'Копировать последовательность', onClick: async () => { const now = getState().docs.find((x) => x.id === d.id); if (now && (await copyText(selectedBases(now)))) toast('Скопировано', 'ok') } },
+    { label: 'Primers for this region', onClick: () => { setTab('primers'); setGroup('primers', 'primers'); setState((x) => ({ designRequest: x.designRequest + 1 })) } },
+    { label: 'Copy sequence', onClick: async () => { const now = getState().docs.find((x) => x.id === d.id); if (now && (await copyText(selectedBases(now)))) toast('Copied', 'ok') } },
   ]
-  if (f.type === 'CDS') items.push({ label: 'Свойства белка', onClick: () => { setTab('genes'); setGroup('genes', 'protein') } })
+  if (f.type === 'CDS') items.push({ label: 'Protein properties', onClick: () => { setTab('genes'); setGroup('genes', 'protein') } })
   menu(e, items)
 }
 
@@ -199,8 +199,8 @@ function enzymeMenu(e: RMouseEvent, name: string) {
   e.preventDefault()
   e.stopPropagation()
   menu(e, [
-    { label: `Добавить «${name}» в мой набор`, onClick: () => { const c = getState().chosen; if (!c.includes(name)) setChosen([...c, name].sort()); toast(`«${name}» добавлен в ваш набор ферментов`, 'ok') } },
-    { label: `Переварить «${name}»`, onClick: () => { setChosen([name]); setTab('restriction'); setGroup('restriction', 'sites') } },
+    { label: `Add “${name}” to my set`, onClick: () => { const c = getState().chosen; if (!c.includes(name)) setChosen([...c, name].sort()); toast(`“${name}” added to your enzyme set`, 'ok') } },
+    { label: `Digest with “${name}”`, onClick: () => { setChosen([name]); setTab('restriction'); setGroup('restriction', 'sites') } },
   ])
 }
 
@@ -567,7 +567,7 @@ function RingMap(p: Shared) {
         return pieces(o.start, end).map((x, k) => (
           <path key={`o${i}-${k}`} d={arcArrow(CX, cy, r, 3, ang(x.s), ang(x.e), (o.strand > 0 && x.tail) || (o.strand < 0 && x.head) ? o.strand : 0)} className="map-orf"
             onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={() => setSel({ start: o.start, end })}>
-            <title>{`Рамка ${o.strand > 0 ? '+' : '−'}${Math.abs(o.frame)}: ${rangeText(o.start, end, n)}, ${fmtInt(o.length)} п.н.`}</title>
+            <title>{`Frame ${o.strand > 0 ? '+' : '−'}${Math.abs(o.frame)}: ${rangeText(o.start, end, n)}, ${fmtInt(o.length)} bp`}</title>
           </path>
         ))
       })}
@@ -632,7 +632,7 @@ function RingMap(p: Shared) {
       {cam.z < 1.4 && <>
         <text x={CX} y={cy - 12} textAnchor="middle" className="map-title">{d.record.name || d.name}</text>
         <text x={CX} y={cy + 12} textAnchor="middle" className="map-sub">{bp(n)}</text>
-        {sel && <text x={CX} y={cy + 34} textAnchor="middle" className="map-sub accent">{sel.end > sel.start ? `${rangeText(sel.start, sel.end, n)} · ${fmtInt(sel.end - sel.start)} п.н.` : `позиция ${fmtInt(sel.start)}`}</text>}
+        {sel && <text x={CX} y={cy + 34} textAnchor="middle" className="map-sub accent">{sel.end > sel.start ? `${rangeText(sel.start, sel.end, n)} · ${fmtInt(sel.end - sel.start)} bp` : `position ${fmtInt(sel.start)}`}</text>}
       </>}
       {sel && sel.end === sel.start && caretShown && (() => {
         const u = seen(sel.start)
@@ -645,9 +645,9 @@ function RingMap(p: Shared) {
     </div>
     <ZoomBox zoom={cam.z} max={maxZ} out={() => zoomAt(1 / 1.6)} into={() => zoomAt(1.6)} idle={cam.z === 1 && cam.rot === 0} reset={reset}
       focus={d.sel ? focusSelection : undefined}>
-      {!whole && <span className="tiny muted num" title="Показанный участок">{`${fmtInt(mod(Math.round(w0), n) + 1)}–${fmtInt(mod(Math.round(w1) - 1, n) + 1)}`}</span>}
-      <button className="pill icon ghost" title="Повернуть против часовой стрелки (двумя пальцами по трекпаду, перетаскиванием)" onClick={() => turnBy(-1)}>{ICON_TURN_LEFT}</button>
-      <button className="pill icon ghost" title="Повернуть по часовой стрелке (двумя пальцами по трекпаду, перетаскиванием)" onClick={() => turnBy(1)}>{ICON_TURN_RIGHT}</button>
+      {!whole && <span className="tiny muted num" title="Shown region">{`${fmtInt(mod(Math.round(w0), n) + 1)}–${fmtInt(mod(Math.round(w1) - 1, n) + 1)}`}</span>}
+      <button className="pill icon ghost" title="Rotate anticlockwise (two fingers on the trackpad, or drag)" onClick={() => turnBy(-1)}>{ICON_TURN_LEFT}</button>
+      <button className="pill icon ghost" title="Rotate clockwise (two fingers on the trackpad, or drag)" onClick={() => turnBy(1)}>{ICON_TURN_RIGHT}</button>
       <span className="map-sep" />
     </ZoomBox>
     </>
@@ -998,13 +998,13 @@ function LineMap(p: Shared) {
         const y = featTop + 8 + (maxLane + 1) * laneH + orfLanes[i] * 8
         if (x(o.end) < -20 || x(o.start) > LW + 20) return null
         const [x0, x1] = vis(o.start, o.end)
-        return <line key={`o${i}`} x1={x0} x2={x1} y1={y} y2={y} className="map-orf-line" onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={() => setSel({ start: o.start, end: o.end })}><title>{`Рамка ${o.strand > 0 ? '+' : '−'}${Math.abs(o.frame)}: ${rangeText(o.start, o.end, n)}, ${fmtInt(o.length)} п.н.`}</title></line>
+        return <line key={`o${i}`} x1={x0} x2={x1} y1={y} y2={y} className="map-orf-line" onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={() => setSel({ start: o.start, end: o.end })}><title>{`Frame ${o.strand > 0 ? '+' : '−'}${Math.abs(o.frame)}: ${rangeText(o.start, o.end, n)}, ${fmtInt(o.length)} bp`}</title></line>
       })}
     </svg>
     </div>
     <ZoomBox zoom={zoom} max={maxZ} out={() => zoomTo(1 / 1.6)} into={() => zoomTo(1.6)} idle={zoom === 1 && off === 0} reset={reset}
       focus={d.sel ? focusSelection : undefined}>
-      {zoom > 1 && <span className="tiny muted num" title="Показанный участок">{`${fmtInt(Math.round(off) + 1)}–${fmtInt(Math.min(n, Math.round(off + visible)))}`}</span>}
+      {zoom > 1 && <span className="tiny muted num" title="Shown region">{`${fmtInt(Math.round(off) + 1)}–${fmtInt(Math.min(n, Math.round(off + visible)))}`}</span>}
     </ZoomBox>
     </>
   )
@@ -1287,10 +1287,10 @@ function SequenceView({ d, feats, enzymes, onEdit, complementShown: comp, transl
         const text = selectedBases(d)
         if (!text) return
         e.preventDefault()
-        void copyText(text).then((ok) => { if (ok) toast(k === 'x' ? 'Вырезано' : 'Скопировано', 'ok'); if (k === 'x') void deleteSelection(d.id) })
+        void copyText(text).then((ok) => { if (ok) toast(k === 'x' ? 'Cut' : 'Copied', 'ok'); if (k === 'x') void deleteSelection(d.id) })
       } else if (k === 'v') {
         e.preventDefault()
-        void readClipboard().then((t) => { if (t.trim()) void insertBases(d.id, t); else toast('В буфере обмена нет последовательности') })
+        void readClipboard().then((t) => { if (t.trim()) void insertBases(d.id, t); else toast('There is no sequence on the clipboard') })
       }
       return
     }
@@ -1438,21 +1438,21 @@ function Inspector({ d, feats, onEdit, onCreate }: { d: Doc; feats: Feature[]; o
   const hidden = d.record.features.length - feats.length
   return (
     <aside className="map-side">
-      <div className="side-head">Признаки<span className="num">{feats.length}</span><span className="spacer" />
-        <button className="pill icon ghost sm" disabled={!hasRange} title={hasRange ? 'Новый признак из выделения' : 'Выделите участок, чтобы создать признак'} onClick={onCreate}><Plus size={14} /></button>
+      <div className="side-head">Features<span className="num">{feats.length}</span><span className="spacer" />
+        <button className="pill icon ghost sm" disabled={!hasRange} title={hasRange ? 'New feature from the selection' : 'Select a region to create a feature'} onClick={onCreate}><Plus size={14} /></button>
       </div>
-      <input className="input side-search" placeholder="Поиск: название, тип, метка" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="input side-search" placeholder="Search: name, type, tag" value={q} onChange={(e) => setQ(e.target.value)} />
       {picked && <FeatureCard d={d} f={picked} onEdit={onEdit} />}
       <div className="col" style={{ gap: 1 }}>
         <FeatureRows list={list} n={n} picked={d.feature} onEdit={onEdit} onMenu={onMenu} />
         {feats.length === 0 && (
           <div className="muted small" style={{ padding: 8 }}>
-            В записи нет размеченных признаков.
-            <div style={{ marginTop: 8 }}><button className="pill sm" onClick={() => { setTab('analysis'); setGroup('analysis', 'annotation') }}><Sparkles size={13} />Найти известные элементы</button></div>
+            The record has no annotated features.
+            <div style={{ marginTop: 8 }}><button className="pill sm" onClick={() => { setTab('analysis'); setGroup('analysis', 'annotation') }}><Sparkles size={13} />Find known elements</button></div>
           </div>
         )}
       </div>
-      {hidden > 0 && <div style={{ padding: '8px 8px 0' }}><Check checked={all} onChange={setAll} label={`Все признаки записи (ещё ${hidden}: source, служебные)`} /></div>}
+      {hidden > 0 && <div style={{ padding: '8px 8px 0' }}><Check checked={all} onChange={setAll} label={`All features of the record (plus ${hidden}: source, service ones)`} /></div>}
     </aside>
   )
 }
@@ -1493,28 +1493,28 @@ function FeatureCard({ d, f, onEdit }: { d: Doc; f: Feature; onEdit: (f: Feature
   const tags = featureTags(f)
   const strand = featureStrand(f)
   const protein = f.type === 'CDS' ? (d.translations?.[f.id] ?? []).map(([, aa]) => aa).join('') : ''
-  const note = qualifier(f, 'note').split(';').map((x) => x.trim()).filter((x) => x && !x.toLowerCase().startsWith('теги:')).join('; ')
-  const addTag = async () => { const t = await ask({ title: 'Метка признака', label: 'Метки хранятся в /note и остаются в файле GenBank', ok: 'Добавить' }); if (t) updateFeature(d.id, withTags(f, [...tags, t.trim()])) }
+  const note = qualifier(f, 'note').split(';').map((x) => x.trim()).filter((x) => x && !x.toLowerCase().startsWith('tags:')).join('; ')
+  const addTag = async () => { const t = await ask({ title: 'Feature tag', label: 'Tags are kept in /note and stay in the GenBank file', ok: 'Add' }); if (t) updateFeature(d.id, withTags(f, [...tags, t.trim()])) }
   return (
     <div className="feature-card">
       <div className="row" style={{ gap: 8 }}>
         <span className="swatch" style={{ background: featureColor(f), width: 12, height: 12 }} />
         <b className="ellipsis grow">{featureName(f)}</b>
-        <button className="pill icon ghost sm" title="Изменить" onClick={() => onEdit(f)}><Pencil size={13} /></button>
-        <button className="pill icon ghost sm" title="Удалить признак" onClick={async () => { if (await confirm({ title: `Удалить признак «${featureName(f)}»?`, text: 'Последовательность не меняется. Отменить — ⌘Z.', ok: 'Удалить', danger: true })) removeFeature(d.id, f.id) }}><Trash2 size={13} /></button>
+        <button className="pill icon ghost sm" title="Edit" onClick={() => onEdit(f)}><Pencil size={13} /></button>
+        <button className="pill icon ghost sm" title="Delete feature" onClick={async () => { if (await confirm({ title: `Delete the feature “${featureName(f)}”?`, text: 'The sequence does not change. Undo with ⌘Z.', ok: 'Delete', danger: true })) removeFeature(d.id, f.id) }}><Trash2 size={13} /></button>
       </div>
-      <div className="muted small num">{typeLabel(f.type)} · {rangeText(s.start, s.end, n)} · {fmtInt(featureLength(f))} п.н. · {strand > 0 ? 'прямая цепь' : strand < 0 ? 'обратная цепь' : 'без направления'}</div>
+      <div className="muted small num">{typeLabel(f.type)} · {rangeText(s.start, s.end, n)} · {fmtInt(featureLength(f))} bp · {strand > 0 ? 'forward strand' : strand < 0 ? 'reverse strand' : 'no direction'}</div>
       {qualifier(f, 'product') && <div className="small">{qualifier(f, 'product')}</div>}
       {note && <div className="small muted" style={{ overflowWrap: 'anywhere' }}>{note.length > 220 ? note.slice(0, 218) + '…' : note}</div>}
       <div className="row wrap" style={{ gap: 5 }}>
-        {tags.map((t) => <Chip key={t} tone="accent" title="Нажмите, чтобы убрать метку" onClick={() => updateFeature(d.id, withTags(f, tags.filter((x) => x !== t)))}><Tag size={10} />{t}</Chip>)}
-        <button className="pill ghost sm" onClick={addTag}><Tag size={11} />Метка</button>
+        {tags.map((t) => <Chip key={t} tone="accent" title="Click to remove the tag" onClick={() => updateFeature(d.id, withTags(f, tags.filter((x) => x !== t)))}><Tag size={10} />{t}</Chip>)}
+        <button className="pill ghost sm" onClick={addTag}><Tag size={11} />Tag</button>
       </div>
       {protein && (
         <div className="row" style={{ gap: 6 }}>
-          <span className="small muted">Белок {fmtInt(protein.replace(/\*$/, '').length)} а.о.</span>
-          <CopyButton text={protein} title="Скопировать аминокислотную последовательность" />
-          <button className="pill ghost sm" onClick={() => { setTab('genes'); setGroup('genes', 'protein') }}>Свойства</button>
+          <span className="small muted">Protein {fmtInt(protein.replace(/\*$/, '').length)} aa</span>
+          <CopyButton text={protein} title="Copy the amino-acid sequence" />
+          <button className="pill ghost sm" onClick={() => { setTab('genes'); setGroup('genes', 'protein') }}>Properties</button>
         </div>
       )}
     </div>

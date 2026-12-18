@@ -244,47 +244,47 @@ fn v(value: &str, reference: &str, note: &str) -> Variant {
 /// methods section.
 pub fn options() -> Vec<Switch> {
     vec![
-        Switch { key: "tmLongSeq".into(), title: "Tm последовательности длиннее 36 нт".into(), default: "boltonMccarthy".into(), deviation: Some(19),
+        Switch { key: "tmLongSeq".into(), title: "Tm sequences longer than 36 nt".into(), default: "boltonMccarthy".into(), deviation: Some(19),
             variants: vec![
-                v("boltonMccarthy", "Primer3 (PRIMER_MAX_NN_LENGTH = 36)", "формула по доле GC; совпадение с Primer3 на всех входах"),
-                v("nearestNeighbor", "Biopython Tm_NN", "полная NN-сумма на любой длине")] },
-        Switch { key: "tmDegenerate".into(), title: "Вырожденные коды в Tm".into(), default: "average".into(), deviation: Some(20),
+                v("boltonMccarthy", "Primer3 (PRIMER_MAX_NN_LENGTH = 36)", "formula by GC content; matches Primer3 on all inputs"),
+                v("nearestNeighbor", "Biopython Tm_NN", "full nearest-neighbour sum at any length")] },
+        Switch { key: "tmDegenerate".into(), title: "Degenerate codes in Tm".into(), default: "average".into(), deviation: Some(20),
             variants: vec![
-                v("average", "политика ядра", "среднее по разложению: ответ для смеси"),
-                v("ignoreSteps", "Biopython Tm_NN(check=False, strict=False)", "шаг с вырожденной буквой не вносит вклада"),
-                v("dropDegenerate", "Biopython Tm_NN по умолчанию", "вырожденная буква удаляется из последовательности")] },
-        Switch { key: "hairpinMinStem".into(), title: "Наименьший стебель шпильки, п.н.".into(), default: "1".into(), deviation: Some(22),
+                v("average", "core policy", "mean over expansions: the answer for a mixture"),
+                v("ignoreSteps", "Biopython Tm_NN(check=False, strict=False)", "a step with a degenerate letter adds nothing"),
+                v("dropDegenerate", "Biopython Tm_NN default", "the degenerate letter is removed from the sequence")] },
+        Switch { key: "hairpinMinStem".into(), title: "Smallest hairpin stem, bp".into(), default: "1".into(), deviation: Some(22),
             variants: vec![
-                v("1", "политика ядра", "ограничения нет; Primer3 thal структуры со стеблем из двух пар тоже сообщает"),
-                v("3", "общепринятый минимум укладки", "две пары петлю не удерживают")] },
-        Switch { key: "hairpinSelect".into(), title: "Какая шпилька главная".into(), default: "minDg".into(), deviation: None,
+                v("1", "core policy", "no limit; Primer3 thal also reports structures with a two-pair stem"),
+                v("3", "the accepted minimum for folding", "two pairs do not hold a loop")] },
+        Switch { key: "hairpinSelect".into(), title: "Which hairpin is the main one".into(), default: "minDg".into(), deviation: None,
             variants: vec![
-                v("minDg", "политика ядра", "самая устойчивая структура"),
-                v("maxTm", "Primer3 thal", "структура с наибольшей Tm")] },
-        Switch { key: "weakStructureTm".into(), title: "Tm слабой структуры".into(), default: "report".into(), deviation: Some(21),
+                v("minDg", "core policy", "the most stable structure"),
+                v("maxTm", "Primer3 thal", "the structure with the highest Tm")] },
+        Switch { key: "weakStructureTm".into(), title: "Tm of a weak structure".into(), default: "report".into(), deviation: Some(21),
             variants: vec![
-                v("report", "политика ядра", "значение формулы, в том числе отрицательное"),
-                v("undefined", "предложение обзора", "слабее порога предупреждения Tm не определена")] },
-        Switch { key: "dpalEndScore".into(), title: "Отрицательный счёт комплементарности (END)".into(), default: "clamped".into(), deviation: Some(23),
+                v("report", "core policy", "the formula value, negative included"),
+                v("undefined", "review proposal", "weaker than the warning threshold Tm is undefined")] },
+        Switch { key: "dpalEndScore".into(), title: "Negative complementarity score (END)".into(), default: "clamped".into(), deviation: Some(23),
             variants: vec![
-                v("clamped", "libprimer3", "обрезается до нуля"),
-                v("raw", "ntdpal -e", "отдаётся как есть")] },
-        Switch { key: "dpalDegenerate".into(), title: "Вырожденные коды в счёте комплементарности".into(), default: "masks".into(), deviation: Some(8),
+                v("clamped", "libprimer3", "clipped to zero"),
+                v("raw", "ntdpal -e", "returned as is")] },
+        Switch { key: "dpalDegenerate".into(), title: "Degenerate codes in the complementarity score".into(), default: "masks".into(), deviation: Some(8),
             variants: vec![
-                v("masks", "максимум по разложению", "пара спарена, если основания комплементарны хотя бы в одном варианте"),
-                v("penalizeN", "libprimer3 / ntdpal", "любой вырожденный код — N со счётом −0,25 за позицию")] },
-        Switch { key: "terminalSite".into(), title: "Сайт у конца линейной молекулы".into(), default: "report".into(), deviation: Some(16),
+                v("masks", "maximum over expansions", "a pair counts as paired if the bases are complementary in at least one variant"),
+                v("penalizeN", "libprimer3 / ntdpal", "any degenerate code is N scoring −0.25 per position")] },
+        Switch { key: "terminalSite".into(), title: "Site at the end of a linear molecule".into(), default: "report".into(), deviation: Some(16),
             variants: vec![
-                v("report", "EMBOSS restrict", "сайт виден, разрез на краю ничего не отрезает"),
-                v("hide", "Biopython", "сайт не сообщается")] },
-        Switch { key: "proteinPka".into(), title: "Таблица pK белка".into(), default: "expasy".into(), deviation: Some(25),
+                v("report", "EMBOSS restrict", "the site is shown; a cut at the edge removes nothing"),
+                v("hide", "Biopython", "the site is not reported")] },
+        Switch { key: "proteinPka".into(), title: "Protein pK table".into(), default: "expasy".into(), deviation: Some(25),
             variants: vec![
-                v("expasy", "Biopython IsoelectricPoint", "EXPASY (Bjellqvist), концевые pK по остатку"),
-                v("emboss", "EMBOSS pepstats", "Epk.dat, концевые pK 7,5 и 3,6")] },
-        Switch { key: "rareHydropathy".into(), title: "Гидропатия U и O (GRAVY, профиль)".into(), default: "derived".into(), deviation: None,
+                v("expasy", "Biopython IsoelectricPoint", "EXPASY (Bjellqvist), terminal pK by residue"),
+                v("emboss", "EMBOSS pepstats", "Epk.dat, terminal pK 7.5 and 3.6")] },
+        Switch { key: "rareHydropathy".into(), title: "Hydropathy of U and O (GRAVY, profile)".into(), default: "derived".into(), deviation: None,
             variants: vec![
-                v("substitute", "ближайшие аналоги", "U как цистеин (2,5), O как лизин (−3,9)"),
-                v("skip", "ProteinIQ и инструменты без U и O", "U и O в расчёт не входят: среднее по остальным остаткам"),
-                v("derived", "GCLab, по близким аминокислотам", "U −3,4: ионизированный при pH 7 селенол (pKa 5,24) — между Asp/Glu и Cys по доле форм; O −3,5: нейтральный амид, как Gln и Asn")] },
+                v("substitute", "nearest analogues", "U like cysteine (2.5), O like lysine (−3.9)"),
+                v("skip", "ProteinIQ and tools without U and O", "U and O are left out: mean over the other residues"),
+                v("derived", "GCLab, by similar amino acids", "U −3,4: selenol ionised at pH 7 (pKa 5.24) — between Asp/Glu and Cys by share of forms; O −3.5: a neutral amide, like Gln and Asn")] },
     ]
 }

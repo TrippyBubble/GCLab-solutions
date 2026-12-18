@@ -23,9 +23,9 @@ type Outcome =
 
 type ParamChoice = 'rna' | 'dna' | 'dnaBranched'
 const PARAMS: { id: ParamChoice; label: string }[] = [
-  { id: 'rna', label: 'РНК, Turner 2004' },
-  { id: 'dna', label: 'ДНК, SantaLucia 2004' },
-  { id: 'dnaBranched', label: 'ДНК с мультипетлями Turner' },
+  { id: 'rna', label: 'RNA, Turner 2004' },
+  { id: 'dna', label: 'DNA, SantaLucia 2004' },
+  { id: 'dnaBranched', label: 'DNA with Turner multiloops' },
 ]
 
 const memory = (length: number) => foldMemoryText(length, fmt)
@@ -52,7 +52,7 @@ export function RnaPanel({ d }: { d: Doc }) {
       ? await rpc<any>('rnafold.turner2004')
       : await rpc<any>('rnafold.dnaSantaLucia2004', [tm, p.params === 'dnaBranched' ? { closing: 9.3, perBranch: -0.9, perUnpaired: 0 } : null])
     const options = { maxLength: p.maxLength, maxSuboptimal: p.wantSuboptimal ? p.maxSuboptimal : 0, energyWindow: p.wantSuboptimal ? p.energyWindow : null }
-    const outcome = await rpc<Outcome>('rnafold.fold', [bases, params, options], 'Считаю укладку')
+    const outcome = await rpc<Outcome>('rnafold.fold', [bases, params, options], 'Calculating the fold')
     setP({ outcome, shown: null, start: region.start, bases })
   })
   const folded = p.outcome && 'folded' in p.outcome ? p.outcome.folded._0 : null
@@ -60,113 +60,113 @@ export function RnaPanel({ d }: { d: Doc }) {
   const shape = structure ? structureShape(structure.pairs) : null
   const letters = (p.asRna ? p.bases.replace(/T/gi, 'U') : p.bases).toUpperCase()
   const pairsTsv = () => (structure
-    ? ['Первое (молекула)\tВторое (молекула)\tПервое (участок)\tВторое (участок)', ...structure.pairs.map((x) => `${p.start + x.first + 1}\t${p.start + x.second + 1}\t${x.first + 1}\t${x.second + 1}`)].join('\n')
+    ? ['First (molecule)\tSecond (molecule)\tFirst (region)\tSecond (region)', ...structure.pairs.map((x) => `${p.start + x.first + 1}\t${p.start + x.second + 1}\t${x.first + 1}\t${x.second + 1}`)].join('\n')
     : '')
   return (
     <div className="tool">
-      <Card title="Укладка РНК и ДНК" icon={Waves} actions={<>
-        <button className="pill sm" onClick={() => setP({ show: !p.show })}><SlidersHorizontal size={13} />Условия</button>
-        <button className="pill accent sm" disabled={busy || !bases.length} onClick={go}><Waves size={13} />Свернуть</button>
+      <Card title="RNA and DNA folding" icon={Waves} actions={<>
+        <button className="pill sm" onClick={() => setP({ show: !p.show })}><SlidersHorizontal size={13} />Conditions</button>
+        <button className="pill accent sm" disabled={busy || !bases.length} onClick={go}><Waves size={13} />Minimize</button>
       </>}>
         <div className="row wrap">
-          <Field label="Что сворачиваем">
+          <Field label="What to fold">
             <Select<'molecule' | 'selection'> value={p.source} onChange={(source) => setP({ source })} width={260}
               items={[
-                { id: 'molecule' as const, label: `вся молекула (${fmtInt(n)} нт)` },
-                ...(sel ? [{ id: 'selection' as const, label: `выделенный участок (${fmtInt(selBases.length)} нт)` }] : []),
+                { id: 'molecule' as const, label: `whole molecule (${fmtInt(n)} nt)` },
+                ...(sel ? [{ id: 'selection' as const, label: `selected region (${fmtInt(selBases.length)} nt)` }] : []),
               ]} />
           </Field>
-          <Field label="Параметры"><Select value={p.params} onChange={(params) => setP({ params })} items={PARAMS} width={230} /></Field>
+          <Field label="Parameters"><Select value={p.params} onChange={(params) => setP({ params })} items={PARAMS} width={230} /></Field>
           <span className="grow" />
-          <Chip>{fmtInt(bases.length)} нт в расчёт</Chip>
+          <Chip>{fmtInt(bases.length)} nt in the calculation</Chip>
         </div>
         {p.show && (
-          <Expander open onToggle={() => setP({ show: false })} title="Условия расчёта">
+          <Expander open onToggle={() => setP({ show: false })} title="Calculation conditions">
             <div className="row wrap">
-              <Num label="Предел длины" value={p.maxLength} onChange={(maxLength) => setP({ maxLength })} unit="нт" step={100} min={10} width={90} />
-              <span className="small muted">память на этой длине: {memory(p.maxLength)}</span>
+              <Num label="Length limit" value={p.maxLength} onChange={(maxLength) => setP({ maxLength })} unit="nt" step={100} min={10} width={90} />
+              <span className="small muted">memory at this length: {memory(p.maxLength)}</span>
             </div>
             <div className="row wrap">
-              <Switch checked={p.wantSuboptimal} onChange={(wantSuboptimal) => setP({ wantSuboptimal })} label="Искать и субоптимальные структуры" />
-              {p.wantSuboptimal && <Num label="Окно над оптимумом" value={p.energyWindow} onChange={(energyWindow) => setP({ energyWindow })} unit="ккал/моль" step={0.5} min={0} width={70} />}
-              {p.wantSuboptimal && <Num label="Не больше структур" value={p.maxSuboptimal} onChange={(maxSuboptimal) => setP({ maxSuboptimal })} step={10} min={1} width={70} />}
+              <Switch checked={p.wantSuboptimal} onChange={(wantSuboptimal) => setP({ wantSuboptimal })} label="Also find suboptimal structures" />
+              {p.wantSuboptimal && <Num label="Window above the optimum" value={p.energyWindow} onChange={(energyWindow) => setP({ energyWindow })} unit="kcal/mol" step={0.5} min={0} width={70} />}
+              {p.wantSuboptimal && <Num label="At most structures" value={p.maxSuboptimal} onChange={(maxSuboptimal) => setP({ maxSuboptimal })} step={10} min={1} width={70} />}
             </div>
             <div className="tiny muted">
-              Время растёт как куб длины, память — как квадрат (24 байта на пару позиций). Число структур в окне растёт с окном
-              и длиной экспоненциально: при широком окне список оказывается произвольной частью структур окна.
-              Условия ДНК берутся из общих настроек Tm ({conditionsLine(tm)}); из них идёт только поправка на одновалентные катионы.
+              Time grows as the cube of the length, memory as the square (24 bytes per pair of positions). The number of structures in the window grows with the window
+              and the length exponentially: with a wide window the list is an arbitrary part of the window’s structures.
+              DNA conditions come from the shared Tm settings ({conditionsLine(tm)}); of these only the monovalent cation correction is used.
             </div>
           </Expander>
         )}
         <ErrorNote error={error} />
-        {busy && <Wait text="Считаю укладку" inline />}
+        {busy && <Wait text="Calculating the fold" inline />}
       </Card>
-      {!p.outcome && !busy && <Empty icon={Waves} title="Укладка не посчитана" text="Нажмите «Свернуть»: ядро найдёт структуру с наименьшей свободной энергией при 37 °C, включая разветвлённые; псевдоузлы не рассматриваются." />}
+      {!p.outcome && !busy && <Empty icon={Waves} title="No fold yet" text="Click “Fold”: the core finds the structure with the lowest free energy at 37 °C, branched ones included; pseudoknots are not considered." />}
       {p.outcome && 'tooLong' in p.outcome && (
-        <Card title="Слишком длинно" icon={Activity}>
+        <Card title="Too long" icon={Activity}>
           <div className="small">
-            Длина {fmtInt(p.outcome.tooLong.length)} нт больше предела {fmtInt(p.outcome.tooLong.limit)} нт.
-            Для такой длины понадобилось бы {memory(p.outcome.tooLong.length)} рабочей памяти, и время растёт как куб длины.
-            Поднимите предел в «Условиях» или выделите участок поменьше.
+            Length {fmtInt(p.outcome.tooLong.length)} nt is above the limit {fmtInt(p.outcome.tooLong.limit)} nt.
+            Such a length would need {memory(p.outcome.tooLong.length)} of working memory, and time grows as the cube of the length.
+            Raise the limit in “Conditions” or select a smaller region.
           </div>
         </Card>
       )}
-      {p.outcome && 'alphabetMismatch' in p.outcome && <Notes items={['в последовательности буквы, которых нет в выбранном наборе параметров']} tone="bad" />}
-      {p.outcome && 'invalidParameters' in p.outcome && <Notes items={[`набор параметров не прошёл проверку: ${p.outcome.invalidParameters.reason ?? 'причина не названа'}`]} tone="bad" />}
-      {p.outcome && 'cancelled' in p.outcome && <Notes items={['расчёт прерван — результата нет']} />}
+      {p.outcome && 'alphabetMismatch' in p.outcome && <Notes items={['the sequence has letters that are not in the chosen parameter set']} tone="bad" />}
+      {p.outcome && 'invalidParameters' in p.outcome && <Notes items={[`the parameter set failed the check: ${p.outcome.invalidParameters.reason ?? 'no reason given'}`]} tone="bad" />}
+      {p.outcome && 'cancelled' in p.outcome && <Notes items={['calculation interrupted — no result']} />}
       {folded && structure && shape && (
         <>
-          <Card title="Чем считали" icon={Activity}>
+          <Card title="What was used" icon={Activity}>
             <div className="small bold selectable">{folded.parameterSet}</div>
             <div className="stats">
-              <Stat label="Алфавит" value={folded.alphabet} />
-              <Stat label="Длина" value={fmtInt(folded.length)} unit="нт" />
-              <Stat label="Рабочая память" value={memory(folded.length)} />
+              <Stat label="Alphabet" value={folded.alphabet} />
+              <Stat label="Length" value={fmtInt(folded.length)} unit="nt" />
+              <Stat label="Working memory" value={memory(folded.length)} />
             </div>
             {folded.caveats.length === 0
-              ? <div className="tiny muted">Набор полон: оговорок у него нет.</div>
+              ? <div className="tiny muted">The set is complete: it has no caveats.</div>
               : <>
-                <div className="tiny muted">Что в расчёте приближённо — оговорки самого набора; с числами других программ результат может не совпасть:</div>
+                <div className="tiny muted">What is approximate in the calculation (the set’s own caveats); the result may differ from other programs’ numbers:</div>
                 <Notes items={folded.caveats} tone="muted" />
               </>}
-            <div className="tiny muted">Температура только 37 °C, псевдоузлы не рассматриваются. Укладка считается для одной цепи как она записана; T и U для параметров равнозначны.</div>
+            <div className="tiny muted">Temperature 37 °C only, pseudoknots are not considered. The fold is calculated for one strand as written; T and U are equivalent for the parameters.</div>
           </Card>
-          <Card title={p.shown === null ? 'Оптимальная структура' : `Субоптимальная структура № ${p.shown + 1}`} icon={Waves} result actions={<>
-            <CopyButton text={structure.dotBracket} title="Точечно-скобочная запись" label="Скобки" />
-            <CopyButton text={pairsTsv()} title="Таблица пар" label="Пары" />
-            <Switch checked={p.asRna} onChange={(asRna) => setP({ asRna })} label="U вместо T" />
+          <Card title={p.shown === null ? 'Optimal structure' : `Suboptimal structure no. ${p.shown + 1}`} icon={Waves} result actions={<>
+            <CopyButton text={structure.dotBracket} title="Dot-bracket notation" label="Brackets" />
+            <CopyButton text={pairsTsv()} title="Pair table" label="Pairs" />
+            <Switch checked={p.asRna} onChange={(asRna) => setP({ asRna })} label="U instead of T" />
           </>}>
             <div className="stats">
-              <Stat label="ΔG₃₇" value={fmt(structure.dG37, 1)} unit="ккал/моль" tone={structure.dG37 < 0 ? 'warn' : undefined} />
-              <Stat label="Пар" value={fmtInt(structure.pairs.length)} help={folded.length > 0 ? `${fmt((structure.pairs.length * 2 / folded.length) * 100, 0)} % оснований` : undefined} />
-              <Stat label="Спиралей" value={fmtInt(shape.helices)} help={shape.longestHelix > 0 ? `самая длинная ${shape.longestHelix} пар` : undefined} />
-              <Stat label="Петель шпилек" value={fmtInt(shape.hairpins)} />
-              <Stat label="Разветвления" value={shape.branching ? 'есть' : 'нет'} />
+              <Stat label="ΔG₃₇" value={fmt(structure.dG37, 1)} unit="kcal/mol" tone={structure.dG37 < 0 ? 'warn' : undefined} />
+              <Stat label="Pairs" value={fmtInt(structure.pairs.length)} help={folded.length > 0 ? `${fmt((structure.pairs.length * 2 / folded.length) * 100, 0)} % bases` : undefined} />
+              <Stat label="Helices" value={fmtInt(shape.helices)} help={shape.longestHelix > 0 ? `longest ${shape.longestHelix} pairs` : undefined} />
+              <Stat label="Hairpin loops" value={fmtInt(shape.hairpins)} />
+              <Stat label="Branches" value={shape.branching ? 'yes' : 'no'} />
             </div>
             {structure.pairs.length === 0
-              ? <div className="small muted">Ни одной пары: самая устойчивая укладка — развёрнутая цепь, ΔG₃₇ = 0.</div>
+              ? <div className="small muted">No pairs: the most stable fold is the unfolded chain, ΔG₃₇ = 0.</div>
               : <>
                 <Arcs pairs={structure.pairs} length={folded.length} />
                 <DotBracket bases={letters} dotBracket={structure.dotBracket} offset={p.start} modulus={n} />
                 <div className="row wrap">
-                  <button className="pill sm" onClick={() => setSel({ start: p.start, end: Math.min(p.start + folded.length, n) })}>Выделить участок</button>
-                  <span className="tiny muted">Подписи строк — в координатах молекулы: участок начинается с {fmtInt(p.start + 1)}.</span>
+                  <button className="pill sm" onClick={() => setSel({ start: p.start, end: Math.min(p.start + folded.length, n) })}>Select the region</button>
+                  <span className="tiny muted">Row labels are in molecule coordinates: the region starts at {fmtInt(p.start + 1)}.</span>
                 </div>
               </>}
           </Card>
           {folded.suboptimal.length > 0 && (
-            <Card title={`Структуры в окне энергий: ${fmtInt(folded.suboptimal.length)}`} icon={Copy}>
+            <Card title={`Structures in the energy window: ${fmtInt(folded.suboptimal.length)}`} icon={Copy}>
               <div className="small muted">
-                Все укладки с ΔG₃₇ не выше оптимума плюс окно, по возрастанию энергии. Разница в несколько десятых ккал/моль меньше
-                точности таблиц (0,1) и погрешности модели: такие структуры стоит считать равноправными.
+                All folds with ΔG₃₇ not above the optimum plus the window, by increasing energy. A difference of a few tenths of a kcal/mol is smaller than
+                the table precision (0.1) and the model error: such structures should be considered equal.
               </div>
-              {folded.suboptimalTruncated && <Notes items={[`список обрезан пределом в ${folded.suboptimal.length} ${plural(folded.suboptimal.length, 'структуру', 'структуры', 'структур').split(' ')[1]}: в окне их больше`]} />}
+              {folded.suboptimalTruncated && <Notes items={[`the list is cut at the limit of ${folded.suboptimal.length} ${plural(folded.suboptimal.length, 'structure', 'structures', 'structures').split(' ')[1]}: the window holds more`]} />}
               <Segmented value={p.shown === null ? 'mfe' : String(p.shown)} onChange={(v) => setP({ shown: v === 'mfe' ? null : Number(v) })}
-                items={[{ id: 'mfe', label: `оптимум ${fmt(folded.mfe.dG37, 1)}` }, ...folded.suboptimal.slice(0, 12).map((x, i) => ({ id: String(i), label: `№${i + 1} ${fmt(x.dG37, 1)}` }))]} />
+                items={[{ id: 'mfe', label: `optimum ${fmt(folded.mfe.dG37, 1)}` }, ...folded.suboptimal.slice(0, 12).map((x, i) => ({ id: String(i), label: `№${i + 1} ${fmt(x.dG37, 1)}` }))]} />
               {folded.suboptimal.length > 12 && (
-                <Field label="Остальные">
+                <Field label="Others">
                   <Select value={p.shown === null ? '' : String(p.shown)} onChange={(v) => setP({ shown: v === '' ? null : Number(v) })} width={220}
-                    items={[{ id: '', label: 'оптимальная' }, ...folded.suboptimal.map((x, i) => ({ id: String(i), label: `№${i + 1} · ${fmt(x.dG37, 1)} ккал/моль · ${x.pairs.length} пар` }))]} />
+                    items={[{ id: '', label: 'optimal' }, ...folded.suboptimal.map((x, i) => ({ id: String(i), label: `№${i + 1} · ${fmt(x.dG37, 1)} kcal/mol · ${x.pairs.length} pairs` }))]} />
                 </Field>
               )}
             </Card>

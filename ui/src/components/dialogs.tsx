@@ -17,10 +17,10 @@ const emit = () => listeners.forEach((f) => f())
 const subscribe = (f: () => void) => { listeners.add(f); return () => listeners.delete(f) }
 
 export function ask(o: { title: string; label?: string; value?: string; ok?: string; mono?: boolean; multiline?: boolean }): Promise<string | null> {
-  return new Promise((resolve) => { current = { kind: 'ask', title: o.title, label: o.label, value: o.value ?? '', ok: o.ok ?? 'Готово', mono: o.mono, multiline: o.multiline, resolve }; emit() })
+  return new Promise((resolve) => { current = { kind: 'ask', title: o.title, label: o.label, value: o.value ?? '', ok: o.ok ?? 'Done', mono: o.mono, multiline: o.multiline, resolve }; emit() })
 }
 export function confirm(o: { title: string; text?: ReactNode; ok?: string; danger?: boolean }): Promise<boolean> {
-  return new Promise((resolve) => { current = { kind: 'confirm', title: o.title, text: o.text, ok: o.ok ?? 'Да', danger: o.danger, resolve }; emit() })
+  return new Promise((resolve) => { current = { kind: 'confirm', title: o.title, text: o.text, ok: o.ok ?? 'Yes', danger: o.danger, resolve }; emit() })
 }
 /** A menu at the pointer (right click) or under a button. */
 export function menu(at: { clientX: number; clientY: number } | HTMLElement, items: MenuItem[]) {
@@ -59,7 +59,7 @@ function AskView({ a }: { a: Ask }) {
   const done = (out: string | null) => { current = null; emit(); a.resolve(out) }
   const ok = v.trim().length > 0
   return (
-    <Sheet title={a.title} onClose={() => done(null)} foot={<><button className="pill" onClick={() => done(null)}>Отмена</button><button className="pill accent" disabled={!ok} onClick={() => done(v)}>{a.ok}</button></>}>
+    <Sheet title={a.title} onClose={() => done(null)} foot={<><button className="pill" onClick={() => done(null)}>Cancel</button><button className="pill accent" disabled={!ok} onClick={() => done(v)}>{a.ok}</button></>}>
       {a.label && <div className="muted small" style={{ marginBottom: 6 }}>{a.label}</div>}
       {a.multiline
         ? <textarea autoFocus className={`textarea ${a.mono ? 'mono' : ''}`} rows={7} style={{ width: '100%' }} value={v} onChange={(e) => setV(e.target.value)} />
@@ -76,7 +76,7 @@ export function Dialogs() {
       {d?.kind === 'ask' && <AskView key={d.title + d.value} a={d} />}
       {d?.kind === 'confirm' && (
         <Sheet title={d.title} onClose={() => { current = null; emit(); d.resolve(false) }}
-          foot={<><button className="pill" onClick={() => { current = null; emit(); d.resolve(false) }}>Отмена</button><button autoFocus className={`pill ${d.danger ? 'solid-danger' : 'accent'}`} onClick={() => { current = null; emit(); d.resolve(true) }}>{d.ok}</button></>}>
+          foot={<><button className="pill" onClick={() => { current = null; emit(); d.resolve(false) }}>Cancel</button><button autoFocus className={`pill ${d.danger ? 'solid-danger' : 'accent'}`} onClick={() => { current = null; emit(); d.resolve(true) }}>{d.ok}</button></>}>
           {d.text && <div>{d.text}</div>}
         </Sheet>
       )}

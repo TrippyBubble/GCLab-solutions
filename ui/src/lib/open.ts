@@ -12,7 +12,7 @@ export async function importFileObjects(files: FileList | File[], folder?: strin
   if (!dir) return []
   const out: string[] = []
   for (const f of Array.from(files)) {
-    try { out.push(await rpc<string>('doc.importBytes', [dir, f.name, await fileToBase64(f)], `Добавляю ${f.name}`)) } catch (e) { fail(e) }
+    try { out.push(await rpc<string>('doc.importBytes', [dir, f.name, await fileToBase64(f)], `Adding ${f.name}`)) } catch (e) { fail(e) }
   }
   await refreshTree()
   return out
@@ -21,7 +21,7 @@ export async function importFileObjects(files: FileList | File[], folder?: strin
 /** Open… (⌘O): on the desktop the file opens in place; in a browser it is first copied into the folder. */
 export async function openFiles() {
   if (isDesktop) {
-    for (const p of await pickFiles('Последовательности и файлы проекта', OPEN_EXT)) await openPath(p)
+    for (const p of await pickFiles('Sequences and project files', OPEN_EXT)) await openPath(p)
     return
   }
   const paths = await importFileObjects(await pickBrowserFiles(OPEN_EXT.map((e) => '.' + e).join(',')))
@@ -34,7 +34,7 @@ export async function importFiles(folder?: string) {
   if (!dir) return
   let paths: string[] = []
   if (isDesktop) {
-    const picked = await pickFiles('Добавить в папку проекта', null)
+    const picked = await pickFiles('Add to the project folder', null)
     if (!picked.length) return
     try { paths = await rpc<string[]>('fs.copy', [picked, dir]) } catch (e) { fail(e) }
     await refreshTree()

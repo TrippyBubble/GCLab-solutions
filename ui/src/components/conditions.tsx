@@ -9,14 +9,14 @@ import { Help, Num, Select, Switch } from './ui'
 
 const METHODS = ['SantaLucia 1998', 'SantaLucia & Hicks 2004', 'Breslauer 1986']
 const SALTS: { id: string; label: string }[] = [
-  { id: 'Owczarzy 2004/2008', label: 'Owczarzy 2004/2008 (Na⁺ и Mg²⁺)' },
-  { id: 'SantaLucia 1998', label: 'SantaLucia 1998 (как Primer3)' },
+  { id: 'Owczarzy 2004/2008', label: 'Owczarzy 2004/2008 (Na⁺ and Mg²⁺)' },
+  { id: 'SantaLucia 1998', label: 'SantaLucia 1998 (as Primer3)' },
   { id: 'Schildkraut 1965', label: 'Schildkraut 1965' },
 ]
 
 /** One line saying which conditions a Tm was computed with. */
 export function conditionsLine(c: TmConditions): string {
-  return `${fmt(c.monovalentMM, 1)} мМ Na⁺/K⁺ · ${fmt(c.divalentMM, 2)} мМ Mg²⁺ · ${fmt(c.dntpMM, 2)} мМ dNTP · ${fmt(c.oligoNM, 0)} нМ праймера · ${c.magnesiumModel && c.divalentMM > c.dntpMM ? 'Huguet 2017 (Mg²⁺)' : `${c.method}, соли: ${c.salt}`}${c.heatCapacity ? ' · ΔCp' : ''}`
+  return `${fmt(c.monovalentMM, 1)} mM Na⁺/K⁺ · ${fmt(c.divalentMM, 2)} mM Mg²⁺ · ${fmt(c.dntpMM, 2)} mM dNTP · ${fmt(c.oligoNM, 0)} nM primer · ${c.magnesiumModel && c.divalentMM > c.dntpMM ? 'Huguet 2017 (Mg²⁺)' : `${c.method}, salt: ${c.salt}`}${c.heatCapacity ? ' · ΔCp' : ''}`
 }
 
 export function ConditionsEditor() {
@@ -28,40 +28,40 @@ export function ConditionsEditor() {
   const freeMg = c.divalentMM > c.dntpMM
   const mg = c.magnesiumModel && freeMg
   const saltLabel = SALTS.find((x) => x.id === c.salt)?.label ?? c.salt
-  const unused = mg ? 'Не используется: включены параметры для магния' : undefined
+  const unused = mg ? 'Not used: the magnesium parameters are on' : undefined
   return (
     <div className="col" style={{ gap: 10 }}>
       <div className="row wrap" style={{ gap: 14 }}>
-        <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Метод Tm</span><Select value={c.method} onChange={(method) => set({ method })} items={METHODS.map((m) => ({ id: m, label: m }))} /></span>
-        <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Поправка на соли</span><Select value={c.salt} onChange={(salt) => set({ salt })} items={SALTS} />
-          <Help>По умолчанию Owczarzy 2004 для Na⁺ и модель 2008 года для Mg²⁺. «SantaLucia 1998» даёт те же числа, что Primer3 со своими настройками по умолчанию.</Help></span>
+        <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Tm method</span><Select value={c.method} onChange={(method) => set({ method })} items={METHODS.map((m) => ({ id: m, label: m }))} /></span>
+        <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Salt correction</span><Select value={c.salt} onChange={(salt) => set({ salt })} items={SALTS} />
+          <Help>By default Owczarzy 2004 for Na⁺ and the 2008 model for Mg²⁺. “SantaLucia 1998” gives the same numbers as Primer3 with its default settings.</Help></span>
       </div>
       <div className="row wrap" style={{ gap: 14 }}>
-        <span className={mg ? 'unused' : ''} title={unused}><Num label="Na⁺/K⁺" value={c.monovalentMM} onChange={(monovalentMM) => set({ monovalentMM })} unit="мМ" step={5} min={0} /></span>
-        <Num label="Mg²⁺" value={c.divalentMM} onChange={(divalentMM) => set({ divalentMM })} unit="мМ" step={0.5} min={0} />
-        <Num label="dNTP" value={c.dntpMM} onChange={(dntpMM) => set({ dntpMM })} unit="мМ" step={0.1} min={0} />
-        <Num label="Праймер" value={c.oligoNM} onChange={(oligoNM) => set({ oligoNM })} unit="нМ" step={50} min={0} />
-        <Num label="ДМСО" value={c.dmsoPercent} onChange={(dmsoPercent) => set({ dmsoPercent })} unit="%" step={1} min={0} />
-        <Num label="Формамид" value={c.formamideM} onChange={(formamideM) => set({ formamideM })} unit="М" step={0.1} min={0} />
+        <span className={mg ? 'unused' : ''} title={unused}><Num label="Na⁺/K⁺" value={c.monovalentMM} onChange={(monovalentMM) => set({ monovalentMM })} unit="mM" step={5} min={0} /></span>
+        <Num label="Mg²⁺" value={c.divalentMM} onChange={(divalentMM) => set({ divalentMM })} unit="mM" step={0.5} min={0} />
+        <Num label="dNTP" value={c.dntpMM} onChange={(dntpMM) => set({ dntpMM })} unit="mM" step={0.1} min={0} />
+        <Num label="Primer" value={c.oligoNM} onChange={(oligoNM) => set({ oligoNM })} unit="nM" step={50} min={0} />
+        <Num label="DMSO" value={c.dmsoPercent} onChange={(dmsoPercent) => set({ dmsoPercent })} unit="%" step={1} min={0} />
+        <Num label="Formamide" value={c.formamideM} onChange={(formamideM) => set({ formamideM })} unit="M" step={0.1} min={0} />
       </div>
       <div className="cond-switches">
-        <span className="row" style={{ gap: 4 }}><Switch checked={c.magnesiumModel} onChange={(magnesiumModel) => set({ magnesiumModel })} label="Параметры для магния" />
-          <Help width={340}>Отдельный набор ΔH и ΔS, измеренный в растворе с Mg²⁺, и своя поправка на магний на каждом шаге ближайших соседей. Работает при свободном Mg²⁺ (Mg²⁺ больше dNTP). Huguet et al., Nucleic Acids Res. 2017.</Help></span>
+        <span className="row" style={{ gap: 4 }}><Switch checked={c.magnesiumModel} onChange={(magnesiumModel) => set({ magnesiumModel })} label="Magnesium parameters" />
+          <Help width={340}>A separate set of ΔH and ΔS measured in solution with Mg²⁺, and its own magnesium correction at every nearest-neighbour step. Works with free Mg²⁺ (Mg²⁺ above dNTP). Huguet et al., Nucleic Acids Res. 2017.</Help></span>
         <span className={`small ${c.magnesiumModel && !freeMg ? 'warm-text' : 'muted'}`}>
-          {!c.magnesiumModel ? `Выключено. Tm считается методом «${c.method}» с поправкой «${saltLabel}», учитываются Na⁺/K⁺ и Mg²⁺.`
-            : freeMg ? 'Включено. Tm считается по параметрам Huguet 2017 для Mg²⁺. Метод, поправка на соли и Na⁺/K⁺ сейчас не используются.'
-            : `Включено, но свободного Mg²⁺ нет (Mg²⁺ не больше dNTP), поэтому Tm считается методом «${c.method}» с поправкой «${saltLabel}».`}
+          {!c.magnesiumModel ? `Off. Tm is calculated with the method “${c.method}” with the correction “${saltLabel}”, Na⁺/K⁺ and Mg²⁺ are taken into account.`
+            : freeMg ? 'On. Tm is calculated with the Huguet 2017 parameters for Mg²⁺. The method, the salt correction and Na⁺/K⁺ are not used now.'
+            : `On, but there is no free Mg²⁺ (Mg²⁺ not above dNTP), so Tm is calculated with the method “${c.method}” with the correction “${saltLabel}”.`}
         </span>
-        <span className="row" style={{ gap: 4 }}><Switch checked={c.heatCapacity} onChange={(heatCapacity) => set({ heatCapacity })} label="Теплоёмкость ΔCp" />
-          <Help width={340}>ΔH и ΔS зависят от температуры: у каждого шага своя ΔCp. Опытная модель: с измеренными Tm сочетание не сверено. Rissone et al., Nature Communications 2025.</Help></span>
-        <span className="small muted">{c.heatCapacity ? 'Включено. ΔH и ΔS пересчитываются к температуре плавления, Tm получается ниже на 0,2–3 °C.' : 'Выключено. ΔH и ΔS постоянные, как в Primer3 и большинстве программ.'}</span>
-        <span className="row" style={{ gap: 4 }}><Switch checked={c.hairpins} onChange={(hairpins) => set({ hairpins })} label="Шпильки" />
-          <Help width={340}>Ищется самая устойчивая структура праймера с наименьшей ΔG при 37 °C: стебель с мисматчами, петлями и свисающими концами. SantaLucia &amp; Hicks 2004.</Help></span>
-        <span className="small muted">{c.hairpins ? 'Включено. Для каждого праймера ищется самая прочная шпилька, видны её ΔG и рисунок. На Tm не влияет.' : 'Выключено. Шпильки праймеров не ищутся, в карточке праймера написано «не искали». На Tm не влияет.'}</span>
+        <span className="row" style={{ gap: 4 }}><Switch checked={c.heatCapacity} onChange={(heatCapacity) => set({ heatCapacity })} label="Heat capacity ΔCp" />
+          <Help width={340}>ΔH and ΔS depend on temperature: each step has its own ΔCp. An experimental model: the combination has not been checked against measured Tm. Rissone et al., Nature Communications 2025.</Help></span>
+        <span className="small muted">{c.heatCapacity ? 'On. ΔH and ΔS are recalculated to the melting temperature; Tm comes out 0.2–3 °C lower.' : 'Off. ΔH and ΔS are constant, as in Primer3 and most programs.'}</span>
+        <span className="row" style={{ gap: 4 }}><Switch checked={c.hairpins} onChange={(hairpins) => set({ hairpins })} label="Hairpins" />
+          <Help width={340}>The most stable primer structure with the lowest ΔG at 37 °C is searched for: a stem with mismatches, loops and dangling ends. SantaLucia &amp; Hicks 2004.</Help></span>
+        <span className="small muted">{c.hairpins ? 'On. The strongest hairpin is searched for each primer; its ΔG and drawing are shown. Does not affect Tm.' : 'Off. Primer hairpins are not searched for; the primer card says “not searched”. Does not affect Tm.'}</span>
       </div>
       <div className="row" style={{ gap: 8 }}>
-        <button className="pill sm" onClick={() => setTm(defaults.tm)}><RotateCcw size={13} />Сбросить</button>
-        <button className="pill sm" title="Солевая поправка SantaLucia 1998: числа совпадают с Primer3" onClick={() => setTm(defaults.tmPrimer3)}>Как Primer3</button>
+        <button className="pill sm" onClick={() => setTm(defaults.tm)}><RotateCcw size={13} />Reset</button>
+        <button className="pill sm" title="SantaLucia 1998 salt correction: the numbers match Primer3" onClick={() => setTm(defaults.tmPrimer3)}>As Primer3</button>
       </div>
     </div>
   )

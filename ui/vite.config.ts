@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 
 // The UI is plain static files: Tauri loads them from ui/dist, and
-// gclab-devserver serves the same folder to a browser.
+// gclab-devserver serves the same folder to a browser. The root is this folder (ui/).
 export default defineConfig({
-  root: 'ui',
+  root: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
   plugins: [react()],
   clearScreen: false,

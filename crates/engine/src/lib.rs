@@ -43,7 +43,23 @@ pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub(crate) const EXAMPLE_PUC19: &str = include_str!("../../../core/gclab-core/data/demo_pUC19.gb");
 pub(crate) const EXAMPLE_PBR322: &str = include_str!("../../../core/gclab-core/data/demo_pBR322.gb");
 
+/// Every call goes through `catch_unwind`: a panic in the core or in a handler here used to take down the
+/// whole window (the release profile unwinds, so the process aborted on the way out of the FFI boundary).
+/// Now it comes back as an ordinary error and the user keeps their document open. The panic itself is still
+/// printed by the default hook, so it stays diagnosable in the log.
 pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| dispatch(method, params))) {
+        Ok(r) => r,
+        Err(e) => {
+            let what = e.downcast_ref::<&str>().map(|s| s.to_string())
+                .or_else(|| e.downcast_ref::<String>().cloned())
+                .unwrap_or_else(|| "unknown reason".to_string());
+            Err(CallError { message: format!("{method}: internal error ({what})"), core: None })
+        }
+    }
+}
+
+fn dispatch(method: &str, params: Value) -> Result<Value, CallError> {
     if method.starts_with("fs.") { return files::call(method, params); }
     if method.starts_with("doc.") { return docs::call(method, params); }
     if method.starts_with("search.") { return search::call(method, params); }
@@ -132,7 +148,7 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
 }
 
 pub(crate) fn record_of(v: Value) -> Result<SeqRecord, CallError> {
-    serde_json::from_value(v).map_err(|e| CallError::msg(format!("запись не разобрать: {e}")))
+    serde_json::from_value(v).map_err(|e| CallError::msg(format!("cannot parse the record: {e}")))
 }
 
 fn core_version() -> String {
@@ -147,10 +163,10 @@ fn core_call(method: &str, params: &Value) -> Result<Value, CallError> {
         other => serde_json::to_vec(&[other]).map_err(|e| CallError::msg(e.to_string()))?,
     };
     match gclab_core::api::call(method, &a) {
-        Ok(bytes) => serde_json::from_slice(&bytes).map_err(|e| CallError::msg(format!("{method}: ответ ядра не разобрать: {e}"))),
+        Ok(bytes) => serde_json::from_slice(&bytes).map_err(|e| CallError::msg(format!("{method}: cannot parse the core’s answer: {e}"))),
         Err(bytes) => {
             let v: Value = serde_json::from_slice(&bytes).unwrap_or_else(|_| json!({ "message": String::from_utf8_lossy(&bytes) }));
-            let message = v.get("message").and_then(Value::as_str).unwrap_or("Ядро вернуло ошибку").to_string();
+            let message = v.get("message").and_then(Value::as_str).unwrap_or("The core returned an error").to_string();
             Err(CallError { message, core: Some(v) })
         }
     }
@@ -161,7 +177,7 @@ pub(crate) fn core_err(e: gclab_core::Error) -> CallError {
 }
 
 pub(crate) fn args<T: for<'de> Deserialize<'de>>(method: &str, params: Value) -> Result<T, CallError> {
-    serde_json::from_value(params).map_err(|e| CallError::msg(format!("{method}: аргументы не разобрать: {e}")))
+    serde_json::from_value(params).map_err(|e| CallError::msg(format!("{method}: cannot parse the arguments: {e}")))
 }
 
 pub(crate) fn b64_decode(s: &str) -> Option<Vec<u8>> {
@@ -310,7 +326,7 @@ mod tests {
         let tm = call("thermo.tm", json!(["GTAAAACGACGGCCAGT", d["tm"].clone()])).unwrap();
         assert!(tm.as_f64().unwrap() > 40.0);
         let err = call("no.such", Value::Null).unwrap_err();
-        assert!(err.message.contains("нет такого метода"));
+        assert!(err.message.contains("no such core method"));
     }
 
     #[test]

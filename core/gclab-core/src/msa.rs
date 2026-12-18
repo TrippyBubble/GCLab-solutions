@@ -170,7 +170,7 @@ pub fn identity(x: &[u8], y: &[u8]) -> f64 {
 pub struct Input { pub name: String, #[serde(with = "crate::json::ascii")] pub bases: Vec<u8> }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
-pub enum Weighting { #[default] #[serde(rename = "по дереву")] Tree, #[serde(rename = "поровну")] Equal }
+pub enum Weighting { #[default] #[serde(rename = "by tree")] Tree, #[serde(rename = "equal")] Equal }
 
 /// The computation mode (review, §4.14). The progressive scheme with scores of +2/−3/−6/−1 locks in the errors of the
 /// early steps and, on strongly diverged sequences, loses many correct pairs; the "thorough" mode aligns by posterior
@@ -181,11 +181,11 @@ pub enum Weighting { #[default] #[serde(rename = "по дереву")] Tree, #[s
 pub enum Refinement {
     /// "Thorough" if the sequences diverge strongly (the mean pairwise identity is below `THOROUGH_BELOW`), the set is
     /// within the limits of the mode and no larger than `msa_consistency::AUTO_MAX_CELLS`; otherwise fast.
-    #[default] #[serde(rename = "авто")] Auto,
+    #[default] #[serde(rename = "auto")] Auto,
     /// The progressive computation, as before.
-    #[serde(rename = "быстро")] Fast,
+    #[serde(rename = "fast")] Fast,
     /// Always "thorough", if the set is within the limits of the mode.
-    #[serde(rename = "точно")] Thorough,
+    #[serde(rename = "accurate")] Thorough,
 }
 
 /// The threshold of the "auto" mode: the mean pairwise identity, in %, below which "thorough" is chosen. On the Rfam seed
@@ -223,15 +223,15 @@ impl Default for Settings {
 }
 
 fn err(value: serde_json::Value, message: String) -> Error { Error::typed("MultipleAlignError", value, &message) }
-fn too_few(n: usize) -> Error { err(serde_json::json!({"tooFew": {"_0": n}}), format!("Для множественного выравнивания нужны хотя бы две последовательности, а дано: {n}")) }
-fn empty(name: &str) -> Error { err(serde_json::json!({"empty": {"name": name}}), format!("Последовательность «{name}» пуста")) }
+fn too_few(n: usize) -> Error { err(serde_json::json!({"tooFew": {"_0": n}}), format!("A multiple alignment needs at least two sequences, given: {n}")) }
+fn empty(name: &str) -> Error { err(serde_json::json!({"empty": {"name": name}}), format!("Sequence “{name}” is empty")) }
 fn too_long(name: &str, length: usize, limit: i64) -> Error {
     err(serde_json::json!({"tooLong": {"name": name, "length": length, "limit": limit}}),
-        format!("Последовательность «{name}» длиной {length} нт длиннее предела {limit} нт: такие молекулы сравнивают другими средствами"))
+        format!("Sequence “{name}” of length {length} nt is longer than the limit {limit} nt: such molecules are compared by other means"))
 }
-fn gap_symbol(name: &str) -> Error { err(serde_json::json!({"gapSymbol": {"name": name}}), format!("В последовательности «{name}» есть символ «-»: уберите пропуски перед выравниванием")) }
-fn too_large(columns: usize, limit: i64) -> Error { err(serde_json::json!({"tooLarge": {"columns": columns, "limit": limit}}), format!("Выравнивание выросло до {columns} колонок и не помещается в предел {limit} нт")) }
-fn cancelled() -> Error { err(serde_json::json!({"cancelled": {}}), "Выравнивание остановлено".into()) }
+fn gap_symbol(name: &str) -> Error { err(serde_json::json!({"gapSymbol": {"name": name}}), format!("Sequence “{name}” contains “-”: remove gaps before aligning")) }
+fn too_large(columns: usize, limit: i64) -> Error { err(serde_json::json!({"tooLarge": {"columns": columns, "limit": limit}}), format!("The alignment grew to {columns} columns and does not fit the limit {limit} nt")) }
+fn cancelled() -> Error { err(serde_json::json!({"cancelled": {}}), "Alignment stopped".into()) }
 
 /// The stages reported to the progress callback: 1 — pairwise distances, 2 — the tree, 3 — merging of profiles; in the
 /// "thorough" mode also 4 — pair probabilities and the consistency transformation, and 5 — refinement along the branches

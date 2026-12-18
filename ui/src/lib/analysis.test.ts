@@ -27,10 +27,10 @@ test('a span through the origin is written in two parts', () => {
 })
 
 test('molecule counts get a superscript power of ten', () => {
-  assert.equal(copiesText(3.2e11, fmt), '3,2·10¹¹')
+  assert.equal(copiesText(3.2e11, fmt), '3.2·10¹¹')
   assert.equal(copiesText(0, fmt), '—')
 })
 
 test('folding memory is 24 bytes per pair of positions', () => {
-  assert.equal(foldMemoryText(1000, fmt), '24 МБ')
+  assert.equal(foldMemoryText(1000, fmt), '24 MB')
 })

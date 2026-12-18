@@ -48,11 +48,11 @@ fn libprimer3_mode_matches_ntdpal_on_every_degenerate_oligo() {
     for c in &all {
         let (any, end) = dpal::self_complementarity(c.seq.as_bytes());
         if (any - c.any_ntdpal).abs() > 1e-9 || (end - clamp(c.end_ntdpal)).abs() > 1e-9 {
-            bad.push(format!("{}: {any}/{end} против {}/{}", c.seq, c.any_ntdpal, c.end_ntdpal));
+            bad.push(format!("{}: {any}/{end} versus {}/{}", c.seq, c.any_ntdpal, c.end_ntdpal));
         }
     }
     policy::reset();
-    assert!(bad.is_empty(), "{} из {} расходятся с ntdpal:\n{}", bad.len(), all.len(), bad.join("\n"));
+    assert!(bad.is_empty(), "{} of {} differ from ntdpal:\n{}", bad.len(), all.len(), bad.join("\n"));
 }
 
 #[test]
@@ -63,13 +63,13 @@ fn masks_are_the_maximum_over_expansions() {
     for c in &all {
         let (any, end) = dpal::self_complementarity(c.seq.as_bytes());
         // Masks are an upper bound over the mixture: not below the score of any single expansion variant.
-        assert!(any >= c.any_max - 1e-9 && end >= clamp(c.end_max) - 1e-9, "{}: {any}/{end} ниже максимума {}/{}", c.seq, c.any_max, c.end_max);
+        assert!(any >= c.any_max - 1e-9 && end >= clamp(c.end_max) - 1e-9, "{}: {any}/{end} below the maximum {}/{}", c.seq, c.any_max, c.end_max);
         if (any - c.any_max).abs() < 1e-9 && (end - clamp(c.end_max)).abs() < 1e-9 { equal += 1; }
         if (any - c.any_ntdpal).abs() > 1e-9 || (end - clamp(c.end_ntdpal)).abs() > 1e-9 { differs_from_ntdpal += 1; }
     }
-    eprintln!("маски: равны максимуму по разложению {equal} из {}; отличаются от ntdpal {differs_from_ntdpal}", all.len());
+    eprintln!("masks: equal to the maximum over expansions {equal} of {}; differ from ntdpal {differs_from_ntdpal}", all.len());
     // In self-complementarity the same degenerate position occurs in both strands, and the masks may pick different
     // bases for it — the score is then above the maximum over the consistent variants. This is rare.
-    assert!(equal * 10 >= all.len() * 9, "максимум по разложению совпал только в {equal} из {}", all.len());
-    assert!(differs_from_ntdpal > 0, "на вырожденных входах режимы должны различаться");
+    assert!(equal * 10 >= all.len() * 9, "the maximum over expansions matched only in {equal} of {}", all.len());
+    assert!(differs_from_ntdpal > 0, "on degenerate inputs the modes must differ");
 }

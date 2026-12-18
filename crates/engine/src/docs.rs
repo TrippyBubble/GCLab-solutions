@@ -23,15 +23,15 @@ fn note_of(p: &Path) -> Option<String> {
     let stem = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
     match source_of(p) {
         "genbank" => None,
-        "fasta" => Some(format!("FASTA не хранит признаки — правки сохраняются в GenBank-копию рядом ({stem}.gb).")),
-        "snapgene" => Some("Файл SnapGene открыт только для чтения — правки сохраняются в GenBank-копию рядом.".into()),
-        _ => Some(format!("Правки этого формата сохраняются в GenBank-копию рядом ({stem}.gb).")),
+        "fasta" => Some(format!("FASTA does not store features — edits are saved to a GenBank copy next to it ({stem}.gb).")),
+        "snapgene" => Some("The SnapGene file is opened read-only — edits are saved to a GenBank copy next to it.".into()),
+        _ => Some(format!("Edits in this format are saved to a GenBank copy next to it ({stem}.gb).")),
     }
 }
 
 fn open(path: &Path) -> Result<Value, CallError> {
     let all = seqio::read_all(path).map_err(core_err)?;
-    if all.is_empty() { return Err(CallError::msg("В файле нет последовательностей")); }
+    if all.is_empty() { return Err(CallError::msg("The file has no sequences")); }
     let records: Vec<Value> = all.iter().map(r_json).collect::<Result<_, _>>()?;
     Ok(json!({
         "path": path,
@@ -46,8 +46,8 @@ fn open(path: &Path) -> Result<Value, CallError> {
 /// Atomic text write: a temporary file beside the target, then a rename.
 fn write_text(path: &Path, text: &str) -> Result<(), CallError> {
     let tmp = path.with_extension(format!("{}.tmp-gclab", ext_of(path)));
-    std::fs::write(&tmp, text).map_err(|e| CallError::msg(format!("Не удалось сохранить: {e}")))?;
-    std::fs::rename(&tmp, path).map_err(|e| { let _ = std::fs::remove_file(&tmp); CallError::msg(format!("Не удалось сохранить: {e}")) })
+    std::fs::write(&tmp, text).map_err(|e| CallError::msg(format!("Could not save: {e}")))?;
+    std::fs::rename(&tmp, path).map_err(|e| { let _ = std::fs::remove_file(&tmp); CallError::msg(format!("Could not save: {e}")) })
 }
 
 /// Translation of every CDS by its /codon_start and /transl_table; the first codon of a complete CDS reads M
@@ -89,10 +89,10 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
         // project folder under a free name, then opened from there.
         "doc.importBytes" => {
             let (folder, name, data): (PathBuf, String, String) = args(method, params)?;
-            let bytes = crate::b64_decode(&data).ok_or_else(|| CallError::msg("Файл не прочитать: данные повреждены."))?;
-            std::fs::create_dir_all(&folder).map_err(|e| CallError::msg(format!("Не удалось создать папку: {e}")))?;
+            let bytes = crate::b64_decode(&data).ok_or_else(|| CallError::msg("Cannot read the file: the data is damaged."))?;
+            std::fs::create_dir_all(&folder).map_err(|e| CallError::msg(format!("Could not create the folder: {e}")))?;
             let dest = files::unique(&folder, &name);
-            std::fs::write(&dest, bytes).map_err(|e| CallError::msg(format!("Не удалось добавить «{name}»: {e}")))?;
+            std::fs::write(&dest, bytes).map_err(|e| CallError::msg(format!("Could not add “{name}”: {e}")))?;
             Ok(json!(dest))
         }
         // Save the shown record. `records` is the whole file with the edit already in place at `index`.
@@ -108,7 +108,7 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
                 for v in records { text.push_str(&seqio::genbank::write(&record_of(v)?)); }
                 write_text(&target, &text)?;
             } else {
-                let v = records.into_iter().nth(index).ok_or_else(|| CallError::msg("Нет записи для сохранения"))?;
+                let v = records.into_iter().nth(index).ok_or_else(|| CallError::msg("No record to save"))?;
                 seqio::write(&record_of(v)?, &target, None).map_err(core_err)?;
             }
             Ok(json!({ "path": target, "redirected": target != path, "modified": files::modified(&target) }))
@@ -118,11 +118,11 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
         "doc.create" => {
             let (folder, name, record): (PathBuf, String, Value) = args(method, params)?;
             let clean = name.trim().replace(['/', '\\'], "-").replace(':', " ");
-            if clean.is_empty() { return Err(CallError::msg("Нужно название")); }
+            if clean.is_empty() { return Err(CallError::msg("A name is needed")); }
             let mut r = record_of(record)?;
-            if r.bases.is_empty() { return Err(CallError::msg("В последовательности нет оснований")); }
+            if r.bases.is_empty() { return Err(CallError::msg("The sequence has no bases")); }
             if r.name.is_empty() || r.name == SeqRecord::default().name { r.name = clean.replace(' ', "_"); }
-            std::fs::create_dir_all(&folder).map_err(|e| CallError::msg(format!("Не удалось создать папку: {e}")))?;
+            std::fs::create_dir_all(&folder).map_err(|e| CallError::msg(format!("Could not create the folder: {e}")))?;
             let dest = files::unique(&folder, &format!("{clean}.gb"));
             seqio::write(&r, &dest, None).map_err(core_err)?;
             Ok(json!(dest))
@@ -145,7 +145,7 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
             let mut out = vec![];
             for p in paths {
                 let name = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-                let data = std::fs::read(&p).map_err(|e| CallError::msg(format!("Не открыть файл {}: {e}", p.display())))?;
+                let data = std::fs::read(&p).map_err(|e| CallError::msg(format!("Cannot open the file {}: {e}", p.display())))?;
                 match gclab_core::sanger::parse(&data) {
                     Ok(t) => out.push(json!({ "name": name, "path": p, "trace": t })),
                     Err(e) => out.push(json!({ "name": name, "path": p, "error": e.message })),
@@ -169,6 +169,6 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
             }
             Ok(json!(out))
         }
-        _ => Err(CallError::msg(format!("нет такого метода: {method}"))),
+        _ => Err(CallError::msg(format!("no such method: {method}"))),
     }
 }

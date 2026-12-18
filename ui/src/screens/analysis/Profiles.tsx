@@ -22,9 +22,9 @@ interface Settings {
 type Which = 'gc' | 'skew' | 'cumulativeSkew' | 'complexity' | 'tm'
 const WHICH: { id: Which; label: string }[] = [
   { id: 'gc', label: 'GC' },
-  { id: 'skew', label: 'Перекос' },
-  { id: 'cumulativeSkew', label: 'Накопленный' },
-  { id: 'complexity', label: 'Сложность' },
+  { id: 'skew', label: 'Skew' },
+  { id: 'cumulativeSkew', label: 'Cumulative' },
+  { id: 'complexity', label: 'Complexity' },
   { id: 'tm', label: 'Tm' },
 ]
 const digitsOf = (kind: Which) => (kind === 'gc' ? 1 : kind === 'tm' ? 1 : 3)
@@ -39,7 +39,7 @@ export function ProfilesPanel({ d }: { d: Doc }) {
   const go = () => run(async () => {
     const defaults = await rpc<any>('app.defaults')
     const settings: Settings = { ...(p.settings ?? defaults.profiles), tm }
-    const result = await rpc<All>('profiles.all', [d.record, settings], 'Считаю профили')
+    const result = await rpc<All>('profiles.all', [d.record, settings], 'Calculating profiles')
     setP({ result, settings, used: settings })
   })
   const reset = async () => { const defaults = await rpc<any>('app.defaults'); setP({ settings: { ...defaults.profiles, tm } }) }
@@ -49,89 +49,89 @@ export function ProfilesPanel({ d }: { d: Doc }) {
   const profile = r ? r[p.which] : null
   const unknown = profile ? profile.points.filter((x) => x.value === null).length : 0
   const select = (x: Point) => setSel({ start: x.start, end: Math.min(x.end, d.record.bases.length) })
-  const tsv = () => (profile ? ['Начало\tКонец\tДлина\tЗначение', ...profile.points.map((x) => `${x.start + 1}\t${x.end}\t${x.length}\t${x.value === null ? '' : fmt(x.value, 4)}`)].join('\n') : '')
+  const tsv = () => (profile ? ['Start\tEnd\tLength\tValue', ...profile.points.map((x) => `${x.start + 1}\t${x.end}\t${x.length}\t${x.value === null ? '' : fmt(x.value, 4)}`)].join('\n') : '')
   return (
     <div className="tool">
-      <Card title="Профили в скользящем окне" icon={Activity} actions={<>
-        <button className="pill sm" onClick={() => setP({ show: !p.show })}><SlidersHorizontal size={13} />Параметры</button>
-        <button className="pill accent sm" disabled={busy} onClick={go}><LineChart size={13} />Построить</button>
+      <Card title="Sliding-window profiles" icon={Activity} actions={<>
+        <button className="pill sm" onClick={() => setP({ show: !p.show })}><SlidersHorizontal size={13} />Parameters</button>
+        <button className="pill accent sm" disabled={busy} onClick={go}><LineChart size={13} />Build</button>
       </>}>
         <div className="small muted">
-          В скользящем окне считаются GC, GC-перекос, его накопленная сумма, локальная сложность и Tm;
-          рядом — участки, вышедшие за пороги параметров.
+          GC, GC skew, its cumulative sum, local complexity and Tm are calculated in a sliding window;
+          next to them, the regions beyond the parameter thresholds.
         </div>
         {p.show && settings && (
-          <Expander open onToggle={() => setP({ show: false })} title="Параметры профилей">
+          <Expander open onToggle={() => setP({ show: false })} title="Profile parameters">
             <div className="row wrap">
-              <Num label="Окно" value={settings.window} onChange={(window) => setP({ settings: { ...settings, window } })} unit="нт" step={10} min={1} width={80} />
-              <Num label="Шаг" value={settings.step} onChange={(step) => setP({ settings: { ...settings, step } })} unit="нт" step={5} min={1} width={80} />
-              <Num label="Слово для сложности" value={settings.complexityWord} onChange={(complexityWord) => setP({ settings: { ...settings, complexityWord } })} unit="нт" min={1} width={60} />
-              <Num label="Окно Tm" value={settings.tmWindow} onChange={(tmWindow) => setP({ settings: { ...settings, tmWindow } })} unit="нт" step={5} min={2} width={70} />
-              <Num label="Определённого в окне от" value={settings.minDetermined} onChange={(minDetermined) => setP({ settings: { ...settings, minDetermined } })} step={0.1} min={0} max={1} width={70} />
+              <Num label="Window" value={settings.window} onChange={(window) => setP({ settings: { ...settings, window } })} unit="nt" step={10} min={1} width={80} />
+              <Num label="Step" value={settings.step} onChange={(step) => setP({ settings: { ...settings, step } })} unit="nt" step={5} min={1} width={80} />
+              <Num label="Word for complexity" value={settings.complexityWord} onChange={(complexityWord) => setP({ settings: { ...settings, complexityWord } })} unit="nt" min={1} width={60} />
+              <Num label="Tm window" value={settings.tmWindow} onChange={(tmWindow) => setP({ settings: { ...settings, tmWindow } })} unit="nt" step={5} min={2} width={70} />
+              <Num label="Determined in the window from" value={settings.minDetermined} onChange={(minDetermined) => setP({ settings: { ...settings, minDetermined } })} step={0.1} min={0} max={1} width={70} />
             </div>
-            <div className="small bold">Пороги для списка участков</div>
+            <div className="small bold">Thresholds for the region list</div>
             <div className="row wrap">
-              <Num label="Низкий GC" value={settings.gcLow} onChange={(gcLow) => setP({ settings: { ...settings, gcLow } })} unit="%" step={5} min={0} max={100} width={70} />
-              <Num label="Высокий GC" value={settings.gcHigh} onChange={(gcHigh) => setP({ settings: { ...settings, gcHigh } })} unit="%" step={5} min={0} max={100} width={70} />
-              <Num label="Низкая сложность" value={settings.complexityLow} onChange={(complexityLow) => setP({ settings: { ...settings, complexityLow } })} step={0.05} min={0} max={1} width={70} />
-              <Num label="Низкая Tm" value={settings.tmLow} onChange={(tmLow) => setP({ settings: { ...settings, tmLow } })} unit="°C" step={1} width={70} />
-              <Num label="Высокая Tm" value={settings.tmHigh} onChange={(tmHigh) => setP({ settings: { ...settings, tmHigh } })} unit="°C" step={1} width={70} />
+              <Num label="Low GC" value={settings.gcLow} onChange={(gcLow) => setP({ settings: { ...settings, gcLow } })} unit="%" step={5} min={0} max={100} width={70} />
+              <Num label="High GC" value={settings.gcHigh} onChange={(gcHigh) => setP({ settings: { ...settings, gcHigh } })} unit="%" step={5} min={0} max={100} width={70} />
+              <Num label="Low complexity" value={settings.complexityLow} onChange={(complexityLow) => setP({ settings: { ...settings, complexityLow } })} step={0.05} min={0} max={1} width={70} />
+              <Num label="Low Tm" value={settings.tmLow} onChange={(tmLow) => setP({ settings: { ...settings, tmLow } })} unit="°C" step={1} width={70} />
+              <Num label="High Tm" value={settings.tmHigh} onChange={(tmHigh) => setP({ settings: { ...settings, tmHigh } })} unit="°C" step={1} width={70} />
               <span className="grow" />
-              <button className="pill sm" onClick={reset}>Сбросить</button>
+              <button className="pill sm" onClick={reset}>Reset</button>
             </div>
             <div className="tiny muted">
-              Условия Tm — общие настройки программы ({conditionsLine(tm)}). Они правятся в панели праймеров, чтобы Tm везде
-              считалась одинаково. Пороги — выбор GCLab для плазмид в несколько тысяч пар оснований, а не биологические константы.
+              The Tm conditions are the program’s shared settings ({conditionsLine(tm)}). They are edited in the primer panel so that Tm is
+              calculated the same everywhere. The thresholds are GCLab’s choice for plasmids of a few thousand base pairs, not biological constants.
             </div>
           </Expander>
         )}
         <ErrorNote error={error} />
-        {busy && <Wait text="Считаю профили" inline />}
+        {busy && <Wait text="Calculating profiles" inline />}
       </Card>
-      {!r && !busy && <Empty icon={LineChart} title="Профили не построены" text="Нажмите «Построить»: по молекуле пройдёт окно, и на графике будет видно, где меняется состав." />}
+      {!r && !busy && <Empty icon={LineChart} title="No profiles yet" text="Click “Build”: a window runs along the molecule, and the chart shows where the composition changes." />}
       {r && profile && used && (
         <>
-          <Card title="Профиль" icon={LineChart} result actions={<CopyButton text={tsv()} title="Все окна таблицей" label="Таблица" />}>
+          <Card title="Profile" icon={LineChart} result actions={<CopyButton text={tsv()} title="All windows as a table" label="Table" />}>
             <Segmented value={p.which} onChange={(which) => setP({ which })} items={WHICH} />
             <Chart profile={profile} which={p.which} onPick={select} />
             <div className="stats">
-              <Stat label="Окно" value={fmtInt(profile.window)} unit="нт" help={profile.window !== used.window && p.which !== 'cumulativeSkew' ? `запрошено ${used.window}` : undefined} />
-              <Stat label="Шаг" value={fmtInt(profile.step)} unit="нт" help={profile.step !== used.step ? `запрошено ${used.step}` : undefined} />
-              <Stat label="Окон" value={fmtInt(profile.points.length)} />
-              <Stat label="Без значения" value={unknown === 0 ? 'нет' : fmtInt(unknown)} tone={unknown ? 'warn' : undefined} help={unknown ? 'в окне слишком много неопределённых букв' : undefined} />
-              <Stat label="Молекула" value={fmtInt(profile.moleculeLength)} unit="нт" help={profile.circular ? 'кольцевая' : 'линейная'} />
+              <Stat label="Window" value={fmtInt(profile.window)} unit="nt" help={profile.window !== used.window && p.which !== 'cumulativeSkew' ? `requested ${used.window}` : undefined} />
+              <Stat label="Step" value={fmtInt(profile.step)} unit="nt" help={profile.step !== used.step ? `requested ${used.step}` : undefined} />
+              <Stat label="Windows" value={fmtInt(profile.points.length)} />
+              <Stat label="No value" value={unknown === 0 ? 'no' : fmtInt(unknown)} tone={unknown ? 'warn' : undefined} help={unknown ? 'too many undetermined letters in the window' : undefined} />
+              <Stat label="Molecule" value={fmtInt(profile.moleculeLength)} unit="nt" help={profile.circular ? 'circular' : 'linear'} />
             </div>
           </Card>
-          <Card title="Крайние значения" icon={Activity}>
+          <Card title="Extreme values" icon={Activity}>
             {r.summary.extremes.map(([kind, e]) => (
               <div key={kind} className="frag-row">
                 <span className="bold" style={{ width: 190 }}>{kind}</span>
                 {e ? <>
-                  <span className="small">наименьшее <span className="mono bold">{fmt(e.min.value, kind.includes('GC, %') ? 1 : 3)}</span> <span className="muted">{fmtInt(e.min.start + 1)}..{fmtInt(e.min.end)}</span></span>
-                  <span className="small">наибольшее <span className="mono bold">{fmt(e.max.value, kind.includes('GC, %') ? 1 : 3)}</span> <span className="muted">{fmtInt(e.max.start + 1)}..{fmtInt(e.max.end)}</span></span>
+                  <span className="small">lowest <span className="mono bold">{fmt(e.min.value, kind.includes('GC, %') ? 1 : 3)}</span> <span className="muted">{fmtInt(e.min.start + 1)}..{fmtInt(e.min.end)}</span></span>
+                  <span className="small">highest <span className="mono bold">{fmt(e.max.value, kind.includes('GC, %') ? 1 : 3)}</span> <span className="muted">{fmtInt(e.max.start + 1)}..{fmtInt(e.max.end)}</span></span>
                   <span className="grow" />
-                  <button className="pill sm" onClick={() => select(e.min)}>Минимум</button>
-                  <button className="pill sm" onClick={() => select(e.max)}>Максимум</button>
-                </> : <span className="small muted">нет значений</span>}
+                  <button className="pill sm" onClick={() => select(e.min)}>Minimum</button>
+                  <button className="pill sm" onClick={() => select(e.max)}>Maximum</button>
+                </> : <span className="small muted">no values</span>}
               </div>
             ))}
-            <div className="tiny muted">При равных значениях взято первое окно. Для накопленного перекоса значение относится к правой границе блока.</div>
+            <div className="tiny muted">With equal values the first window is taken. For the cumulative skew the value refers to the right edge of the block.</div>
           </Card>
-          <Card title={`Участки за порогами: ${fmtInt(r.summary.regions.length)}`} icon={Activity}>
+          <Card title={`Regions beyond the thresholds: ${fmtInt(r.summary.regions.length)}`} icon={Activity}>
             <div className="small muted">
-              Низкий GC меньше {fmt(used.gcLow, 0)} %, высокий больше {fmt(used.gcHigh, 0)} %, низкая сложность меньше {fmt(used.complexityLow, 2)} от
-              возможной в окне, Tm вне {fmt(used.tmLow, 0)}…{fmt(used.tmHigh, 0)} °C. У перекоса порогов нет. Соседние окна за порогом слиты в один участок.
-              <Help>Пороги — настройки программы, а не биологические константы.</Help>
+              Low GC below {fmt(used.gcLow, 0)} %, high above {fmt(used.gcHigh, 0)} %, low complexity below {fmt(used.complexityLow, 2)} from
+              of the possible in the window, Tm outside {fmt(used.tmLow, 0)}…{fmt(used.tmHigh, 0)} °C. Skew has no thresholds. Neighbouring windows beyond a threshold are merged into one region.
+              <Help>The thresholds are program settings, not biological constants.</Help>
             </div>
             {r.summary.regions.length === 0
-              ? <div className="small success-text">Ни один профиль за пороги не вышел.</div>
+              ? <div className="small success-text">No profile went beyond the thresholds.</div>
               : r.summary.regions.map((x, i) => (
                 <div key={i} className="frag-row">
                   <Chip tone="warn">{x.reason}</Chip>
                   <span className="mono small num" style={{ width: 130 }}>{fmtInt(x.start + 1)}..{fmtInt(x.end)}</span>
-                  <span className="small muted" style={{ width: 150 }}>{fmtInt(x.length)} нт · {plural(x.windows, 'окно', 'окна', 'окон')}</span>
-                  <span className="small grow">крайнее <span className="mono bold">{fmt(x.extreme, 1)}</span> <span className="muted">в окне с {fmtInt(x.extremeStart + 1)}</span></span>
-                  <button className="pill sm" onClick={() => setSel({ start: x.start, end: Math.min(x.end, d.record.bases.length) })}>Выделить</button>
+                  <span className="small muted" style={{ width: 150 }}>{fmtInt(x.length)} nt · {plural(x.windows, 'window', 'windows', 'windows')}</span>
+                  <span className="small grow">extreme <span className="mono bold">{fmt(x.extreme, 1)}</span> <span className="muted">in the window from {fmtInt(x.extremeStart + 1)}</span></span>
+                  <button className="pill sm" onClick={() => setSel({ start: x.start, end: Math.min(x.end, d.record.bases.length) })}>Select</button>
                 </div>
               ))}
           </Card>
@@ -145,7 +145,7 @@ export function ProfilesPanel({ d }: { d: Doc }) {
 function Chart({ profile, which, onPick }: { profile: Profile; which: Which; onPick: (p: Point) => void }) {
   const W = 980, H = 190, L = 54, R = 12, T = 12, B = 26
   const values = profile.points.map((x) => x.value).filter((v): v is number => v !== null)
-  if (!values.length) return <div className="small muted">Значений нет: в каждом окне слишком много неопределённых букв.</div>
+  if (!values.length) return <div className="small muted">No values: every window has too many undetermined letters.</div>
   const lo = Math.min(...values), hi = Math.max(...values)
   const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.08 || 1
   const min = lo - pad, max = hi + pad
@@ -188,8 +188,8 @@ function Chart({ profile, which, onPick }: { profile: Profile; which: Which; onP
       <div className="row wrap small muted">
         <span>{profile.kind}{unitOf(which) ? '' : ''}</span>
         <span className="grow" />
-        {step > 1 && <span>на графике каждое {step}-е окно из {fmtInt(profile.points.length)}; в таблице — все</span>}
-        <button className="pill sm" onClick={() => { const best = profile.points.reduce((a, b) => ((b.value ?? -Infinity) > (a.value ?? -Infinity) ? b : a)); onPick(best) }}>Выделить максимум</button>
+        {step > 1 && <span>the chart shows every {step}-th window of {fmtInt(profile.points.length)}; the table has all</span>}
+        <button className="pill sm" onClick={() => { const best = profile.points.reduce((a, b) => ((b.value ?? -Infinity) > (a.value ?? -Infinity) ? b : a)); onPick(best) }}>Select the maximum</button>
       </div>
     </>
   )

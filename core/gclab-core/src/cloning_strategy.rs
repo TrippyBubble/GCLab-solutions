@@ -11,7 +11,7 @@ use std::collections::HashSet;
 pub struct SeqRegion { pub start: i64, pub end: i64 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum Orientation { #[serde(rename = "прямая")] Forward, #[serde(rename = "обратная")] Reverse }
+pub enum Orientation { #[serde(rename = "forward")] Forward, #[serde(rename = "reverse")] Reverse }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Issue {

@@ -23,18 +23,18 @@ async function act(f: () => Promise<unknown>) {
 }
 
 async function rename(node: FileNode) {
-  const name = await ask({ title: 'Переименовать', value: node.kind === 'folder' ? node.name : stemOf(node.name), ok: 'Переименовать' })
+  const name = await ask({ title: 'Rename', value: node.kind === 'folder' ? node.name : stemOf(node.name), ok: 'Rename' })
   if (!name) return
   await act(async () => { const to = await rpc<string>('fs.rename', [node.path, name]); relocateDocs(node.path, to) })
 }
 
 async function trash(node: FileNode) {
-  if (!(await confirm({ title: `Убрать «${node.name}» в Корзину?`, text: 'Можно вернуть из Корзины.', ok: 'В Корзину', danger: true }))) return
+  if (!(await confirm({ title: `Move “${node.name}” to the Trash?`, text: 'It can be restored from the Trash.', ok: 'Move to Trash', danger: true }))) return
   await act(async () => { await rpc('fs.trash', [node.path]); relocateDocs(node.path, null) })
 }
 
 async function newFolder(dir: string) {
-  const name = await ask({ title: 'Новая папка', value: 'Новая папка', ok: 'Создать' })
+  const name = await ask({ title: 'New folder', value: 'New folder', ok: 'Create' })
   if (name) await act(() => rpc('fs.createFolder', [dir, name]))
 }
 
@@ -44,18 +44,18 @@ function nodeMenu(e: MouseEvent, node: FileNode) {
   const dir = node.kind === 'folder' ? node.path : dirOf(node.path)
   const items: MenuItem[] = node.kind === 'folder'
     ? [
-        { label: 'Создать здесь…', onClick: () => setState({ sheet: { kind: 'newSequence', folder: dir } }) },
-        { label: 'Новая папка', onClick: () => newFolder(dir) },
-        { label: 'Добавить файлы…', onClick: () => importFiles(dir) },
+        { label: 'Create here…', onClick: () => setState({ sheet: { kind: 'newSequence', folder: dir } }) },
+        { label: 'New folder', onClick: () => newFolder(dir) },
+        { label: 'Add files…', onClick: () => importFiles(dir) },
         { label: '', sep: true },
       ]
-    : [{ label: 'Открыть', onClick: () => openPath(node.path) }]
+    : [{ label: 'Open', onClick: () => openPath(node.path) }]
   items.push(
-    { label: 'Дублировать', onClick: () => act(() => rpc('fs.copy', [[node.path], dirOf(node.path)])) },
-    { label: 'Переименовать…', onClick: () => rename(node) },
-    { label: 'Скопировать путь', onClick: async () => { if (await copyText(node.path)) toast('Путь скопирован', 'ok') } },
+    { label: 'Duplicate', onClick: () => act(() => rpc('fs.copy', [[node.path], dirOf(node.path)])) },
+    { label: 'Rename…', onClick: () => rename(node) },
+    { label: 'Copy path', onClick: async () => { if (await copyText(node.path)) toast('Path copied', 'ok') } },
     { label: '', sep: true },
-    { label: 'В Корзину…', danger: true, onClick: () => trash(node) },
+    { label: 'Move to Trash…', danger: true, onClick: () => trash(node) },
   )
   menu(e, items)
 }
@@ -88,7 +88,7 @@ function Node({ node, depth, open, toggle }: { node: FileNode; depth: number; op
       </button>
       {isFolder && open.has(node.path) && (node.children?.length
         ? node.children.map((c) => <Node key={c.path} node={c} depth={depth + 1} open={open} toggle={toggle} />)
-        : <div className="muted tiny" style={{ paddingLeft: 40 + depth * 14, lineHeight: '22px' }}>пусто</div>)}
+        : <div className="muted tiny" style={{ paddingLeft: 40 + depth * 14, lineHeight: '22px' }}>empty</div>)}
     </>
   )
 }
@@ -103,35 +103,35 @@ export function FilesSide() {
   const toggle = (p: string) => setOpen((s) => { const n = new Set(s); if (n.has(p)) n.delete(p); else n.add(p); localStorage.setItem('gc.open', JSON.stringify([...n])); return n })
   if (!folder) return null
   const choose = async () => {
-    const picked = isDesktop ? await pickFolder('Папка с последовательностями (GenBank, FASTA, SnapGene)', folder) : await ask({ title: 'Папка проекта', label: 'Путь к папке на этом компьютере', value: folder, ok: 'Выбрать' })
+    const picked = isDesktop ? await pickFolder('Folder with sequences (GenBank, FASTA, SnapGene)', folder) : await ask({ title: 'Project folder', label: 'Path to the folder on this computer', value: folder, ok: 'Choose' })
     if (picked) await setFolder(picked)
   }
   const rootMenu = (e: MouseEvent) => {
     e.preventDefault()
     menu(e, [
-      { label: 'Создать…', onClick: () => setState({ sheet: { kind: 'newSequence', folder } }) },
-      { label: 'Новая папка', onClick: () => newFolder(folder) },
-      { label: 'Добавить файлы…', onClick: () => importFiles(folder) },
+      { label: 'New…', onClick: () => setState({ sheet: { kind: 'newSequence', folder } }) },
+      { label: 'New folder', onClick: () => newFolder(folder) },
+      { label: 'Add files…', onClick: () => importFiles(folder) },
       { label: '', sep: true },
-      { label: 'Сменить папку…', onClick: choose },
-      { label: 'Скопировать путь папки', onClick: async () => { if (await copyText(folder)) toast('Путь скопирован', 'ok') } },
+      { label: 'Change folder…', onClick: choose },
+      { label: 'Copy folder path', onClick: async () => { if (await copyText(folder)) toast('Path copied', 'ok') } },
     ])
   }
   return (
     <aside className="side files" onContextMenu={rootMenu} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files.length) void openDropped(e.dataTransfer.files, folder) }}>
       <div className="side-head">
-        <button className="folder-name ellipsis" title={`${folder}\nНажмите, чтобы сменить папку`} onClick={choose}>{baseOf(folder)}</button>
+        <button className="folder-name ellipsis" title={`${folder}\nClick to change the folder`} onClick={choose}>{baseOf(folder)}</button>
         <span className="spacer" />
-        <button className="pill icon ghost sm" title="Обновить список" onClick={() => refreshTree()}><RefreshCw size={13} /></button>
-        <button className="pill icon ghost sm" title="Создать: плазмида, фрагмент, праймер, папка, заметка, запись NCBI" onClick={() => setState({ sheet: { kind: 'newSequence', folder } })}><Plus size={15} /></button>
+        <button className="pill icon ghost sm" title="Refresh the list" onClick={() => refreshTree()}><RefreshCw size={13} /></button>
+        <button className="pill icon ghost sm" title="New: plasmid, fragment, primer, folder, note, NCBI record" onClick={() => setState({ sheet: { kind: 'newSequence', folder } })}><Plus size={15} /></button>
       </div>
       <div className="col" style={{ gap: 1 }}>
         {tree.map((n) => <Node key={n.path} node={n} depth={0} open={open} toggle={toggle} />)}
-        {tree.length === 0 && <div className="muted small" style={{ padding: 10 }}>Папка пуста. Нажмите «+», чтобы создать последовательность, или перетащите сюда файлы.</div>}
+        {tree.length === 0 && <div className="muted small" style={{ padding: 10 }}>The folder is empty. Click “+” to create a sequence, or drag files here.</div>}
       </div>
       {outside.length > 0 && (
         <>
-          <div className="side-head">Открыто вне папки</div>
+          <div className="side-head">Opened outside the folder</div>
           {outside.map((d) => (
             <button key={d.id} className={`side-row tree-row ${cur === d.id ? 'on' : ''}`} title={d.path} onClick={() => setState({ doc: d.id })}>
               <span style={{ width: 12 }} /><CircleDashed size={14} className="muted" /><span className="ellipsis grow">{d.name}</span>
@@ -147,15 +147,15 @@ export function FilesSide() {
 
 type Template = 'plasmid' | 'fragment' | 'primer' | 'folder' | 'note' | 'table' | 'ncbi'
 const TEMPLATES: { id: Template | 'files' | 'open'; title: string; about: string; icon: LucideIcon }[] = [
-  { id: 'plasmid', title: 'Плазмида', about: 'Кольцевая ДНК: карта, рестрикция, праймеры', icon: CircleDashed },
-  { id: 'fragment', title: 'Линейный фрагмент', about: 'Линейная ДНК: ген, продукт ПЦР', icon: Minus },
-  { id: 'primer', title: 'Праймер', about: 'Олигонуклеотид: Tm, шпильки, димеры', icon: MoveRight },
-  { id: 'folder', title: 'Папка', about: 'Сгруппировать файлы', icon: Folder },
-  { id: 'note', title: 'Заметка', about: 'Текст рядом с конструкциями', icon: FileText },
-  { id: 'table', title: 'Таблица', about: 'CSV: список праймеров, штаммов', icon: Table },
-  { id: 'ncbi', title: 'Из NCBI', about: 'Запись Nucleotide по номеру', icon: Globe },
-  { id: 'files', title: 'Добавить файлы', about: 'Скопировать в эту папку: GenBank, FASTA, .dna и любые другие', icon: Download },
-  { id: 'open', title: 'Открыть файл', about: 'Открыть на месте, без копирования в папку', icon: FolderOpen },
+  { id: 'plasmid', title: 'Plasmid', about: 'Circular DNA: map, restriction, primers', icon: CircleDashed },
+  { id: 'fragment', title: 'Linear fragment', about: 'Linear DNA: gene, PCR product', icon: Minus },
+  { id: 'primer', title: 'Primer', about: 'Oligonucleotide: Tm, hairpins, dimers', icon: MoveRight },
+  { id: 'folder', title: 'Folder', about: 'Group files', icon: Folder },
+  { id: 'note', title: 'Note', about: 'Text next to your constructs', icon: FileText },
+  { id: 'table', title: 'Table', about: 'CSV: list of primers, strains', icon: Table },
+  { id: 'ncbi', title: 'From NCBI', about: 'A Nucleotide record by accession', icon: Globe },
+  { id: 'files', title: 'Add files', about: 'Copy into this folder: GenBank, FASTA, .dna and any others', icon: Download },
+  { id: 'open', title: 'Open file', about: 'Open in place, without copying into the folder', icon: FolderOpen },
 ]
 
 export function CreateSheet({ folder, start }: { folder: string; start?: Template }) {
@@ -187,7 +187,7 @@ export function CreateSheet({ folder, start }: { folder: string; start?: Templat
   const where = baseOf(folder)
   if (!t) {
     return (
-      <Sheet title={<>Создать <span className="muted small" style={{ fontWeight: 400 }}>в папке «{where}»</span></>} onClose={close} size="wide">
+      <Sheet title={<>Create <span className="muted small" style={{ fontWeight: 400 }}>in the folder “{where}”</span></>} onClose={close} size="wide">
         <div className="template-grid">
           {TEMPLATES.map((x) => (
             <button key={x.id} className="template" onClick={() => pick(x.id)}>
@@ -199,14 +199,14 @@ export function CreateSheet({ folder, start }: { folder: string; start?: Templat
       </Sheet>
     )
   }
-  const back = <button className="pill" onClick={() => setT(null)}>Назад</button>
+  const back = <button className="pill" onClick={() => setT(null)}>Back</button>
   const err = error && <div className="danger-text small" style={{ marginTop: 8 }}>{error}</div>
   if (t === 'ncbi') {
     return (
-      <Sheet title="Загрузить из NCBI Nucleotide" onClose={close}
-        foot={<>{back}<span className="grow" /><button className="pill" onClick={close}>Отмена</button><button className="pill accent" disabled={busy || !name.trim()} onClick={() => go(() => rpc<string>('ncbi.fetch', [name.trim(), folder], 'Загружаю запись из NCBI'))}>Загрузить</button></>}>
-        <input autoFocus className="input" style={{ width: '100%' }} placeholder="Номер, например L09137 (pUC19) или NC_001416" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && go(() => rpc<string>('ncbi.fetch', [name.trim(), folder], 'Загружаю запись из NCBI'))} />
-        <div className="muted tiny" style={{ marginTop: 8 }}>Запрашивается NCBI E-utilities (efetch, rettype=gbwithparts). Большие геномы (больше 30 МБ файла) не загружаются. Сеть нужна только здесь.</div>
+      <Sheet title="Download from NCBI Nucleotide" onClose={close}
+        foot={<>{back}<span className="grow" /><button className="pill" onClick={close}>Cancel</button><button className="pill accent" disabled={busy || !name.trim()} onClick={() => go(() => rpc<string>('ncbi.fetch', [name.trim(), folder], 'Downloading the record from NCBI'))}>Download</button></>}>
+        <input autoFocus className="input" style={{ width: '100%' }} placeholder="Accession, for example L09137 (pUC19) or NC_001416" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && go(() => rpc<string>('ncbi.fetch', [name.trim(), folder], 'Downloading the record from NCBI'))} />
+        <div className="muted tiny" style={{ marginTop: 8 }}>Requested from NCBI E-utilities (efetch, rettype=gbwithparts). Large genomes (files over 30 MB) are not downloaded. The network is needed only here.</div>
         {err}
       </Sheet>
     )
@@ -214,12 +214,12 @@ export function CreateSheet({ folder, start }: { folder: string; start?: Templat
   if (t === 'folder' || t === 'note' || t === 'table') {
     const make = () => go(async () => {
       if (t === 'folder') { await rpc('fs.createFolder', [folder, name]); return null }
-      return rpc<string>('fs.createText', [folder, name, t === 'note' ? 'md' : 'csv', t === 'note' ? `# ${name.trim()}\n\n` : 'Название,Последовательность,Примечание\n'])
+      return rpc<string>('fs.createText', [folder, name, t === 'note' ? 'md' : 'csv', t === 'note' ? `# ${name.trim()}\n\n` : 'Name,Sequence,Note\n'])
     })
     return (
-      <Sheet title={t === 'folder' ? 'Новая папка' : t === 'note' ? 'Новая заметка' : 'Новая таблица'} onClose={close}
-        foot={<>{back}<span className="grow" /><button className="pill" onClick={close}>Отмена</button><button className="pill accent" disabled={busy || !name.trim()} onClick={make}>Создать</button></>}>
-        <input autoFocus className="input" style={{ width: '100%' }} placeholder="Название" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && make()} />
+      <Sheet title={t === 'folder' ? 'New folder' : t === 'note' ? 'New note' : 'New table'} onClose={close}
+        foot={<>{back}<span className="grow" /><button className="pill" onClick={close}>Cancel</button><button className="pill accent" disabled={busy || !name.trim()} onClick={make}>Create</button></>}>
+        <input autoFocus className="input" style={{ width: '100%' }} placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && make()} />
         {err}
       </Sheet>
     )
@@ -227,11 +227,11 @@ export function CreateSheet({ folder, start }: { folder: string; start?: Templat
   if (t === 'primer') {
     const make = () => go(() => rpc<string>('fs.newSequence', [folder, name, text, false, 'fasta']))
     return (
-      <Sheet title="Праймер" onClose={close}
-        foot={<>{back}<span className="grow" /><button className="pill" onClick={close}>Отмена</button><button className="pill accent" disabled={busy || !name.trim() || bases.length < 8} onClick={make}>Создать</button></>}>
+      <Sheet title="Primer" onClose={close}
+        foot={<>{back}<span className="grow" /><button className="pill" onClick={close}>Cancel</button><button className="pill accent" disabled={busy || !name.trim() || bases.length < 8} onClick={make}>Create</button></>}>
         <div className="col" style={{ gap: 8 }}>
-          <input autoFocus className="input" placeholder="Название, например pBR-bla-F" value={name} onChange={(e) => setName(e.target.value)} />
-          <textarea className="textarea mono" rows={3} placeholder="Последовательность 5'→3'" value={text} onChange={(e) => setText(e.target.value)} />
+          <input autoFocus className="input" placeholder="Name, for example pBR-bla-F" value={name} onChange={(e) => setName(e.target.value)} />
+          <textarea className="textarea mono" rows={3} placeholder="Sequence 5'→3'" value={text} onChange={(e) => setText(e.target.value)} />
           <PrimerPreview text={text} />
           {err}
         </div>
@@ -240,12 +240,12 @@ export function CreateSheet({ folder, start }: { folder: string; start?: Templat
   }
   const make = () => go(() => rpc<string>('fs.newSequence', [folder, name, text, circular, 'gb']))
   return (
-    <Sheet title="Новая последовательность" onClose={close} size="wide"
-      foot={<><span className="muted small num">{fmtInt(bases.length)} нт</span>{back}<span className="grow" /><button className="pill" onClick={close}>Отмена</button><button className="pill accent" disabled={busy || !name.trim() || !text.trim()} onClick={make}>Создать</button></>}>
+    <Sheet title="New sequence" onClose={close} size="wide"
+      foot={<><span className="muted small num">{fmtInt(bases.length)} nt</span>{back}<span className="grow" /><button className="pill" onClick={close}>Cancel</button><button className="pill accent" disabled={busy || !name.trim() || !text.trim()} onClick={make}>Create</button></>}>
       <div className="col" style={{ gap: 10 }}>
-        <input autoFocus className="input" placeholder="Название" value={name} onChange={(e) => setName(e.target.value)} />
-        <Switch checked={circular} onChange={setCircular} label="Кольцевая (плазмида)" />
-        <div className="muted tiny">Последовательность (можно вставить FASTA или GenBank целиком)</div>
+        <input autoFocus className="input" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} />
+        <Switch checked={circular} onChange={setCircular} label="Circular (plasmid)" />
+        <div className="muted tiny">Sequence (you can paste a whole FASTA or GenBank)</div>
         <textarea className="textarea mono" rows={9} value={text} onChange={(e) => setText(e.target.value)} />
         {err}
       </div>
@@ -261,7 +261,7 @@ function PrimerPreview({ text }: { text: string }) {
   if (clean.length >= 8 && r?.key !== clean && tm) {
     void rpc<any>('primer.analyze', [clean, null, null, tm]).then((x) => setR({ key: clean, length: x.length, gc: x.gc, tm: x.tm })).catch(() => {})
   }
-  if (clean.length < 8) return <div className="muted tiny">Только A, C, G, T и коды IUPAC; пробелы и цифры отбрасываются.</div>
+  if (clean.length < 8) return <div className="muted tiny">Only A, C, G, T and IUPAC codes; spaces and digits are dropped.</div>
   if (!r || r.key !== clean) return null
-  return <div className="row" style={{ gap: 18 }}><span>Длина <b className="num">{r.length} нт</b></span><span>GC <b className="num">{fmt(r.gc)}%</b></span><span>Tm <b className="num">{r.tm === null ? '—' : `${fmt(r.tm)} °C`}</b></span></div>
+  return <div className="row" style={{ gap: 18 }}><span>Length <b className="num">{r.length} nt</b></span><span>GC <b className="num">{fmt(r.gc)}%</b></span><span>Tm <b className="num">{r.tm === null ? '—' : `${fmt(r.tm)} °C`}</b></span></div>
 }

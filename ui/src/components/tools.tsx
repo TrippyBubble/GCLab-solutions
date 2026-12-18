@@ -24,9 +24,9 @@ export function ErrorNote({ error }: { error: string | null }) {
   return error ? <Notes items={[error]} tone="bad" /> : null
 }
 
-export function CopyButton({ text, title = 'Скопировать', label }: { text: string; title?: string; label?: string }) {
+export function CopyButton({ text, title = 'Copy', label }: { text: string; title?: string; label?: string }) {
   return (
-    <button className={`pill ghost sm ${label ? '' : 'icon'}`} title={title} onClick={async (e) => { e.stopPropagation(); if (await copyText(text)) toast('Скопировано', 'ok') }}>
+    <button className={`pill ghost sm ${label ? '' : 'icon'}`} title={title} onClick={async (e) => { e.stopPropagation(); if (await copyText(text)) toast('Copied', 'ok') }}>
       <Copy size={13} />{label}
     </button>
   )
@@ -49,9 +49,9 @@ export function SeqBox({ seq }: { seq: string }) {
 }
 
 /** "Create file": a record a tool made becomes a new sequence in the project. */
-export function CreateButton({ record, name, label = 'Создать файл' }: { record: () => SeqRecord | null; name: string; label?: string }) {
+export function CreateButton({ record, name, label = 'Create file' }: { record: () => SeqRecord | null; name: string; label?: string }) {
   return (
-    <button className="pill sm" title="Новая последовательность в папке проекта" onClick={() => { const r = record(); if (r) void createSequence(r, name) }}>
+    <button className="pill sm" title="New sequence in the project folder" onClick={() => { const r = record(); if (r) void createSequence(r, name) }}>
       <FilePlus2 size={13} />{label}
     </button>
   )
@@ -65,7 +65,7 @@ export function recordOf(bases: string, name: string, circular = false, features
 export interface Picked { key: string; name: string; record: SeqRecord }
 
 /** Another molecule: one of the open tabs or any sequence file of the project folder. */
-export function MoleculePicker({ value, onChange, exclude, placeholder = 'Выбрать молекулу…', width = 260 }: { value: Picked | null; onChange: (p: Picked | null) => void; exclude?: string; placeholder?: string; width?: number }) {
+export function MoleculePicker({ value, onChange, exclude, placeholder = 'Choose a molecule…', width = 260 }: { value: Picked | null; onChange: (p: Picked | null) => void; exclude?: string; placeholder?: string; width?: number }) {
   const docs = useApp((s) => s.docs)
   const folder = useApp((s) => s.folder)
   const [files, setFiles] = useState<string[]>([])
@@ -80,7 +80,7 @@ export function MoleculePicker({ value, onChange, exclude, placeholder = 'Выб
   const rest = files.filter((p) => !openPaths.has(p))
   const items = [
     { id: '', label: placeholder },
-    ...open.map((d) => ({ id: `doc:${d.id}`, label: `${d.name} (открыта)` })),
+    ...open.map((d) => ({ id: `doc:${d.id}`, label: `${d.name} (open)` })),
     ...rest.map((p) => ({ id: `file:${p}`, label: p.split(/[\\/]/).pop()!.replace(/\.[^.]+$/, '') })),
   ]
   const pick = async (id: string) => {
@@ -91,10 +91,10 @@ export function MoleculePicker({ value, onChange, exclude, placeholder = 'Выб
       return
     }
     try {
-      const got = await rpc<{ name: string; record?: SeqRecord; error?: string }[]>('doc.records', [[id.slice(5)]], 'Читаю файл')
+      const got = await rpc<{ name: string; record?: SeqRecord; error?: string }[]>('doc.records', [[id.slice(5)]], 'Reading the file')
       const first = got.find((g) => g.record)
       if (first?.record) onChange({ key: id, name: first.name, record: first.record })
-      else toast(got[0]?.error ?? 'В файле нет последовательности', 'error')
+      else toast(got[0]?.error ?? 'The file has no sequence', 'error')
     } catch (e: any) { toast(e.message, 'error') }
   }
   return <Select value={value?.key ?? ''} onChange={pick} items={items} width={width} />
@@ -113,7 +113,7 @@ export function GroupBar<T extends string>({ items, value, onChange, children }:
 
 /** What a tool shows when there is no open molecule. */
 export function NeedDoc() {
-  return <div className="empty"><div className="big"><FolderOpen size={24} /></div><h3>Откройте последовательность</h3><div>Выберите файл в списке слева или создайте новый.</div></div>
+  return <div className="empty"><div className="big"><FolderOpen size={24} /></div><h3>Open a sequence</h3><div>Choose a file in the list on the left or create a new one.</div></div>
 }
 
 /** The record with the selection's bounds in core coordinates: on a circular molecule end may be below start. */
@@ -172,7 +172,7 @@ export function useMolecules(exclude: string): FileItem[] {
   const open = docs.filter((x) => x.kind === 'sequence' && x.id !== exclude)
   const openPaths = new Set(docs.map((x) => x.path))
   return [
-    ...open.map((x) => ({ id: `doc:${x.id}`, label: `${x.name} (открыта)` })),
+    ...open.map((x) => ({ id: `doc:${x.id}`, label: `${x.name} (open)` })),
     ...files.filter((p) => !openPaths.has(p)).map((p) => ({ id: `file:${p}`, label: p.split(/[\\/]/).pop()!.replace(/\.[^.]+$/, '') })),
   ]
 }
@@ -181,9 +181,9 @@ const recordCache = new Map<string, SeqRecord>()
 export async function recordOfItem(id: string): Promise<SeqRecord | null> {
   if (id.startsWith('doc:')) return getState().docs.find((x) => x.id === id.slice(4))?.record ?? null
   if (recordCache.has(id)) return recordCache.get(id)!
-  const got = await rpc<{ name: string; record?: SeqRecord; error?: string }[]>('doc.records', [[id.slice(5)]], 'Читаю файл')
+  const got = await rpc<{ name: string; record?: SeqRecord; error?: string }[]>('doc.records', [[id.slice(5)]], 'Reading the file')
   const first = got.find((g) => g.record)
-  if (!first?.record) throw new Error(got[0]?.error ?? 'В файле нет последовательности')
+  if (!first?.record) throw new Error(got[0]?.error ?? 'The file has no sequence')
   recordCache.set(id, first.record)
   return first.record
 }

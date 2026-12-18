@@ -1,7 +1,28 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "What the main window may ask the shell for: window dragging, window theme, events and file dialogs.",
-  "windows": ["main"],
-  "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-set-theme", "dialog:allow-open", "dialog:allow-save"]
+  "description": "What the main window may ask the shell for: window dragging, window theme, events, file dialogs, update checks, the restart after an update, and opening a bug report by mail or on GitHub.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-theme",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "updater:default",
+    "process:allow-restart",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "mailto:*"
+        },
+        {
+          "url": "https://github.com/TrippyBubble/GCLab-solutions/issues/new*"
+        }
+      ]
+    }
+  ]
 }

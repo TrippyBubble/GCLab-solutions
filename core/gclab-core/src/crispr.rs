@@ -90,14 +90,14 @@ pub fn guides(r: &SeqRecord, s: &CrisprSettings) -> Vec<CrisprGuide> {
             if !(gc >= s.gc_range.0 && gc <= s.gc_range.1) {
                 let off = if gc < s.gc_range.0 { s.gc_range.0 - gc } else { gc - s.gc_range.1 };
                 penalty += 0.2 + off / 100.0;
-                warnings.push(format!("GC {}% вне {}–{}%", nf(gc, 0), nf(s.gc_range.0, 0), nf(s.gc_range.1, 0)));
+                warnings.push(format!("GC {}% outside {}–{}%", nf(gc, 0), nf(s.gc_range.0, 0), nf(s.gc_range.1, 0)));
             }
-            if longest_t >= 4 { penalty += 0.5; warnings.push(format!("{longest_t} T подряд — транскрипция с U6 оборвётся")); }
-            else if longest > s.max_run { penalty += 0.15; warnings.push(format!("повтор из {longest} одинаковых оснований")); }
+            if longest_t >= 4 { penalty += 0.5; warnings.push(format!("{longest_t} T in a row — U6 transcription will stop")); }
+            else if longest > s.max_run { penalty += 0.15; warnings.push(format!("a run of {longest} identical bases")); }
             if let Some(h) = &hairpin {
                 if h.dg37 < s.hairpin_dg {
                     penalty += 0.1 + 0.3f64.min((s.hairpin_dg - h.dg37) / 20.0);
-                    warnings.push(format!("шпилька ΔG {} ккал/моль (оценка по параметрам ДНК)", nf(h.dg37, 1)));
+                    warnings.push(format!("hairpin ΔG {} kcal/mol (estimated with DNA parameters)", nf(h.dg37, 1)));
                 }
             }
             let (ct, cb) = if strand > 0 { (start + nu.cut_guide_strand, start + nu.cut_other_strand) }
@@ -119,8 +119,8 @@ pub fn guides(r: &SeqRecord, s: &CrisprSettings) -> Vec<CrisprGuide> {
         if !hits.is_empty() {
             let close = hits.iter().filter(|h| h.seed_mismatches == 0).count();
             penalty += 0.5f64.min(0.1 * hits.len() as f64 + 0.15 * close as f64);
-            warnings.push(if close > 0 { format!("похожих мест в молекуле: {}, из них {} без несовпадений в seed-участке", hits.len(), close) }
-                else { format!("похожих мест в молекуле: {}", hits.len()) });
+            warnings.push(if close > 0 { format!("similar sites in the molecule: {}, of them {} without mismatches in the seed region", hits.len(), close) }
+                else { format!("similar sites in the molecule: {}", hits.len()) });
         }
         CrisprGuide { off_targets: hits, score: 0f64.max(1.0 - penalty), warnings, ..g.clone() }
     });

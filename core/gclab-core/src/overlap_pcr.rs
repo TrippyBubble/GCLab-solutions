@@ -111,20 +111,36 @@ pub fn design(fragments: &[Fragment], s: &Settings) -> Option<OverlapResult> {
     let longest_run = |seq: &[u8]| -> i64 { let (mut best, mut run, mut prev) = (0i64, 0i64, 0u8); for &b in seq { run = if b == prev { run + 1 } else { 1 }; prev = b; best = best.max(run); } best };
     let outer_f = anneal(&pieces[0], true);
     let outer_r = anneal(&pieces[pieces.len() - 1], false);
-    let outer_forward = primer("SOE внешний F", &[], &outer_f.0, c);
-    let outer_reverse = primer("SOE внешний R", &[], &outer_r.0, c);
-    struct Plan { la: i64, ra: i64, overlap: Vec<u8>, tm: Option<f64>, insert: Vec<u8>, fwd: Primer, rev: Primer }
+    let outer_forward = primer("SOE outer F", &[], &outer_f.0, c);
+    let outer_reverse = primer("SOE outer R", &[], &outer_r.0, c);
+    struct Plan { la: i64, ra: i64, overlap: Vec<u8>, tm: Option<f64>, insert: Vec<u8>, fwd: Primer, rev: Primer, ready: bool }
     let mut plans = vec![];
     for i in 0..fragments.len() - 1 {
         let insert = inserts[i].clone();
+        // The tail is already there: the fragments overlap at their ends by themselves (primers chosen by the user). Then
+        // no chimeric primers are needed, and the homology must appear once in the product; assembly collapses it.
+        let ready = if insert.is_empty() {
+            assembly::shared_ends(&pieces[i], &pieces[i + 1], s.min_overlap, s.max_overlap.max(s.min_overlap))
+        } else { 0 };
+        if ready > 0 {
+            let k = ready as usize;
+            let fa = anneal(&pieces[i + 1], true);
+            let fwd = primer(&format!("{} F", fragments[i + 1].name), &[], &fa.0, c);
+            let ra = anneal(&pieces[i], false);
+            let rev = primer(&format!("{} R", fragments[i].name), &[], &ra.0, c);
+            let overlap = suffix(&pieces[i], k).to_vec();
+            let tm = thermo::tm(&overlap, c);
+            plans.push(Plan { la: ready, ra: 0, overlap, tm, insert, fwd, rev, ready: true });
+            continue;
+        }
         let a = arms(&pieces[i], &insert, &pieces[i + 1]);
         let fa = anneal(&pieces[i + 1], true);
         let mut f_tail = suffix(&pieces[i], a.0 as usize).to_vec(); f_tail.extend_from_slice(&insert);
-        let fwd = primer(&format!("{} F (химерный)", fragments[i + 1].name), &f_tail, &fa.0, c);
+        let fwd = primer(&format!("{} F (chimeric)", fragments[i + 1].name), &f_tail, &fa.0, c);
         let ra = anneal(&pieces[i], false);
         let mut rt = insert.clone(); rt.extend_from_slice(prefix(&pieces[i + 1], a.1 as usize));
-        let rev = primer(&format!("{} R (химерный)", fragments[i].name), &dna::reverse_complement(&rt), &ra.0, c);
-        plans.push(Plan { la: a.0, ra: a.1, overlap: a.2, tm: a.3, insert, fwd, rev });
+        let rev = primer(&format!("{} R (chimeric)", fragments[i].name), &dna::reverse_complement(&rt), &ra.0, c);
+        plans.push(Plan { la: a.0, ra: a.1, overlap: a.2, tm: a.3, insert, fwd, rev, ready: false });
     }
     let mut parts = vec![];
     let mut amplicons = vec![];
@@ -132,14 +148,18 @@ pub fn design(fragments: &[Fragment], s: &Settings) -> Option<OverlapResult> {
         let mut rec = f.piece();
         if i > 0 {
             let p = &plans[i - 1];
-            let mut left_tail = suffix(&pieces[i - 1], p.la as usize).to_vec(); left_tail.extend_from_slice(&p.insert);
-            rec.replace(0, 0, &left_tail);
+            if !p.ready {
+                let mut left_tail = suffix(&pieces[i - 1], p.la as usize).to_vec(); left_tail.extend_from_slice(&p.insert);
+                rec.replace(0, 0, &left_tail);
+            }
         }
         if i < fragments.len() - 1 {
             let p = &plans[i];
-            let mut right_tail = p.insert.clone(); right_tail.extend_from_slice(prefix(&pieces[i + 1], p.ra as usize));
-            let n = rec.length();
-            rec.replace(n, n, &right_tail);
+            if !p.ready {
+                let mut right_tail = p.insert.clone(); right_tail.extend_from_slice(prefix(&pieces[i + 1], p.ra as usize));
+                let n = rec.length();
+                rec.replace(n, n, &right_tail);
+            }
         }
         amplicons.push(rec.bases.clone());
         parts.push(AssemblyPart::new(&f.name, &rec, Default::default(), Default::default(), None));
@@ -147,13 +167,15 @@ pub fn design(fragments: &[Fragment], s: &Settings) -> Option<OverlapResult> {
     let lens: Vec<i64> = plans.iter().map(|p| p.la + p.insert.len() as i64 + p.ra).collect();
     let min_ov = lens.iter().copied().min().unwrap_or(s.min_overlap);
     let max_ov = lens.iter().copied().max().unwrap_or(s.max_overlap);
-    let expected = pieces.iter().map(|p| p.len() as i64).sum::<i64>() + inserts[..inserts.len() - 1].iter().map(|x| x.len() as i64).sum::<i64>();
+    // A ready homology belongs to both neighbouring fragments but appears once in the product.
+    let expected = pieces.iter().map(|p| p.len() as i64).sum::<i64>() + inserts[..inserts.len() - 1].iter().map(|x| x.len() as i64).sum::<i64>()
+        - plans.iter().filter(|p| p.ready).map(|p| p.overlap.len() as i64).sum::<i64>();
     let products = assembly::overlap(&parts, min_ov, max_ov, c);
     let built = products.iter().find(|p| !p.record.circular && p.record.length() == expected && p.order.len() == fragments.len())
         .or_else(|| products.iter().find(|p| !p.record.circular && p.record.length() == expected))?;
     let mut product = built.record.clone();
     product.name = format!("{}+{}", fragments[0].name, fragments[1..].iter().map(|f| f.name.clone()).collect::<Vec<_>>().join("+"));
-    product.definition = format!("Оверлап-ПЦР (SOE): {}", fragments.iter().map(|f| format!("{}{}", f.name, if f.reversed { " (обратн.)" } else { "" })).collect::<Vec<_>>().join(" → "));
+    product.definition = format!("Overlap PCR (SOE): {}", fragments.iter().map(|f| format!("{}{}", f.name, if f.reversed { " (rev.)" } else { "" })).collect::<Vec<_>>().join(" → "));
     let mut junctions = vec![];
     let mut position = 0i64;
     for (i, p) in plans.iter().enumerate() {
@@ -165,30 +187,32 @@ pub fn design(fragments: &[Fragment], s: &Settings) -> Option<OverlapResult> {
         let gc = dna::gc_percent(&p.overlap);
         let mut w = vec![];
         match p.tm {
-            Some(t) if t < s.weak_overlap_tm => w.push(format!("перекрытие слабое: Tm {} °C ниже {} °C", nf(t, 1), nf(s.weak_overlap_tm, 0))),
-            Some(t) if t > s.strong_overlap_tm => w.push(format!("перекрытие слишком сильное: Tm {} °C выше {} °C — его можно укоротить", nf(t, 1), nf(s.strong_overlap_tm, 0))),
+            Some(t) if t < s.weak_overlap_tm => w.push(format!("weak overlap: Tm {} °C below {} °C", nf(t, 1), nf(s.weak_overlap_tm, 0))),
+            Some(t) if t > s.strong_overlap_tm => w.push(format!("overlap too strong: Tm {} °C above {} °C — it can be shortened", nf(t, 1), nf(s.strong_overlap_tm, 0))),
             Some(_) => {}
-            None => w.push("Tm перекрытия не определена".into()),
+            None => w.push("Tm of the overlap is not defined".into()),
         }
-        if gc < s.min_gc || gc > s.max_gc { w.push(format!("GC перекрытия {}% вне {}–{}%", gc.round() as i64, s.min_gc as i64, s.max_gc as i64)); }
-        if let (Some(a), Some(b)) = (p.fwd.tm, p.rev.tm) { if (a - b).abs() > s.pair_tm_tolerance { w.push(format!("Tm посадки внутренних праймеров различаются на {} °C", nf((a - b).abs(), 1))); } }
-        if longest_run(&p.overlap) > s.max_run { w.push(format!("в перекрытии повтор из {} одинаковых оснований", longest_run(&p.overlap))); }
-        if !unique { w.push(format!("перекрытие садится в продукте в {site_count} местах (PCR.sites) — оно неуникально, возьмите другую длину или сдвиньте стык")); }
+        if gc < s.min_gc || gc > s.max_gc { w.push(format!("GC of the overlap {}% outside {}–{}%", gc.round() as i64, s.min_gc as i64, s.max_gc as i64)); }
+        if let (Some(a), Some(b)) = (p.fwd.tm, p.rev.tm) { if (a - b).abs() > s.pair_tm_tolerance { w.push(format!("Annealing Tm of the inner primers differ by {} °C", nf((a - b).abs(), 1))); } }
+        if longest_run(&p.overlap) > s.max_run { w.push(format!("a run in the overlap of {} identical bases", longest_run(&p.overlap))); }
+        if !unique { w.push(format!("the overlap anneals in the product at {site_count} places (PCR.sites) — it is not unique, take another length or move the junction")); }
+        if p.ready { w.push(format!("the fragments already overlap by {} bp — no tails needed, ordinary primers, one homology in the product", p.overlap.len())); }
         junctions.push(Junction { index: i as i64, left: fragments[i].name.clone(), right: fragments[i + 1].name.clone(), overlap: p.overlap.clone(),
             left_arm: p.la, right_arm: p.ra, insert: p.insert.clone(), overlap_tm: p.tm, overlap_gc: gc, forward_inner: p.fwd.clone(),
             reverse_inner: p.rev.clone(), position: 0.max(overlap_start), unique, site_count, warnings: w });
         position += p.insert.len() as i64;
+        if p.ready { position -= p.overlap.len() as i64; }   // the shared part is already counted in the left fragment
     }
     let round1 = fragments.iter().enumerate().map(|(i, f)| Round1 {
         fragment: f.name.clone(), template: f.source.name.clone(),
         forward_primer: if i == 0 { outer_forward.name.clone() } else { plans[i - 1].fwd.name.clone() },
         reverse_primer: if i == fragments.len() - 1 { outer_reverse.name.clone() } else { plans[i].rev.name.clone() },
         amplicon: amplicons[i].clone() }).collect();
-    let round2_note = format!("Второй раунд: смешать ампликоны ({}) и вести ПЦР внешними праймерами «{}» и «{}».",
+    let round2_note = format!("Second round: mix the amplicons ({}) and run PCR with the outer primers “{}” and “{}”.",
         fragments.iter().map(|f| f.name.clone()).collect::<Vec<_>>().join(" + "), outer_forward.name, outer_reverse.name);
     let final_products = primers::products(&outer_forward.sequence, &outer_reverse.sequence, &product, 15, 2, 20_000);
     let final_ok = final_products.iter().any(|p| p.length() == product.length());
     let mut warnings = built.warnings.clone();
-    if !final_ok { warnings.push("внешние праймеры не дают на продукте единственного продукта нужной длины — проверьте их посадку".into()); }
+    if !final_ok { warnings.push("the outer primers do not give a single product of the right length — check where they anneal".into()); }
     Some(OverlapResult { product, junctions, outer_forward, outer_reverse, round1, round2_note, final_product_checks: final_ok, warnings })
 }

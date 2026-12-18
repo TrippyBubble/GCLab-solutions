@@ -15,7 +15,7 @@ fn record(bases: &str, circular: bool) -> Value { json!({"name": "t", "bases": b
 
 fn enzyme(name: &str) -> Value {
     let db = call("enzymes.db", json!([]));
-    db["enzymes"].as_array().unwrap().iter().find(|e| e["name"] == name).unwrap_or_else(|| panic!("нет фермента {name}")).clone()
+    db["enzymes"].as_array().unwrap().iter().find(|e| e["name"] == name).unwrap_or_else(|| panic!("no enzyme {name}")).clone()
 }
 
 // MARK: 3.1 — the backbone of a ring when cut ranges overlap
@@ -127,7 +127,7 @@ fn p0_3_2_location_field_can_name_the_topology() {
         assert_eq!(ring, plain, "{raw}");
     }
     // A surplus argument or a wrong type is an argument-parsing error, as for the other methods.
-    for bad in [json!(["90..10", 100, true, 1]), json!(["90..10", 100, "да"]), json!(["90..10"])] {
+    for bad in [json!(["90..10", 100, true, 1]), json!(["90..10", 100, "yes"]), json!(["90..10"])] {
         assert!(gclab_core::api::call("genbank.parseLocation", &serde_json::to_vec(&bad).unwrap()).is_err(), "{bad}");
     }
 }
@@ -224,7 +224,7 @@ fn p0_3_7_gff3_attribute_tags_follow_the_specification() {
         let column9 = line.split('\t').nth(8).unwrap();
         if column9 == "." { continue; }
         for pair in column9.split(';') {
-            let (tag, value) = pair.split_once('=').unwrap_or_else(|| panic!("нет «=»: {pair}"));
+            let (tag, value) = pair.split_once('=').unwrap_or_else(|| panic!("no “=”: {pair}"));
             assert!(!value.is_empty(), "{pair}");
             assert!(!tag.starts_with(|c: char| c.is_ascii_uppercase()) || reserved.contains(&tag), "{pair}");
         }
@@ -272,14 +272,14 @@ fn p0_3_3_guides_near_the_origin_of_a_ring() {
     let (position, window) = (5i64, 60i64);
     let near = call("crispr.guidesNear", json!([position, ring, window, crispr_settings(50)]));
     let keys = guide_keys(&near);
-    assert!(keys.iter().any(|k| k.1 == 1 && k.2 == n as i64 - 18), "нет гида через начало координат: {keys:?}");
+    assert!(keys.iter().any(|k| k.1 == 1 && k.2 == n as i64 - 18), "no guide across the origin: {keys:?}");
     // Agreement with crispr.guides: everything that cuts no further than the window around the ring must appear here
     // as well.
     let all = call("crispr.guides", json!([ring, crispr_settings(100000)]));
     let ring_distance = |cut: i64| { let d = (cut - position).rem_euclid(n as i64); d.min(n as i64 - d) };
     let expected: Vec<Value> = all.as_array().unwrap().iter()
         .filter(|g| ring_distance(g["cutTop"].as_i64().unwrap()).min(ring_distance(g["cutBottom"].as_i64().unwrap())) <= window).cloned().collect();
-    assert!(expected.iter().any(|g| g["start"].as_i64().unwrap() > n as i64 / 2), "в примере нет гидов по ту сторону начала");
+    assert!(expected.iter().any(|g| g["start"].as_i64().unwrap() > n as i64 / 2), "the example has no guides on the other side of the origin");
     assert_eq!(keys, guide_keys(&Value::Array(expected)));
     // The coordinate origin of a ring is an arbitrary point: the same molecule rotated by 300 yields the same guides.
     let mut turned = bases.clone();
@@ -305,7 +305,7 @@ fn consensus_of(read: &[u8], quality: u8, molecule: &Value) -> (Value, Value, St
     let report = call("consensus.report", json!([reads, molecule]));
     let text = call("consensus.markdown", json!([report, molecule, reads, [2026, 11, 16]]));
     let text = text.as_str().unwrap();
-    (alignment["differences"].clone(), report["findings"].clone(), text[text.find("## Вывод").unwrap()..].to_string())
+    (alignment["differences"].clone(), report["findings"].clone(), text[text.find("## Conclusion").unwrap()..].to_string())
 }
 
 #[test]
@@ -322,9 +322,9 @@ fn p0_3_4_uncalled_base_is_not_a_confirmed_finding() {
     // the reliability estimate and the report's conclusion all take the flag into account.
     assert_eq!(findings.as_array().unwrap().len(), 1);
     assert_eq!((&findings[0]["position"], &findings[0]["quality"], &findings[0]["doubtful"]), (&json!(150), &json!(30), &json!(true)), "{findings}");
-    assert!(verdict.contains("Конструкция прочитана целиком и совпадает"), "{verdict}");
+    assert!(verdict.contains("The construct is read in full and matches"), "{verdict}");
     // The reliability estimate and the verdict are computed by the core; the application only displays them.
-    assert_eq!((&findings[0]["reliable"], &findings[0]["confidence"]), (&json!(false), &json!("сомнительное (основание не определено)")));
+    assert_eq!((&findings[0]["reliable"], &findings[0]["confidence"]), (&json!(false), &json!("doubtful (base not called)")));
     let alignment = call("sanger.alignOnce", json!([trace(&read, 30), molecule, null]));
     let report = call("consensus.report", json!([[{"name": "r", "trace": trace(&read, 30), "alignment": alignment}], molecule]));
     assert_eq!(report["clean"], json!(true), "{report}");
@@ -335,20 +335,20 @@ fn p0_3_4_uncalled_base_is_not_a_confirmed_finding() {
     old.as_object_mut().unwrap().remove("clean");
     let text = call("consensus.markdown", json!([old, molecule, [], [2026, 11, 17]]));
     let text = text.as_str().unwrap();
-    assert!(text.contains("сомнительное (основание не определено)") && text.contains("Конструкция прочитана целиком и совпадает"), "{text}");
+    assert!(text.contains("doubtful (base not called)") && text.contains("The construct is read in full and matches"), "{text}");
     // A genuine substitution at Q30 is not doubtful and keeps the same quality. It is seen by one read: under the
     // default rule (a majority and two reads, review, §4.5) it awaits confirmation and "matches" cannot be stated;
     // under the "majority only" rule it can be trusted. At Q10 it is doubtful, with Q10.
     read[150] = if reference[150] == b'A' { b'C' } else { b'A' };
     let (_, findings, verdict) = consensus_of(&read, 30, &molecule);
     assert_eq!((&findings[0]["quality"], &findings[0]["doubtful"], &findings[0]["reliable"], &findings[0]["unconfirmed"]), (&json!(30), &json!(false), &json!(false), &json!(true)));
-    assert!(verdict.contains("Не подтверждены, потому что их видит слишком мало ридов: 1") && !verdict.contains("совпадает"), "{verdict}");
+    assert!(verdict.contains("Not confirmed because too few reads see them: 1") && !verdict.contains("matches"), "{verdict}");
     let alignment = call("sanger.alignOnce", json!([trace(&read, 30), molecule, null]));
     let reads = json!([{"name": "r", "trace": trace(&read, 30), "alignment": alignment}]);
     let report = call("consensus.report", json!([reads, molecule, {"minReads": 1}]));
     assert_eq!((&report["findings"][0]["reliable"], &report["minReads"]), (&json!(true), &json!(1)), "{report}");
     let text = call("consensus.markdown", json!([report, molecule, reads, [2026, 11, 17]]));
-    assert!(text.as_str().unwrap().contains("Найдены расхождения, которым можно верить: 1"), "{text}");
+    assert!(text.as_str().unwrap().contains("Discrepancies found that can be trusted: 1"), "{text}");
     let (_, findings, _) = consensus_of(&read, 10, &molecule);
     assert_eq!((&findings[0]["quality"], &findings[0]["doubtful"]), (&json!(10), &json!(true)));
 }
@@ -381,9 +381,9 @@ fn p1_4_5_finding_needs_the_majority_of_covering_reads() {
     assert_eq!(findings.as_array().unwrap().len(), 1, "{findings}");
     let f = &findings[0];
     assert_eq!((&f["position"], &f["quality"], &f["doubtful"], &f["reads"], &f["depth"]), (&json!(150), &json!(30), &json!(false), &json!(1), &json!(6)), "{f}");
-    assert_eq!((&f["reliable"], &f["confidence"]), (&json!(false), &json!("сомнительное (видно в 1 из 6 ридах)")));
+    assert_eq!((&f["reliable"], &f["confidence"]), (&json!(false), &json!("doubtful (seen in 1 of 6 reads)")));
     assert_eq!(report["clean"], json!(true), "{report}");
-    assert!(text.contains("| 1 из 6 | сомнительное (видно в 1 из 6 ридах) |") && text.contains("Конструкция прочитана целиком и совпадает"), "{text}");
+    assert!(text.contains("| 1 of 6 | doubtful (seen in 1 of 6 reads) |") && text.contains("The construct is read in full and matches"), "{text}");
 
     // Exactly half (3 of 6) is not a majority either.
     let (findings, report, _) = consensus_many(&reads(3), 30, &molecule);
@@ -393,22 +393,22 @@ fn p1_4_5_finding_needs_the_majority_of_covering_reads() {
     // Four out of six is a reliable difference, and the report's conclusion names it.
     let (findings, report, text) = consensus_many(&reads(4), 30, &molecule);
     assert_eq!((&findings[0]["reliable"], &findings[0]["reads"], &findings[0]["depth"]), (&json!(true), &json!(4), &json!(6)));
-    assert_eq!(findings[0]["confidence"], json!("подтверждено 4 ридами одной цепи"));
+    assert_eq!(findings[0]["confidence"], json!("confirmed by 4 reads of one strand"));
     assert_eq!(report["clean"], json!(false));
-    assert!(text.contains("Найдены расхождения, которым можно верить: 1"), "{text}");
+    assert!(text.contains("Discrepancies found that can be trusted: 1"), "{text}");
 
     // A position covered by a single read. By default two reads are required as well: the finding is unconfirmed, but
     // the report does not say "matches" either. Under the "majority only" rule (minReads 1) it can be trusted, as
     // before.
     let (findings, report, text) = consensus_many(&[changed.clone()], 30, &molecule);
     assert_eq!((&findings[0]["reliable"], &findings[0]["unconfirmed"], &findings[0]["depth"], &findings[0]["confidence"]),
-               (&json!(false), &json!(true), &json!(1), &json!("не подтверждено (видно только в одном риде)")));
+               (&json!(false), &json!(true), &json!(1), &json!("not confirmed (seen in only one read)")));
     assert_eq!((&report["clean"], &report["minReads"]), (&json!(false), &json!(2)));
-    assert!(text.contains("Не подтверждены, потому что их видит слишком мало ридов: 1"), "{text}");
+    assert!(text.contains("Not confirmed because too few reads see them: 1"), "{text}");
     let alignment = call("sanger.alignOnce", json!([trace(&changed, 30), molecule, null]));
     let one = json!([{"name": "r", "trace": trace(&changed, 30), "alignment": alignment}]);
     let report = call("consensus.report", json!([one, molecule, {"minReads": 1}]));
-    assert_eq!((&report["findings"][0]["reliable"], &report["findings"][0]["confidence"]), (&json!(true), &json!("видно в одном риде")));
+    assert_eq!((&report["findings"][0]["reliable"], &report["findings"][0]["confidence"]), (&json!(true), &json!("seen in one read")));
     // Two reads out of two: confirmed under both rules.
     let (findings, report, _) = consensus_many(&[changed.clone(), changed.clone()], 30, &molecule);
     assert_eq!((&findings[0]["reliable"], &findings[0]["unconfirmed"], &report["clean"]), (&json!(true), &json!(false), &json!(false)));
@@ -423,7 +423,7 @@ fn p1_4_5_finding_needs_the_majority_of_covering_reads() {
     }
     old.as_object_mut().unwrap().remove("minReads");
     let text = call("consensus.markdown", json!([old, molecule, [], [2026, 11, 17]]));
-    assert!(text.as_str().unwrap().contains("Найдены расхождения, которым можно верить: 1"), "{text}");
+    assert!(text.as_str().unwrap().contains("Discrepancies found that can be trusted: 1"), "{text}");
 }
 
 // MARK: 3.8 — SgeI in the enzyme database
@@ -451,7 +451,7 @@ fn text(method: &str, args: Value) -> String {
     String::from_utf8(gclab_core::api::call(method, &serde_json::to_vec(&args).unwrap()).unwrap()).unwrap()
 }
 
-fn number(method: &str, args: Value) -> f64 { call(method, args).as_f64().unwrap_or_else(|| panic!("{method}: нет числа")) }
+fn number(method: &str, args: Value) -> f64 { call(method, args).as_f64().unwrap_or_else(|| panic!("{method}: no number")) }
 
 /// All variants of an oligonucleotide according to the IUPAC sets — computed independently of the core.
 fn expand(oligo: &str) -> Vec<String> {
@@ -482,7 +482,7 @@ fn p0_3_9_tm_of_a_degenerate_oligo_covers_all_iupac_codes() {
         let all: Vec<f64> = expand(oligo).iter().map(|s| number("thermo.tm", json!([s, c]))).collect();
         let mean = all.iter().sum::<f64>() / all.len() as f64;
         let tm = number("thermo.tm", json!([oligo, c]));
-        assert!((tm - mean).abs() < 1e-9, "{oligo}: {tm} и {mean}");
+        assert!((tm - mean).abs() < 1e-9, "{oligo}: {tm} and {mean}");
         let range = call("thermo.tmRange", json!([oligo, c]));
         assert_eq!(range[0].as_f64().unwrap(), all.iter().cloned().fold(f64::INFINITY, f64::min), "{oligo}");
         assert_eq!(range[1].as_f64().unwrap(), all.iter().cloned().fold(f64::NEG_INFINITY, f64::max), "{oligo}");

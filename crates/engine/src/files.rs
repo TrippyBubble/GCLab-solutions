@@ -35,8 +35,8 @@ pub fn default_folder() -> PathBuf { home().join("Documents").join("GCLab") }
 /// A new folder gets the two examples, so there is something to start with.
 fn prepare(folder: &Path) -> Result<(), CallError> {
     if folder.exists() { return Ok(()); }
-    std::fs::create_dir_all(folder).map_err(|e| err("Не удалось создать папку", e))?;
-    for (name, text) in [("pUC19 (пример).gb", crate::EXAMPLE_PUC19), ("pBR322 (пример).gb", crate::EXAMPLE_PBR322)] {
+    std::fs::create_dir_all(folder).map_err(|e| err("Could not create the folder", e))?;
+    for (name, text) in [("pUC19 (example).gb", crate::EXAMPLE_PUC19), ("pBR322 (example).gb", crate::EXAMPLE_PBR322)] {
         let _ = std::fs::write(folder.join(name), text);
     }
     Ok(())
@@ -127,30 +127,30 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
         "fs.createFolder" => {
             let (parent, name): (PathBuf, String) = args(method, params)?;
             let clean = clean_name(&name);
-            if clean.is_empty() { return Err(CallError::msg("Пустое название")); }
+            if clean.is_empty() { return Err(CallError::msg("Empty name")); }
             let p = unique(&parent, &clean);
-            std::fs::create_dir_all(&p).map_err(|e| err("Не удалось создать папку", e))?;
+            std::fs::create_dir_all(&p).map_err(|e| err("Could not create the folder", e))?;
             Ok(json!(p))
         }
         "fs.createText" => {
             let (parent, name, ext, content): (PathBuf, String, String, String) = args(method, params)?;
             let clean = clean_name(&name);
-            if clean.is_empty() { return Err(CallError::msg("Пустое название")); }
-            std::fs::create_dir_all(&parent).map_err(|e| err("Не удалось создать папку", e))?;
+            if clean.is_empty() { return Err(CallError::msg("Empty name")); }
+            std::fs::create_dir_all(&parent).map_err(|e| err("Could not create the folder", e))?;
             let p = unique(&parent, &format!("{clean}.{ext}"));
-            std::fs::write(&p, content).map_err(|e| err("Не удалось создать файл", e))?;
+            std::fs::write(&p, content).map_err(|e| err("Could not create the file", e))?;
             Ok(json!(p))
         }
         "fs.rename" => {
             let (path, name): (PathBuf, String) = args(method, params)?;
             let clean = clean_name(&name);
-            if clean.is_empty() { return Err(CallError::msg("Пустое название")); }
+            if clean.is_empty() { return Err(CallError::msg("Empty name")); }
             let ext = path.extension().map(|e| e.to_string_lossy().into_owned()).unwrap_or_default();
             let file = if ext.is_empty() || path.is_dir() || clean.to_lowercase().ends_with(&format!(".{}", ext.to_lowercase())) { clean } else { format!("{clean}.{ext}") };
             let target = path.parent().unwrap_or(Path::new(".")).join(&file);
             if target == path { return Ok(json!(path)); }
-            if target.exists() { return Err(CallError::msg(format!("«{file}» уже есть в этой папке"))); }
-            move_any(&path, &target).map_err(|e| err("Не удалось переименовать", e))?;
+            if target.exists() { return Err(CallError::msg(format!("“{file}” already exists in this folder"))); }
+            move_any(&path, &target).map_err(|e| err("Could not rename", e))?;
             Ok(json!(target))
         }
         "fs.move" => {
@@ -158,49 +158,49 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
             if path.parent() == Some(dir.as_path()) || dir == path || dir.starts_with(&path) { return Ok(json!(path)); }
             let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
             let target = unique(&dir, &name);
-            move_any(&path, &target).map_err(|e| err("Не удалось переместить", e))?;
+            move_any(&path, &target).map_err(|e| err("Could not move", e))?;
             Ok(json!(target))
         }
         "fs.copy" => {
             // copies (import from outside, duplicate, paste): every source lands in `dir` under a free name
             let (sources, dir): (Vec<PathBuf>, PathBuf) = args(method, params)?;
-            std::fs::create_dir_all(&dir).map_err(|e| err("Не удалось создать папку", e))?;
+            std::fs::create_dir_all(&dir).map_err(|e| err("Could not create the folder", e))?;
             let mut out = vec![];
             for s in sources {
-                if dir == s || dir.starts_with(&s) { return Err(CallError::msg("Папку нельзя вставить в саму себя")); }
+                if dir == s || dir.starts_with(&s) { return Err(CallError::msg("A folder cannot be put inside itself")); }
                 let name = s.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                 let dst = unique(&dir, &name);
-                copy_any(&s, &dst).map_err(|e| err(&format!("Не удалось добавить «{name}»"), e))?;
+                copy_any(&s, &dst).map_err(|e| err(&format!("Could not add “{name}”"), e))?;
                 out.push(dst);
             }
             Ok(json!(out))
         }
         "fs.trash" => {
             let (path,): (PathBuf,) = args(method, params)?;
-            trash(&path).map_err(|e| err("Не удалось убрать в корзину", e))?;
+            trash(&path).map_err(|e| err("Could not move to the Trash", e))?;
             Ok(json!({}))
         }
         "fs.readText" => {
             let (path,): (PathBuf,) = args(method, params)?;
-            let meta = std::fs::metadata(&path).map_err(|e| err("Файл не прочитать", e))?;
-            if meta.len() > 5_000_000 { return Err(CallError::msg("Файл больше 5 МБ — откройте его в другой программе.")); }
-            let bytes = std::fs::read(&path).map_err(|e| err("Файл не прочитать", e))?;
+            let meta = std::fs::metadata(&path).map_err(|e| err("Cannot read the file", e))?;
+            if meta.len() > 5_000_000 { return Err(CallError::msg("The file is larger than 5 MB — open it in another program.")); }
+            let bytes = std::fs::read(&path).map_err(|e| err("Cannot read the file", e))?;
             Ok(json!(String::from_utf8_lossy(&bytes)))
         }
         "fs.writeText" => {
             let (path, content): (PathBuf, String) = args(method, params)?;
-            std::fs::write(&path, content).map_err(|e| err("Не удалось записать файл", e))?;
+            std::fs::write(&path, content).map_err(|e| err("Could not write the file", e))?;
             Ok(json!({}))
         }
         "fs.writeBytes" => {
             let (path, data): (PathBuf, String) = args(method, params)?;
-            let bytes = crate::b64_decode(&data).ok_or_else(|| CallError::msg("Данные повреждены"))?;
-            std::fs::write(&path, bytes).map_err(|e| err("Не удалось записать файл", e))?;
+            let bytes = crate::b64_decode(&data).ok_or_else(|| CallError::msg("The data is damaged"))?;
+            std::fs::write(&path, bytes).map_err(|e| err("Could not write the file", e))?;
             Ok(json!({}))
         }
         "fs.readBytes" => {
             let (path,): (PathBuf,) = args(method, params)?;
-            let bytes = std::fs::read(&path).map_err(|e| err("Файл не прочитать", e))?;
+            let bytes = std::fs::read(&path).map_err(|e| err("Cannot read the file", e))?;
             Ok(json!(crate::b64_encode(&bytes)))
         }
         "fs.exists" => {
@@ -225,7 +225,7 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
             let (folder, name, text, circular, ext): (PathBuf, String, String, bool, String) = args(method, params)?;
             let ext = if ext == "fasta" { "fasta" } else { "gb" };
             let clean = clean_name(&name);
-            if clean.is_empty() { return Err(CallError::msg("Нужно название")); }
+            if clean.is_empty() { return Err(CallError::msg("A name is needed")); }
             let mut r = if text.trim_start().starts_with("LOCUS") { seqio::genbank::parse_str(&text).map_err(crate::core_err)? } else {
                 let body: String = text.lines().filter(|l| !l.starts_with('>')).collect::<Vec<_>>().join("");
                 let mut r = gclab_core::SeqRecord::default();
@@ -233,14 +233,14 @@ pub fn call(method: &str, params: Value) -> Result<Value, CallError> {
                 r.circular = circular;
                 r
             };
-            if r.bases.is_empty() { return Err(CallError::msg("Нет нуклеотидов (A, C, G, T и коды IUPAC)")); }
+            if r.bases.is_empty() { return Err(CallError::msg("No nucleotides (A, C, G, T and IUPAC codes)")); }
             r.name = clean.replace(' ', "_");
-            std::fs::create_dir_all(&folder).map_err(|e| err("Не удалось создать папку", e))?;
+            std::fs::create_dir_all(&folder).map_err(|e| err("Could not create the folder", e))?;
             let dest = unique(&folder, &format!("{clean}.{ext}"));
             seqio::write(&r, &dest, None).map_err(crate::core_err)?;
             Ok(json!(dest))
         }
-        _ => Err(CallError::msg(format!("нет такого метода: {method}"))),
+        _ => Err(CallError::msg(format!("no such method: {method}"))),
     }
 }
 

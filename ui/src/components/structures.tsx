@@ -50,7 +50,7 @@ function Drawing({ g }: { g: Grid }) {
   const lastTop = g.top.trimEnd().length - 1, lastBottom = g.bottom.trimEnd().length - 1
   return (
     <div style={{ overflowX: 'auto' }}>
-      <svg width={width} height={62} role="img" aria-label="Структура">
+      <svg width={width} height={62} role="img" aria-label="Structure">
         {g.bonds.split('').map((c, i) => c === '|' ? <line key={i} x1={i * step + r + 2} y1={y1 + r} x2={i * step + r + 2} y2={y2 - r} stroke="var(--muted)" strokeWidth={1.6} /> : null)}
         {g.loop && <path d={`M ${lastTop * step + 2 * r + 3} ${y1} C ${Math.max(lastTop, lastBottom) * step + 44} ${y1}, ${Math.max(lastTop, lastBottom) * step + 44} ${y2}, ${lastBottom * step + 2 * r + 3} ${y2}`} fill="none" stroke="var(--muted)" strokeWidth={1.4} />}
         {g.top.split('').map((c, i) => cell(c, i, y1))}
@@ -76,7 +76,7 @@ function View({ g, style, single }: { g: Grid; style: Style; single?: boolean })
 export function DimerDiagram({ dimer, first, second, caption, style }: { dimer: Dimer; first: string; second: string; caption?: string; style: Style }) {
   return (
     <div className="col" style={{ gap: 4 }}>
-      <div className="small muted">ΔG₃₇ {fmt(dimer.dG37, 1)} ккал/моль · {dimer.pairs.length} пар · Tm {fmt(dimer.tm, 0)} °C{caption ? ` · ${caption}` : dimer.firstEnd3 || dimer.secondEnd3 ? " · 3'-конец спарен" : ''}</div>
+      <div className="small muted">ΔG₃₇ {fmt(dimer.dG37, 1)} kcal/mol · {dimer.pairs.length} pairs · Tm {fmt(dimer.tm, 0)} °C{caption ? ` · ${caption}` : dimer.firstEnd3 || dimer.secondEnd3 ? " · 3'-end paired" : ''}</div>
       <View g={layout(first, second, dimer.pairs, false)} style={style} />
     </div>
   )
@@ -88,7 +88,7 @@ export function useStructureStyle(): [Style, (s: Style) => void] {
 }
 
 export function StylePicker({ value, onChange }: { value: Style; onChange: (s: Style) => void }) {
-  return <Segmented value={value} onChange={onChange} items={[{ id: 'drawing', label: 'Рисунок' }, { id: 'text', label: 'Текст' }]} />
+  return <Segmented value={value} onChange={onChange} items={[{ id: 'drawing', label: 'Drawing' }, { id: 'text', label: 'Text' }]} />
 }
 
 /** The hairpin and the dimers of two copies of one primer. */
@@ -101,12 +101,12 @@ export function StructureDiagrams({ bases, hairpin, selfDimer, selfDimerEnd }: {
       <div><StylePicker value={style} onChange={setStyle} /></div>
       {hairpin && pairs && (
         <div className="col" style={{ gap: 4 }}>
-          <div className="small muted">Шпилька: ΔG₃₇ {fmt(hairpin.dG37, 2)} ккал/моль · Tm {fmt(hairpin.tm, 0)} °C{Number((hairpin as any).count) > 1 ? ` · шпилек ${(hairpin as any).count}` : ''}</div>
+          <div className="small muted">Hairpin: ΔG₃₇ {fmt(hairpin.dG37, 2)} kcal/mol · Tm {fmt(hairpin.tm, 0)} °C{Number((hairpin as any).count) > 1 ? ` · hairpins ${(hairpin as any).count}` : ''}</div>
           <View g={layout(bases, bases, pairs, true)} style={style} single />
         </div>
       )}
-      {selfDimer && <DimerDiagram dimer={selfDimer} first={bases} second={bases} caption="самый устойчивый" style={style} />}
-      {selfDimerEnd && !same && <DimerDiagram dimer={selfDimerEnd} first={bases} second={bases} caption="с 3'-концом" style={style} />}
+      {selfDimer && <DimerDiagram dimer={selfDimer} first={bases} second={bases} caption="the most stable" style={style} />}
+      {selfDimerEnd && !same && <DimerDiagram dimer={selfDimerEnd} first={bases} second={bases} caption="with the 3'-end" style={style} />}
     </div>
   )
 }

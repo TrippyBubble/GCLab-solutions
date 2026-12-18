@@ -142,7 +142,7 @@ fn seed_sets_cover_default_settings() {
                 let span = shape[shape.len() - 1] + set.block;
                 (0..=20 - span).any(|at| shape.iter().all(|&o| (0..set.block).all(|t| exact[(at + o + t) as usize])))
             });
-            assert!(hit, "замены в {i} и {j}");
+            assert!(hit, "substitutions in {i} and {j}");
         } }
     }
 }
@@ -162,7 +162,7 @@ fn seed_sets_never_lose_a_window() {
                         let span = shape[shape.len() - 1] + set.block;
                         (0..=least - span).any(|at| shape.iter().all(|&o| (0..set.block).all(|t| exact[(at + o + t) as usize])))
                     });
-                    assert!(hit, "порог {least}, замен {budget}, замены {places:?}");
+                    assert!(hit, "threshold {least}, substitutions {budget}, substitutions {places:?}");
                     // the next combination of mismatch positions
                     let mut at = places.len();
                     loop {
@@ -192,7 +192,7 @@ fn assert_same_hits(bases: &[u8], circular: bool, s: &RepeatSettings, note: &str
     let sets = seed_sets(s.min_length.max(1), s.max_mismatches.max(0), s.effective_seed()).len();
     for forced in (0..sets).map(Some).chain([None]) {
         let got = keyed(&hits(&code, circular, s, forced));
-        assert_eq!(got, expected, "{note}; набор {forced:?}; кольцо {circular}; {:?}; {}", s, String::from_utf8_lossy(bases));
+        assert_eq!(got, expected, "{note}; set {forced:?}; ring {circular}; {:?}; {}", s, String::from_utf8_lossy(bases));
     }
     [old.len(), old.iter().filter(|h| h.inverted).count(), old.iter().filter(|h| !h.inverted && h.length >= h.shift).count(),
      old.iter().filter(|h| h.mismatches > 0).count(), sets - 1]
@@ -208,7 +208,7 @@ fn hits_match_old_scan_on_planted_sequences() {
         let n = 30 + rng.below(if case % 10 == 0 { 3000 } else { 400 });
         let bases = planted(&mut rng, n);
         let s = random_settings(&mut rng);
-        add(&mut total, assert_same_hits(&bases, case % 2 == 0, &s, &format!("случай {case}")));
+        add(&mut total, assert_same_hits(&bases, case % 2 == 0, &s, &format!("case {case}")));
     }
     // The test is not empty: there are thousands of findings, among them inverted ones, tandem arrays and stretches
     // with mismatches, and in most of the cases spaced sets were checked in addition to the contiguous word.
@@ -231,8 +231,8 @@ fn hits_match_old_scan_on_small_rings() {
                 _ => { let half = rng.bases(n / 2); [half.clone(), turned(&half), rng.bases(n % 2)].concat() }
             };
             let s = random_settings(&mut rng);
-            add(&mut total, assert_same_hits(&bases, true, &s, &format!("кольцо {n}, вид {}", round % 4)));
-            add(&mut total, assert_same_hits(&bases, false, &s, &format!("линейная {n}, вид {}", round % 4)));
+            add(&mut total, assert_same_hits(&bases, true, &s, &format!("ring {n}, kind {}", round % 4)));
+            add(&mut total, assert_same_hits(&bases, false, &s, &format!("linear {n}, kind {}", round % 4)));
         }
     }
     eprintln!("rings {total:?}");
@@ -254,7 +254,7 @@ fn hits_match_old_scan_on_low_complexity() {
             }
         }
         let s = random_settings(&mut rng);
-        add(&mut total, assert_same_hits(&bases, case % 2 == 0, &s, &format!("случай {case}")));
+        add(&mut total, assert_same_hits(&bases, case % 2 == 0, &s, &format!("case {case}")));
     }
     eprintln!("low {total:?}");
     assert!(total[0] > 3000 && total[2] > 1000 && total[3] > 300, "{total:?}");
@@ -310,7 +310,7 @@ fn shifted_groups_do_not_change_hits() {
             let plain = keyed(&hits(&code, circular, &s, forced));
             EVERY_GROUP.with(|flag| flag.set(false));
             let fast = keyed(&hits(&code, circular, &s, forced));
-            assert_eq!(fast, plain, "случай {case}; набор {forced:?}; кольцо {circular}; {s:?}; {}", String::from_utf8_lossy(&bases));
+            assert_eq!(fast, plain, "case {case}; set {forced:?}; ring {circular}; {s:?}; {}", String::from_utf8_lossy(&bases));
             cases += 1;
             found += plain.len();
         }
@@ -395,7 +395,7 @@ fn direct_repeat_reported_once() {
     for min_length in [12, 15, 20, 30, 40] {
         for mismatches in 0..=3 {
             let s = with(|s| { s.min_length = min_length; s.max_mismatches = mismatches; });
-            assert_eq!(found(&text, &s, false), ["D 40+40 150+40 m0"], "минимум {min_length}, замен {mismatches}");
+            assert_eq!(found(&text, &s, false), ["D 40+40 150+40 m0"], "minimum {min_length}, substitutions {mismatches}");
         }
     }
     assert!(found(&text, &with(|s| s.min_length = 41), false).is_empty());
@@ -419,7 +419,7 @@ fn long_repeat_is_not_split_into_windows() {
     for min_length in [12, 20, 60, 120] {
         for mismatches in 0..=3 {
             let s = with(|s| { s.min_length = min_length; s.max_mismatches = mismatches; });
-            assert_eq!(found(&text, &s, false), ["D 40+120 230+120 m0"], "минимум {min_length}, замен {mismatches}");
+            assert_eq!(found(&text, &s, false), ["D 40+120 230+120 m0"], "minimum {min_length}, substitutions {mismatches}");
         }
     }
     assert!(found(&text, &with(|s| s.min_length = 121), false).is_empty());
@@ -451,7 +451,7 @@ fn inverted_repeat() {
     assert_eq!(hit.copies[1].segments(r.length()), vec![SeqSegment::new(150, 190, -1)]);
     assert_eq!(bases_of(&hit.copies[1], &r), bases_of(&hit.copies[0], &r));
     for mismatches in 0..=3 {
-        assert_eq!(found(&text, &with(|s| s.max_mismatches = mismatches), false), ["I 40+40 150-40 m0"], "замен {mismatches}");
+        assert_eq!(found(&text, &with(|s| s.max_mismatches = mismatches), false), ["I 40+40 150-40 m0"], "substitutions {mismatches}");
     }
     assert_eq!(found(&text, &defaults(), true), ["I 40+40 150-40 m0"]);
     assert!(found(&text, &with(|s| s.inverted = false), false).is_empty());
@@ -492,7 +492,7 @@ fn homopolymer_has_unit_of_one_or_is_not_reported() {
         for circular in [false, true] {
             for mismatches in 0..=3 {
                 let all = summary(&adenines(n), &with(|s| s.max_mismatches = mismatches), circular);
-                let note = format!("A×{n}, замен {mismatches}, кольцо {circular}");
+                let note = format!("A×{n}, substitutions {mismatches}, ring {circular}");
                 if n < 20 { assert!(all.is_empty(), "{note}: {all:?}"); } else { assert_eq!(all, [format!("T 45 u1 a{n} c{n} m0")], "{note}"); }
             }
         }
@@ -530,7 +530,7 @@ fn two_low_complexity_tracts() {
         assert_eq!(text.len(), 215);
         for circular in [false, true] {
             for mismatches in 0..=3 {
-                assert_eq!(summary(&text, &with(|s| s.max_mismatches = mismatches), circular), two, "замен {mismatches}, кольцо {circular}");
+                assert_eq!(summary(&text, &with(|s| s.max_mismatches = mismatches), circular), two, "substitutions {mismatches}, ring {circular}");
             }
         }
         assert_eq!(summary(&text, &with(|s| s.direct = false), false), two);
@@ -560,7 +560,7 @@ fn mismatch_limit() {
     let short = &UNIT[..30];
     let text = |at: &[usize]| cat(&[LEFT, short, MIDDLE, &substituted(short, at), RIGHT]);
     let limit = |n: i64| with(|s| s.max_mismatches = n);
-    for n in 0..=3 { assert_eq!(found(&text(&[]), &limit(n), false), ["D 40+30 140+30 m0"], "замен {n}"); }
+    for n in 0..=3 { assert_eq!(found(&text(&[]), &limit(n), false), ["D 40+30 140+30 m0"], "substitutions {n}"); }
     let two = text(&[10, 19]);
     assert_eq!(found(&two, &defaults(), false), ["D 40+30 140+30 m2"]);
     assert_eq!(found(&two, &limit(3), false), ["D 40+30 140+30 m2"]);
@@ -600,7 +600,7 @@ fn repeat_across_origin() {
     // Moving the origin moves the coordinates, but the repeat stays the same.
     for (origin, expected) in [(15usize, "D 70+30 150+30 m0"), (16, "D 69+30 149+30 m0"), (100, "D 65+30 165+30 m0"), (130, "D 35+30 135+30 m0")] {
         let moved = cat(&[&text[origin..], &text[..origin]]);
-        assert_eq!(found(&moved, &defaults(), true), [expected], "начало в {origin}");
+        assert_eq!(found(&moved, &defaults(), true), [expected], "start at {origin}");
     }
     // An inverted repeat whose second copy runs through the origin.
     let flipped = rc(short);
@@ -668,8 +668,8 @@ fn assert_sound(bases: &[u8], circular: bool, s: &RepeatSettings, out: &[SeqRepe
             assert!(c.length == r.length && c.start >= 0 && c.start < n && (circular || c.start + c.length <= n), "{line}");
             // The copy's own extent contains the copy itself and is not shorter than it (decision B2).
             assert!(c.extent_length >= c.length && c.extent_start >= 0 && c.extent_start < n
-                    && (circular || c.extent_start + c.extent_length <= n), "{line}: копия {c:?}");
-            assert_eq!(overlap(c.start, c.length, c.extent_start, c.extent_length, ring), c.length, "{line}: копия {c:?}");
+                    && (circular || c.extent_start + c.extent_length <= n), "{line}: copy {c:?}");
+            assert_eq!(overlap(c.start, c.length, c.extent_start, c.extent_length, ring), c.length, "{line}: copy {c:?}");
         }
         if r.kind == RepeatKind::Tandem {
             let (unit, start) = (r.length, r.start());
@@ -761,7 +761,7 @@ fn assert_assembled(bases: &[u8], circular: bool, s: &RepeatSettings, note: &str
     let all = hits(&code, circular, s, None);
     let mut skipped = vec![];
     let out = assemble(&code, circular, s, all.clone(), &mut skipped);
-    let note = format!("{note}; кольцо {circular}; {s:?}; {}", String::from_utf8_lossy(bases));
+    let note = format!("{note}; ring {circular}; {s:?}; {}", String::from_utf8_lossy(bases));
     assert_sound(bases, circular, s, &out, &note);
     assert_eq!(out, find(&record(bases, circular), s), "{note}");
     let arrays: Vec<&SeqRepeat> = out.iter().filter(|r| r.kind == RepeatKind::Tandem).collect();
@@ -778,7 +778,7 @@ fn assert_assembled(bases: &[u8], circular: bool, s: &RepeatSettings, note: &str
         // The assembly does not output a pair both of whose copies lie inside arrays: the periodicity itself
         // reports it.
         if in_array(k.first, k.length) && in_array(k.second, k.length) { continue; }
-        assert!(lies, "{note}: пара {k:?} отброшена без повтора, который она сдвигает");
+        assert!(lies, "{note}: pair {k:?} dropped without the repeat it shifts");
     }
     for h in &all {
         if !h.inverted && h.length >= h.shift { continue; }
@@ -791,7 +791,7 @@ fn assert_assembled(bases: &[u8], circular: bool, s: &RepeatSettings, note: &str
             // output.
             let second = if h.inverted { h.second + h.length - b } else { h.second + a };
             if in_array((h.first + a).rem_euclid(n), b - a) && in_array(second.rem_euclid(n), b - a) { total[2] += 1; continue; }
-            panic!("{note}: участок [{a}, {b}) пары {h:?} пропал; вывод {:?}", out.iter().map(show).collect::<Vec<_>>());
+            panic!("{note}: region [{a}, {b}) of the pair {h:?} vanished; output {:?}", out.iter().map(show).collect::<Vec<_>>());
         }
     }
     total
@@ -813,7 +813,7 @@ fn assembly_is_sound_and_complete_on_planted_sequences() {
         let n = 30 + rng.below(if case % 10 == 0 { 2500 } else { 500 });
         let bases = planted(&mut rng, n);
         let s = if case % 3 == 0 { defaults() } else { assembly_settings(&mut rng) };
-        add(&mut total, assert_assembled(&bases, case % 2 == 0, &s, &format!("случай {case}")));
+        add(&mut total, assert_assembled(&bases, case % 2 == 0, &s, &format!("case {case}")));
     }
     eprintln!("assembled planted {total:?}");
     assert!(total[0] > 2000 && total[1] > 2000, "{total:?}");
@@ -834,7 +834,7 @@ fn assembly_is_sound_and_complete_on_low_complexity() {
             }
         }
         let s = if case % 3 == 0 { defaults() } else { assembly_settings(&mut rng) };
-        add(&mut total, assert_assembled(&bases, case % 2 == 0, &s, &format!("случай {case}")));
+        add(&mut total, assert_assembled(&bases, case % 2 == 0, &s, &format!("case {case}")));
     }
     eprintln!("assembled low {total:?}");
     assert!(total[0] > 1000 && total[1] > 1000, "{total:?}");
@@ -871,7 +871,7 @@ fn assembly_is_sound_and_complete_on_families() {
         let n = 200 + rng.below(if case % 8 == 0 { 3000 } else { 900 });
         let bases = families(&mut rng, n);
         let s = if case % 2 == 0 { defaults() } else { assembly_settings(&mut rng) };
-        add(&mut total, assert_assembled(&bases, case % 4 < 2, &s, &format!("случай {case}")));
+        add(&mut total, assert_assembled(&bases, case % 4 < 2, &s, &format!("case {case}")));
     }
     eprintln!("assembled families {total:?}");
     assert!(total[0] > 1000 && total[4] > 500, "{total:?}");
@@ -910,8 +910,8 @@ fn pair_next_to_another_repeat_is_not_lost() {
     assert_eq!(before(1.0), ["T 300+850 1150+850 m0 a1702", "D 300+852 4150+852 m0", "D 1150+1000 4150+1000 m0"]);
     for overlap in [0.5, 0.8, 0.9, 1.0] {
         let s = with(|s| s.copy_overlap = overlap);
-        assert_eq!(found(&text, &s, false), ["T 300+850 1150+850 m0 a1702", "D 300+852 4150+852 m0", "D 1150+1000 4150+1000 m0"], "порог {overlap}");
-        assert_assembled(&seq, false, &s, "раздел 3.11");
+        assert_eq!(found(&text, &s, false), ["T 300+850 1150+850 m0 a1702", "D 300+852 4150+852 m0", "D 1150+1000 4150+1000 m0"], "threshold {overlap}");
+        assert_assembled(&seq, false, &s, "section 3.11");
     }
 }
 
@@ -936,7 +936,7 @@ fn shifted_copies_are_aligned() {
     let new = find(&r, &defaults());
     assert_eq!(new.iter().map(show).collect::<Vec<_>>(), ["D 54+22 154+22 300+22 m0"]);
     for copy in &new[0].copies { assert_eq!(bases_of(copy, &r), &element[4..26]); }
-    assert_assembled(&seq, false, &defaults(), "раздел 3.12");
+    assert_assembled(&seq, false, &defaults(), "section 3.12");
 }
 
 /// Simple sequences: each element has exactly two copies, and the copies of different elements do not touch.
@@ -976,11 +976,11 @@ fn tandems_and_isolated_pairs_match_previous_grouping() {
         let s = if case % 2 == 0 { defaults() } else { random_settings(&mut rng) };
         let r = record(&bases, case % 4 < 2);
         let (old, new) = (legacy::find(&r, &s), find(&r, &s));
-        assert_eq!(tandems(&old), tandems(&new), "случай {case}");
+        assert_eq!(tandems(&old), tandems(&new), "case {case}");
         arrays += tandems(&new).len();
         if old == new { same += 1; }
         if kind == 2 && case % 2 == 0 {
-            assert_eq!(old, new, "случай {case}: {}", String::from_utf8_lossy(&bases));
+            assert_eq!(old, new, "case {case}: {}", String::from_utf8_lossy(&bases));
             repeats += new.len();
         }
     }
@@ -1025,7 +1025,7 @@ fn seeded_exact_copies_are_all_reported() {
         let s = defaults();
         let out = find(&record(&seq, circular), &s);
         let before = legacy::find(&record(&seq, circular), &s);
-        assert_sound(&seq, circular, &s, &out, &format!("случай {case}"));
+        assert_sound(&seq, circular, &s, &out, &format!("case {case}"));
         let code = encode(&seq);
         let n = seq.len() as i64;
         let ring = if circular { n } else { 0 };
@@ -1041,14 +1041,14 @@ fn seeded_exact_copies_are_all_reported() {
                 for b in &copies[i + 1..] {
                     let pair = PairHit { inverted: a.2 != b.2, first: a.1 as i64, second: b.1 as i64, length: lengths[id] as i64, mismatches: 0, shift: 0 };
                     if arrayed(a) && arrayed(b) { in_arrays += 1; }
-                    else { assert!(gaps(&code, &out, &pair).is_empty(), "случай {case}: пара {pair:?} учтена не целиком; вывод {:?}; {}", out.iter().map(show).collect::<Vec<_>>(), String::from_utf8_lossy(&seq)); }
+                    else { assert!(gaps(&code, &out, &pair).is_empty(), "case {case}: pair {pair:?} not counted in full; output {:?}; {}", out.iter().map(show).collect::<Vec<_>>(), String::from_utf8_lossy(&seq)); }
                     pairs += 1;
                     if gaps(&code, &before, &pair).is_empty() { pairs_before += 1; }
                 }
             }
             // A single repeat that contains all the copies of the element.
             let together = out.iter().any(|r| r.kind != RepeatKind::Tandem && copies.iter().all(|t| r.copies.iter().any(|c| c.start <= t.1 as i64 && t.1 as i64 + lengths[id] as i64 <= c.start + c.length)));
-            if together { whole += 1; } else { assert!(copies.iter().filter(|t| arrayed(t)).count() >= 2, "случай {case}: элемент {id} не сообщён одним повтором; вывод {:?}", out.iter().map(show).collect::<Vec<_>>()); }
+            if together { whole += 1; } else { assert!(copies.iter().filter(|t| arrayed(t)).count() >= 2, "case {case}: element {id} not reported as one repeat; output {:?}", out.iter().map(show).collect::<Vec<_>>()); }
             let together = before.iter().any(|r| r.kind != RepeatKind::Tandem && copies.iter().all(|t| r.copies.iter().any(|c| c.start <= t.1 as i64 && t.1 as i64 + lengths[id] as i64 <= c.start + c.length)));
             if together { whole_before += 1; }
         }
@@ -1058,7 +1058,7 @@ elements reported as one repeat {whole} (before {whole_before})");
     assert!(pairs > 3000, "{pairs}");
     // An element is reported as one repeat if its copies have not ended up inside tandem arrays. On this set that
     // happens to one element out of 995, and the previous core brought fewer elements together.
-    assert!(whole + 2 >= elements && whole > whole_before, "{whole} из {elements}, прежде {whole_before}");
+    assert!(whole + 2 >= elements && whole > whole_before, "{whole} of {elements}, before {whole_before}");
 }
 
 /// Finding the start of k matches 64 positions at a time (`Lane::next_run`) against the step-by-step search of the

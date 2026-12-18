@@ -22,7 +22,7 @@ test('lanes separate overlapping spans, including across the origin', () => {
   assert.notEqual(l[3], l[0])
 })
 
-test('thousands get a thin space', () => {
-  assert.equal(fmtInt(2686), '2 686')
+test('thousands get a comma', () => {
+  assert.equal(fmtInt(2686), '2,686')
   assert.equal(fmtInt(999), '999')
 })

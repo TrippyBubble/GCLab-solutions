@@ -15,7 +15,7 @@ a mode, all of them listed in `src/policy.rs` — for example the Tm salt correc
 Primer3's SantaLucia 1998 as a mode, `tests/salt_modes.rs`) and degenerate codes in the dpal alignment (IUPAC
 masks by default, libprimer3 behaviour as a mode, `tests/dpal_modes.rs`).
 
-The sources of every parameter set and data file are listed in `../THIRD-PARTY.md` and in the documentation of the
+The sources of every parameter set and data file are listed in `../docs/THIRD-PARTY.md` and in the documentation of the
 module that uses them.
 
 Tests: `cargo test -p gclab-core`.

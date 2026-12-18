@@ -25,21 +25,21 @@ impl Methylase {
     pub fn motif(&self) -> &'static [u8] { match self { Methylase::Dam => b"GATC", Methylase::Dcm => b"CCWGG", Methylase::EcoKI => b"AACNNNNNNGTGC" } }
     pub fn methylated_indices(&self) -> [i64; 2] { match self { Methylase::Dam => [1, 2], Methylase::Dcm => [1, 3], Methylase::EcoKI => [1, 10] } }
     pub fn modification(&self) -> &'static str { match self { Methylase::Dam | Methylase::EcoKI => "m6A", Methylase::Dcm => "m5C" } }
-    pub fn deficient_genotype(&self) -> &'static str { match self { Methylase::Dam => "dam⁻", Methylase::Dcm => "dcm⁻", Methylase::EcoKI => "hsdM⁻ или hsdS⁻" } }
+    pub fn deficient_genotype(&self) -> &'static str { match self { Methylase::Dam => "dam⁻", Methylase::Dcm => "dcm⁻", Methylase::EcoKI => "hsdM⁻ or hsdS⁻" } }
     pub fn example_strains(&self) -> &'static str {
-        match self { Methylase::Dam | Methylase::Dcm => "GM2163, JM110 или NEB C2925 (dam⁻ dcm⁻)", Methylase::EcoKI => "DH10B/TOP10 (Δ(mrr-hsdRMS-mcrBC)) или HB101 (hsdS20)" }
+        match self { Methylase::Dam | Methylase::Dcm => "GM2163, JM110 or NEB C2925 (dam⁻ dcm⁻)", Methylase::EcoKI => "DH10B/TOP10 (Δ(mrr-hsdRMS-mcrBC)) or HB101 (hsdS20)" }
     }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum MethylationStatus {
-    #[serde(rename = "блокирован")] Blocked,
-    #[serde(rename = "не блокирован")] NotBlocked,
-    #[serde(rename = "неизвестно")] Unknown,
+    #[serde(rename = "blocked")] Blocked,
+    #[serde(rename = "not blocked")] NotBlocked,
+    #[serde(rename = "unknown")] Unknown,
     /// A methyl mark in the site slows the cutting down (REBASE: Impaired): it cuts, but more slowly than an
     /// unmethylated site. The same answer is given when REBASE's reports on one and the same placement of the mark
     /// range from "cuts" to "does not cut".
-    #[serde(rename = "замедлен")] Impaired,
+    #[serde(rename = "slowed")] Impaired,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -189,32 +189,32 @@ pub fn check(site: &EnzymeSite, r: &SeqRecord, marks: &Marks) -> MethylationChec
         }
     }
     let list = |ms: &[Methylase]| ms.iter().map(|m| format!("{} ({}, {})", m.raw(), String::from_utf8_lossy(m.motif()), m.modification())).collect::<Vec<_>>().join(", ");
-    let fix_text = |ms: &[Methylase]| format!("возьмите штамм без метилазы — {}", ms.iter().map(|m| format!("{}: {}", m.deficient_genotype(), m.example_strains())).collect::<Vec<_>>().join("; "));
+    let fix_text = |ms: &[Methylase]| format!("use a strain without the methylase — {}", ms.iter().map(|m| format!("{}: {}", m.deficient_genotype(), m.example_strains())).collect::<Vec<_>>().join("; "));
     // Whether the enzyme is in the table for this methylase: in that case "unknown" means that it is precisely this
     // placement of the mark that is missing.
     let listed = |m: &Methylase| table().get(&site.enzyme).is_some_and(|t| t.contains_key(m.raw()));
     let weakened: Vec<Methylase> = overlap.iter().copied().filter(|m| slowers.contains(m) || conflicts.contains(m)).collect();
     let (status, note, fix) = if !blockers.is_empty() {
-        (MethylationStatus::Blocked, format!("Сайт {} перекрыт метилированием хозяина — {}. Плазмида из обычного штамма E. coli этим сайтом не режется. Чтобы разрезать, {}.", site.enzyme, list(&blockers), fix_text(&blockers)), Some(fix_text(&blockers)))
+        (MethylationStatus::Blocked, format!("Site {} is overlapped by host methylation — {}. A plasmid from an ordinary E. coli strain is not cut at this site. To cut it, {}.", site.enzyme, list(&blockers), fix_text(&blockers)), Some(fix_text(&blockers)))
     } else if overlap.is_empty() {
-        (MethylationStatus::NotBlocked, format!("В этом сайте {} нет метилирования хозяина — режется.", site.enzyme), None)
+        (MethylationStatus::NotBlocked, format!("At this site {} there is no host methylation — it is cut.", site.enzyme), None)
     } else if !unknowns.is_empty() {
         // The methylase is named in the reason only when there is more than one of them in the site.
-        let whose = |ms: &[Methylase]| if overlap.len() > 1 { format!("для {} ", list(ms)) } else { String::new() };
+        let whose = |ms: &[Methylase]| if overlap.len() > 1 { format!("for {} ", list(ms)) } else { String::new() };
         let (known, absent): (Vec<Methylase>, Vec<Methylase>) = unknowns.iter().copied().partition(listed);
         let mut why = vec![];
-        if !known.is_empty() { why.push(format!("{}чувствительность фермента не установлена: в таблице GCLab по REBASE фермент есть, но сообщений о таком расположении метки в сайте нет", whose(&known))); }
-        if !absent.is_empty() { why.push(format!("{}чувствительность фермента не установлена: в таблице GCLab по REBASE такого фермента нет", whose(&absent))); }
-        (MethylationStatus::Unknown, format!("Метилирование хозяина — {} — перекрывает сайт {}; {}. Результат неизвестен: проверьте экспериментально либо {}.", list(&unknowns), site.enzyme, why.join("; "), fix_text(&unknowns)), Some(fix_text(&unknowns)))
+        if !known.is_empty() { why.push(format!("{}the enzyme’s sensitivity is not established: GCLab’s REBASE-based table has the enzyme, but no reports for this position of the mark in the site", whose(&known))); }
+        if !absent.is_empty() { why.push(format!("{}the enzyme’s sensitivity is not established: GCLab’s REBASE-based table does not have this enzyme", whose(&absent))); }
+        (MethylationStatus::Unknown, format!("Host methylation — {} — overlaps the site {}; {}. Result unknown: test it experimentally or {}.", list(&unknowns), site.enzyme, why.join("; "), fix_text(&unknowns)), Some(fix_text(&unknowns)))
     } else if !conflicts.is_empty() {
         // REBASE's reports on one and the same placement of the mark range from "cuts" to "does not cut" (BspHI with
         // GATC on the right): the answer is the middle of that range, Impaired, and the disagreement is named
         // in the note.
-        (MethylationStatus::Impaired, format!("Метилирование хозяина — {} — перекрывает сайт {}; сообщения REBASE о таком расположении метки расходятся: от «режет» до «не режет». Считайте разрезание ненадёжным: дайте больше фермента и времени и проверьте, что разрезание полное, либо {}.", list(&weakened), site.enzyme, fix_text(&weakened)), Some(fix_text(&weakened)))
+        (MethylationStatus::Impaired, format!("Host methylation — {} — overlaps the site {}; REBASE reports for this position of the mark disagree, from “cuts” to “does not cut”. Treat the cut as unreliable: use more enzyme and time and check that the digest is complete, or {}.", list(&weakened), site.enzyme, fix_text(&weakened)), Some(fix_text(&weakened)))
     } else if !slowers.is_empty() {
-        (MethylationStatus::Impaired, format!("Метилирование хозяина — {} — перекрывает сайт {}; по REBASE фермент такой сайт режет, но медленнее. Дайте больше фермента или времени либо {}.", list(&slowers), site.enzyme, fix_text(&slowers)), Some(fix_text(&slowers)))
+        (MethylationStatus::Impaired, format!("Host methylation — {} — overlaps the site {}; per REBASE the enzyme cuts such a site, but more slowly. Use more enzyme or time, or {}.", list(&slowers), site.enzyme, fix_text(&slowers)), Some(fix_text(&slowers)))
     } else {
-        (MethylationStatus::NotBlocked, format!("Метилирование хозяина — {} — перекрывает сайт {}, но фермент к нему нечувствителен и режет.", list(&overlap), site.enzyme), None)
+        (MethylationStatus::NotBlocked, format!("Host methylation — {} — overlaps the site {}, but the enzyme is insensitive to it and cuts.", list(&overlap), site.enzyme), None)
     };
     MethylationCheck { enzyme: site.enzyme.clone(), position: site.position, strand: site.strand, status, overlapping: overlap, note, fix }
 }

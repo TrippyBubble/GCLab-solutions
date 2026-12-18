@@ -901,15 +901,15 @@ pub fn features(hits: &[AnnotationHit], n: i64) -> Vec<SeqFeature> {
         if hit.strand < 0 { segments.reverse(); }
         let mut f = SeqFeature::new(&feature_type(&hit.element), segments);
         f.set_qualifier("label", Some(&hit.element.name));
-        let mut note = if hit.exact() { "найден автоматически по базе GCLab".to_string() }
-            else { format!("найден автоматически по базе GCLab, совпадение {}%", nf(hit.identity, 1)) };
+        let mut note = if hit.exact() { "found automatically in the GCLab database".to_string() }
+            else { format!("found automatically in the GCLab database, match {}%", nf(hit.identity, 1)) };
         if hit.gapped {
             let whole = hit.element.bases.len() as i64;
-            note += &if hit.missing > 0 { format!("; фрагмент: легло {} из {} нт элемента", whole - hit.missing, whole) }
-                else { "; со вставками или делециями".to_string() };
+            note += &if hit.missing > 0 { format!("; fragment: matched {} of {} nt of the element", whole - hit.missing, whole) }
+                else { "; with insertions or deletions".to_string() };
         }
         if !hit.element.synonyms.is_empty() {
-            note += &format!("; также известен как {}", hit.element.synonyms.iter().take(4).cloned().collect::<Vec<_>>().join(", "));
+            note += &format!("; also known as {}", hit.element.synonyms.iter().take(4).cloned().collect::<Vec<_>>().join(", "));
         }
         f.set_qualifier("note", Some(&note));
         f
@@ -920,10 +920,10 @@ pub fn features(hits: &[AnnotationHit], n: i64) -> Vec<SeqFeature> {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Kind {
-    #[serde(rename = "совпадение")] Match,
-    #[serde(rename = "замена")] Mismatch,
-    #[serde(rename = "вставка")] Insertion,
-    #[serde(rename = "делеция")] Deletion,
+    #[serde(rename = "match")] Match,
+    #[serde(rename = "substitution")] Mismatch,
+    #[serde(rename = "insertion")] Insertion,
+    #[serde(rename = "deletion")] Deletion,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -1293,7 +1293,7 @@ mod checkpoint_tests {
                 let a = dynamic_limit(&x, &y, free, usize::MAX, leaf_moves(y.len()));
                 for leaf in [0usize, 64, 4096] {
                     let b = dynamic_limit(&x, &y, free, 0, leaf);
-                    assert_eq!(a, b, "случай {case}, free_ends={free}, лист {leaf}, n={}, m={}", x.len(), y.len());
+                    assert_eq!(a, b, "case {case}, free_ends={free}, leaf {leaf}, n={}, m={}", x.len(), y.len());
                 }
             }
         }

@@ -27,10 +27,10 @@ fn text(b: &[u8]) -> String { String::from_utf8_lossy(b).into_owned() }
 /// The edit in words (GCLab's `Edit.kind`).
 fn label(e: &Edit) -> String {
     let (removed, inserted) = (e.end - e.start, e.insert.len() as i64);
-    if inserted == 0 { format!("делеция {removed} п.н.") }
-    else if removed == 0 { format!("вставка {inserted} нт") }
-    else if removed == inserted { if removed == 1 { "замена основания".into() } else { format!("замена {removed} п.н.") } }
-    else { format!("замена {removed} п.н. на {inserted} нт") }
+    if inserted == 0 { format!("{removed} bp deletion") }
+    else if removed == 0 { format!("{inserted} nt insertion") }
+    else if removed == inserted { if removed == 1 { "base substitution".into() } else { format!("{removed} bp substitution") } }
+    else { format!("{removed} bp replaced with {inserted} nt") }
 }
 
 fn edit_of(spec: &Spec, r: &SeqRecord) -> Option<Edit> {
@@ -75,7 +75,7 @@ pub fn design(record: Value, spec: Spec, scheme: Value, target_tm: f64, c: TmCon
     let r = record_of(record)?;
     let Some(edit) = edit_of(&spec, &r) else { return Ok(json!({ "edit": null, "label": null, "pair": null, "aminoChange": null })); };
     let mut s = Settings::default();
-    s.scheme = serde_json::from_value(scheme).map_err(|e| CallError::msg(format!("схема мутагенеза: {e}")))?;
+    s.scheme = serde_json::from_value(scheme).map_err(|e| CallError::msg(format!("mutagenesis scheme: {e}")))?;
     s.target_tm = target_tm;
     let pair = mutagenesis::design(&r, &edit, &s, &c).map(|p| json!({
         "forward": text(&p.forward), "reverse": text(&p.reverse), "forwardTm": p.forward_tm, "reverseTm": p.reverse_tm, "mutantTm": p.mutant_tm,
@@ -89,8 +89,8 @@ pub fn design(record: Value, spec: Spec, scheme: Value, target_tm: f64, c: TmCon
 pub fn mutant(record: Value, edit: Edit, position: i64) -> Result<Value, CallError> {
     let r = record_of(record)?;
     let mut out = mutagenesis::apply(&edit, &r);
-    out.name = format!("{}_мутант", r.name);
-    out.definition = format!("Мутагенез: {} в позиции {} · {}", label(&edit), position, r.name);
+    out.name = format!("{}_mutant", r.name);
+    out.definition = format!("Mutagenesis: {} at position {} · {}", label(&edit), position, r.name);
     serde_json::to_value(out).map_err(|e| CallError::msg(e.to_string()))
 }
 
@@ -106,9 +106,9 @@ mod tests {
         let cds = rec.features.iter().find(|f| f.kind == "CDS" && f.segments.len() == 1 && f.segments[0].strand > 0).unwrap();
         let at = cds.segments[0].start + 3;
         let v = design(serde_json::to_value(&rec).unwrap(), Spec { kind: "codon".into(), position: at, bases: String::new(), remove: 0, amino: "A".into() },
-            json!("Перекрывающиеся (QuikChange)"), 60.0, TmConditions::default()).unwrap();
+            json!("Overlapping (QuikChange)"), 60.0, TmConditions::default()).unwrap();
         assert_eq!(v["aminoChange"]["to"], "A");
-        assert_eq!(v["label"], "замена 3 п.н.");
+        assert_eq!(v["label"], "3 bp substitution");
         assert!(v["pair"]["forward"].as_str().unwrap().len() > 20);
         let edit: Edit = serde_json::from_value(v["edit"].clone()).unwrap();
         let m: SeqRecord = serde_json::from_value(mutant(serde_json::to_value(&rec).unwrap(), edit, at + 1).unwrap()).unwrap();

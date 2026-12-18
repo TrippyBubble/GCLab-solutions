@@ -1,4 +1,5 @@
-//! In silico assembly of constructs: restriction and ligation, Golden Gate, overlap assembly (Gibson).
+//! In-silico assembly of constructs: restriction and ligation, Golden Gate, overlap assembly (Gibson).
+//! Port of Assembly.swift.
 
 use crate::enzymes::{self, Enzyme};
 use crate::model::{dna, new_id, SeqRecord, SeqSegment};
@@ -8,14 +9,14 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
-pub enum EndKind { #[default] #[serde(rename = "тупой")] Blunt, #[serde(rename = "5'")] Five, #[serde(rename = "3'")] Three }
-impl EndKind { pub fn raw(&self) -> &'static str { match self { EndKind::Blunt => "тупой", EndKind::Five => "5'", EndKind::Three => "3'" } } }
+pub enum EndKind { #[default] #[serde(rename = "blunt")] Blunt, #[serde(rename = "5'")] Five, #[serde(rename = "3'")] Three }
+impl EndKind { pub fn raw(&self) -> &'static str { match self { EndKind::Blunt => "blunt", EndKind::Five => "5'", EndKind::Three => "3'" } } }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 pub struct DnaEnd { pub kind: EndKind, pub overhang: Vec<u8>, #[serde(default)] pub enzyme: Option<String> }
 impl DnaEnd {
     pub fn flipped(&self) -> DnaEnd { DnaEnd { kind: self.kind, overhang: dna::reverse_complement(&self.overhang), enzyme: self.enzyme.clone() } }
-    pub fn text(&self) -> String { if self.kind == EndKind::Blunt { "тупой".into() } else { format!("{}-{}", self.kind.raw(), String::from_utf8_lossy(&self.overhang)) } }
+    pub fn text(&self) -> String { if self.kind == EndKind::Blunt { "blunt".into() } else { format!("{}-{}", self.kind.raw(), String::from_utf8_lossy(&self.overhang)) } }
     pub fn palindromic(&self) -> bool { self.kind != EndKind::Blunt && dna::reverse_complement(&self.overhang) == self.overhang }
 }
 
@@ -45,7 +46,7 @@ impl AssemblyPart {
 pub struct Step { pub name: String, pub source: String, pub flipped: bool, pub start: i64, pub length: i64 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum JunctionKind { #[serde(rename = "липкие концы")] Sticky, #[serde(rename = "тупые концы")] Blunt, #[serde(rename = "перекрытие")] Overlap }
+pub enum JunctionKind { #[serde(rename = "sticky ends")] Sticky, #[serde(rename = "blunt ends")] Blunt, #[serde(rename = "overlap")] Overlap }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Junction {
@@ -66,14 +67,14 @@ pub struct AssemblyProduct {
     #[serde(default)] pub right_end: Option<DnaEnd>,
 }
 
-/// The linear stretch [start, start + count) with its features; features that extend past the stretch are trimmed
-/// and marked.
+/// A linear piece [start, start + count) with its features; features that run past the piece are trimmed and marked.
 pub fn piece(r: &SeqRecord, start: i64, count: i64) -> SeqRecord {
     let n = r.length();
     let mut out = SeqRecord::default();
     out.name = r.name.clone(); out.molecule = r.molecule.clone(); out.division = r.division.clone();
     if n <= 0 || count <= 0 { return out; }
-    out.bases = (0..count).map(|k| r.bases[((start + k) % n) as usize]).collect();
+    // The remainder is taken with a signed modulo: with a negative `start` a plain `%` would give a negative index.
+    out.bases = (0..count).map(|k| r.bases[(start + k).rem_euclid(n) as usize]).collect();
     for f in &r.features {
         if f.kind == "source" { continue; }
         let mut segments = vec![];
@@ -114,13 +115,12 @@ fn joined(a: &SeqRecord, other: &SeqRecord, overlap: i64) -> SeqRecord {
 
 /// Digesting a molecule with a set of enzymes: the parts with the ends as they come out physically.
 ///
-/// A cut is a pair of positions (top strand, bottom strand); between neighbouring cuts a duplex of length
-/// `next.bottom − current.top` remains. If the ranges of two cuts overlap, this duplex is negative: the material
-/// between them is single-stranded fragments, they come apart at 37 °C, and no part is formed between such cuts
-/// (pydna refuses to cut on such inputs: "Cuts by … overlap", "Molecule is internally split"). Overlapping cuts are
-/// therefore collected into a group: outwards from the group its outermost positions on each strand are what count,
-/// and everything between them is lost as fragments. For ordinary, non-overlapping cuts a group is a single cut, and
-/// the answer is as before.
+/// A cut is a pair of positions (top strand, bottom strand); between neighbouring cuts a duplex remains of length
+/// `next.bottom − current.top`. If the ranges of two cuts overlap, this duplex is negative: the material between
+/// them is single-stranded scraps that come apart at 37 °C, and the piece between such cuts does not form
+/// (pydna refuses to cut such inputs: "Cuts by … overlap", "Molecule is internally split"). So overlapping
+/// cuts are gathered into a group: the group's outermost positions on each strand face outwards, and everything
+/// between them leaves as scraps. For ordinary, non-overlapping cuts a group is one cut, and the answer is unchanged.
 pub fn digest(r: &SeqRecord, list: &[Enzyme]) -> Vec<AssemblyPart> {
     let n = r.length();
     if n <= 0 { return vec![]; }
@@ -146,8 +146,9 @@ pub fn digest(r: &SeqRecord, list: &[Enzyme]) -> Vec<AssemblyPart> {
     if cuts.is_empty() && r.circular { return vec![]; }
     cuts.sort_by_key(|c| (low(c), high(c)));
 
-    // Groups of overlapping cuts. On a circle a group may run across the coordinate origin: the first group is then
-    // moved one turn forward (coordinates +n) and the list is re-sorted, until no group runs across the origin.
+    // Groups of overlapping cuts. On a circle a group can run across the origin: then the first group is moved
+    // one turn forward (coordinates +n) and the list is re-sorted, until no group runs across
+    // the origin.
     let group_of = |cuts: &[Cut]| -> Vec<(usize, usize)> {
         let mut out: Vec<(usize, usize)> = vec![];
         let mut edge = i64::MIN;
@@ -218,6 +219,66 @@ pub fn digest(r: &SeqRecord, list: &[Enzyme]) -> Vec<AssemblyPart> {
     out
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PcrPart {
+    pub name: String,
+    pub record: SeqRecord,
+    #[serde(with = "crate::json::ascii")] pub forward: Vec<u8>,
+    #[serde(with = "crate::json::ascii")] pub reverse: Vec<u8>,
+}
+
+/// Report on one fragment amplified with the user's own primers.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PcrPartReport {
+    pub name: String, pub template: String, pub length: i64, pub forward_tail: i64, pub reverse_tail: i64,
+    pub products: i64, pub warnings: Vec<String>,
+}
+
+/// Assembly fragments from the user's own primers: each molecule gets a PCR with the user's primer pair, and the
+/// amplicon with its tails goes into the assembly, not the whole molecule. A separate virtual PCR with a saved file
+/// for each fragment is no longer needed.
+///
+/// Tails enter the amplicon as in `primers::products`: the primer's 5' tail does not anneal to the template but
+/// ends up in the product. Template features are carried over to the region between the binding sites; tails carry no features.
+/// If the pair gives several products, the shortest one is taken (it is the one amplified in the tube), and the
+/// report says so.
+pub fn parts_by_pcr(rows: &[PcrPart], min3: i64, max_mismatches: i64, max_length: i64) -> (Vec<AssemblyPart>, Vec<PcrPartReport>) {
+    let (mut parts, mut reports) = (vec![], vec![]);
+    for row in rows {
+        let n = row.record.length();
+        let mut warnings = vec![];
+        // Primers are cleaned as on input: spaces, numbers and U in the pasted text do not matter.
+        let fwd = dna::clean(&String::from_utf8_lossy(&row.forward));
+        let rev = dna::clean(&String::from_utf8_lossy(&row.reverse));
+        let products = crate::primers::products(&fwd, &rev, &row.record, min3, max_mismatches, max_length);
+        let Some(p) = products.first() else {
+            reports.push(PcrPartReport { name: row.name.clone(), template: row.record.name.clone(), length: 0, forward_tail: 0,
+                reverse_tail: 0, products: 0, warnings: vec!["the primers give no product on this molecule — check where and in which direction they anneal".into()] });
+            continue;
+        };
+        if products.len() > 1 {
+            warnings.push(format!("{} products: the shortest one is taken, {} bp", products.len(), p.length()));
+        }
+        // The template region between the primer binding sites, then the tails: features shift with them.
+        let span = p.length() - p.forward_tail - p.reverse_tail;
+        let mut rec = if n > 0 && span > 0 { piece(&row.record, p.forward.start.rem_euclid(n), span) } else { SeqRecord::default() };
+        rec.name = row.name.clone();
+        if p.forward_tail > 0 { let tail = p.sequence[..p.forward_tail as usize].to_vec(); rec.replace(0, 0, &tail); }
+        if p.reverse_tail > 0 {
+            let tail = p.sequence[(p.length() - p.reverse_tail) as usize..].to_vec();
+            let end = rec.length();
+            rec.replace(end, end, &tail);
+        }
+        rec.circular = false;
+        reports.push(PcrPartReport { name: row.name.clone(), template: row.record.name.clone(), length: rec.length(),
+            forward_tail: p.forward_tail, reverse_tail: p.reverse_tail, products: products.len() as i64, warnings });
+        parts.push(AssemblyPart::new(&row.name, &rec, DnaEnd::default(), DnaEnd::default(), Some(&row.name)));
+    }
+    (parts, reports)
+}
+
 pub fn ligation(a: &DnaEnd, b: &DnaEnd) -> Option<i64> { if a.kind == b.kind && a.overhang == b.overhang { Some(a.overhang.len() as i64) } else { None } }
 
 type Join<'a> = dyn Fn(&AssemblyPart, &AssemblyPart) -> Option<(i64, Option<EndKind>, Option<f64>)> + 'a;
@@ -279,12 +340,11 @@ fn clone_internal(parts: &[AssemblyPart], join: &Join) -> Vec<AssemblyProduct> {
     list
 }
 
-/// The enzyme can still cut this part: the recognition sequence lies entirely within the duplex (it does not reach
-/// into the single-stranded overhangs — the enzyme binds only double-stranded DNA) and at least one cut passes inside
-/// the duplex rather than running into its edge. The earlier check looked for the site across the whole record of the
-/// part together with the overhangs and discarded usable fragments: in the part `AGGTCTCAGTGC` (12 nt) the BsaI "site"
-/// lies in the AGGT overhang and its cut (8/12) falls at the very end — such a part is not cut and must take part in
-/// the assembly.
+/// The enzyme can still cut this piece: the recognition sequence lies wholly in the duplex (it does not reach into
+/// the single-stranded overhangs, since the enzyme binds only double-stranded DNA) and at least one cut falls inside the duplex
+/// rather than at its edge. The old check looked for the site over the whole record of the piece, overhangs included, and dropped
+/// good fragments: in the piece `AGGTCTCAGTGC` (12 nt) the BsaI "site" lies in the AGGT overhang, and its cut (8/12) falls
+/// at the very end, so such a piece is not cut and must take part in the assembly.
 fn recuttable(p: &AssemblyPart, enzyme: &Enzyme) -> bool {
     let n = p.record.length();
     let lo = p.left.overhang.len() as i64;
@@ -310,8 +370,8 @@ pub fn golden_gate(inputs: &[SeqRecord], enzyme: &Enzyme) -> (Vec<AssemblyProduc
             && p.left.kind != EndKind::Blunt && p.right.kind != EndKind::Blunt && !recuttable(p, enzyme)).cloned().collect();
         if usable.is_empty() {
             missing = true;
-            notes.push(if pieces.len() < 2 && r.circular { format!("{}: нет двух сайтов {}", r.name, enzyme.name) }
-                else { format!("{}: нет фрагмента без сайтов {} с двумя липкими концами", r.name, enzyme.name) });
+            notes.push(if pieces.len() < 2 && r.circular { format!("{}: there are no two {} sites", r.name, enzyme.name) }
+                else { format!("{}: there is no fragment without {} sites with two sticky ends", r.name, enzyme.name) });
         }
         // Several fragments of the same molecule are told apart in the product by number.
         let several = usable.len() > 1;
@@ -323,7 +383,7 @@ pub fn golden_gate(inputs: &[SeqRecord], enzyme: &Enzyme) -> (Vec<AssemblyProduc
     }
     if inputs.is_empty() || missing { return (vec![], notes); }
     if pool.len() > GOLDEN_GATE_POOL {
-        notes.push(format!("фрагментов без сайтов {} — больше {}: столько вариантов сборки не перебрать", pool.len(), GOLDEN_GATE_POOL));
+        notes.push(format!("{} fragments without sites — more than {}: too many assembly variants to try", pool.len(), GOLDEN_GATE_POOL));
         return (vec![], notes);
     }
     let mut products = pool_circles(&pool, &owner, inputs.len(), &ligation_join);
@@ -333,7 +393,7 @@ pub fn golden_gate(inputs: &[SeqRecord], enzyme: &Enzyme) -> (Vec<AssemblyProduc
     if products.iter().any(|p| enzymes::sites(enzyme, &p.record).is_empty()) {
         products.retain(|p| enzymes::sites(enzyme, &p.record).is_empty());
     }
-    if products.is_empty() { notes.push("фрагменты без сайтов есть, но их выступы не складываются в кольцо".into()); }
+    if products.is_empty() { notes.push("there are fragments without sites, but their overhangs do not close into a ring".into()); }
     (products, notes)
 }
 
@@ -356,8 +416,7 @@ fn pool_circles(pool: &[AssemblyPart], owner: &[usize], inputs: usize, join: &Jo
             for (i, u) in s.used.iter().enumerate() { if *u { seen[s.owner[i]] = true; } }
             if seen.iter().all(|&x| x) { s.circles.push((chain.clone(), c)); }
         }
-        // The first fragment of the chain is the one with the smallest number: this way one circle is not enumerated
-        // from every shift.
+        // The fragment with the lowest number comes first in a chain, so one ring is not enumerated from every rotation.
         for i in first + 1..s.pool.len() {
             if s.used[i] { continue; }
             for fl in [false, true] {
@@ -396,29 +455,42 @@ pub fn overlap(parts: &[AssemblyPart], min_overlap: i64, max_overlap: i64, c: &T
     products
 }
 
-fn overlap_join(a: &AssemblyPart, b: &AssemblyPart, min_overlap: i64, max_overlap: i64, c: &TmConditions) -> Option<(i64, Option<EndKind>, Option<f64>)> {
-    let (x, y) = (&a.record.bases, &b.record.bases);
-    let mut k = max_overlap.min(x.len() as i64).min(y.len() as i64);
-    while k >= min_overlap {
+/// Homology already present between the end of `left` and the start of `right`: the largest `k` within
+/// `[min_overlap, max_overlap]` for which the suffix of the left matches the prefix of the right, otherwise 0.
+///
+/// One place for all modules: assembly collapses the overlap by it, and the primer designers (overlap PCR,
+/// primers for overlap assembly) learn from it that no tail is needed: the fragments already carry the user's
+/// tails, and a second copy of the homology would leave an extra insert in the product.
+pub fn shared_ends(left: &[u8], right: &[u8], min_overlap: i64, max_overlap: i64) -> i64 {
+    let mut k = max_overlap.min(left.len() as i64).min(right.len() as i64);
+    while k >= min_overlap.max(1) {
         let ku = k as usize;
-        if x[x.len() - ku..] == y[..ku] { return Some((k, None, thermo::tm(&y[..ku], c))); }
+        if left[left.len() - ku..] == right[..ku] { return k; }
         k -= 1;
     }
-    None
+    0
+}
+
+fn overlap_join(a: &AssemblyPart, b: &AssemblyPart, min_overlap: i64, max_overlap: i64, c: &TmConditions) -> Option<(i64, Option<EndKind>, Option<f64>)> {
+    let (x, y) = (&a.record.bases, &b.record.bases);
+    match shared_ends(x, y, min_overlap, max_overlap) {
+        0 => None,
+        k => Some((k, None, thermo::tm(&y[..k as usize], c))),
+    }
 }
 
 fn common_warnings(p: &AssemblyProduct) -> Vec<String> {
     let mut out = vec![];
     let blunt = p.junctions.iter().filter(|j| j.kind == JunctionKind::Blunt).count();
-    if blunt > 0 { out.push(format!("тупых стыков: {blunt} — лигируются медленно и без выбора стороны, фрагмент может встать наоборот")); }
+    if blunt > 0 { out.push(format!("blunt junctions: {blunt} — they ligate slowly and in either direction, so a fragment can go in backwards")); }
     for j in &p.junctions {
-        if j.palindromic() { out.push(format!("выступ {} у позиции {} комплементарен сам себе — фрагмент может встать в любой ориентации", String::from_utf8_lossy(&j.shared), j.position + 1)); }
+        if j.palindromic() { out.push(format!("overhang {} at position {} is self-complementary — the fragment can go in either orientation", String::from_utf8_lossy(&j.shared), j.position + 1)); }
     }
     let sticky: Vec<String> = p.junctions.iter().filter(|j| j.kind == JunctionKind::Sticky).map(|j| String::from_utf8_lossy(&j.shared).into_owned()).collect();
     let distinct: HashSet<&String> = sticky.iter().collect();
-    if distinct.len() < sticky.len() { out.push("одинаковые выступы на разных стыках — фрагменты могут собраться в другом порядке".into()); }
+    if distinct.len() < sticky.len() { out.push("the same overhang at different junctions — the fragments can assemble in another order".into()); }
     if !p.record.circular { if let (Some(l), Some(r)) = (&p.left_end, &p.right_end) {
-        out.push(format!("продукт линейный: концы {} и {} остались свободными — в клетку такую молекулу не возьмёшь", l.text(), r.text()));
+        out.push(format!("the product is linear: the ends {} and {} stay free — such a molecule cannot be taken into a cell", l.text(), r.text()));
     } }
     out
 }
@@ -426,8 +498,8 @@ fn common_warnings(p: &AssemblyProduct) -> Vec<String> {
 fn overlap_warnings(p: &AssemblyProduct) -> Vec<String> {
     let mut out = vec![];
     for j in &p.junctions {
-        if j.shared.len() < 20 { out.push(format!("перекрытие {} п.н. у позиции {} короче 20 — сборка может идти плохо", j.shared.len(), j.position + 1)); }
-        else if let Some(tm) = j.tm { if tm < 48.0 { out.push(format!("Tm перекрытия у позиции {} — {} °C, ниже 48 °C", j.position + 1, nf(tm, 0))); } }
+        if j.shared.len() < 20 { out.push(format!("overlap {} bp at position {} is shorter than 20 — the assembly may work poorly", j.shared.len(), j.position + 1)); }
+        else if let Some(tm) = j.tm { if tm < 48.0 { out.push(format!("Tm of the overlap at position {} — {} °C, below 48 °C", j.position + 1, nf(tm, 0))); } }
     }
     out
 }
@@ -493,8 +565,7 @@ fn assemble(parts: &[AssemblyPart], flips: bool, join: &Join) -> Vec<AssemblyPro
 
 fn junction_kind(k: Option<EndKind>) -> JunctionKind { match k { None => JunctionKind::Overlap, Some(EndKind::Blunt) => JunctionKind::Blunt, Some(_) => JunctionKind::Sticky } }
 
-/// The product from a chain of fragments; `closing` is the junction of the last fragment with the first (a circle),
-/// None — a linear product.
+/// Product from a chain of fragments; `closing` is the junction of the last fragment with the first (ring), None means a linear product.
 fn build(chain: &[Link], closing: Option<(i64, Option<EndKind>, Option<f64>)>) -> Option<AssemblyProduct> {
     let mut record = chain[0].part.record.clone();
     let mut junctions = vec![];
@@ -518,16 +589,15 @@ fn build(chain: &[Link], closing: Option<(i64, Option<EndKind>, Option<f64>)>) -
             tm: closing.2, left: chain[chain.len() - 1].part.name.clone(), right: chain[0].part.name.clone() });
         if let Some(last) = steps.last_mut() { last.length = 0.max(total - last.start); }
     }
-    record.name = "Сборка".into();
-    record.definition = format!("Сборка: {}", chain.iter().map(|l| format!("{}{}", l.part.name, if l.flipped { " (перевёрнут)" } else { "" })).collect::<Vec<_>>().join(" + "));
+    record.name = "Assembly".into();
+    record.definition = format!("Assembly: {}", chain.iter().map(|l| format!("{}{}", l.part.name, if l.flipped { " (reversed)" } else { "" })).collect::<Vec<_>>().join(" + "));
     let mut product = AssemblyProduct { id: new_id(), record, order: steps, junctions, warnings: vec![], left_end: None, right_end: None };
     if closing.is_none() { product.left_end = Some(chain[0].part.left.clone()); product.right_end = Some(chain[chain.len() - 1].part.right.clone()); }
     product.warnings = common_warnings(&product);
     Some(product)
 }
 
-/// A representation of the molecule that is the same for all of its representations (for a circle, the least
-/// rotation over both strands, Booth's algorithm).
+/// The record of a molecule, the same for all its representations (for a ring, the smallest rotation of both strands, Booth's algorithm).
 pub fn canonical(s: &[u8], circular: bool) -> Vec<u8> {
     let rc = dna::reverse_complement(s);
     if !circular { return if s < rc.as_slice() { s.to_vec() } else { rc }; }

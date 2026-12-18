@@ -1,113 +1,212 @@
-# GCLab
+<p align="center">
+  <img src=".github/readme/banner.png" alt="GCLab: plasmid maps, restriction, primers, CRISPR and cloning in one free desktop app" width="100%">
+</p>
 
-GCLab is a desktop application for plasmid and sequence work: restriction analysis, primer and PCR design,
-CRISPR guides, gene and protein analysis, in-silico assembly, Sanger read assembly and RNA folding. All
-computation is done by a self-contained Rust core (`core/gclab-core`); the user interface (TypeScript/React in a
-Tauri 2 window) only asks the core and draws the answer — no biology is computed in the interface.
+<p align="center">
+  <b>GCLab</b> is a free desktop app for everyday DNA work in the lab:<br>
+  open a plasmid, see its map, cut it with enzymes, design primers and guides, plan a cloning.
+</p>
 
-- Version 1.0.0. Builds of one version differ by build number (`CFBundleVersion`, `tools/build-mac.sh N`).
-- Licence: GNU General Public License v3 or later (see `LICENSE`), with one additional term under section 7(b):
-  the author attribution must be preserved and shown in the program's "About" screen (see `ADDITIONAL-TERMS.md`).
-- Third-party data and published parameter sets: see `THIRD-PARTY.md`.
-- The user interface is currently in Russian; the code, comments and documentation are in English.
+<p align="center">
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-mac.dmg"><img src=".github/readme/btn-mac.png" alt="Download for macOS" width="270"></a>
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-windows-setup.exe"><img src=".github/readme/btn-win.png" alt="Download for Windows" width="270"></a>
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux.AppImage"><img src=".github/readme/btn-linux.png" alt="Download for Linux" width="270"></a>
+</p>
 
-## Features
+<p align="center">
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest">What's new</a> ·
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases">All versions</a> ·
+  <a href="#install-in-three-steps">How to install</a> ·
+  <a href="#help-and-feedback">Report a problem</a> ·
+  <a href="#questions">Questions</a> ·
+  <a href="https://enzymed.tech">enzymed.tech</a>
+</p>
 
-**Files and the project folder.** Working-folder tree, open by dialog (⌘O) or drag-and-drop, tabs, multi-record
-files, new sequences, download from NCBI by accession, autosave to GenBank, export to FASTA, GenBank, SnapGene
-`.dna`, EMBL and GFF3. Reading and writing are done by the core (`seqio`).
+<p align="center"><sub>GCLab is developed and tested on macOS first. The Windows and Linux versions get less testing, so they may have bugs and rough edges in the interface: please <a href="#help-and-feedback">tell us</a> if you meet one.</sub></p>
 
-**Map and sequence.** Circular and linear views, features by type, single-cutter and user-selected enzymes, open
-reading frames, a feature inspector, sequence editing with undo/redo, change of origin, reverse complement, motif
-search (IUPAC, both strands) and map image export. Zooming adds detail rather than magnifying the same picture:
-the ring grows while text and bands keep their size, then exact cut positions on both strands appear, then amino
-acids inside CDS features, then the bases of both strands with the recognition sites shaded. Zoom keeps the top of
-the ring; if something is selected, the ring first turns that place to the top. In a file with no annotation the
-elements are found by the core (`annotation.annotate`).
+<p align="center"><sub>Mac: Apple silicon (M1 and newer), macOS 13 or later. Windows: 10 or 11, 64-bit. Linux: 64-bit (x86-64), AppImage or .deb.</sub></p>
 
-**Restriction.** Sites, filters by number of cuts and by supplier, digests (`restriction.digest`) with a fragment
-table and a gel diagram, buffer advice for double digests, and host methylation (Dam, Dcm, EcoKI). The enzyme
-activity table for buffers can be filled in and edited inside the application (or read from CSV/JSON and written
-back to CSV); the figures are validated by the core (`digestBuffers.parseJSON`). GCLab ships no manufacturer's
-activity figures — the table starts empty.
+<br>
 
-**Primers and PCR.** Primer report (Tm, GC, hairpins, dimers, annealing sites), pair design for a selected region,
-PCR product, mutagenesis (substitutions, insertions, deletions) and probe-based qPCR. Salt correction: Owczarzy
-2004/2008 by default, with a Primer3-compatible mode. Each switch in the reaction conditions states which
-calculation is in force.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/shot-map-dark.png">
+  <img src=".github/readme/shot-map.png" alt="GCLab window: circular map of pBR322 with genes, promoters and enzyme sites" width="100%">
+</picture>
 
-**CRISPR.** Guide design for four nucleases, PAM and spacer, GC, hairpins, off-targets with mismatches in the
-seed, and a guide written back onto the map as a feature.
+## What you can do
 
-**Genes and protein.** Open reading frames; bacterial gene prediction trained on the molecule itself (with an
-explicit statement of what the scores are and are not); protein properties (mass, pI, charge, extinction
-coefficient, GRAVY, composition, hydropathy profile); codon optimisation for an organism while avoiding
-restriction sites.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Plasmid maps</h3>
+      Circular and linear maps with genes, promoters and enzyme sites. Zoom in and the map shows more:
+      exact cut positions, then amino acids, then the bases of both strands. Files without annotation get
+      their known elements marked automatically.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Restriction and gel</h3>
+      Enzymes that cut once, twice or not at all, filtered by supplier. Pick enzymes and see the fragments
+      with their ends and a virtual gel next to a ladder. Methylation (Dam, Dcm) is taken into account.
+    </td>
+  </tr>
+  <tr>
+    <td><img src=".github/readme/shot-map-dark.png" alt="Map in dark mode"></td>
+    <td><img src=".github/readme/shot-restriction.png" alt="Restriction digest with fragment table and gel"></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Primers and PCR</h3>
+      Select a region and get a primer pair with Tm, GC, hairpins and dimers checked. Also mutagenesis
+      primers, qPCR with probes and the PCR product.
+    </td>
+    <td width="50%" valign="top">
+      <h3>CRISPR guides</h3>
+      Guides for four nucleases with PAM, GC, hairpins and off-targets. Put the chosen guide on the map
+      with one click.
+    </td>
+  </tr>
+  <tr>
+    <td><img src=".github/readme/shot-primers.png" alt="Primer pair designed for a selected region"></td>
+    <td><img src=".github/readme/shot-crispr.png" alt="List of CRISPR guides with scores"></td>
+  </tr>
+</table>
 
-**Assembly.** Restriction and ligation, Golden Gate, overlap assembly (Gibson), assembly primers, two-round
-overlap PCR (SOE) and the choice of a cloning strategy by enzyme pair.
+**And more:** sequence view with translation · restriction–ligation, Golden Gate, Gibson and overlap PCR
+assembly, also from your own primers · Sanger reads (.ab1) checked against your plasmid · open reading frames,
+gene finding and protein properties · codon optimisation · alignment and comparison of clones · RNA folding ·
+lab calculators (mass, ligation, dilutions) · search across every file in your project folder.
 
-**Sequencing.** Sanger reads (`.ab1`): alignment to the molecule, discrepancies, chromatogram, a summary over all
-reads with coverage and a Markdown report; and a sequencing plan — the primers that read the molecule end to end
-on both strands.
+<p align="center">
+  <img src=".github/readme/formats.png" alt="Opens and saves GenBank, FASTA, SnapGene .dna, EMBL, GFF3, Sanger traces .ab1, and downloads from NCBI by accession" width="100%">
+</p>
 
-**Analysis.** Annotation against a database of known elements, comparison with another sequence, laboratory
-arithmetic (masses, ligation, dilutions, spectrophotometer), comparison of a series of clones against a reference,
-multiple alignment with a guide tree, sliding-window profiles (GC, GC skew, cumulative skew, complexity, Tm), and
-RNA/DNA folding (Turner 2004 / SantaLucia 2004) with suboptimal structures.
+## Install in three steps
 
-**Project search.** One query across every file in the project folder: an overview, a nucleotide or amino-acid
-motif, primer annealing sites and the products of a primer pair.
+<img src=".github/readme/install-mac.png" alt="Mac: 1 download, 2 drag GCLab to Applications, 3 open GCLab" width="100%">
 
-## Layout
+<img src=".github/readme/install-win.png" alt="Windows: 1 download, 2 if Windows protected your PC appears click More info then Run anyway, 3 open GCLab" width="100%">
 
-| Path | What |
-|---|---|
-| `core/gclab-core` | the computational core, in Rust and self-contained (see `core/README.md`) |
-| `crates/engine` | `call(method, params)`: the `app.*`, `doc.*`, `fs.*`, `search.*` methods; everything else goes to `gclab_core::api::call` |
-| `crates/devserver` | the same interface in a browser: `npm run web` → http://127.0.0.1:4318 |
-| `src-tauri` | the desktop window: one `rpc` command and the menu |
-| `ui/src` | the interface; `lib/api.ts` is the only door to the engine |
+<img src=".github/readme/install-linux.png" alt="Linux: 1 download, 2 allow executing the file as a program, 3 open GCLab" width="100%">
 
-## Build and test
+<details>
+<summary><b>Why does Windows warn about the installer?</b></summary>
+<br>
+The Windows installer is not signed with a paid code-signing certificate yet. Windows shows the same blue
+“Windows protected your PC” window for any new unsigned program; it does not mean a virus was found.
+Click <b>More info</b>, then <b>Run anyway</b>. Each release lists the SHA-256 checksum of every file,
+so you can check that the file is exactly the one we published.
+</details>
 
-Requirements: Rust 1.89 or newer, Node 22 or newer. A macOS application bundle additionally needs Xcode (the
-icon is compiled with `actool`); a Windows installer is built by Tauri with NSIS.
+<details>
+<summary><b>Linux: AppImage or .deb?</b></summary>
+<br>
+
+The **AppImage** runs on most distributions without installing anything and updates itself. The
+[**.deb package**](https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux.deb) installs
+GCLab like any other program on Ubuntu, Debian or Linux Mint and adds it to the menu; it does not update itself, so
+download the new package when a new version is out. In a terminal:
 
 ```sh
-npm install
-npm run web                          # the interface in a browser (development server)
-npm run app                          # the Tauri window (needs a desktop)
-cargo test                           # the core and the engine
-npm run typecheck && npm run test:ui # types and the interface helpers
-tools/build-mac.sh 1                 # dist/GCLab.app, build 1 (on macOS)
-NOTARIZE=1 tools/build-mac.sh 1      # the same, notarized and stapled
+chmod +x ~/Downloads/GCLab-linux.AppImage && ~/Downloads/GCLab-linux.AppImage   # AppImage
+sudo apt install ~/Downloads/GCLab-linux.deb                                     # or the .deb package
 ```
 
-`cargo test -p gclab-core` runs the core's own suite (122 tests), which includes the comparisons against reference
-implementations described in `THIRD-PARTY.md` and in the module documentation.
+If the AppImage does not start, your system may lack FUSE: on Ubuntu 24.04 run `sudo apt install libfuse2t64`
+(on older releases, `libfuse2`).
+</details>
 
-## Accuracy
+<details>
+<summary><b>How to check the checksum (optional)</b></summary>
+<br>
 
-The core is written from the published models; where a convention differs between well-known programs, GCLab
-implements one of them by default and offers the other as a mode (see `core/gclab-core/src/policy.rs`). Values
-have been compared against Primer3 (oligo Tm, ΔG, dpal), Biopython (GenBank parsing and writing, restriction
-sites), ViennaRNA (RNA folding) and published measurement sets; the module documentation states, per algorithm,
-what was compared, on how much data, and what was not verified.
+On Windows, open PowerShell in your Downloads folder and run:
 
-## Citing
+```powershell
+Get-FileHash .\GCLab-windows-setup.exe -Algorithm SHA256
+```
 
-If GCLab is useful in your work, please cite it — see `CITATION.cff` for the current release and its DOI.
+On a Mac or Linux, open Terminal and run:
+
+```sh
+shasum -a 256 ~/Downloads/GCLab-mac.dmg          # Mac
+sha256sum ~/Downloads/GCLab-linux.AppImage        # Linux
+```
+
+The result must match the SHA-256 shown on the [release page](https://github.com/TrippyBubble/GCLab-solutions/releases/latest).
+If it does not, do not open the file.
+</details>
+
+## Updates
+
+GCLab checks for new versions by itself. When one is out, a small notice appears at the bottom left of the
+window: click it to download, then restart. Your open files are saved first. You can also press the
+check button next to the version number at any time.
+
+Version 1.0.0 does not have this yet: if you have 1.0.0, download the new version once with the buttons above.
+
+## Help and feedback
+
+Found a bug or something unclear? In GCLab, click the bug icon at the bottom left of the window: it
+prepares a report with your version and system, and lets you send it by email or here on GitHub.
+
+<p>
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/issues/new/choose"><img src=".github/readme/btn-report.png" alt="Report a problem on GitHub" width="250"></a>
+  &nbsp;
+  <a href="mailto:solutions@enzymed.tech?subject=GCLab"><img src=".github/readme/btn-email.png" alt="Write to solutions@enzymed.tech" width="250"></a>
+</p>
+
+Issues on GitHub are public. If your report contains unpublished sequences, send it by email instead.
+
+## Questions
+
+<details>
+<summary><b>Is GCLab free?</b></summary>
+<br>
+Yes. There is no account, no subscription and no trial period. GCLab is open source under the GNU GPL v3.
+</details>
+
+<details>
+<summary><b>Does it need the internet?</b></summary>
+<br>
+No. All calculations run on your computer and your sequences stay there. GCLab goes online only when you
+download a sequence from NCBI and when it checks for updates.
+</details>
+
+<details>
+<summary><b>Will it run on an Intel Mac?</b></summary>
+<br>
+Not yet. The Mac version is built for Apple silicon (M1 and newer). The Linux version is for 64-bit Intel and AMD
+processors.
+</details>
+
+<details>
+<summary><b>Can I open my SnapGene files?</b></summary>
+<br>
+Yes: SnapGene <code>.dna</code>, GenBank, FASTA, EMBL and GFF3 open directly, or drag them into the window.
+GCLab saves your work as GenBank and can export to all of these formats.
+</details>
+
+<details>
+<summary><b>How do I cite GCLab?</b></summary>
+<br>
+Use the <b>Cite this repository</b> button on the right of this page, or see <a href="CITATION.cff">CITATION.cff</a>.
+</details>
+
+## For developers
+
+GCLab is a Tauri 2 app: a self-contained Rust core does every calculation, and a React interface draws the answer.
+How the code is laid out, how to build it on macOS, Windows and Linux and how to run the tests is in
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); how to contribute is in [CONTRIBUTING](.github/CONTRIBUTING.md).
+The data and published parameter sets GCLab relies on are listed in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).
 
 ## Licence
 
-Copyright (C) 2026 Kirill Kutiavin.
+Copyright © 2026 Kirill Kutiavin. GCLab is free software under the GNU General Public License v3 or later
+([LICENSE](LICENSE)), with one additional term on author attribution ([ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md)).
 
-GCLab is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
-version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
-warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
-details — a copy is in `LICENSE`, and the text is at <https://www.gnu.org/licenses/>.
+---
 
-One additional term applies under section 7(b) of the licence: the author attribution must be preserved and
-displayed in the legal notices shown by the program. It is stated in `ADDITIONAL-TERMS.md`.
+<p align="center">
+  <a href="https://enzymed.tech"><img src=".github/readme/icon.png" alt="" width="40"></a><br>
+  <sub>GCLab · © 2026 Kirill Kutiavin · <a href="https://enzymed.tech">EnzyMed · enzymed.tech</a></sub>
+</p>

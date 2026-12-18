@@ -47,5 +47,5 @@ export function copiesText(value: number, fmt: (v: number, digits: number) => st
 /** The working memory the core needs to fold a sequence: 24 bytes per pair of positions. */
 export function foldMemoryText(length: number, fmt: (v: number, digits: number) => string): string {
   const bytes = 24 * length * length
-  return bytes >= 1e9 ? `${fmt(bytes / 1e9, 1)} ГБ` : bytes >= 1e6 ? `${fmt(bytes / 1e6, 0)} МБ` : `${fmt(bytes / 1e3, 0)} КБ`
+  return bytes >= 1e9 ? `${fmt(bytes / 1e9, 1)} GB` : bytes >= 1e6 ? `${fmt(bytes / 1e6, 0)} MB` : `${fmt(bytes / 1e3, 0)} KB`
 }

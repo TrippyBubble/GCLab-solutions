@@ -158,7 +158,7 @@ pub mod gff3 {
                 let words: Vec<&str> = tx.split([' ', '\t']).filter(|w| !w.is_empty()).collect();
                 if tx.starts_with("##gff-version") {
                     if words.len() > 1 && !words[1].starts_with('3') {
-                        return Err(err_not_sequence(&format!("GFF версии {}, читается только версия 3", words[1])));
+                        return Err(err_not_sequence(&format!("GFF version {}, only version 3 can be read", words[1])));
                     }
                 } else if tx.starts_with("##sequence-region") && words.len() >= 4 {
                     if let (Some(a), Some(b)) = (text::parse_int(words[2]), text::parse_int(words[3])) {

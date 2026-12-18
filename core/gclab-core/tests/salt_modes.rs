@@ -35,7 +35,7 @@ fn default_is_owczarzy_and_primer3_mode_is_santalucia() {
     assert_eq!(TmConditions::default().salt, SaltCorrection::Owczarzy);
     let p3 = TmConditions::primer3();
     assert_eq!(p3.salt, SaltCorrection::Santalucia);
-    assert_eq!(TmConditions { salt: SaltCorrection::Owczarzy, ..p3 }, TmConditions::default(), "кроме поправки условия те же");
+    assert_eq!(TmConditions { salt: SaltCorrection::Owczarzy, ..p3 }, TmConditions::default(), "the conditions are the same apart from the correction");
     // Stored conditions without a salt field are read with the default; an explicit choice is preserved.
     let missing: TmConditions = serde_json::from_str(r#"{"monovalentMM":50}"#).unwrap();
     assert_eq!(missing.salt, SaltCorrection::Owczarzy);
@@ -52,7 +52,7 @@ fn primer3_mode_matches_primer3_santalucia() {
         worst = worst.max((t - p3).abs());
     }
     eprintln!("santalucia max |Δ| = {worst}");
-    assert!(worst < 0.01, "режим «как Primer3» расходится с calc_tm на {worst} °C");
+    assert!(worst < 0.01, "the “as Primer3” mode differs from calc_tm by {worst} °C");
 }
 
 #[test]
@@ -66,7 +66,7 @@ fn default_matches_primer3_owczarzy() {
         sum += (t - p3).abs();
     }
     eprintln!("owczarzy max |Δ| = {worst}, mean = {}", sum / all.len() as f64);
-    assert!(worst < 0.001, "поправка Owczarzy расходится с calc_tm(owczarzy) на {worst} °C");
+    assert!(worst < 0.001, "the Owczarzy correction differs from calc_tm(owczarzy) by {worst} °C");
 }
 
 #[test]
@@ -76,11 +76,11 @@ fn modes_differ_where_they_should() {
     let s = b"AGCGTACCTGATCGGATCAA";
     let a = thermo::tm(s, &one_molar).unwrap();
     let b = thermo::tm(s, &TmConditions { salt: SaltCorrection::Santalucia, ..one_molar.clone() }).unwrap();
-    assert!((a - b).abs() < 1e-9, "{a} против {b}");
+    assert!((a - b).abs() < 1e-9, "{a} versus {b}");
     // Under PCR conditions they differ.
     let d = thermo::tm(s, &TmConditions::default()).unwrap();
     let p = thermo::tm(s, &TmConditions::primer3()).unwrap();
-    assert!((d - p).abs() > 0.1, "{d} против {p}");
+    assert!((d - p).abs() > 0.1, "{d} versus {p}");
 }
 
 #[test]
@@ -94,7 +94,7 @@ fn owczarzy_2004_by_hand_without_magnesium() {
         let l = (na / 1000.0_f64).ln();
         let expected = 1.0 / (1.0 / (tm1 + ZERO_C) + (4.29 * gc - 3.95) * 1e-5 * l + 9.40e-6 * l * l) - ZERO_C;
         let got = thermo::tm(s, &TmConditions { monovalent_mm: na, ..base.clone() }).unwrap();
-        assert!((got - expected).abs() < 1e-9, "Na⁺ {na} мМ: {got} против {expected}");
+        assert!((got - expected).abs() < 1e-9, "Na⁺ {na} mM: {got} versus {expected}");
     }
 }
 
@@ -102,8 +102,8 @@ fn owczarzy_2004_by_hand_without_magnesium() {
 fn owczarzy_is_closer_to_measured_tm() {
     let owczarzy = measured_mae(SaltCorrection::Owczarzy);
     let santalucia = measured_mae(SaltCorrection::Santalucia);
-    eprintln!("MAE на 92 дуплексах: Owczarzy {owczarzy:.4} °C, SantaLucia {santalucia:.4} °C");
-    assert!(owczarzy < santalucia, "{owczarzy} против {santalucia}");
+    eprintln!("MAE on 92 duplexes: Owczarzy {owczarzy:.4} °C, SantaLucia {santalucia:.4} °C");
+    assert!(owczarzy < santalucia, "{owczarzy} versus {santalucia}");
     // Cross-check report of 2026-12: 1.635 and 1.674 °C.
     assert!((owczarzy - 1.635).abs() < 0.0005 && (santalucia - 1.674).abs() < 0.0005, "{owczarzy} {santalucia}");
 }

@@ -37,11 +37,11 @@ impl Enzyme {
         out
     }
 
-    /// The sticky ends from the first pair of cuts: ("5'", n), ("3'", n) or ("тупой", 0).
+    /// The sticky ends from the first pair of cuts: ("5'", n), ("3'", n) or ("blunt", 0).
     pub fn overhang(&self) -> (String, i64) {
         let c = self.cuts()[0];
         let d = c.1 - c.0;
-        if d > 0 { ("5'".into(), d) } else if d < 0 { ("3'".into(), -d) } else { ("тупой".into(), 0) }
+        if d > 0 { ("5'".into(), d) } else if d < 0 { ("3'".into(), -d) } else { ("blunt".into(), 0) }
     }
 
     /// Notation in the REBASE style: G^AATTC, GGTCTC(1/5) or (8/13)SITE.

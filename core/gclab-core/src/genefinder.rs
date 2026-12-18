@@ -718,8 +718,8 @@ mod start_model_tests {
     /// Binding site cells: the core AGGAGG, the length class and the distance class, as in Prodigal (review, §4.12).
     #[test]
     fn site_cells_follow_motif_length_and_distance() {
-        assert_eq!(sd_core(&sd_motif("ACCTCCTTA")), vec![0, 2, 2, 0, 2, 2], "ядро мотива — AGGAGG");
-        assert_eq!(mask_of("CCCCCCCCCC"), 1, "участка нет");
+        assert_eq!(sd_core(&sd_motif("ACCTCCTTA")), vec![0, 2, 2, 0, 2, 2], "motif core — AGGAGG");
+        assert_eq!(mask_of("CCCCCCCCCC"), 1, "no region");
         // AGGAGG and 7 nt to the start: class 6, distance 5–10; its pieces also give lower classes
         let full = mask_of("AGGAGGCCCCCCC");
         assert!(full & bit(6, 0) != 0 && full & 1 == 0, "{full:b}");

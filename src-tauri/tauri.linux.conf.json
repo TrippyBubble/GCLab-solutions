@@ -1,0 +1,10 @@
+{
+  "build": { "beforeBundleCommand": "" },
+  "app": { "windows": [ { "label": "main", "title": "GCLab", "width": 1360, "height": 860, "minWidth": 980, "minHeight": 640, "dragDropEnabled": false } ] },
+  "bundle": {
+    "targets": ["appimage", "deb"],
+    "linux": { "deb": { "section": "science" }, "appimage": { "bundleMediaFramework": false } },
+    "shortDescription": "Plasmid maps, cloning and primer design",
+    "longDescription": "GCLab is a desktop tool for molecular cloning: plasmid maps, restriction analysis, primers and qPCR, CRISPR guides, Gibson and Golden Gate assembly, sequencing checks."
+  }
+}

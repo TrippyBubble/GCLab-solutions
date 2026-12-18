@@ -10,12 +10,17 @@ use tauri::Emitter;
 async fn rpc(method: String, params: Option<Value>) -> Result<Value, gclab_engine::CallError> {
     tauri::async_runtime::spawn_blocking(move || gclab_engine::call(&method, params.unwrap_or(Value::Null)))
         .await
-        .unwrap_or_else(|e| Err(gclab_engine::CallError { message: format!("Расчёт прервался: {e}"), core: None }))
+        .unwrap_or_else(|e| Err(gclab_engine::CallError { message: format!("The calculation stopped: {e}"), core: None }))
 }
 
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        // updates from the release feed in tauri.conf.json, checked against the public key there
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
+        // "Report a problem": opens the mail client or the issue form in the browser (URLs allowed in capabilities)
+        .plugin(tauri_plugin_opener::init())
         .menu(|app| {
             use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder};
             // Items with a `gc-` id are the app's own: the window gets them as a `gc-menu` event and decides what
@@ -24,43 +29,43 @@ pub fn run() {
                 let b = MenuItemBuilder::with_id(format!("gc-{id}"), title);
                 match key { Some(k) => b.accelerator(k), None => b }.build(app)
             };
-            let file = SubmenuBuilder::new(app, "Файл")
-                .item(&item("new", "Создать…", Some("CmdOrCtrl+N"))?)
-                .item(&item("open", "Открыть…", Some("CmdOrCtrl+O"))?)
-                .item(&item("import", "Добавить файлы в папку…", None)?)
-                .item(&item("ncbi", "Загрузить из NCBI…", None)?)
+            let file = SubmenuBuilder::new(app, "File")
+                .item(&item("new", "New…", Some("CmdOrCtrl+N"))?)
+                .item(&item("open", "Open…", Some("CmdOrCtrl+O"))?)
+                .item(&item("import", "Add Files to the Folder…", None)?)
+                .item(&item("ncbi", "Download from NCBI…", None)?)
                 .separator()
-                .item(&item("save", "Сохранить", Some("CmdOrCtrl+S"))?)
-                .item(&item("close", "Закрыть вкладку", Some("CmdOrCtrl+W"))?)
+                .item(&item("save", "Save", Some("CmdOrCtrl+S"))?)
+                .item(&item("close", "Close Tab", Some("CmdOrCtrl+W"))?)
                 .build()?;
-            let edit = SubmenuBuilder::new(app, "Правка")
-                .item(&item("undo", "Отменить", Some("CmdOrCtrl+Z"))?)
-                .item(&item("redo", "Повторить", Some("CmdOrCtrl+Shift+Z"))?)
+            let edit = SubmenuBuilder::new(app, "Edit")
+                .item(&item("undo", "Undo", Some("CmdOrCtrl+Z"))?)
+                .item(&item("redo", "Redo", Some("CmdOrCtrl+Shift+Z"))?)
                 .separator()
-                .item(&PredefinedMenuItem::cut(app, Some("Вырезать"))?)
-                .item(&PredefinedMenuItem::copy(app, Some("Копировать"))?)
-                .item(&PredefinedMenuItem::paste(app, Some("Вставить"))?)
-                .item(&item("select-all", "Выделить всё", Some("CmdOrCtrl+A"))?)
+                .item(&PredefinedMenuItem::cut(app, Some("Cut"))?)
+                .item(&PredefinedMenuItem::copy(app, Some("Copy"))?)
+                .item(&PredefinedMenuItem::paste(app, Some("Paste"))?)
+                .item(&item("select-all", "Select All", Some("CmdOrCtrl+A"))?)
                 .separator()
-                .item(&item("find", "Найти в последовательности…", Some("CmdOrCtrl+F"))?)
+                .item(&item("find", "Find in Sequence…", Some("CmdOrCtrl+F"))?)
                 .build()?;
             let gclab = SubmenuBuilder::new(app, "GCLab")
-                .item(&item("about", "О программе GCLab", None)?)
-                .item(&item("settings", "Настройки…", Some("CmdOrCtrl+,"))?)
+                .item(&item("about", "About GCLab", None)?)
+                .item(&item("settings", "Settings…", Some("CmdOrCtrl+,"))?)
                 .separator()
-                .item(&PredefinedMenuItem::hide(app, Some("Скрыть GCLab"))?)
-                .item(&PredefinedMenuItem::hide_others(app, Some("Скрыть остальные"))?)
+                .item(&PredefinedMenuItem::hide(app, Some("Hide GCLab"))?)
+                .item(&PredefinedMenuItem::hide_others(app, Some("Hide Others"))?)
                 .separator()
-                .item(&PredefinedMenuItem::quit(app, Some("Завершить GCLab"))?)
+                .item(&PredefinedMenuItem::quit(app, Some("Quit GCLab"))?)
                 .build()?;
-            let view = SubmenuBuilder::new(app, "Вид")
-                .item(&item("files", "Список файлов", Some("CmdOrCtrl+Shift+L"))?)
-                .item(&item("theme", "Светлая или тёмная тема", None)?)
+            let view = SubmenuBuilder::new(app, "View")
+                .item(&item("files", "File List", Some("CmdOrCtrl+Shift+L"))?)
+                .item(&item("theme", "Light or Dark Theme", None)?)
                 .build()?;
-            let window = SubmenuBuilder::new(app, "Окно")
-                .item(&PredefinedMenuItem::minimize(app, Some("Свернуть"))?)
-                .item(&PredefinedMenuItem::maximize(app, Some("Увеличить"))?)
-                .item(&PredefinedMenuItem::fullscreen(app, Some("Во весь экран"))?)
+            let window = SubmenuBuilder::new(app, "Window")
+                .item(&PredefinedMenuItem::minimize(app, Some("Minimize"))?)
+                .item(&PredefinedMenuItem::maximize(app, Some("Zoom"))?)
+                .item(&PredefinedMenuItem::fullscreen(app, Some("Full Screen"))?)
                 .build()?;
             MenuBuilder::new(app).items(&[&gclab, &file, &edit, &view, &window]).build()
         })

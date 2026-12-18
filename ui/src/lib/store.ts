@@ -77,6 +77,8 @@ export interface AppState {
   findRequest: number
   /** bumps when "primers for the selection" is asked: the primer tab designs a pair for the selection */
   designRequest: number
+  /** bumps when a calculation rule (policy.set) changes: views that ask the core again re-run */
+  policyEpoch: number
 }
 
 const stored = <T,>(key: string, fallback: T): T => {
@@ -105,6 +107,7 @@ let state: AppState = {
   sheet: null,
   findRequest: 0,
   designRequest: 0,
+  policyEpoch: 0,
 }
 const listeners = new Set<() => void>()
 
@@ -140,6 +143,12 @@ export function setView(patch: Partial<View>) {
 export function setChosen(chosen: string[]) { keep('gc.chosen', chosen); setState({ chosen }) }
 export function setSide(side: boolean) { keep('gc.side', side); setState({ side }) }
 export function setTm(tm: TmConditions) { keep('gc.tm', tm); setState({ tm }) }
+/** Sets the core's calculation rules, keeps them for the next start and lets open views ask the core again. */
+export async function setPolicy(next: Record<string, unknown>) {
+  await rpc('policy.set', [next])
+  localStorage.setItem('gc.policy', JSON.stringify(next))
+  setState({ policyEpoch: state.policyEpoch + 1 })
+}
 export function setOrf(orf: Record<string, any>) {
   keep('gc.orf', orf)
   setState({ orf })
@@ -176,7 +185,10 @@ export function activeCut(d: Doc): CutPick | null {
 }
 
 let toastSeq = 0
+/** The last error shown, with its time: goes into a bug report (components/report.tsx). */
+export let lastError: { text: string; at: string } | null = null
 export function toast(text: string, kind: Toast['kind'] = '') {
+  if (kind === 'error') lastError = { text, at: new Date().toISOString() }
   const id = ++toastSeq
   setState((s) => ({ toasts: [...s.toasts, { id, text, kind }] }))
   setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), kind === 'error' ? 7000 : 3500)
@@ -244,7 +256,7 @@ export async function openPath(path: string) {
   const base: Doc = { id, kind, path, name: stem(path), source: '', note: null, records: [], index: 0, record: blank, undo: [], redo: [], dirty: false, saveError: null, modified: null, sel: null, feature: null, analyzing: false }
   if (kind !== 'sequence') { setState((s) => ({ docs: [...s.docs, base], doc: id })); return }
   try {
-    const o = await rpc<Opened>('doc.open', [path], 'Открываю файл')
+    const o = await rpc<Opened>('doc.open', [path], 'Opening the file')
     const doc: Doc = { ...base, name: o.name, source: o.source, note: o.note, records: o.records, record: o.records[0], modified: o.modified }
     setState((s) => ({ docs: [...s.docs, doc], doc: id }))
     scheduleAnalysis(id, 0)
@@ -303,8 +315,8 @@ async function analyze(id: string) {
   patchDoc(id, { analyzing: true })
   try {
     const [cutters, orfs, translations, gc] = await Promise.all([
-      rpc<Cutters>('app.cutters', [rec, 400], 'Ищу сайты ферментов'),
-      rpc<Orf[]>('orf.find', [rec, state.orf], 'Ищу открытые рамки'),
+      rpc<Cutters>('app.cutters', [rec, 400], 'Finding enzyme sites'),
+      rpc<Orf[]>('orf.find', [rec, state.orf], 'Finding open reading frames'),
       rpc<Record<string, [number, string][]>>('app.translations', [rec]),
       rpc<number>('dna.gcPercent', [rec.bases]),
     ])
@@ -342,7 +354,7 @@ export function undo(id: string) {
   if (!d || !last) return
   patchDoc(id, { record: last.record, sel: last.sel, feature: null, undo: d.undo.slice(0, -1), redo: [...d.redo, { name: last.name, record: d.record, sel: d.sel }], dirty: true })
   changed(id)
-  toast(`Отменено: ${last.name}`)
+  toast(`Undone: ${last.name}`)
 }
 
 export function redo(id: string) {
@@ -351,7 +363,7 @@ export function redo(id: string) {
   if (!d || !next) return
   patchDoc(id, { record: next.record, sel: next.sel, feature: null, redo: d.redo.slice(0, -1), undo: [...d.undo, { name: next.name, record: d.record, sel: d.sel }], dirty: true })
   changed(id)
-  toast(`Повторено: ${next.name}`)
+  toast(`Redone: ${next.name}`)
 }
 
 /** GenBank is written in place; FASTA, SnapGene and the rest go to a GenBank copy beside (made once). */
@@ -370,12 +382,12 @@ export async function saveNow(id: string) {
     if (r.redirected) {
       // edits of a FASTA or SnapGene file now live in a new GenBank file: the tab moves to it
       Object.assign(patch, { path: r.path, name: stem(r.path), source: 'genbank', note: null, records: [now.record], index: 0 })
-      toast(`Правки сохранены в GenBank-копию: ${baseName(r.path)}`, 'ok')
+      toast(`Edits saved to a GenBank copy: ${baseName(r.path)}`, 'ok')
     }
     patchDoc(id, patch)
     if (r.redirected) void refreshTree()
   } catch (e: any) {
-    patchDoc(id, { saveError: `Не удалось сохранить: ${e?.message ?? e}` })
+    patchDoc(id, { saveError: `Could not save: ${e?.message ?? e}` })
   }
 }
 
@@ -412,7 +424,7 @@ async function insertBasesNow(id: string, raw: string) {
   const d = docById(id)
   if (!d) return
   const bases = await rpc<string>('dna.clean', [raw])
-  if (!bases) { toast('Нет нуклеотидов (A, C, G, T и коды IUPAC)'); return }
+  if (!bases) { toast('No nucleotides (A, C, G, T and IUPAC codes)'); return }
   const n = d.record.bases.length
   const sel = d.sel ?? { start: n, end: n }
   try {
@@ -427,7 +439,7 @@ async function insertBasesNow(id: string, raw: string) {
       r = await rpc<SeqRecord>('record.replace', [r, 0, sel.end - n, ''])
       at = r.bases.length
     }
-    edit(id, sel.start === sel.end ? 'Вставка' : 'Замена', r, { start: at, end: at }, null)
+    edit(id, sel.start === sel.end ? 'Insertion' : 'Replacement', r, { start: at, end: at }, null)
   } catch (e) { fail(e) }
 }
 
@@ -448,7 +460,7 @@ async function deleteSelectionNow(id: string) {
       r = await rpc<SeqRecord>('record.replace', [r, 0, sel.end - n, ''])
       at = Math.min(sel.start - (sel.end - n), r.bases.length)
     }
-    edit(id, 'Удаление', r, { start: at, end: at }, null)
+    edit(id, 'Deletion', r, { start: at, end: at }, null)
   } catch (e) { fail(e) }
 }
 
@@ -469,14 +481,14 @@ async function reverseComplementSelectionNow(id: string) {
   const d = docById(id)
   if (!d?.sel) return
   const { start: a, end: b } = d.sel
-  if (b <= a || b > d.record.bases.length) { toast('Выделите участок, не проходящий через начало координат'); return }
+  if (b <= a || b > d.record.bases.length) { toast('Select a region that does not cross the origin'); return }
   try {
     const rc = await rpc<string>('dna.reverseComplement', [d.record.bases.slice(a, b)])
     const features = d.record.features.map((f) => {
       if (!f.segments.every((s) => s.start >= a && s.end <= b)) return f
       return { ...f, segments: f.segments.map((s) => ({ start: a + b - s.end, end: a + b - s.start, strand: -s.strand })) }
     })
-    edit(id, 'Обратный комплемент участка', { ...d.record, bases: d.record.bases.slice(0, a) + rc + d.record.bases.slice(b), features })
+    edit(id, 'Reverse complement of the region', { ...d.record, bases: d.record.bases.slice(0, a) + rc + d.record.bases.slice(b), features })
   } catch (e) { fail(e) }
 }
 
@@ -484,24 +496,24 @@ export function reverseComplementAll(id: string) { return inOrder(id, () => reve
 async function reverseComplementAllNow(id: string) {
   const d = docById(id)
   if (!d) return
-  try { edit(id, 'Обратный комплемент молекулы', await rpc<SeqRecord>('record.reverseComplemented', [d.record]), null, null) } catch (e) { fail(e) }
+  try { edit(id, 'Reverse complement of the molecule', await rpc<SeqRecord>('record.reverseComplemented', [d.record]), null, null) } catch (e) { fail(e) }
 }
 
 export function setOrigin(id: string, pos: number) { return inOrder(id, () => setOriginNow(id, pos)) }
 async function setOriginNow(id: string, pos: number) {
   const d = docById(id)
   if (!d || !d.record.circular || pos <= 0 || pos >= d.record.bases.length) return
-  try { edit(id, 'Новое начало координат', await rpc<SeqRecord>('record.setOrigin', [d.record, pos]), { start: 0, end: 0 }, null) } catch (e) { fail(e) }
+  try { edit(id, 'New origin', await rpc<SeqRecord>('record.setOrigin', [d.record, pos]), { start: 0, end: 0 }, null) } catch (e) { fail(e) }
 }
 
 export function setCircular(id: string, circular: boolean) {
   const d = docById(id)
-  if (d) edit(id, circular ? 'Кольцевая молекула' : 'Линейная молекула', { ...d.record, circular })
+  if (d) edit(id, circular ? 'Circular molecule' : 'Linear molecule', { ...d.record, circular })
 }
 
 export function renameRecord(id: string, name: string, definition: string) {
   const d = docById(id)
-  if (d) edit(id, 'Название', { ...d.record, name, definition })
+  if (d) edit(id, 'Name', { ...d.record, name, definition })
 }
 
 /** A new feature over the selection (or over an explicit stretch). */
@@ -518,27 +530,27 @@ export async function addFeature(id: string, type: string, name: string, strand:
       f = { ...f0, qualifiers: [...f0.qualifiers.filter((q) => q.key !== 'note'), { key: 'note', value: notes.trim() }] }
       r = { ...r0, features: r0.features.map((x) => (x.id === f0.id ? f : x)) }
     }
-    edit(id, 'Новый признак', r, undefined, f.id)
+    edit(id, 'New feature', r, undefined, f.id)
     return f
   } catch (e) { fail(e); return null }
 }
 
 export function updateFeature(id: string, f: Feature) {
   const d = docById(id)
-  if (d) edit(id, 'Изменение признака', { ...d.record, features: d.record.features.map((x) => (x.id === f.id ? f : x)) })
+  if (d) edit(id, 'Feature change', { ...d.record, features: d.record.features.map((x) => (x.id === f.id ? f : x)) })
 }
 
 export function removeFeature(id: string, fid: string) {
   const d = docById(id)
-  if (d) edit(id, 'Удаление признака', { ...d.record, features: d.record.features.filter((x) => x.id !== fid) }, undefined, null)
+  if (d) edit(id, 'Feature deletion', { ...d.record, features: d.record.features.filter((x) => x.id !== fid) }, undefined, null)
 }
 
 /** Features found by a tool (annotation, gene finder, ORFs) added to the record in one undoable step. */
-export function addFeatures(id: string, feats: Feature[], name = 'Новые признаки') {
+export function addFeatures(id: string, feats: Feature[], name = 'New features') {
   const d = docById(id)
   if (!d || !feats.length) return
   edit(id, name, { ...d.record, features: [...d.record.features, ...feats] })
-  toast(`Добавлено признаков: ${feats.length}`, 'ok')
+  toast(`Features added: ${feats.length}`, 'ok')
 }
 
 /** A record made by a tool becomes a new file in the project folder and opens in a tab. */
@@ -550,7 +562,7 @@ export async function createSequence(record: SeqRecord, name: string) {
     const path = await rpc<string>('doc.create', [folder, name, record])
     await refreshTree()
     await openPath(path)
-    toast(`Создан файл «${baseName(path)}»`, 'ok')
+    toast(`File created: “${baseName(path)}”`, 'ok')
   } catch (e) { fail(e) }
 }
 
@@ -596,10 +608,10 @@ export function shownEnzymes(d: Pick<Doc, 'cutters'>, display: EnzymeDisplay, ch
   })
 }
 export const ENZYME_DISPLAYS: { id: EnzymeDisplay; label: string }[] = [
-  { id: 'unique6', label: 'Уникальные (сайт 6+)' },
-  { id: 'unique', label: 'Все уникальные' },
-  { id: 'twice', label: 'Режущие 1–2 раза' },
-  { id: 'common', label: 'Популярные (1–2 раза)' },
-  { id: 'chosen', label: 'Мой набор' },
-  { id: 'none', label: 'Не показывать' },
+  { id: 'unique6', label: 'Unique (6+ cutters)' },
+  { id: 'unique', label: 'All unique' },
+  { id: 'twice', label: 'Cutting 1–2 times' },
+  { id: 'common', label: 'Popular (1–2 times)' },
+  { id: 'chosen', label: 'My set' },
+  { id: 'none', label: 'Hide' },
 ]

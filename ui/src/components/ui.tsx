@@ -51,7 +51,7 @@ export function Help({ children, width = 280 }: { children: ReactNode; width?: n
     setPos(below + 140 > window.innerHeight ? { bottom: window.innerHeight - r.top + 8, left, width } : { top: below, left, width })
   }, [open, width])
   return (
-    <span ref={ref} className={`help ${open ? 'on' : ''}`} role="button" tabIndex={0} aria-label="Пояснение"
+    <span ref={ref} className={`help ${open ? 'on' : ''}`} role="button" tabIndex={0} aria-label="Explanation"
       onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>
       ?
       {open && createPortal(<div className="help-pop" style={pos}>{children}</div>, document.body)}
@@ -68,7 +68,7 @@ export function Wait({ text, since, inline }: { text: string; since?: number; in
     return () => clearInterval(t)
   }, [])
   const secs = Math.floor((now - start.current) / 1000)
-  const time = secs >= 5 ? ` · ${secs} с` : ''
+  const time = secs >= 5 ? ` · ${secs} s` : ''
   if (inline) return <span className="wait-inline"><span className="wait-spin" aria-hidden />{text}{time}</span>
   return (
     <div className="wait" role="status" aria-live="polite">
@@ -134,7 +134,7 @@ export function Sheet({ title, onClose, children, foot, size = '' }: { title: Re
       <div className={`sheet ${size}`} role="dialog" aria-modal="true">
         <div className="sheet-head">
           <h3 className="grow">{title}</h3>
-          <button className="pill icon ghost sm" onClick={onClose} aria-label="Закрыть"><X size={15} /></button>
+          <button className="pill icon ghost sm" onClick={onClose} aria-label="Close"><X size={15} /></button>
         </div>
         <div className="sheet-body">{children}</div>
         {foot && <div className="sheet-foot">{foot}</div>}
@@ -260,7 +260,7 @@ export function DataTable<T>({ rows, columns, onPick, picked, rowKey, empty, max
   if (sort && value) {
     order.sort((a, b) => {
       const x = value(rows[a]), y = value(rows[b])
-      const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), 'ru', { numeric: true })
+      const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x ?? '').localeCompare(String(y ?? ''), 'en', { numeric: true })
       return sort.desc ? -c : c
     })
   }

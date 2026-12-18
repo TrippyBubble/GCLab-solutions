@@ -1,4 +1,5 @@
-//! The sequence model: the record, features and segments; nucleotides (complement, IUPAC, GC); editing.
+//! Sequence model: record, features, segments; nucleotides (complement, IUPAC, GC); editing.
+//! Port of SeqModel.swift.
 
 use serde::{Deserialize, Serialize};
 
@@ -70,9 +71,8 @@ pub struct SeqFeature {
     pub partial_start: bool,
     #[serde(default)]
     pub partial_end: bool,
-    /// The segments were written with the `order()` operator rather than `join()`: their order is known, but whether they
-    /// are joined into one molecule is not (INSDC Feature Table, §3.4.3). The operator used to be lost when reading, and
-    /// `order()` was written back as `join()`.
+    /// The segments are written with the `order()` operator, not `join()`: their order is known, but whether they are joined into one molecule
+    /// is not (INSDC Feature Table, section 3.4.3). The operator used to be lost on reading, and `order()` was written as `join()`.
     #[serde(default)]
     pub ordered: bool,
 }
@@ -106,8 +106,7 @@ impl SeqFeature {
         }
     }
 
-    /// The caption, as in SnapGene/Benchling: label → gene → product → locus_tag → standard_name → note → the
-    /// type.
+    /// Label as in SnapGene/Benchling: label → gene → product → locus_tag → standard_name → note → type.
     pub fn name(&self) -> String {
         for k in ["label", "gene", "product", "locus_tag", "standard_name", "note"] {
             if let Some(v) = self.qualifier(k) {
@@ -117,8 +116,7 @@ impl SeqFeature {
         self.kind.clone()
     }
 
-    /// The span on the forward strand: (start, end). An end less than the start means the feature runs across the origin of
-    /// the circle.
+    /// Span on the forward strand: (start, end). An end below the start means the feature runs across the origin of the circle.
     pub fn span(&self) -> (i64, i64) {
         if self.segments.is_empty() { return (0, 0); }
         if self.strand() < 0 {
@@ -129,7 +127,7 @@ impl SeqFeature {
     }
 }
 
-fn default_name() -> String { "Новая".to_string() }
+fn default_name() -> String { "New".to_string() }
 fn default_molecule() -> String { "DNA".to_string() }
 fn default_division() -> String { "SYN".to_string() }
 fn one() -> i64 { 1 }
@@ -195,8 +193,7 @@ impl From<RecordJson> for SeqRecord {
 impl Serialize for SeqRecord {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeMap;
-        // The bridge to the host: a binary answer holds the bytes of the record; JSON with a blob holds a reference
-        // {"$r":[offset,length]}.
+        // Bridge to Swift: in a binary answer, the record's bytes; in JSON with a block, a reference {"$r":[offset,length]}.
         if crate::bin::active() { return s.serialize_bytes(&codec::encode(self)); }
         if crate::json::blob::active() {
             let bytes = codec::encode(self);
@@ -220,12 +217,11 @@ impl Serialize for SeqRecord {
 }
 
 impl<'de> Deserialize<'de> for SeqRecord {
-    /// Either an object with the fields of the record (as in `RecordJson`) or a reference to a binary blob,
-    /// {"$r":[offset,length]}. This used to be `#[serde(untagged)]`, which first copies the whole object (all the features
-    /// and qualifiers) into an intermediate tree and only then parses it — on a 50 kbp record with two hundred features
-    /// that was the greater part of the call. Here the fields are read directly; the rules are the same: if "$r" is
-    /// present it is a reference, otherwise they are fields, missing ones take their defaults, extra ones are skipped, and
-    /// a repeated field is an error.
+    /// An object with the record's fields (like `RecordJson`) or a reference to a binary block {"$r":[offset,length]}. This used to be
+    /// `#[serde(untagged)]`, which first copies the whole object (all features and qualifiers) into an intermediate tree
+    /// and only then parses it; on a 50 kb record with two hundred features that was most of the call.
+    /// Here the fields are read directly, with the same rules: "$r" present means a reference, otherwise fields; missing ones take
+    /// their defaults, unknown ones are skipped, a repeated field is an error.
     fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
         use serde::de::{self, MapAccess, Visitor};
         enum Key { Ref, Name, Definition, Accession, Version, Molecule, Circular, Division, Date, Bases, Features, HeaderExtra, RecordsInFile, Other }
@@ -258,8 +254,7 @@ impl<'de> Deserialize<'de> for SeqRecord {
         impl<'de> Visitor<'de> for V {
             type Value = SeqRecord;
             fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { f.write_str("record object or {\"$r\":[off,len]}") }
-            /// The fields in order (this is how the former untagged form accepted them through RecordJson): any missing at
-            /// the end take their defaults.
+            /// Fields in order (as the old untagged form accepted them through RecordJson): missing ones at the end take their defaults.
             fn visit_seq<S: de::SeqAccess<'de>>(self, seq: S) -> Result<SeqRecord, S::Error> {
                 RecordJson::deserialize(de::value::SeqAccessDeserializer::new(seq)).map(SeqRecord::from)
             }
@@ -274,8 +269,7 @@ impl<'de> Deserialize<'de> for SeqRecord {
                 while let Some(k) = m.next_key::<Key>()? {
                     match k {
                         Key::Ref => {
-                            // As before (untagged): a "$r" that is not a pair of numbers is simply an extra field of the
-                            // record.
+                            // As before (untagged): a "$r" that is not a pair of numbers is just an unknown field of the record.
                             #[derive(Deserialize)]
                             #[serde(untagged)]
                             enum R { Pair([usize; 2]), Other(de::IgnoredAny) }
@@ -315,10 +309,11 @@ impl<'de> Deserialize<'de> for SeqRecord {
     }
 }
 
-/// The binary encoding of SeqRecord for the bridge: strings are a u32 length + UTF-8, numbers are i64 LE, and flags are
-/// u8. The field order is: name, definition, accession, version, molecule, circular, division, date (flag + string),
-/// bases (u32 + bytes), headerExtra (u32 + strings), recordsInFile, features (u32 + the features: id, type, partialStart,
-/// partialEnd, segments (u32 + 3×i64), qualifiers (u32 + key, value flag, value)).
+/// Binary SeqRecord for the bridge (the same format is read and written by Swift, RustCore.swift):
+/// strings are u32 length + UTF-8, numbers i64 LE, flags u8. Field order: name, definition, accession, version,
+/// molecule, circular, division, date (flag + string), bases (u32 + bytes), headerExtra (u32 + strings),
+/// recordsInFile, features (u32 + features: id, type, partialStart, partialEnd, segments (u32 + 3×i64),
+/// qualifiers (u32 + key, value flag, value)).
 pub mod codec {
     use super::*;
 
@@ -434,9 +429,14 @@ impl SeqRecord {
         out
     }
 
-    /// Replaces [x, y) with `new`. Features are shifted; those deleted entirely disappear, those partly affected are
-    /// trimmed, and an insertion inside a feature lengthens it.
+    /// Replaces [x, y) with `new`. Features shift; wholly deleted ones disappear, touched ones are trimmed,
+    /// an insertion inside a feature lengthens it.
+    /// Bounds are brought into the molecule: `x` and `y` are clamped to [0, length] and `y` is never below `x`.
+    /// Out-of-range bounds (a stale selection, a selection across the ring origin) used to panic on the splice.
     pub fn replace(&mut self, x: i64, y: i64, new: &[u8]) {
+        let len = self.bases.len() as i64;
+        let x = x.clamp(0, len);
+        let y = y.clamp(x, len);
         let n = new.len() as i64;
         let delta = n - (y - x);
         self.bases.splice(x as usize..y as usize, new.iter().copied());
@@ -557,14 +557,16 @@ pub mod dna {
     }
 
     pub fn gc_percent(s: &[u8]) -> f64 {
-        // G, C, S against A, T, W. The comparisons are done in blocks, which the compiler unrolls into SIMD.
+        // G, C, S against A, T, W. Comparisons in blocks: the compiler unrolls them into SIMD.
+        // `b & !0x20` upper-cases a letter (and leaves any other byte unmatched): lower-case bases, which
+        // GenBank writes in ORIGIN, counted as neither GC nor AT and the answer came out as zero.
         let (mut gc, mut at) = (0u64, 0u64);
         for chunk in s.chunks(255 * 32) {
             let (mut g, mut a) = ([0u8; 32], [0u8; 32]);
             let mut it = chunk.chunks_exact(32);
             for block in &mut it {
                 for k in 0..32 {
-                    let b = block[k];
+                    let b = block[k] & !0x20;
                     g[k] += ((b == b'G') | (b == b'C') | (b == b'S')) as u8;
                     a[k] += ((b == b'A') | (b == b'T') | (b == b'W')) as u8;
                 }
@@ -572,6 +574,7 @@ pub mod dna {
             gc += g.iter().map(|&x| x as u64).sum::<u64>();
             at += a.iter().map(|&x| x as u64).sum::<u64>();
             for &b in it.remainder() {
+                let b = b & !0x20;
                 if b == b'G' || b == b'C' || b == b'S' { gc += 1; } else if b == b'A' || b == b'T' || b == b'W' { at += 1; }
             }
         }
@@ -581,7 +584,8 @@ pub mod dna {
     /// The molecular mass of a single-stranded oligonucleotide (without the 5′ phosphate), g/mol — as in OligoAnalyzer.
     pub fn oligo_mw(s: &[u8]) -> f64 {
         let (mut a, mut c, mut g, mut t) = (0.0, 0.0, 0.0, 0.0);
-        for &b in s { match b { b'A' => a += 1.0, b'C' => c += 1.0, b'G' => g += 1.0, b'T' => t += 1.0, _ => {} } }
+        // Case-insensitive, like `gc_percent`: lower-case bases gave a mass of −61.96 g/mol.
+        for &b in s { match b & !0x20 { b'A' => a += 1.0, b'C' => c += 1.0, b'G' => g += 1.0, b'T' => t += 1.0, _ => {} } }
         a * 313.21 + c * 289.18 + g * 329.21 + t * 304.2 - 61.96
     }
 }
@@ -593,7 +597,7 @@ mod record_json_tests {
     #[test]
     fn record_reads_fields_defaults_and_rejects_duplicates() {
         let r: SeqRecord = serde_json::from_str(r#"{"bases":"ACGT","circular":true,"extra":{"x":[1,2]},"features":[]}"#).unwrap();
-        assert_eq!((r.name.as_str(), r.molecule.as_str(), r.division.as_str(), r.records_in_file), ("Новая", "DNA", "SYN", 1));
+        assert_eq!((r.name.as_str(), r.molecule.as_str(), r.division.as_str(), r.records_in_file), ("New", "DNA", "SYN", 1));
         assert_eq!((r.bases.as_slice(), r.circular, r.date.clone()), (&b"ACGT"[..], true, None));
         let full = SeqRecord { name: "p".into(), definition: "d".into(), accession: "A1".into(), version: "A1.2".into(), molecule: "ds-DNA".into(),
             circular: false, division: "BCT".into(), date: Some("01-JAN-2026".into()), bases: b"ACGTN".to_vec(),
@@ -601,11 +605,11 @@ mod record_json_tests {
         let text = crate::json::to_string(&full).unwrap();
         assert_eq!(serde_json::from_str::<SeqRecord>(&text).unwrap(), full);
         assert!(serde_json::from_str::<SeqRecord>(r#"{"name":"a","name":"b"}"#).is_err());
-        assert!(serde_json::from_str::<SeqRecord>(r#"{"$r":[0,4]}"#).is_err(), "ссылка без двоичного блока");
+        assert!(serde_json::from_str::<SeqRecord>(r#"{"$r":[0,4]}"#).is_err(), "a reference without a binary block");
         let list: SeqRecord = serde_json::from_str(r#"["p","d"]"#).unwrap();
-        assert_eq!((list.name.as_str(), list.definition.as_str(), list.division.as_str()), ("p", "d", "SYN"), "поля по порядку, как прежде");
+        assert_eq!((list.name.as_str(), list.definition.as_str(), list.division.as_str()), ("p", "d", "SYN"), "fields in order, as before");
         let odd: SeqRecord = serde_json::from_str(r#"{"$r":"x","bases":"AC"}"#).unwrap();
-        assert_eq!(odd.bases, b"AC", "«$r» не пара чисел — лишнее поле, как у прежнего untagged");
+        assert_eq!(odd.bases, b"AC", "“$r” that is not a pair of numbers is an extra field, as with the former untagged");
     }
 
     #[test]

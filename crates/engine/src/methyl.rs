@@ -68,9 +68,9 @@ pub fn scan(record: Value, names: Option<Vec<String>>, strain: Vec<Methylase>) -
                     lead = lead.max(2 - shift);
                     tail = tail.max(end - len + 2);
                     let stop = wrap(hit.start + m, n);
-                    let mut line = format!("{}: мотив {} в {}..{}", me.raw(), String::from_utf8_lossy(me.motif()), hit.start + 1, if stop == 0 { n } else { stop });
-                    if hit.strand < 0 { line.push_str(" (обратная цепь)"); }
-                    line.push_str(&format!(", метка {} на парах оснований {}; в сайт попадает {}.", me.modification(), positions(&own), positions(&inside)));
+                    let mut line = format!("{}: motif {} in {}..{}", me.raw(), String::from_utf8_lossy(me.motif()), hit.start + 1, if stop == 0 { n } else { stop });
+                    if hit.strand < 0 { line.push_str(" (reverse strand)"); }
+                    line.push_str(&format!(", mark {} on base pairs {}; the site contains {}.", me.modification(), positions(&own), positions(&inside)));
                     details.push(line);
                 }
             }

@@ -19,11 +19,12 @@ pub fn grouped(n: i64) -> String {
     if n < 0 { format!("-{out}") } else { out }
 }
 
-/// A number with a word in the right grammatical case: plural(1, "рид", "рида", "ридов") → «1 рид», 3 → «3 рида», 5 → «5 ридов».
+/// A number with its noun in the English singular or plural: plural(1, "read", "reads", "reads") → "1 read",
+/// 3 → "3 reads". `few` is kept so that callers written for languages with three forms still compile; English uses
+/// `one` for exactly one and `many` otherwise.
 pub fn plural(n: i64, one: &str, few: &str, many: &str) -> String {
-    let a = n.abs() % 100;
-    let b = a % 10;
-    let word = if (11..=14).contains(&a) { many } else if b == 1 { one } else if (2..=4).contains(&b) { few } else { many };
+    let _ = few;
+    let word = if n.abs() == 1 { one } else { many };
     format!("{} {}", grouped(n), word)
 }
 

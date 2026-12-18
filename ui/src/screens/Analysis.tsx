@@ -11,11 +11,11 @@ import { RnaPanel } from './analysis/Rna'
 
 type Group = 'tools' | 'clones' | 'align' | 'profiles' | 'rna'
 const GROUPS: { id: Group; label: string }[] = [
-  { id: 'tools', label: 'Разметка' },
-  { id: 'clones', label: 'Клоны' },
-  { id: 'align', label: 'Выравнивание' },
-  { id: 'profiles', label: 'Профили' },
-  { id: 'rna', label: 'Укладка РНК' },
+  { id: 'tools', label: 'Annotation' },
+  { id: 'clones', label: 'Clones' },
+  { id: 'align', label: 'Alignment' },
+  { id: 'profiles', label: 'Profiles' },
+  { id: 'rna', label: 'RNA folding' },
 ]
 
 export function AnalysisTab({ d }: { d: Doc }) {

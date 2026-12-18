@@ -32,7 +32,7 @@ export function Splitter({ dir, size, sign, onSize, onReset, style, inline }: {
   const body = dir === 'x' ? 'resizing-x' : 'resizing-y'
   const end = () => { start.current = null; document.body.classList.remove(body) }
   return (
-    <div className={`splitter ${dir} ${inline ? 'inline' : ''}`} style={style} title="Потяните, чтобы изменить размер. Двойной щелчок возвращает обычный."
+    <div className={`splitter ${dir} ${inline ? 'inline' : ''}`} style={style} title="Drag to resize. Double-click restores the default size."
       onPointerDown={(e) => {
         if (e.button !== 0) return
         e.preventDefault()

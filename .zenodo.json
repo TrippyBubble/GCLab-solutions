@@ -1,7 +1,7 @@
 {
   "title": "GCLab",
   "upload_type": "software",
-  "description": "<p>GCLab is a desktop application for plasmid and sequence work: restriction analysis, primer and PCR design, CRISPR guides, gene and protein analysis, in-silico assembly, Sanger read assembly and RNA folding. All computation is done by a self-contained core written in Rust; the user interface only asks the core and draws the answer. The parameter sets and reference data are documented, with their sources, in THIRD-PARTY.md.</p>",
+  "description": "<p>GCLab is a desktop application for plasmid and sequence work: restriction analysis, primer and PCR design, CRISPR guides, gene and protein analysis, in-silico assembly, Sanger read assembly and RNA folding. All computation is done by a self-contained core written in Rust; the user interface only asks the core and draws the answer. The parameter sets and reference data are documented, with their sources, in docs/THIRD-PARTY.md.</p>",
   "license": "GPL-3.0-or-later",
   "access_right": "open",
   "creators": [

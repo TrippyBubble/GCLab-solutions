@@ -56,7 +56,7 @@ impl DigestBufferTable {
     }
 }
 
-fn err_line(n: usize, what: &str) -> Error { Error::typed("DigestBufferError", serde_json::json!({"atLine": {"_0": n, "_1": what}}), &format!("Строка {n}: {what}")) }
+fn err_line(n: usize, what: &str) -> Error { Error::typed("DigestBufferError", serde_json::json!({"atLine": {"_0": n, "_1": what}}), &format!("Line {n}: {what}")) }
 fn err_file(what: &str) -> Error { Error::typed("DigestBufferError", serde_json::json!({"file": {"_0": what}}), what) }
 
 const CP1251: [u16; 128] = [
@@ -96,7 +96,7 @@ const RECOMMENDED: &[&str] = &["recommended", "recommendedbuffer", "рекоме
 const TEMPERATURE: &[&str] = &["temperature", "temp", "temp.", "temperature,°c", "temperature(°c)", "temperature°c", "incubationtemperature",
     "t,°c", "t(°c)", "t°c", "°c", "температура", "температура,°c", "температура(°c)", "температура°c", "температураинкубации"];
 const NOTES: &[&str] = &["notes", "note", "comment", "comments", "примечание", "примечания", "комментарий", "комментарии"];
-const UNKNOWN_MARKS: &[&str] = &["-", "\u{2013}", "\u{2014}", "\u{2212}", "?", "n/a", "na", "nd", "n.d.", "н/д", "нд", "н.д.", "нет данных", "unknown"];
+const UNKNOWN_MARKS: &[&str] = &["-", "\u{2013}", "\u{2014}", "\u{2212}", "?", "n/a", "na", "nd", "n.d.", "н/д", "нд", "н.д.", "нет данных", "no data", "unknown"];
 
 fn column(title: &str) -> Column {
     let key = normalized_buffer(title).replace("°\u{0441}", "°c");
@@ -126,7 +126,7 @@ pub fn parse_csv(text: &str) -> Result<DigestBufferTable, Error> {
         }
         if header_line == 0 {
             sep = detect_separator(raw);
-            let titles = split_line(raw, sep).ok_or_else(|| err_line(number, "не закрыта кавычка"))?;
+            let titles = split_line(raw, sep).ok_or_else(|| err_line(number, "unclosed quote"))?;
             let mut keys: HashSet<String> = HashSet::new();
             let (mut has_r, mut has_t, mut has_n) = (false, false, false);
             for cell in titles.iter().skip(1) {
@@ -135,33 +135,33 @@ pub fn parse_csv(text: &str) -> Result<DigestBufferTable, Error> {
                 match &kind {
                     Column::Buffer(name) => {
                         let key = normalized_buffer(name);
-                        if keys.contains(&key) { return Err(err_line(number, &format!("буфер «{name}» указан в заголовке дважды"))); }
+                        if keys.contains(&key) { return Err(err_line(number, &format!("buffer “{name}” is given twice in the header"))); }
                         keys.insert(key);
                         buffers.push(name.clone());
                     }
-                    Column::Recommended => { if has_r { return Err(err_line(number, "столбец рекомендуемого буфера указан дважды")); } has_r = true; }
-                    Column::Temperature => { if has_t { return Err(err_line(number, "столбец температуры указан дважды")); } has_t = true; }
-                    Column::Notes => { if has_n { return Err(err_line(number, "столбец примечаний указан дважды")); } has_n = true; }
+                    Column::Recommended => { if has_r { return Err(err_line(number, "the recommended-buffer column is given twice")); } has_r = true; }
+                    Column::Temperature => { if has_t { return Err(err_line(number, "the temperature column is given twice")); } has_t = true; }
+                    Column::Notes => { if has_n { return Err(err_line(number, "the notes column is given twice")); } has_n = true; }
                     Column::Unnamed => {}
                 }
                 columns.push(kind);
             }
-            if buffers.is_empty() { return Err(err_line(number, "в заголовке нет столбцов буферов: первый столбец — фермент, дальше по столбцу на буфер, разделитель — «;», «,» или табуляция")); }
+            if buffers.is_empty() { return Err(err_line(number, "the header has no buffer columns: the first column is the enzyme, then one column per buffer, separated by “;”, “,” or a tab")); }
             header_line = number;
             continue;
         }
-        let raw_cells = split_line(raw, sep).ok_or_else(|| err_line(number, "не закрыта кавычка"))?;
+        let raw_cells = split_line(raw, sep).ok_or_else(|| err_line(number, "unclosed quote"))?;
         let cells: Vec<String> = raw_cells.iter().map(|c| trim_ws(c).to_string()).collect();
         if cells.iter().all(|c| c.is_empty()) { continue; }
         let name = cells[0].clone();
-        if name.is_empty() { return Err(err_line(number, "в первом столбце нет названия фермента")); }
+        if name.is_empty() { return Err(err_line(number, "the first column has no enzyme name")); }
         let key = normalized_name(&name);
-        if key.is_empty() { return Err(err_line(number, &format!("в названии фермента «{name}» нет букв"))); }
-        if let Some(earlier) = seen.get(&key) { return Err(err_line(number, &format!("фермент «{name}» уже был в строке {earlier}"))); }
+        if key.is_empty() { return Err(err_line(number, &format!("the enzyme name “{name}” has no letters"))); }
+        if let Some(earlier) = seen.get(&key) { return Err(err_line(number, &format!("enzyme “{name}” was already on line {earlier}"))); }
         seen.insert(key, number);
         if cells.len() > columns.len() + 1 {
             for extra in &cells[columns.len() + 1..] {
-                if !extra.is_empty() { return Err(err_line(number, &format!("значений больше, чем столбцов в заголовке (строка {header_line}): лишнее «{extra}»"))); }
+                if !extra.is_empty() { return Err(err_line(number, &format!("more values than header columns (line {header_line}): extra “{extra}”"))); }
             }
         }
         let mut activities = BTreeMap::new();
@@ -172,22 +172,22 @@ pub fn parse_csv(text: &str) -> Result<DigestBufferTable, Error> {
                 Column::Buffer(buffer) => match parse_activity(&cell) {
                     Cell::Unknown => {}
                     Cell::Value(a) => { activities.insert(buffer.clone(), a); }
-                    Cell::Invalid(why) => return Err(err_line(number, &format!("столбец «{buffer}»: {why}"))),
+                    Cell::Invalid(why) => return Err(err_line(number, &format!("column “{buffer}”: {why}"))),
                 },
                 Column::Recommended => if !cell.is_empty() { recommended = Some(cell); },
                 Column::Temperature => {
                     let (v, ok) = parse_temperature(&cell);
-                    if !ok { return Err(err_line(number, &format!("не разобрать температуру «{cell}»: нужно число градусов Цельсия"))); }
+                    if !ok { return Err(err_line(number, &format!("cannot read the temperature “{cell}”: a number of degrees Celsius is needed"))); }
                     temperature = v;
                 }
                 Column::Notes => notes = cell,
-                Column::Unnamed => if !cell.is_empty() { return Err(err_line(number, &format!("значение «{cell}» стоит в столбце без названия (заголовок — строка {header_line})"))); },
+                Column::Unnamed => if !cell.is_empty() { return Err(err_line(number, &format!("value “{cell}” is in a column without a name (the header is line {header_line})"))); },
             }
         }
         entries.push(DigestBufferEntry { enzyme: name, activities, recommended, temperature, notes });
     }
-    if header_line == 0 { return Err(err_file("В файле нет таблицы: нужна строка заголовка — фермент и названия буферов")); }
-    if entries.is_empty() { return Err(err_file("В таблице нет ни одного фермента")); }
+    if header_line == 0 { return Err(err_file("The file has no table: a header line is needed — the enzyme and the buffer names")); }
+    if entries.is_empty() { return Err(err_file("The table has no enzymes")); }
     Ok(DigestBufferTable { source, buffers, entries })
 }
 
@@ -202,7 +202,7 @@ fn comment_text(trimmed: &str) -> Option<String> {
 
 fn source_value(comment: &str) -> Option<String> {
     let lower = comment.to_lowercase();
-    for key in ["source", "источник"] {
+    for key in ["source", "source"] {
         if lower.starts_with(key) {
             let rest = trim_ws(crate::text::drop_first(comment, key.chars().count()));
             if rest.starts_with(':') || rest.starts_with('=') { return Some(trim_ws(&rest[1..]).to_string()); }
@@ -253,7 +253,7 @@ pub fn parse_activity(raw: &str) -> Cell {
     if s1.is_empty() || UNKNOWN_MARKS.contains(&s1.to_lowercase().as_str()) { return Cell::Unknown; }
     let mut s = s1.replace(' ', "").replace(',', ".");
     for m in ["\u{2212}", "\u{2013}", "\u{2014}"] { s = s.replace(m, "-"); }
-    let bad = format!("не разобрать активность «{raw}»: нужно число процентов, запись «<10» или диапазон «50-100»; пустая клетка — данных нет");
+    let bad = format!("cannot read the activity “{raw}”: a percentage is needed, written as “<10” or a range “50-100”; an empty cell means no data");
     if s.starts_with('<') || s.starts_with('\u{2264}') {
         let rest = crate::text::drop_first(&s, 1);
         return match non_negative(rest) { Some(l) if l > 0.0 => Cell::Value(DigestActivity { low: 0.0, high: l, is_below: true }), _ => Cell::Invalid(bad) };
@@ -278,54 +278,54 @@ pub fn parse_temperature(raw: &str) -> (Option<f64>, bool) {
 
 pub fn parse_json(text: &str) -> Result<DigestBufferTable, Error> {
     let t = strip_bom(text);
-    let parsed: serde_json::Value = serde_json::from_str(&t).map_err(|e| err_line(e.line().max(1), &format!("файл не читается как JSON ({e})")))?;
-    let root = parsed.as_object().ok_or_else(|| err_file("В JSON нужен объект с полями source, buffers и enzymes"))?;
+    let parsed: serde_json::Value = serde_json::from_str(&t).map_err(|e| err_line(e.line().max(1), &format!("the file cannot be read as JSON ({e})")))?;
+    let root = parsed.as_object().ok_or_else(|| err_file("The JSON needs an object with the fields source, buffers and enzymes"))?;
     let source = root.get("source").and_then(|v| v.as_str()).map(|s| trim_ws_nl(s).to_string()).unwrap_or_default();
-    let raw_buffers = root.get("buffers").and_then(|v| v.as_array()).filter(|a| !a.is_empty()).ok_or_else(|| err_file("В JSON нет списка буферов «buffers»"))?;
+    let raw_buffers = root.get("buffers").and_then(|v| v.as_array()).filter(|a| !a.is_empty()).ok_or_else(|| err_file("The JSON has no buffer list “buffers”"))?;
     let mut buffers = vec![];
     let mut by_key: HashMap<String, String> = HashMap::new();
     for item in raw_buffers {
-        let raw = item.as_str().ok_or_else(|| err_file("В списке «buffers» должны быть названия буферов — строки"))?;
+        let raw = item.as_str().ok_or_else(|| err_file("The “buffers” list must hold buffer names as strings"))?;
         let name = trim_ws(raw).to_string();
         let key = normalized_buffer(&name);
-        if key.is_empty() { return Err(err_file("В списке «buffers» есть пустое название")); }
-        if by_key.contains_key(&key) { return Err(err_file(&format!("Буфер «{name}» указан в «buffers» дважды"))); }
+        if key.is_empty() { return Err(err_file("The “buffers” list has an empty name")); }
+        if by_key.contains_key(&key) { return Err(err_file(&format!("Buffer “{name}” is given twice in “buffers”"))); }
         by_key.insert(key, name.clone());
         buffers.push(name);
     }
-    let raw_enzymes = root.get("enzymes").and_then(|v| v.as_array()).ok_or_else(|| err_file("В JSON нет списка ферментов «enzymes»"))?;
+    let raw_enzymes = root.get("enzymes").and_then(|v| v.as_array()).ok_or_else(|| err_file("The JSON has no enzyme list “enzymes”"))?;
     let number = |v: &serde_json::Value| -> Option<f64> { if v.is_string() { None } else if let Some(b) = v.as_bool() { Some(if b { 1.0 } else { 0.0 }) } else { v.as_f64() } };
     let mut entries = vec![];
     let mut seen: HashMap<String, usize> = HashMap::new();
     for (offset, item) in raw_enzymes.iter().enumerate() {
         let position = offset + 1;
-        let fields = item.as_object().ok_or_else(|| err_file(&format!("Фермент №{position}: нужен объект с полями name и activity")))?;
-        let raw_name = fields.get("name").and_then(|v| v.as_str()).ok_or_else(|| err_file(&format!("Фермент №{position}: нет названия «name»")))?;
+        let fields = item.as_object().ok_or_else(|| err_file(&format!("Enzyme no.{position}: an object with the fields name and activity is needed")))?;
+        let raw_name = fields.get("name").and_then(|v| v.as_str()).ok_or_else(|| err_file(&format!("Enzyme no.{position}: no name “name”")))?;
         let name = trim_ws(raw_name).to_string();
         let key = normalized_name(&name);
-        if key.is_empty() { return Err(err_file(&format!("Фермент №{position}: в названии «{name}» нет букв"))); }
-        if let Some(e) = seen.get(&key) { return Err(err_file(&format!("Фермент №{position} ({name}) уже был под №{e}"))); }
+        if key.is_empty() { return Err(err_file(&format!("Enzyme no.{position}: the name “{name}” has no letters"))); }
+        if let Some(e) = seen.get(&key) { return Err(err_file(&format!("Enzyme no.{position} ({name}) was already given as no.{e}"))); }
         seen.insert(key, position);
-        let place = format!("Фермент №{position} ({name})");
+        let place = format!("Enzyme no.{position} ({name})");
         let mut activities = BTreeMap::new();
         if let Some(raw_activity) = fields.get("activity").filter(|v| !v.is_null()) {
-            let cells = raw_activity.as_object().ok_or_else(|| err_file(&format!("{place}: «activity» — объект «буфер: проценты»")))?;
+            let cells = raw_activity.as_object().ok_or_else(|| err_file(&format!("{place}: “activity” — an object “buffer: percent”")))?;
             let mut keys: Vec<&String> = cells.keys().collect();
             keys.sort();
             for bk in keys {
-                let buffer = by_key.get(&normalized_buffer(bk)).ok_or_else(|| err_file(&format!("{place}: буфера «{bk}» нет в списке «buffers»")))?;
+                let buffer = by_key.get(&normalized_buffer(bk)).ok_or_else(|| err_file(&format!("{place}: buffer “{bk}” is not in the “buffers” list")))?;
                 let value = &cells[bk];
                 if value.is_null() { continue; }
                 if let Some(written) = value.as_str() {
                     match parse_activity(written) {
                         Cell::Unknown => {}
                         Cell::Value(a) => { activities.insert(buffer.clone(), a); }
-                        Cell::Invalid(why) => return Err(err_file(&format!("{place}, буфер «{buffer}»: {why}"))),
+                        Cell::Invalid(why) => return Err(err_file(&format!("{place}, buffer “{buffer}”: {why}"))),
                     }
                 } else if let Some(p) = number(value) {
-                    if !p.is_finite() || p < 0.0 { return Err(err_file(&format!("{place}, буфер «{buffer}»: активность не может быть отрицательной"))); }
+                    if !p.is_finite() || p < 0.0 { return Err(err_file(&format!("{place}, buffer “{buffer}”: activity cannot be negative"))); }
                     activities.insert(buffer.clone(), DigestActivity::exact(p));
-                } else { return Err(err_file(&format!("{place}, буфер «{buffer}»: активность — число, строка или null"))); }
+                } else { return Err(err_file(&format!("{place}, buffer “{buffer}”: activity is a number, a string or null"))); }
             }
         }
         let recommended = fields.get("recommended").and_then(|v| v.as_str()).map(|m| trim_ws(m).to_string()).filter(|m| !m.is_empty());
@@ -333,15 +333,15 @@ pub fn parse_json(text: &str) -> Result<DigestBufferTable, Error> {
         if let Some(rt) = fields.get("temperature").filter(|v| !v.is_null()) {
             if let Some(w) = rt.as_str() {
                 let (v, ok) = parse_temperature(w);
-                if !ok { return Err(err_file(&format!("{place}: не разобрать температуру «{w}»: нужно число градусов Цельсия"))); }
+                if !ok { return Err(err_file(&format!("{place}: cannot read the temperature “{w}”: a number of degrees Celsius is needed"))); }
                 temperature = v;
             } else if let Some(d) = number(rt).filter(|d| d.is_finite()) { temperature = Some(d); }
-            else { return Err(err_file(&format!("{place}: температура — число градусов Цельсия"))); }
+            else { return Err(err_file(&format!("{place}: temperature is a number of degrees Celsius"))); }
         }
         let notes = fields.get("notes").and_then(|v| v.as_str()).map(|n| trim_ws_nl(n).to_string()).unwrap_or_default();
         entries.push(DigestBufferEntry { enzyme: name, activities, recommended, temperature, notes });
     }
-    if entries.is_empty() { return Err(err_file("В таблице нет ни одного фермента")); }
+    if entries.is_empty() { return Err(err_file("The table has no enzymes")); }
     Ok(DigestBufferTable { source, buffers, entries })
 }
 
@@ -385,10 +385,10 @@ fn row(s: &DigestEnzymeStatus, buffer: &str) -> DigestEnzymeActivity {
 }
 
 fn listing(rows: &[DigestEnzymeActivity]) -> String {
-    rows.iter().map(|r| format!("{} — {}", r.enzyme, r.activity.map(|a| a.label()).unwrap_or_else(|| "нет данных".into()))).collect::<Vec<_>>().join(", ")
+    rows.iter().map(|r| format!("{} — {}", r.enzyme, r.activity.map(|a| a.label()).unwrap_or_else(|| "no data".into()))).collect::<Vec<_>>().join(", ")
 }
 fn gaps(c: &[DigestBufferCandidate]) -> Vec<String> {
-    c.iter().filter(|x| x.level == Level::Unknown).map(|x| format!("«{}» — нет данных для {}", x.buffer, x.unknown.join(", "))).collect()
+    c.iter().filter(|x| x.level == Level::Unknown).map(|x| format!("“{}” — no data for {}", x.buffer, x.unknown.join(", "))).collect()
 }
 
 fn strongest(entry: &DigestBufferEntry, table: &DigestBufferTable) -> Option<String> {
@@ -503,37 +503,37 @@ pub fn advise(names: &[String], table: &DigestBufferTable) -> DigestBufferAdvice
     let needs_cleanup = step_buffers.len() > 1;
     let threshold = format!("{}%", nf(ACCEPTABLE, 0));
     let summary = if table.is_empty() {
-        "Буфер неизвестен: таблица активности ферментов в буферах не загружена. Загрузите свою таблицу (CSV или JSON) — чисел производителей в программе нет.".to_string()
-    } else if statuses.is_empty() { "Не выбраны ферменты.".into() }
+        "Buffer unknown: no table of enzyme activity in buffers is loaded. Load your own table (CSV or JSON) — the program ships no manufacturer figures.".to_string()
+    } else if statuses.is_empty() { "No enzymes selected.".into() }
     else if !missing.is_empty() {
         let who = missing.join(", ");
-        if missing.len() == 1 { format!("Буфер неизвестен: фермента {who} нет в таблице.") } else { format!("Буфер неизвестен: ферментов {who} нет в таблице.") }
+        if missing.len() == 1 { format!("Buffer unknown: enzyme {who} is not in the table.") } else { format!("Buffer unknown: enzymes {who} are not in the table.") }
     } else {
         match verdict {
             Verdict::Simultaneous => best.as_ref().map(|c| {
                 let v = listing(&c.activities);
-                if statuses.len() == 1 { format!("Фермент работает в буфере «{}»: {}.", c.buffer, v) }
-                else if statuses.len() == 2 { format!("Оба фермента работают в буфере «{}»: {}.", c.buffer, v) }
-                else { format!("Все ферменты работают в буфере «{}»: {}.", c.buffer, v) }
+                if statuses.len() == 1 { format!("The enzyme works in buffer “{}”: {}.", c.buffer, v) }
+                else if statuses.len() == 2 { format!("Both enzymes work in buffer “{}”: {}.", c.buffer, v) }
+                else { format!("All enzymes work in buffer “{}”: {}.", c.buffer, v) }
             }).unwrap_or_default(),
             Verdict::Reduced => best.as_ref().map(|c| {
                 let v = listing(&c.activities);
-                if statuses.len() == 1 { format!("В буфере «{}» фермент работает со сниженной активностью: {}.", c.buffer, v) }
-                else { format!("Одновременная рестрикция возможна в буфере «{}» со сниженной активностью: {}. Ограничивает {}.", c.buffer, v, c.limiting.clone().unwrap_or_else(|| "—".into())) }
+                if statuses.len() == 1 { format!("In buffer “{}” an enzyme works with reduced activity: {}.", c.buffer, v) }
+                else { format!("A double digest is possible in buffer “{}” with reduced activity: {}. Limiting: {}.", c.buffer, v, c.limiting.clone().unwrap_or_else(|| "—".into())) }
             }).unwrap_or_default(),
-            Verdict::Sequential => if statuses.len() == 1 { format!("Ни в одном буфере таблицы фермент не достигает {threshold}.") }
-                else { format!("Общего буфера нет: в каждом буфере таблицы хотя бы один фермент ниже {threshold}. Нужна последовательная рестрикция.") },
-            Verdict::Undetermined => format!("Буфер неизвестен: в буферах, которые могли бы подойти, активность известна не для всех ферментов ({}).", gaps(&ranked).join("; ")),
+            Verdict::Sequential => if statuses.len() == 1 { format!("In no buffer of the table does the enzyme reach {threshold}.") }
+                else { format!("No common buffer: in every buffer of the table at least one enzyme is below {threshold}. A sequential digest is needed.") },
+            Verdict::Undetermined => format!("Buffer unknown: in the buffers that could fit, the activity is not known for every enzyme ({}).", gaps(&ranked).join("; ")),
         }
     };
     let mut notes = vec![];
-    if verdict == Verdict::Reduced { let h = gaps(&ranked); if !h.is_empty() { notes.push(format!("Не оценены буферы с пропусками в таблице: {}.", h.join("; "))); } }
+    if verdict == Verdict::Reduced { let h = gaps(&ranked); if !h.is_empty() { notes.push(format!("Buffers with gaps in the table were not assessed: {}.", h.join("; "))); } }
     if needs_cleanup {
-        notes.push("Между шагами нужна очистка ДНК или смена буфера: шаги идут в разных буферах.".into());
-        notes.push("Порядок шагов — как в запросе: таблица активности его не задаёт.".into());
+        notes.push("Clean up the DNA or change the buffer between steps: the steps use different buffers.".into());
+        notes.push("The order of steps is as requested: the activity table does not set it.".into());
     }
     for st in &steps { for item in &st.enzymes { if item.level == Level::Insufficient {
-        notes.push(format!("{} ни в одном буфере таблицы не достигает {}: на шаге {} взят лучший из известных буферов.", item.enzyme, threshold, st.number));
+        notes.push(format!("{} reaches {} in no buffer of the table: at step {} the best of the known buffers is taken.", item.enzyme, threshold, st.number));
     } } }
     let (mut parts, mut distinct) = (vec![], vec![]);
     for s in &statuses {
@@ -542,9 +542,9 @@ pub fn advise(names: &[String], table: &DigestBufferTable) -> DigestBufferAdvice
         if !distinct.contains(&d) { distinct.push(d); }
     }
     let temperatures_differ = distinct.len() > 1;
-    if temperatures_differ { notes.push(format!("Температуры инкубации в таблице разные: {}.", parts.join(", "))); }
-    for s in &statuses { if let Some(k) = &s.entry { if !k.notes.is_empty() { notes.push(format!("{} — примечание из таблицы: {}", s.name, k.notes)); } } }
+    if temperatures_differ { notes.push(format!("The incubation temperatures in the table differ: {}.", parts.join(", "))); }
+    for s in &statuses { if let Some(k) = &s.entry { if !k.notes.is_empty() { notes.push(format!("{} — note from the table: {}", s.name, k.notes)); } } }
     DigestBufferAdvice { source: table.source.clone(), enzymes: statuses, missing, candidates: ranked, verdict, best, sequential: steps, needs_cleanup, temperatures_differ, summary, notes }
 }
 
-pub fn convention_note() -> String { format!("Пороги {}% и {}% — соглашение GCLab, а не данные производителя; запись «<10» и диапазон оцениваются по нижней границе.", nf(COMFORTABLE, 0), nf(ACCEPTABLE, 0)) }
+pub fn convention_note() -> String { format!("Thresholds {}% and {}% are a GCLab convention, not manufacturer data; an entry “<10” and a range are judged by the lower bound.", nf(COMFORTABLE, 0), nf(ACCEPTABLE, 0)) }

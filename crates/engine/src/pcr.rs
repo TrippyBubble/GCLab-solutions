@@ -26,13 +26,13 @@ fn mutation(s: &PrimerSite) -> Option<String> {
         let mut list = s.substitutions.clone();
         list.sort_by_key(|x| x.position);
         let t: Vec<String> = list.iter().map(|x| format!("{} {}→{}", x.position + 1, x.from as char, x.to as char)).collect();
-        parts.push(format!("{}{}", if t.len() == 1 { "замена " } else { "замены " }, t.join(", ")));
+        parts.push(format!("{}{}", if t.len() == 1 { "substitution " } else { "substitutions " }, t.join(", ")));
     }
     if let Some(a) = &s.arm {
         let inserted = a.insertion.len() as i64;
-        if a.deleted == 0 { parts.push(format!("вставка {} нт перед {}", inserted, a.gap_start + 1)); }
-        else if inserted == 0 { parts.push(format!("делеция {} п.н. ({}–{})", a.deleted, a.gap_start + 1, if a.gap_end == 0 { a.gap_start + a.deleted } else { a.gap_end })); }
-        else { parts.push(format!("замена участка {} п.н. (с {}) на {} нт", a.deleted, a.gap_start + 1, inserted)); }
+        if a.deleted == 0 { parts.push(format!("insertion of {} nt before {}", inserted, a.gap_start + 1)); }
+        else if inserted == 0 { parts.push(format!("deletion of {} bp ({}–{})", a.deleted, a.gap_start + 1, if a.gap_end == 0 { a.gap_start + a.deleted } else { a.gap_end })); }
+        else { parts.push(format!("region replacement {} bp (from {}) with {} nt", a.deleted, a.gap_start + 1, inserted)); }
     }
     if parts.is_empty() { None } else { Some(parts.join("; ")) }
 }
@@ -84,13 +84,13 @@ pub fn pair(forward: String, reverse: String, record: Value, c: TmConditions) ->
 /// clipped at the ends of the product (a clipped end is marked partial, as SnapGene does).
 pub fn product_record(record: Value, product: Value, forward: String, reverse: String) -> Result<Value, CallError> {
     let src = record_of(record)?;
-    let p: Product = serde_json::from_value(product).map_err(|e| CallError::msg(format!("продукт не разобрать: {e}")))?;
+    let p: Product = serde_json::from_value(product).map_err(|e| CallError::msg(format!("cannot parse the product: {e}")))?;
     let (f, rv) = (clean(&forward), clean(&reverse));
     let (fp, rp) = if p.swapped { (&rv, &f) } else { (&f, &rv) };
     let n = src.length();
     let length = p.length();
     let tail = fp.len() as i64 - p.forward.annealed;
-    let mut r = SeqRecord { name: format!("{}_PCR_{}", src.name, length), definition: format!("ПЦР-продукт {} п.н. на матрице {}", length, src.name),
+    let mut r = SeqRecord { name: format!("{}_PCR_{}", src.name, length), definition: format!("PCR product {} bp on the template {}", length, src.name),
         bases: p.sequence.clone(), circular: false, molecule: "DNA".into(), ..SeqRecord::default() };
     let span = length - tail - (rp.len() as i64 - p.reverse.annealed);
     for feat in src.features.iter().filter(|x| x.kind != "source") {
@@ -140,11 +140,11 @@ pub fn product_record(record: Value, product: Value, forward: String, reverse: S
 /// A whole-plasmid product closed into a circle: the template with the changes the primers bring (mutagenesis).
 pub fn circle(record: Value, product: Value) -> Result<Value, CallError> {
     let src = record_of(record)?;
-    let p: Product = serde_json::from_value(product).map_err(|e| CallError::msg(format!("продукт не разобрать: {e}")))?;
+    let p: Product = serde_json::from_value(product).map_err(|e| CallError::msg(format!("cannot parse the product: {e}")))?;
     match primers::closed_circle(&p, &src) {
         Some(mut m) => {
             m.name = format!("{}_mut", src.name);
-            m.definition = format!("Мутагенез: {}, праймеры F и R", src.name);
+            m.definition = format!("Mutagenesis: {}, primers F and R", src.name);
             to_value(&m)
         }
         None => Ok(Value::Null),

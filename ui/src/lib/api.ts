@@ -49,7 +49,7 @@ async function raw<T>(method: string, params: unknown): Promise<T> {
     }
   }
   const r = await fetch('/rpc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method, params }) })
-  if (!r.ok) throw new CoreError(`Нет связи с ядром (HTTP ${r.status})`)
+  if (!r.ok) throw new CoreError(`No connection to the core (HTTP ${r.status})`)
   const v = await r.json()
   if (v.error) throw new CoreError(v.error.message, v.error.core)
   return v.ok as T
@@ -72,7 +72,7 @@ export function setWindowTheme(theme: 'light' | 'dark') {
 export async function pickFiles(title: string, extensions: string[] | null, multiple = true): Promise<string[]> {
   if (!isDesktop) return []
   const { open } = await import('@tauri-apps/plugin-dialog')
-  const filters = extensions ? [{ name: title, extensions }, { name: 'Все файлы', extensions: ['*'] }] : undefined
+  const filters = extensions ? [{ name: title, extensions }, { name: 'All files', extensions: ['*'] }] : undefined
   const picked = await open({ multiple, directory: false, title, filters })
   if (!picked) return []
   return Array.isArray(picked) ? picked : [picked]

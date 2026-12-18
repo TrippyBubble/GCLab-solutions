@@ -27,19 +27,19 @@ pub fn valid(accession: &str) -> bool {
 
 pub fn fetch(accession: &str, folder: &Path) -> Result<Value, CallError> {
     let acc = accession.trim();
-    if !valid(acc) { return Err(CallError::msg("Номер вида L09137, NC_001416.1, MN908947")); }
+    if !valid(acc) { return Err(CallError::msg("A number such as L09137, NC_001416.1, MN908947")); }
     let url = format!("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={acc}&rettype=gbwithparts&retmode=text&tool=GCLab");
     let response = match ureq::get(&url).timeout(std::time::Duration::from_secs(120)).call() {
         Ok(r) => r,
-        Err(ureq::Error::Status(_, _)) => return Err(CallError::msg("NCBI ответил ошибкой — проверьте номер")),
-        Err(e) => return Err(CallError::msg(format!("NCBI недоступен: {e}"))),
+        Err(ureq::Error::Status(_, _)) => return Err(CallError::msg("NCBI answered with an error — check the number")),
+        Err(e) => return Err(CallError::msg(format!("NCBI is unavailable: {e}"))),
     };
     let mut data = Vec::new();
-    response.into_reader().take(MAX_BYTES + 1).read_to_end(&mut data).map_err(|e| CallError::msg(format!("Загрузка оборвалась: {e}")))?;
-    if data.len() as u64 > MAX_BYTES { return Err(CallError::msg("Запись слишком большая (больше 30 МБ)")); }
-    if !data.starts_with(b"LOCUS") { return Err(CallError::msg("Запись не найдена")); }
+    response.into_reader().take(MAX_BYTES + 1).read_to_end(&mut data).map_err(|e| CallError::msg(format!("The download broke off: {e}")))?;
+    if data.len() as u64 > MAX_BYTES { return Err(CallError::msg("The record is too large (over 30 MB)")); }
+    if !data.starts_with(b"LOCUS") { return Err(CallError::msg("Record not found")); }
     let r = seqio::genbank::parse(&data).map_err(core_err)?;
-    std::fs::create_dir_all(folder).map_err(|e| CallError::msg(format!("Не удалось создать папку: {e}")))?;
+    std::fs::create_dir_all(folder).map_err(|e| CallError::msg(format!("Could not create the folder: {e}")))?;
     let mut base = if r.accession.is_empty() { acc.to_string() } else { r.accession.clone() };
     if !r.definition.is_empty() {
         base.push(' ');
@@ -47,7 +47,7 @@ pub fn fetch(accession: &str, folder: &Path) -> Result<Value, CallError> {
     }
     let name = format!("{}.gb", base.replace(['/', '\\'], "-").replace(':', " ").trim());
     let dest = files::unique(folder, &name);
-    std::fs::write(&dest, &data).map_err(|e| CallError::msg(format!("Не удалось сохранить: {e}")))?;
+    std::fs::write(&dest, &data).map_err(|e| CallError::msg(format!("Could not save: {e}")))?;
     Ok(json!(dest))
 }
 

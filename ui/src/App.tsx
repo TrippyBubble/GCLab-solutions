@@ -10,6 +10,7 @@ import { importFiles, openDropped, openFiles } from './lib/open'
 import { Tile, Wait } from './components/ui'
 import { Dialogs, menu } from './components/dialogs'
 import { Splitter, usePaneSize } from './components/panes'
+import { UpdateCorner } from './components/updater'
 import { CreateSheet, FilesSide } from './screens/Files'
 import { DocHeader, StatusBar } from './screens/Editor'
 import { MapTab } from './screens/MapTab'
@@ -24,15 +25,15 @@ import { ProjectSearch } from './screens/ProjectSearch'
 import { AboutSheet, FileDoc, SettingsSheet, Start } from './screens/Other'
 
 const tabs: { id: TabId; title: string; label: string; icon: LucideIcon }[] = [
-  { id: 'map', title: 'Карта, линейный вид и последовательность', label: 'Карта', icon: CircleDot },
-  { id: 'analysis', title: 'Анализ: разметка, клоны, выравнивание, профили, укладка РНК', label: 'Анализ', icon: Activity },
-  { id: 'restriction', title: 'Рестрикция: сайты, буферы, метилирование', label: 'Рестрикция', icon: Scissors },
-  { id: 'primers', title: 'Праймеры и ПЦР, мутагенез, qPCR', label: 'Праймеры', icon: MoveHorizontal },
-  { id: 'crispr', title: 'CRISPR: подбор гидов', label: 'CRISPR', icon: Crosshair },
-  { id: 'genes', title: 'Гены и белок: ORF, поиск генов, свойства белка, кодоны', label: 'Гены и белок', icon: Dna },
-  { id: 'assembly', title: 'Сборка: Гибсон, лигирование, Golden Gate, оверлап-ПЦР, стратегия', label: 'Сборка', icon: Layers },
-  { id: 'sequencing', title: 'Секвенирование: прочтения и план', label: 'Секвенир.', icon: AudioWaveform },
-  { id: 'project', title: 'Поиск по всем файлам проекта', label: 'Поиск', icon: FolderSearch },
+  { id: 'map', title: 'Map, linear view and sequence', label: 'Map', icon: CircleDot },
+  { id: 'analysis', title: 'Analysis: annotation, clones, alignment, profiles, RNA folding', label: 'Analysis', icon: Activity },
+  { id: 'restriction', title: 'Restriction: sites, buffers, methylation', label: 'Restriction', icon: Scissors },
+  { id: 'primers', title: 'Primers and PCR, mutagenesis, qPCR', label: 'Primers', icon: MoveHorizontal },
+  { id: 'crispr', title: 'CRISPR: guide design', label: 'CRISPR', icon: Crosshair },
+  { id: 'genes', title: 'Genes and protein: ORFs, gene finding, protein properties, codons', label: 'Genes', icon: Dna },
+  { id: 'assembly', title: 'Assembly: Gibson, ligation, Golden Gate, overlap PCR, strategy', label: 'Assembly', icon: Layers },
+  { id: 'sequencing', title: 'Sequencing: reads and plan', label: 'Sequencing', icon: AudioWaveform },
+  { id: 'project', title: 'Search across all project files', label: 'Search', icon: FolderSearch },
 ]
 
 function DocTabs() {
@@ -42,9 +43,9 @@ function DocTabs() {
     <div className="tabs">
       {docs.map((d) => (
         <button key={d.id} className={`tab ${d.id === cur ? 'on' : ''}`} onClick={() => setState({ doc: d.id })} title={d.path}
-          onContextMenu={(e) => { e.preventDefault(); menu(e, [{ label: 'Закрыть вкладку', onClick: () => closeDoc(d.id) }, { label: 'Закрыть другие вкладки', disabled: docs.length < 2, onClick: () => docs.filter((x) => x.id !== d.id).forEach((x) => closeDoc(x.id)) }]) }}>
+          onContextMenu={(e) => { e.preventDefault(); menu(e, [{ label: 'Close Tab', onClick: () => closeDoc(d.id) }, { label: 'Close Other Tabs', disabled: docs.length < 2, onClick: () => docs.filter((x) => x.id !== d.id).forEach((x) => closeDoc(x.id)) }]) }}>
           <span className="label">{d.dirty ? '• ' : ''}{d.name}</span>
-          <span className="x" role="button" aria-label="Закрыть" onClick={(e) => { e.stopPropagation(); closeDoc(d.id) }}><X size={11} /></span>
+          <span className="x" role="button" aria-label="Close" onClick={(e) => { e.stopPropagation(); closeDoc(d.id) }}><X size={11} /></span>
         </button>
       ))}
     </div>
@@ -144,8 +145,8 @@ export function App() {
         </div>
         {hasDocs ? <DocTabs /> : <div className="top-spacer" data-tauri-drag-region />}
         <div className="top-actions">
-          <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => command('new')} title="Создать: плазмида, фрагмент, праймер, запись NCBI (⌘N)"><Plus size={17} /></button>
-          <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title="Светлая или тёмная тема">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
+          <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => command('new')} title="New: plasmid, fragment, primer, NCBI record (⌘N)"><Plus size={17} /></button>
+          <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title="Light or Dark Theme">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
         </div>
       </div>
       <nav className="rail">
@@ -162,9 +163,10 @@ export function App() {
         </div>
         <div className="rail-bottom">
           <div className="rail-sep" />
-          <button className="pill icon ghost" title="Список файлов проекта" onClick={() => setSide(!side)}><PanelLeft size={16} /></button>
-          <button className="pill icon ghost" title="Настройки расчётов" onClick={() => command('settings')}><Settings size={16} /></button>
-          <button className="pill icon ghost" title="О программе" onClick={() => command('about')}><Info size={16} /></button>
+          <button className="pill icon ghost" title="Project files" onClick={() => setSide(!side)}><PanelLeft size={16} /></button>
+          <button className="pill icon ghost" title="Calculation settings" onClick={() => command('settings')}><Settings size={16} /></button>
+          <button className="pill icon ghost" title="About" onClick={() => command('about')}><Info size={16} /></button>
+          <UpdateCorner />
         </div>
       </nav>
       {side && ready && <FilesSide />}
@@ -198,7 +200,7 @@ export function App() {
       {sheet?.kind === 'ncbi' && <CreateSheet folder={sheet.folder} start="ncbi" />}
       {sheet?.kind === 'settings' && <SettingsSheet />}
       {sheet?.kind === 'about' && <AboutSheet />}
-      {dragOver && <div className="drop-hint">Отпустите файлы, чтобы добавить их в папку проекта</div>}
+      {dragOver && <div className="drop-hint">Drop the files to add them to the project folder</div>}
       {toasts.map((t, i) => <div key={t.id} className={`toast ${t.kind}`} style={{ bottom: 26 + i * 46 }}>{t.text}</div>)}
     </div>
   )

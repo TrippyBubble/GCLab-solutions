@@ -21,7 +21,7 @@ const OWN_PACKETS: [u8; 4] = [0x09, 0x00, 0x0A, 0x05];
 
 fn err_too_long(n: usize) -> Error {
     Error::typed("SnapGeneWriteError", serde_json::json!({"packetTooLong": {"_0": n}}),
-        &format!("Пакет SnapGene не записать: {n} байт не помещаются в четырёхбайтовую длину"))
+        &format!("Cannot write the SnapGene packet: {n} bytes do not fit a four-byte length"))
 }
 
 pub fn write(r: &SeqRecord, original: Option<&[u8]>) -> Result<Vec<u8>, Error> {

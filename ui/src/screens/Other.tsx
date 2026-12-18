@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AudioWaveform, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { copyText, isDesktop, rpc } from '../lib/api'
-import { createSequence, fail, getState, openPath, setOrf, setState, toast, useApp, type Doc } from '../lib/store'
+import { createSequence, fail, getState, openPath, setOrf, setPolicy, setState, toast, useApp, type Doc } from '../lib/store'
 import { openFiles } from '../lib/open'
 import type { FileNode } from '../lib/types'
 import { fmt, fmtInt } from '../lib/seq'
@@ -34,16 +34,16 @@ export function Start() {
       <div className="start-card">
         <div className="start-mark">GC</div>
         <h1>GCLab</h1>
-        <div className="muted">Карты плазмид, рестрикция, праймеры и ПЦР, CRISPR, сборка, секвенирование и анализ.{version ? ` Версия ${version.app}.` : ''}</div>
+        <div className="muted">Plasmid maps, restriction, primers and PCR, CRISPR, assembly, sequencing and analysis.{version ? ` Version ${version.app}.` : ''}</div>
         <div className="row wrap" style={{ justifyContent: 'center', marginTop: 18, gap: 10 }}>
-          <button className="pill accent xl" onClick={() => folder && setState({ sheet: { kind: 'newSequence', folder } })}><Plus size={17} />Создать…</button>
-          <button className="pill xl" onClick={() => openFiles()}><FolderOpen size={17} />Открыть файл…</button>
-          <button className="pill xl" onClick={() => folder && setState({ sheet: { kind: 'ncbi', folder } })}><Download size={17} />Из NCBI…</button>
+          <button className="pill accent xl" onClick={() => folder && setState({ sheet: { kind: 'newSequence', folder } })}><Plus size={17} />New…</button>
+          <button className="pill xl" onClick={() => openFiles()}><FolderOpen size={17} />Open file…</button>
+          <button className="pill xl" onClick={() => folder && setState({ sheet: { kind: 'ncbi', folder } })}><Download size={17} />From NCBI…</button>
         </div>
-        <div className="small muted" style={{ marginTop: 10 }}>Файлы можно перетащить в окно: GenBank, FASTA, SnapGene (.dna), EMBL, GFF3, хроматограммы AB1.</div>
+        <div className="small muted" style={{ marginTop: 10 }}>Files can be dragged into the window: GenBank, FASTA, SnapGene (.dna), EMBL, GFF3, AB1 chromatograms.</div>
         {files.length > 0 && (
           <>
-            <div className="section-h" style={{ justifyContent: 'center' }}><h2>В папке проекта</h2></div>
+            <div className="section-h" style={{ justifyContent: 'center' }}><h2>In the project folder</h2></div>
             <div className="col" style={{ gap: 6 }}>
               {files.map((f) => (
                 <button key={f.path} className="example" onClick={() => openPath(f.path)}>
@@ -67,7 +67,7 @@ function TextDoc({ d }: { d: Doc }) {
   const latest = useRef('')
   useEffect(() => {
     rpc<string>('fs.readText', [d.path]).then((t) => { setText(t); latest.current = t }).catch(fail)
-    return () => { if (timer.current) { clearTimeout(timer.current); void rpc('fs.writeText', [d.path, latest.current]).catch(() => {}) } }
+    return () => { if (timer.current) { clearTimeout(timer.current); void rpc('fs.writeText', [d.path, latest.current]).catch(fail) } }
   }, [d.path])
   const change = (t: string) => {
     setText(t)
@@ -78,8 +78,8 @@ function TextDoc({ d }: { d: Doc }) {
   }
   return (
     <div className="page" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div className="doc-head"><h2 className="grow ellipsis">{d.name}</h2><span className="small muted">{state === 'saved' ? 'Сохранено' : state === 'dirty' ? 'Сохраняю…' : 'Не удалось сохранить'}</span></div>
-      {text === null ? null : <textarea className="textarea grow" style={{ flex: 1, minHeight: 0, resize: 'none', fontSize: 14, lineHeight: 1.5 }} value={text} onChange={(e) => change(e.target.value)} placeholder="Заметка" />}
+      <div className="doc-head"><h2 className="grow ellipsis">{d.name}</h2><span className="small muted">{state === 'saved' ? 'Saved' : state === 'dirty' ? 'Saving…' : 'Could not save'}</span></div>
+      {text === null ? null : <textarea className="textarea grow" style={{ flex: 1, minHeight: 0, resize: 'none', fontSize: 14, lineHeight: 1.5 }} value={text} onChange={(e) => change(e.target.value)} placeholder="Note" />}
     </div>
   )
 }
@@ -118,7 +118,7 @@ function TableDoc({ d }: { d: Doc }) {
       const full = (r.length ? r : [['']]).map((x) => [...x, ...Array(width - x.length).fill('')])
       setRows(full); latest.current = full
     }).catch(fail)
-    return () => { if (timer.current) { clearTimeout(timer.current); void rpc('fs.writeText', [d.path, writeTable(latest.current, sep)]).catch(() => {}) } }
+    return () => { if (timer.current) { clearTimeout(timer.current); void rpc('fs.writeText', [d.path, writeTable(latest.current, sep)]).catch(fail) } }
   }, [d.path, sep])
   const change = (next: string[][]) => {
     setRows(next); latest.current = next; setSaved(false)
@@ -131,9 +131,9 @@ function TableDoc({ d }: { d: Doc }) {
     <div className="page" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div className="doc-head">
         <h2 className="grow ellipsis">{d.name}</h2>
-        <span className="small muted">{saved ? 'Сохранено' : 'Сохраняю…'}</span>
-        <button className="pill sm" onClick={() => change([...rows, Array(width).fill('')])}><Plus size={13} />Строка</button>
-        <button className="pill sm" onClick={() => change(rows.map((r) => [...r, '']))}><Plus size={13} />Столбец</button>
+        <span className="small muted">{saved ? 'Saved' : 'Saving…'}</span>
+        <button className="pill sm" onClick={() => change([...rows, Array(width).fill('')])}><Plus size={13} />Line</button>
+        <button className="pill sm" onClick={() => change(rows.map((r) => [...r, '']))}><Plus size={13} />Column</button>
       </div>
       <div className="table-wrap" style={{ flex: 1, minHeight: 0 }}>
         <table className="table grid-edit">
@@ -147,7 +147,7 @@ function TableDoc({ d }: { d: Doc }) {
                   </td>
                 ))}
                 <td style={{ width: 28, padding: 0 }}>
-                  <button className="pill icon ghost sm" title="Удалить строку" onClick={() => change(rows.length > 1 ? rows.filter((_, a) => a !== i) : rows)}><Trash2 size={12} /></button>
+                  <button className="pill icon ghost sm" title="Delete row" onClick={() => change(rows.length > 1 ? rows.filter((_, a) => a !== i) : rows)}><Trash2 size={12} /></button>
                 </td>
               </tr>
             ))}
@@ -163,11 +163,11 @@ function TraceDoc({ d }: { d: Doc }) {
   const [trace, setTrace] = useState<Trace | null>(null)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
-    rpc<{ trace?: Trace; error?: string }[]>('doc.traces', [[d.path]], 'Читаю хроматограмму').then((r) => {
-      if (r[0]?.trace) setTrace(r[0].trace); else setError(r[0]?.error ?? 'Файл не прочитан')
+    rpc<{ trace?: Trace; error?: string }[]>('doc.traces', [[d.path]], 'Reading the chromatogram').then((r) => {
+      if (r[0]?.trace) setTrace(r[0].trace); else setError(r[0]?.error ?? 'The file was not read')
     }).catch((e) => setError(e.message))
   }, [d.path])
-  if (error) return <Empty icon={FileQuestion} title="Хроматограмма не прочитана" text={error} />
+  if (error) return <Empty icon={FileQuestion} title="The chromatogram was not read" text={error} />
   if (!trace) return null
   const n = trace.bases.length
   let sum = 0, q20 = 0
@@ -176,18 +176,18 @@ function TraceDoc({ d }: { d: Doc }) {
     <div className="page">
       <div className="doc-head">
         <h2 className="grow ellipsis">{d.name}</h2>
-        <span className="chip">{fmtInt(n)} оснований</span>
-        <span className="chip">среднее качество Q{fmt(n ? sum / n : 0, 0)}</span>
-        <span className="chip">Q20 и выше: {fmt(n ? (100 * q20) / n : 0, 0)}%</span>
+        <span className="chip">{fmtInt(n)} bases</span>
+        <span className="chip">mean quality Q{fmt(n ? sum / n : 0, 0)}</span>
+        <span className="chip">Q20 and higher: {fmt(n ? (100 * q20) / n : 0, 0)}%</span>
       </div>
       <div className="tool">
-        <Card title="Хроматограмма" icon={AudioWaveform} actions={<>
-          <button className="pill sm" onClick={async () => { if (await copyText(trace.bases)) toast('Последовательность скопирована', 'ok') }}>Скопировать буквы</button>
-          <button className="pill sm" title="Новая последовательность из букв прочтения" onClick={() => createSequence(recordOf(trace.bases, d.name), d.name)}><FilePlus2 size={13} />Создать последовательность</button>
+        <Card title="Chromatogram" icon={AudioWaveform} actions={<>
+          <button className="pill sm" onClick={async () => { if (await copyText(trace.bases)) toast('Sequence copied', 'ok') }}>Copy the letters</button>
+          <button className="pill sm" title="New sequence from the read’s letters" onClick={() => createSequence(recordOf(trace.bases, d.name), d.name)}><FilePlus2 size={13} />Create sequence</button>
         </>}>
           <Chromatogram trace={trace} height={traceH} />
           <Splitter dir="y" inline size={traceH} sign={1} onSize={setTraceH} onReset={resetTraceH} />
-          <div className="small muted" style={{ marginTop: 8 }}>Чтобы сравнить прочтение с картой, откройте молекулу и добавьте этот файл на вкладке «Секвенирование».</div>
+          <div className="small muted" style={{ marginTop: 8 }}>To compare the read with the map, open the molecule and add this file on the “Sequencing” tab.</div>
         </Card>
       </div>
     </div>
@@ -199,8 +199,8 @@ export function FileDoc({ d }: { d: Doc }) {
   if (d.kind === 'table') return <TableDoc d={d} />
   if (d.kind === 'trace') return <TraceDoc d={d} />
   return (
-    <Empty icon={FileQuestion} title={d.path.split(/[\\/]/).pop() ?? d.name} text="GCLab хранит этот файл в проекте, но не показывает его содержимое.">
-      <button className="pill" onClick={async () => { if (await copyText(d.path)) toast('Путь скопирован', 'ok') }}>Скопировать путь</button>
+    <Empty icon={FileQuestion} title={d.path.split(/[\\/]/).pop() ?? d.name} text="GCLab keeps this file in the project but does not show its contents.">
+      <button className="pill" onClick={async () => { if (await copyText(d.path)) toast('Path copied', 'ok') }}>Copy path</button>
     </Empty>
   )
 }
@@ -218,32 +218,31 @@ function PolicyEditor() {
     // the core keeps some rules as numbers; the option list gives every value as text
     const next = { ...values, [key]: typeof values[key] === 'number' ? Number(value) : value }
     try {
-      await rpc('policy.set', [next])
-      localStorage.setItem('gc.policy', JSON.stringify(next))
+      await setPolicy(next)
       setValues(next)
       rerunAnalysis()
     } catch (e) { fail(e) }
   }
   const reset = async () => {
-    try { await rpc('policy.reset'); localStorage.removeItem('gc.policy'); await load(); rerunAnalysis() } catch (e) { fail(e) }
+    try { await rpc('policy.reset'); localStorage.removeItem('gc.policy'); setState((s) => ({ policyEpoch: s.policyEpoch + 1 })); await load(); rerunAnalysis() } catch (e) { fail(e) }
   }
   return (
     <div className="col" style={{ gap: 10 }}>
-      <div className="small muted">Там, где известные программы считают по-разному, ядро следует одному правилу. Здесь его можно сменить, например чтобы числа совпали с Primer3 или EMBOSS.</div>
+      <div className="small muted">Where well-known programs calculate differently, the core follows one rule. Here it can be changed, for example to make the numbers match Primer3 or EMBOSS.</div>
       {options.map((o) => {
         const cur = String(values[o.key] ?? o.default)
         const v = o.variants.find((x) => x.value === cur)
         return (
           <div key={o.key} className="policy-row">
             <div className="grow">
-              <div>{o.title}{cur !== o.default && <span className="chip tint" style={{ marginLeft: 6 }}>изменено</span>}</div>
+              <div>{o.title}{cur !== o.default && <span className="chip tint" style={{ marginLeft: 6 }}>changed</span>}</div>
               {v && <div className="tiny muted">{v.note}{v.reference ? ` · ${v.reference}` : ''}</div>}
             </div>
-            <Select value={cur} onChange={(x) => set(o.key, x)} width={250} items={o.variants.map((x) => ({ id: x.value, label: `${x.reference ?? x.value}${x.value === o.default ? ' (по умолчанию)' : ''}` }))} />
+            <Select value={cur} onChange={(x) => set(o.key, x)} width={250} items={o.variants.map((x) => ({ id: x.value, label: `${x.reference ?? x.value}${x.value === o.default ? ' (default)' : ''}` }))} />
           </div>
         )
       })}
-      <div><button className="pill sm" onClick={reset}><RotateCcw size={13} />Вернуть правила по умолчанию</button></div>
+      <div><button className="pill sm" onClick={reset}><RotateCcw size={13} />Restore the default rules</button></div>
     </div>
   )
 }
@@ -264,28 +263,28 @@ function OrfEditor() {
   return (
     <div className="col" style={{ gap: 10 }}>
       <div className="row wrap" style={{ gap: 14 }}>
-        <Num label="Наименьшая длина" value={orf.minLength} onChange={(minLength) => set({ minLength: Math.max(30, Math.round(minLength)) })} unit="п.н." step={30} min={30} width={76} />
-        <span className="numline"><span className="muted">Генетический код</span>
+        <Num label="Minimum length" value={orf.minLength} onChange={(minLength) => set({ minLength: Math.max(30, Math.round(minLength)) })} unit="bp" step={30} min={30} width={76} />
+        <span className="numline"><span className="muted">Genetic code</span>
           <Select value={orf.code as number} onChange={(code) => set({ code })} width={280} items={codes.length ? codes.map((c) => ({ id: c.id, label: `${c.id}. ${c.name}` })) : [{ id: orf.code as number, label: String(orf.code) }]} /></span>
       </div>
       <div className="row wrap" style={{ gap: 16 }}>
-        <Switch checked={orf.allowAlternativeStarts} onChange={(allowAlternativeStarts) => set({ allowAlternativeStarts })} label="Альтернативные старты (GTG, TTG…)" />
-        <Switch checked={orf.mustTerminate} onChange={(mustTerminate) => set({ mustTerminate })} label="Только со стоп-кодоном" />
-        <Switch checked={orf.includeStop} onChange={(includeStop) => set({ includeStop })} label="Стоп-кодон входит в рамку" />
-        <span className="row" style={{ gap: 4 }}><Switch checked={orf.allowNested} onChange={(allowNested) => set({ allowNested })} label="Вложенные рамки" /><Help>Показывать и рамки, которые начинаются с внутреннего старта более длинной рамки.</Help></span>
+        <Switch checked={orf.allowAlternativeStarts} onChange={(allowAlternativeStarts) => set({ allowAlternativeStarts })} label="Alternative starts (GTG, TTG…)" />
+        <Switch checked={orf.mustTerminate} onChange={(mustTerminate) => set({ mustTerminate })} label="With a stop codon only" />
+        <Switch checked={orf.includeStop} onChange={(includeStop) => set({ includeStop })} label="The stop codon is part of the frame" />
+        <span className="row" style={{ gap: 4 }}><Switch checked={orf.allowNested} onChange={(allowNested) => set({ allowNested })} label="Nested frames" /><Help>Also show frames that begin at an internal start of a longer frame.</Help></span>
       </div>
-      <div><button className="pill sm" onClick={() => setOrf(defaults.orf)}><RotateCcw size={13} />Сбросить</button></div>
+      <div><button className="pill sm" onClick={() => setOrf(defaults.orf)}><RotateCcw size={13} />Reset</button></div>
     </div>
   )
 }
 
 export function SettingsSheet() {
   return (
-    <Sheet title="Настройки расчётов" size="wide" onClose={() => setState({ sheet: null })}>
+    <Sheet title="Calculation settings" size="wide" onClose={() => setState({ sheet: null })}>
       <div className="col" style={{ gap: 12 }}>
-        <Card title="Условия реакции (Tm праймеров)"><ConditionsEditor /></Card>
-        <Card title="Открытые рамки считывания"><OrfEditor /></Card>
-        <Card title="Правила расчётов ядра"><PolicyEditor /></Card>
+        <Card title="Reaction conditions (primer Tm)"><ConditionsEditor /></Card>
+        <Card title="Open reading frames"><OrfEditor /></Card>
+        <Card title="Core calculation rules"><PolicyEditor /></Card>
       </div>
     </Sheet>
   )
@@ -295,20 +294,20 @@ export function AboutSheet() {
   const v = useApp((s) => s.version)
   const folder = useApp((s) => s.folder)
   return (
-    <Sheet title="О программе" onClose={() => setState({ sheet: null })}>
+    <Sheet title="About" onClose={() => setState({ sheet: null })}>
       <div className="col" style={{ gap: 10 }}>
         <div className="row" style={{ gap: 12 }}>
           <div className="start-mark" style={{ margin: 0 }}>GC</div>
           <div>
             <h2 style={{ margin: 0 }}>GCLab</h2>
-            <div className="muted">Версия {v?.app ?? '—'}</div>
+            <div className="muted">Version {v?.app ?? '—'}</div>
           </div>
         </div>
-        <div>Работа с последовательностями ДНК: карты, рестрикция, праймеры и ПЦР, CRISPR, гены и белок, сборка, секвенирование по Сэнгеру, анализ.</div>
-        <div className="small muted">Все расчёты выполняет ядро на Rust (версия {v?.core ?? '—'}). Ферменты: REBASE, версия {v?.enzymes ?? '—'}. {isDesktop ? 'Окно: Tauri.' : 'Режим браузера: расчёты идут через локальный мост.'}</div>
-        <div className="small muted selectable">Папка проекта: {folder}</div>
-        <div className="small muted">© 2026 Kirill Kutiavin · EnzyMed. На основе GCLab (Kirill Kutiavin).</div>
-        <div className="small muted">GNU General Public License v3 или новее; дополнительное условие об указании авторства — ADDITIONAL-TERMS.md.</div>
+        <div>Working with DNA sequences: maps, restriction, primers and PCR, CRISPR, genes and protein, assembly, Sanger sequencing, analysis.</div>
+        <div className="small muted">All calculations are done by the Rust core (version {v?.core ?? '—'}). Enzymes: REBASE, version {v?.enzymes ?? '—'}. {isDesktop ? 'Window: Tauri.' : 'Browser mode: calculations go through a local bridge.'}</div>
+        <div className="small muted selectable">Project folder: {folder}</div>
+        <div className="small muted">© 2026 Kirill Kutiavin · EnzyMed.</div>
+        <div className="small muted">GNU General Public License v3 or later; an additional term on author attribution is in ADDITIONAL-TERMS.md.</div>
       </div>
     </Sheet>
   )

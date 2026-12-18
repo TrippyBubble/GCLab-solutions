@@ -1,0 +1,36 @@
+name: Something does not work
+description: GCLab crashes, shows an error or gives a wrong result.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for writing! Issues here are public: do not paste unpublished sequences.
+        If your report needs them, write to solutions@enzymed.tech instead.
+        Tip: the bug icon at the bottom left of GCLab fills in your version and system for you.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did and what went wrong. You may write in Russian.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      description: Step by step, if you can. Screenshots help a lot (drag them into this box).
+  - type: input
+    id: version
+    attributes:
+      label: GCLab version
+      description: Shown at the bottom left of the window, for example 1.0.1.
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer
+      options:
+        - Mac
+        - Windows 11
+        - Windows 10
+        - Linux

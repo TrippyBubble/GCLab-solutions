@@ -126,7 +126,7 @@ fn p1_4_6_site_with_a_mismatch_near_the_5_end_is_found() {
         s2.extend_from_slice(&other);
         s2.extend(rng.bases(200));
         let found = primers::sites(&primer, &linear(&s2), 15, 4).len();
-        assert_eq!(found, if at < 10 { 2 } else { 1 }, "несовпадение в позиции {at} от 5'-конца");
+        assert_eq!(found, if at < 10 { 2 } else { 1 }, "mismatch at position {at} from 5'-end");
     }
     // A mutagenesis primer: a substitution in the middle with 15 nt arms — found as a single site with a substitution,
     // as before.
@@ -175,7 +175,7 @@ fn p1_4_7_partial_clone_is_not_pulled_to_a_far_repeat_copy() {
         let mut r = SeqRecord::default(); r.circular = true; r.bases = reference;
         let mut k = SeqRecord::default(); k.bases = clone;
         let row = clone_compare::row(&k, 0, &r, &Settings::default());
-        assert_eq!(row.differences.len(), 1, "случай {t}: {:?}", row.differences.iter().map(|d| d.label.clone()).collect::<Vec<_>>());
+        assert_eq!(row.differences.len(), 1, "case {t}: {:?}", row.differences.iter().map(|d| d.label.clone()).collect::<Vec<_>>());
         assert_eq!(row.differences[0].kind, Kind::Insertion);
         assert_eq!(row.differences[0].clone.len(), 30);
         assert_eq!((row.covered_start, row.covered_length), (lo as i64, (hi - lo) as i64));
@@ -237,7 +237,7 @@ fn fixset_gibson_uses_both_amplicons_of_one_template() {
     let parts = [part("vector", cat(&[&v, &a1[..25]]), "pVec"), part("a1", cat(&[&a1, &a2[..25]]), "template"),
                  part("a2", cat(&[&a2, &v[..25]]), "template")];
     let products = assembly::clone_by_overlap(&parts, 15, 60, &TmConditions::default());
-    let p = products.first().unwrap_or_else(|| panic!("нет продукта"));
+    let p = products.first().unwrap_or_else(|| panic!("no product"));
     assert!(p.record.circular && p.record.length() == 3600, "{:?}", products.iter().map(|p| (p.record.circular, p.record.length())).collect::<Vec<_>>());
     assert_eq!(assembly::canonical(&p.record.bases, true), assembly::canonical(&cat(&[&v, &a1, &a2]), true));
     assert_eq!(p.order.iter().filter(|s| s.source == "template").count(), 2);
@@ -264,7 +264,7 @@ fn some_element(min: usize, max: usize, skip: usize) -> annotation::KnownElement
             let hits = annotation::annotate(&record, annotation::library(), &AnnotatorSettings::default());
             hits.len() == 1 && hits[0].element.bases == e.bases
         })
-        .nth(skip).expect("элемент нужной длины").clone()
+        .nth(skip).expect("element of the right length").clone()
 }
 
 fn found(hits: &[annotation::AnnotationHit], e: &annotation::KnownElement, at: (i64, i64)) -> Option<annotation::AnnotationHit> {
@@ -296,15 +296,15 @@ fn p1_4_3_element_with_indels_or_as_a_fragment_is_found() {
         let left = rng.bases(2000);
         let record = linear(&[left.clone(), body.clone(), rng.bases(2000)].concat());
         let at = (left.len() as i64, (left.len() + body.len()) as i64);
-        assert!(found(&annotation::annotate(&record, annotation::library(), &old), &e, at).is_none(), "{}: без пропусков не находился", e.name);
-        let hit = found(&annotation::annotate(&record, annotation::library(), &new), &e, at).unwrap_or_else(|| panic!("{}: со вставками не найден", e.name));
+        assert!(found(&annotation::annotate(&record, annotation::library(), &old), &e, at).is_none(), "{}: was not found without gaps", e.name);
+        let hit = found(&annotation::annotate(&record, annotation::library(), &new), &e, at).unwrap_or_else(|| panic!("{}: not found with insertions", e.name));
         assert!(hit.gapped && hit.identity >= 90.0, "{}: {:?}", e.name, hit);
         // A piece covering 70 % of the element.
         let piece = &e.bases[..e.bases.len() * 7 / 10];
         let record = linear(&[left.clone(), piece.to_vec(), rng.bases(2000)].concat());
         let at = (left.len() as i64, (left.len() + piece.len()) as i64);
-        let hit = found(&annotation::annotate(&record, annotation::library(), &new), &e, at).unwrap_or_else(|| panic!("{}: кусок не найден", e.name));
-        assert!(hit.missing > 0, "{}: кусок помечен как неполный", e.name);
+        let hit = found(&annotation::annotate(&record, annotation::library(), &new), &e, at).unwrap_or_else(|| panic!("{}: partial not found", e.name));
+        assert!(hit.missing > 0, "{}: partial marked as incomplete", e.name);
     }
 }
 
@@ -332,8 +332,8 @@ fn p1_4_4_library_holds_each_sequence_once_with_tidy_names() {
     for e in lib {
         let other = dna::reverse_complement(&e.bases);
         let key = if other < e.bases { other } else { e.bases.clone() };
-        assert!(seen.insert(key), "последовательность «{}» в базе дважды", e.name);
-        assert!(!e.name.contains('\\'), "экранирование в имени «{}»", e.name);
+        assert!(seen.insert(key), "sequence “{}” is in the database twice", e.name);
+        assert!(!e.name.contains('\\'), "escaping in the name “{}”", e.name);
     }
     assert!(lib.iter().all(|e| e.name != "aadA (kanamycin resistance) gene"));
     let kan = lib.iter().find(|e| e.name == "aph(3')-IIIa (kanamycin resistance)").expect("aph(3')-IIIa");
@@ -348,14 +348,14 @@ fn p1_4_4_composite_elements_are_skipped_by_default() {
     let lib = annotation::library();
     // The shortest composite one that annotation does not skip by name (a vector record "M13mp19", "derived from …").
     let named = |e: &&annotation::KnownElement| !annotation::uninformative(&e.name) && !annotation::looks_like_vector_name(&e.name);
-    let composite = lib.iter().filter(|e| annotation::composite(e) && e.bases.len() < 6000).filter(named).min_by_key(|e| e.bases.len()).expect("составной элемент").clone();
+    let composite = lib.iter().filter(|e| annotation::composite(e) && e.bases.len() < 6000).filter(named).min_by_key(|e| e.bases.len()).expect("compound element").clone();
     let mut rng = Rng(0x4_4);
     let record = linear(&[rng.bases(1500), composite.bases.clone(), rng.bases(1500)].concat());
     let hits = annotation::annotate(&record, lib, &AnnotatorSettings::default());
-    assert!(hits.iter().all(|h| h.element.bases != composite.bases), "составной «{}» не показывается", composite.name);
-    assert!(!hits.is_empty(), "его части находятся");
+    assert!(hits.iter().all(|h| h.element.bases != composite.bases), "compound “{}” is not shown", composite.name);
+    assert!(!hits.is_empty(), "its parts are found");
     let all = annotation::annotate(&record, lib, &AnnotatorSettings { skip_composites: false, ..AnnotatorSettings::default() });
-    assert!(all.iter().any(|h| h.element.bases == composite.bases), "с выключенным пропуском находится");
+    assert!(all.iter().any(|h| h.element.bases == composite.bases), "is found with skipping off");
 }
 
 // MARK: 4.2 — gene finding in a GC-rich genome
@@ -409,17 +409,17 @@ fn p1_4_2_shadow_frames_do_not_replace_genes_at_high_gc() {
     let run = |cfg: &GeneFinderSettings| -> Vec<(i64, i64)> {
         match genefinder::find(&record, cfg) {
             GeneFinderOutcome::Predicted { prediction } => prediction.genes.iter().filter(|g| g.overlaps.is_empty()).map(|g| stop(&g.best.orf)).collect(),
-            GeneFinderOutcome::NotEnoughData { .. } => panic!("мало данных"),
+            GeneFinderOutcome::NotEnoughData { .. } => panic!("too little data"),
         }
     };
     let new = run(&GeneFinderSettings::default());
     let hit = new.iter().filter(|s| truth.contains(s)).count();
     let sensitivity = hit as f64 / truth.len() as f64;
     let precision = hit as f64 / new.len().max(1) as f64;
-    assert!(sensitivity >= 0.9 && precision >= 0.95, "новый отбор: найдено {sensitivity:.3}, точность {precision:.3}");
+    assert!(sensitivity >= 0.9 && precision >= 0.95, "new selection: found {sensitivity:.3}, precision {precision:.3}");
     let old = run(&GeneFinderSettings { resolve_overlaps: false, ..GeneFinderSettings::default() });
     let old_hit = old.iter().filter(|s| truth.contains(s)).count();
-    assert!(old_hit < hit, "прежний отбор без перекрытий находил меньше: {old_hit} против {hit}");
+    assert!(old_hit < hit, "the previous selection without overlaps found fewer: {old_hit} versus {hit}");
 }
 
 /// An AT-rich genome (GC around 35 %, as in H. pylori and M. genitalium): in the genes the third codon position is
@@ -434,15 +434,15 @@ fn p1_4_2_at_rich_genes_are_not_lost() {
     let run = |cfg: &GeneFinderSettings| -> Vec<(i64, i64)> {
         match genefinder::find(&record, cfg) {
             GeneFinderOutcome::Predicted { prediction } => prediction.genes.iter().filter(|g| g.overlaps.is_empty()).map(|g| stop(&g.best.orf)).collect(),
-            GeneFinderOutcome::NotEnoughData { .. } => panic!("мало данных"),
+            GeneFinderOutcome::NotEnoughData { .. } => panic!("too little data"),
         }
     };
     let new = run(&GeneFinderSettings::default());
     let old = run(&GeneFinderSettings { resolve_overlaps: false, ..GeneFinderSettings::default() });
     let hits = |v: &[(i64, i64)]| v.iter().filter(|s| truth.contains(s)).count();
     let (hit, old_hit) = (hits(&new), hits(&old));
-    eprintln!("AT: разбор перекрытий {hit} из {} (выдано {}), прежний отбор {old_hit} (выдано {})", truth.len(), new.len(), old.len());
-    assert!(hit >= old_hit, "разбор перекрытий потерял гены: {hit} против {old_hit} из {}", truth.len());
+    eprintln!("AT: overlap resolution {hit} of {} (reported {}), previous selection {old_hit} (reported {})", truth.len(), new.len(), old.len());
+    assert!(hit >= old_hit, "overlap resolution lost genes: {hit} versus {old_hit} of {}", truth.len());
 }
 
 // MARK: 4.14 — the "thorough" mode of multiple alignment
@@ -518,7 +518,7 @@ fn p1_4_14_thorough_mode_recovers_more_true_pairs_on_divergent_sets() {
         for (row, input) in b.rows.iter().zip(&inputs) { assert_eq!(row.aligned.iter().copied().filter(|&c| c != b'-').collect::<Vec<_>>(), input.bases); }
     }
     let (fast, thorough) = (fast / sets as f64, thorough / sets as f64);
-    assert!(thorough > fast + 0.05, "SP «точно» {thorough:.3} против «быстро» {fast:.3}");
+    assert!(thorough > fast + 0.05, "SP “accurate” {thorough:.3} versus “fast” {fast:.3}");
 }
 
 #[test]
@@ -530,11 +530,11 @@ fn p1_4_14_table_limit_in_both_modes() {
     let inputs: Vec<msa::Input> = ["GCAGACAA", "CTAATACG", "ATAAGC"].iter().enumerate()
         .map(|(k, b)| msa::Input { name: k.to_string(), bases: b.as_bytes().to_vec() }).collect();
     let tiny = |mode: Refinement| msa::Settings { max_length: 8, refinement: mode, ..msa::Settings::default() };
-    let e = msa::align(&inputs, &tiny(Refinement::Fast)).expect_err("предел");
+    let e = msa::align(&inputs, &tiny(Refinement::Fast)).expect_err("limit");
     assert_eq!(e.value, serde_json::json!({"tooLarge": {"columns": 9, "limit": 8}}), "{}", e.message);
     for mode in [Refinement::Thorough, Refinement::Auto] {
-        let a = msa::align(&inputs, &tiny(mode)).expect("точно");
-        assert!(a.thorough && a.columns.len() <= 8, "{mode:?}: {} колонок", a.columns.len());
+        let a = msa::align(&inputs, &tiny(mode)).expect("accurate");
+        assert!(a.thorough && a.columns.len() <= 8, "{mode:?}: {} columns", a.columns.len());
     }
 }
 
@@ -562,16 +562,16 @@ fn p1_4_14_posterior_of_identical_sequences_is_the_diagonal() {
     let p = gclab_core::msa_consistency::posterior(&x, &x, 0.95, gclab_core::msa_consistency::Gaps { open: 0.02, extend: 0.6 });
     for (a, row) in p.iter().enumerate() {
         let diagonal = row.iter().find(|e| e.0 as usize == a).map_or(0.0, |e| e.1);
-        assert!(diagonal > 0.9, "основание {a}: {diagonal}");
+        assert!(diagonal > 0.9, "base {a}: {diagonal}");
         let total: f32 = row.iter().map(|e| e.1).sum();
-        assert!(total <= 1.0 + 1e-3, "сумма вероятностей строки {a}: {total}");
+        assert!(total <= 1.0 + 1e-3, "row probability sum {a}: {total}");
     }
 }
 
 #[test]
 fn p1_4_4_gateway_sites_and_ocs_terminator_are_found() {
     let lib = annotation::library();
-    let get = |name: &str| lib.iter().find(|e| e.name == name).unwrap_or_else(|| panic!("«{name}» нет в базе")).clone();
+    let get = |name: &str| lib.iter().find(|e| e.name == name).unwrap_or_else(|| panic!("“{name}” not in the database")).clone();
     let (b1, b2, r1, r2, ocs) = (get("attB1"), get("attB2"), get("attR1"), get("attR2"), get("OCS terminator"));
     assert_eq!([b1.bases.len(), b2.bases.len(), r1.bases.len(), r2.bases.len(), ocs.bases.len()], [25, 25, 125, 125, 708]);
     // A clone after recombination (attB1 — insert — attB2 on the reverse strand), a destination vector (attR1 —
@@ -589,7 +589,7 @@ fn p1_4_4_gateway_sites_and_ocs_terminator_are_found() {
                   (ocs.clone(), place(&mut bases, &ocs, false, &mut rng))];
     let hits = annotation::annotate(&ring(bases), lib, &AnnotatorSettings::default());
     for (e, at) in &places {
-        let hit = found(&hits, e, *at).unwrap_or_else(|| panic!("«{}» не найден: {hits:?}", e.name));
+        let hit = found(&hits, e, *at).unwrap_or_else(|| panic!("“{}” not found: {hits:?}", e.name));
         assert!(hit.exact() && hit.element.name == e.name, "«{}»: {hit:?}", e.name);
     }
     // attR1 and attR2 contain the shared attP arm (100 nt) and the start of attB: at the place of one site the other is
@@ -604,13 +604,13 @@ fn fixset_region_record_does_not_hide_its_gene() {
     // "MCS-2; derived from pBBR1" (1245 nt, misc_feature) entirely contains nptII and used to beat it on length: in
     // pBBR1 vectors nptII was not found (controls 4.4-lbl, 4.3-con-0115). Such a record is now composite.
     let lib = annotation::library();
-    let region = lib.iter().find(|e| e.bases.len() == 1245 && e.synonyms.iter().chain([&e.name]).any(|n| n.contains("pBBR1"))).expect("участок pBBR1").clone();
-    assert!(annotation::composite(&region), "«{}» составная", region.name);
+    let region = lib.iter().find(|e| e.bases.len() == 1245 && e.synonyms.iter().chain([&e.name]).any(|n| n.contains("pBBR1"))).expect("pBBR1 region").clone();
+    assert!(annotation::composite(&region), "“{}” compound", region.name);
     let mut rng = Rng(0xbb_1);
     let record = ring([rng.bases(1500), region.bases.clone(), rng.bases(1500)].concat());
     let hits = annotation::annotate(&record, lib, &AnnotatorSettings::default());
     assert!(hits.iter().all(|h| h.element.bases != region.bases), "{hits:?}");
-    let npt = hits.iter().find(|h| h.element.name == "nptII").unwrap_or_else(|| panic!("nptII не найден: {hits:?}"));
+    let npt = hits.iter().find(|h| h.element.name == "nptII").unwrap_or_else(|| panic!("nptII not found: {hits:?}"));
     assert!(npt.exact() && npt.element.bases.len() == 795 && npt.start >= 1500 && npt.start + npt.length <= 1500 + 1245, "{npt:?}");
 }
 
@@ -625,7 +625,7 @@ fn fixset_full_record_beats_its_truncated_copy() {
         let s = lib.iter().find(|e| e.name == short.0 && e.bases.len() == short.1).unwrap_or_else(|| panic!("{short:?}")).clone();
         let l = lib.iter().filter(|e| e.bases.len() == long && !annotation::composite(e))
             .find(|e| e.bases.windows(s.bases.len()).any(|w| w == s.bases.as_slice()) || e.bases.windows(s.bases.len()).any(|w| w == dna::reverse_complement(&s.bases).as_slice()))
-            .unwrap_or_else(|| panic!("полная запись для {short:?}")).clone();
+            .unwrap_or_else(|| panic!("full entry for {short:?}")).clone();
         let inner = l.bases.windows(s.bases.len()).position(|w| w == s.bases.as_slice() || w == dna::reverse_complement(&s.bases).as_slice()).unwrap();
         // A substitution in the part of the full record that the short one does not contain.
         let at = if inner > 20 { inner / 2 } else { inner + s.bases.len() + (long - inner - s.bases.len()) / 2 };
@@ -637,9 +637,9 @@ fn fixset_full_record_beats_its_truncated_copy() {
         let hits = annotation::annotate(&record, lib, &AnnotatorSettings::default());
         let here: Vec<_> = hits.iter().filter(|h| h.start < 1500 + long as i64 && h.start + h.length > 1500).collect();
         let full = here.iter().find(|h| h.element.bases.len() == long && h.length == long as i64)
-            .unwrap_or_else(|| panic!("{}: полная запись не выбрана: {:?}", l.name, here.iter().map(|h| (&h.element.name, h.length, h.identity)).collect::<Vec<_>>()));
+            .unwrap_or_else(|| panic!("{}: full entry not chosen: {:?}", l.name, here.iter().map(|h| (&h.element.name, h.length, h.identity)).collect::<Vec<_>>()));
         assert!(full.identity > 99.8 && full.identity < 100.0, "{full:?}");
-        assert!(here.iter().all(|h| h.element.bases != s.bases), "{}: короткая запись не показывается", s.name);
+        assert!(here.iter().all(|h| h.element.bases != s.bases), "{}: the short entry is not shown", s.name);
     }
 }
 
@@ -653,11 +653,11 @@ fn fixset_short_elements_are_not_found_with_gaps() {
     let left = rng.bases(1000);
     let at = (left.len() as i64, (left.len() + e.bases.len()) as i64);
     let with = |body: Vec<u8>, rng: &mut Rng| annotation::annotate(&linear(&[left.clone(), body, rng.bases(1000)].concat()), annotation::library(), &AnnotatorSettings::default());
-    assert!(found(&with(e.bases.clone(), &mut rng), &e, at).is_some_and(|h| h.exact()), "{}: точная копия", e.name);
+    assert!(found(&with(e.bases.clone(), &mut rng), &e, at).is_some_and(|h| h.exact()), "{}: exact copy", e.name);
     let mut changed = e.bases.clone();
     let middle = changed.len() / 2;
     changed[middle] = if changed[middle] == b'A' { b'C' } else { b'A' };
-    assert!(found(&with(changed, &mut rng), &e, at).is_some(), "{}: копия с заменой", e.name);
+    assert!(found(&with(changed, &mut rng), &e, at).is_some(), "{}: copy with a substitution", e.name);
     let mut shorter = e.bases.clone();
     shorter.remove(middle);
     let hits = with(shorter, &mut rng);
@@ -672,11 +672,11 @@ use gclab_core::methylation::{self, MethylationCheck, MethylationStatus as St, M
 /// Analysis of the single site of an enzyme in a ring: the sequence is surrounded by poly-A so that the cuts of type IIS
 /// enzymes fall inside the molecule and so that there are no other Dam and Dcm motifs nearby.
 fn methyl(name: &str, core: &str) -> MethylationCheck {
-    let e = enzymes::named(name).unwrap_or_else(|| panic!("{name} нет в базе"));
+    let e = enzymes::named(name).unwrap_or_else(|| panic!("{name} not in the database"));
     let pad = "A".repeat(40);
     let r = ring(format!("{pad}{core}{pad}").into_bytes());
     let sites = enzymes::sites(e, &r);
-    assert_eq!(sites.len(), 1, "{name} в {core}: {sites:?}");
+    assert_eq!(sites.len(), 1, "{name} in {core}: {sites:?}");
     methylation::check(&sites[0], &r, &methylation::methylated_positions(&r))
 }
 
@@ -698,10 +698,10 @@ fn p1_4_10_rebase_contexts_decide_the_answer() {
     // the disagreement.
     let pag = methyl("PagI", "TCATGATC");
     assert_eq!(pag.status, St::Impaired, "{}", pag.note);
-    assert!(pag.note.contains("медленнее") && pag.fix.as_deref().is_some_and(|f| f.contains("dam⁻")), "{}", pag.note);
+    assert!(pag.note.contains("more slowly") && pag.fix.as_deref().is_some_and(|f| f.contains("dam⁻")), "{}", pag.note);
     let bsp = methyl("BspHI", "TCATGATC");
     assert_eq!(bsp.status, St::Impaired, "{}", bsp.note);
-    assert!(bsp.note.contains("расходятся") && bsp.note.contains("ненадёжным") && bsp.fix.as_deref().is_some_and(|f| f.contains("dam⁻")), "{}", bsp.note);
+    assert!(bsp.note.contains("disagree") && bsp.note.contains("unreliable") && bsp.fix.as_deref().is_some_and(|f| f.contains("dam⁻")), "{}", bsp.note);
     // A degenerate site: REBASE draws CCNNNNNNNGG with a single mark, while the second mark of the same CCWGG lies
     // inside the N run.
     assert_eq!(methyl("Bsc4I", "CCAGGTTTTGG").status, St::Blocked);
@@ -723,7 +723,7 @@ fn p1_4_10_rebase_contexts_decide_the_answer() {
     assert_eq!(methyl("BglII", "AGATCT").status, St::NotBlocked);
     let bst = methyl("BstX2I", "AGATCT");
     assert_eq!(bst.status, St::Unknown);
-    assert!(bst.note.contains("не установлена"), "{}", bst.note);
+    assert!(bst.note.contains("not established"), "{}", bst.note);
 }
 
 #[test]
@@ -733,13 +733,13 @@ fn p1_4_10_table_names_real_enzymes_with_matching_sites() {
     // The REBASE enzyme pages together with the former damreclist: 197 enzymes (there used to be 55).
     assert!(table.len() >= 190, "{}", table.len());
     for (name, per) in table {
-        let e = enzymes::named(name).unwrap_or_else(|| panic!("{name} нет в базе ферментов"));
-        for (methylase, rows) in per.as_object().expect("метилазы") {
+        let e = enzymes::named(name).unwrap_or_else(|| panic!("{name} not in the enzyme database"));
+        for (methylase, rows) in per.as_object().expect("methylases") {
             assert!(methylase == "Dam" || methylase == "Dcm" || methylase == "EcoKI", "{name}: {methylase}");
-            for row in rows.as_array().expect("строки") {
+            for row in rows.as_array().expect("rows") {
                 let site = row["site"].as_str().expect("site").to_ascii_uppercase();
                 assert_eq!(site.len(), e.site.len(), "{name}");
-                assert!(site.bytes().zip(&e.site).all(|(d, &s)| enzymes::matches(s, d)), "{name}: {site} к {}", e.site_string());
+                assert!(site.bytes().zip(&e.site).all(|(d, &s)| enzymes::matches(s, d)), "{name}: {site} to {}", e.site_string());
                 assert!(["Cut", "Impaired", "Blocked"].contains(&row["status"].as_str().expect("status")), "{name}");
             }
         }
@@ -767,9 +767,9 @@ fn fixset_long_degenerate_oligo_tm_is_the_mean_over_variants() {
             all.push(thermo::tm(&v, &c).unwrap());
         } } }
         let mean = all.iter().sum::<f64>() / all.len() as f64;
-        let tm = thermo::tm(&oligo, &c).unwrap_or_else(|| panic!("{}: Tm нет", String::from_utf8_lossy(&oligo)));
-        assert!((tm - mean).abs() < 1e-9, "{}: {tm} и {mean}", String::from_utf8_lossy(&oligo));
-        let (lo, hi) = thermo::tm_range(&oligo, &c).expect("пределы");
+        let tm = thermo::tm(&oligo, &c).unwrap_or_else(|| panic!("{}: Tm no", String::from_utf8_lossy(&oligo)));
+        assert!((tm - mean).abs() < 1e-9, "{}: {tm} and {mean}", String::from_utf8_lossy(&oligo));
+        let (lo, hi) = thermo::tm_range(&oligo, &c).expect("limits");
         assert!((lo - all.iter().cloned().fold(f64::INFINITY, f64::min)).abs() < 1e-9 && (hi - all.iter().cloned().fold(f64::NEG_INFINITY, f64::max)).abs() < 1e-9,
             "{}: [{lo}, {hi}]", String::from_utf8_lossy(&oligo));
     }
@@ -809,12 +809,12 @@ fn fixset_abif_keeps_qualities_and_peaks_in_step_with_bases() {
     use gclab_core::sanger;
     // A space inside PBAS used to be dropped, and all qualities and peaks after it shifted by one position.
     let t = abif_trace(b"ACGTACGT ACGTACGTAC", 3000, 2900);
-    let back = sanger::parse(&sanger::write(&t)).expect("файл читается");
+    let back = sanger::parse(&sanger::write(&t)).expect("the file reads");
     assert_eq!(back.bases, b"ACGTACGTNACGTACGTAC".to_vec());
     assert_eq!((back.qualities.clone(), back.peaks.clone()), (t.qualities.clone(), t.peaks.clone()));
     // Null bytes at the end of PBAS are padding: they are trimmed and the rest stays in place.
     let mut padded = t.clone(); padded.bases.extend([0u8, 0]); padded.qualities.extend([0u8, 0]); padded.peaks.extend([2950, 2960]);
-    let back = sanger::parse(&sanger::write(&padded)).expect("файл читается");
+    let back = sanger::parse(&sanger::write(&padded)).expect("the file reads");
     assert_eq!(back.bases.len(), t.bases.len());
     assert_eq!(back.qualities, t.qualities);
 }
@@ -825,22 +825,22 @@ fn fixset_abif_peaks_beyond_16_bits_survive_a_round_trip() {
     // A long read: peaks beyond 32,767 used to be written as a short with overflow (40,000 → −25,536).
     let long = abif_trace(&b"ACGT".repeat(500), 50_000, 49_990);
     let file = sanger::write(&long);
-    assert_eq!(ploc_type(&file), 5, "32-битный PLOC");
-    let back = sanger::parse(&file).expect("файл читается");
+    assert_eq!(ploc_type(&file), 5, "32--bit PLOC");
+    let back = sanger::parse(&file).expect("the file reads");
     assert_eq!(back.peaks, long.peaks);
     assert!(back.peaks.iter().any(|&p| p > 40_000));
     // A short read is written as before, in 16 bits.
     let short = abif_trace(b"ACGTACGTAC", 1000, 990);
     let file = sanger::write(&short);
     assert_eq!(ploc_type(&file), 4);
-    assert_eq!(sanger::parse(&file).expect("файл читается").peaks, short.peaks);
+    assert_eq!(sanger::parse(&file).expect("the file reads").peaks, short.peaks);
 }
 
 // MARK: Acceptance set: the order of the enzyme pair in a cloning plan (3.14)
 
 /// A library enzyme by name.
 fn enzyme_named(name: &str) -> gclab_core::enzymes::Enzyme {
-    gclab_core::enzymes::db().enzymes.iter().find(|e| e.name == name).unwrap_or_else(|| panic!("нет фермента {name}")).clone()
+    gclab_core::enzymes::db().enzymes.iter().find(|e| e.name == name).unwrap_or_else(|| panic!("no enzyme {name}")).clone()
 }
 
 #[test]
@@ -861,16 +861,16 @@ fn fixset_enzyme_pair_of_a_plan_follows_the_vector_order() {
     bases.extend_from_slice(&flank);
     let overlapping = ring(bases);
     for e in &list {
-        assert_eq!(gclab_core::enzymes::sites(e, &overlapping).len(), 1, "{} в векторе", e.name);
-        assert!(gclab_core::enzymes::sites(e, &insert).is_empty(), "{} во вставке", e.name);
+        assert_eq!(gclab_core::enzymes::sites(e, &overlapping).len(), 1, "{} in the vector", e.name);
+        assert!(gclab_core::enzymes::sites(e, &insert).is_empty(), "{} in the insert", e.name);
     }
     let rq = Request { vector: overlapping.clone(), vector_target: SeqRegion { start: 595, end: 615 },
         insert: insert.clone(), insert_core: SeqRegion { start: 40, end: 340 }, enzymes: list.to_vec(), allow_single_enzyme: false };
-    assert!(cloning_strategy::candidates(&rq).is_empty(), "пересекающиеся разрезы плана не дают");
+    assert!(cloning_strategy::candidates(&rq).is_empty(), "overlapping cuts give no plan");
     // The backbone is a turn of the ring and not a trimmed piece: the 3.1 fix holds on this example too.
     let parts = assembly::digest(&overlapping, &list);
     let longest = parts.iter().map(|p| p.record.length()).max().unwrap_or(0);
-    assert!(longest > overlapping.length() - 20, "остов длиной {longest} при кольце {}", overlapping.length());
+    assert!(longest > overlapping.length() - 20, "backbone of length {longest} with a ring of {}", overlapping.length());
 
     // 2. The same enzymes with the sites moved apart: there is one plan, and the order of the pair is set by the
     // geometry of the vector.
@@ -881,12 +881,12 @@ fn fixset_enzyme_pair_of_a_plan_follows_the_vector_order() {
     bases.extend_from_slice(&flank);
     let vector = ring(bases);
     for e in &list {
-        assert_eq!(gclab_core::enzymes::sites(e, &vector).len(), 1, "{} в векторе", e.name);
+        assert_eq!(gclab_core::enzymes::sites(e, &vector).len(), 1, "{} in the vector", e.name);
     }
     let rq = Request { vector: vector.clone(), vector_target: SeqRegion { start: 595, end: 650 },
         insert, insert_core: SeqRegion { start: 40, end: 340 }, enzymes: list.to_vec(), allow_single_enzyme: false };
     let plans = cloning_strategy::candidates(&rq);
-    assert_eq!(plans.len(), 1, "пара ферментов даёт один план");
+    assert_eq!(plans.len(), 1, "an enzyme pair gives one plan");
     // The insert lands between the right end of the backbone and the left one, that is, from the cut with the smaller
     // coordinate to the larger one: the first enzyme of the pair is the one whose cut in the vector comes earlier.
     let cut_at = |name: &str| {
@@ -894,7 +894,7 @@ fn fixset_enzyme_pair_of_a_plan_follows_the_vector_order() {
         let s = &gclab_core::enzymes::sites(&e, &vector)[0].cuts[0];
         s.top.min(s.bottom)
     };
-    assert!(cut_at("AatII") < cut_at("SalI"), "AatII разрезает раньше: {} и {}", cut_at("AatII"), cut_at("SalI"));
+    assert!(cut_at("AatII") < cut_at("SalI"), "AatII cuts earlier: {} and {}", cut_at("AatII"), cut_at("SalI"));
     assert_eq!((plans[0].upstream_enzyme.as_str(), plans[0].downstream_enzyme.as_str()), ("AatII", "SalI"));
 }
 
@@ -910,15 +910,15 @@ fn fixset_overlapping_elements_on_opposite_strands_are_both_shown() {
     // vector is needed for it.
     let lib = annotation::library();
     let one = |name: &str, len: usize| lib.iter().find(|e| e.name == name && e.bases.len() == len)
-        .unwrap_or_else(|| panic!("нет записи {name} длиной {len}")).clone();
+        .unwrap_or_else(|| panic!("no entry {name} of length {len}")).clone();
     let orfg = one("orfG", 357);
     one("lacZ", 324);
     let mut rng = Rng(0x4_3_96);
     let record = linear(&[rng.bases(1500), orfg.bases.clone(), rng.bases(1500)].concat());
     let hits = annotation::annotate(&record, lib, &AnnotatorSettings::default());
     let find = |name: &str| hits.iter().find(|h| h.element.name == name);
-    let found_orfg = find("orfG").expect("orfG лежит точно");
-    let found_lacz = find("lacZ").unwrap_or_else(|| panic!("lacZ на другой цепи: {:?}",
+    let found_orfg = find("orfG").expect("orfG lies exactly");
+    let found_lacz = find("lacZ").unwrap_or_else(|| panic!("lacZ on the other strand: {:?}",
         hits.iter().map(|h| (&h.element.name, h.strand, h.identity)).collect::<Vec<_>>()));
     assert_eq!((found_orfg.length, found_orfg.strand), (357, 1));
     assert!(found_orfg.identity > 99.99, "{}", found_orfg.identity);
@@ -927,7 +927,7 @@ fn fixset_overlapping_elements_on_opposite_strands_are_both_shown() {
     // Records that land on almost exactly the same place are still merged, even on different strands: this is checked by
     // p1_4_4_gateway_sites_and_ocs_terminator_are_found (attR1 and attR2 share a 100 nt tail out of 125).
     let same_place = hits.iter().filter(|h| h.start < 1500 + 357 && h.start + h.length > 1500).count();
-    assert!(same_place >= 2, "на месте orfG показаны обе записи, найдено {same_place}");
+    assert!(same_place >= 2, "both entries are shown at orfG, found {same_place}");
 }
 
 // MARK: Acceptance set: copies inside tandem arrays (G-rep-arr-021, G-rep-arr-037)
@@ -948,19 +948,19 @@ fn fixset_family_keeps_its_copies_inside_tandem_arrays() {
     let s = RepeatSettings { max_mismatches: 0, ..RepeatSettings::default() };
     let out = repeats::find(&record, &s);
     let array = out.iter().find(|r| r.kind == RepeatKind::Tandem)
-        .unwrap_or_else(|| panic!("тандемный массив не найден: {:?}", out.iter().map(|r| (r.kind, r.length, r.array_length, r.start())).collect::<Vec<_>>()));
+        .unwrap_or_else(|| panic!("tandem array not found: {:?}", out.iter().map(|r| (r.kind, r.length, r.array_length, r.start())).collect::<Vec<_>>()));
     assert_eq!((array.start(), array.length, array.array_length), (980, 40, 80));
     let inside = |start: i64, length: i64| start + length > array.start() && start < array.start() + array.array_length;
     // The family of the element comprises all four copies, including both inside the array.
     let family = out.iter().find(|r| r.kind == RepeatKind::Direct && r.copies.iter().any(|c| c.start == 300))
-        .unwrap_or_else(|| panic!("семейство элемента не найдено: {:?}", out.iter().map(|r| (r.kind, r.length, r.copies.clone())).collect::<Vec<_>>()));
+        .unwrap_or_else(|| panic!("element family not found: {:?}", out.iter().map(|r| (r.kind, r.length, r.copies.clone())).collect::<Vec<_>>()));
     assert_eq!(family.copies.iter().map(|c| (c.start, c.length, c.strand)).collect::<Vec<_>>(),
                vec![(300, 40, 1), (640, 40, 1), (980, 40, 1), (1020, 40, 1)]);
     assert_eq!(family.mismatches, 0);
     assert_eq!(family.copies.iter().filter(|c| inside(c.start, c.length)).count(), 2);
     // There is no separate repeat made of just the two copies inside the array: the array itself accounts for it.
     for r in out.iter().filter(|r| r.kind != RepeatKind::Tandem) {
-        assert!(r.copies.iter().any(|c| !inside(c.start, c.length)), "повтор только внутри массива: {:?}", r.copies);
+        assert!(r.copies.iter().any(|c| !inside(c.start, c.length)), "repeat only inside the array: {:?}", r.copies);
     }
 }
 
@@ -980,14 +980,14 @@ fn fixset_copy_keeps_its_own_extent_when_the_family_narrows() {
     let record = linear(&bases);
     let out = repeats::find(&record, &RepeatSettings::default());
     let family = out.iter().find(|r| r.kind == RepeatKind::Direct && r.copies.len() == 3)
-        .unwrap_or_else(|| panic!("семейство из трёх копий не найдено: {:?}",
+        .unwrap_or_else(|| panic!("a three-copy family not found: {:?}",
             out.iter().map(|r| (r.kind, r.length, r.copies.clone())).collect::<Vec<_>>()));
-    assert_eq!(family.length, 24, "общий участок семейства: {:?}", family.copies);
+    assert_eq!(family.length, 24, "shared region of the family: {:?}", family.copies);
     assert_eq!(family.copies.iter().map(|c| c.start).collect::<Vec<_>>(), vec![400, 830, 1260]);
     // The intact copies know their own 30 nt, the truncated one its own 24.
     let own = |start: i64| { let c = family.copies.iter().find(|c| c.start == start).unwrap(); (c.extent_start, c.extent_length) };
-    assert_eq!(own(400), (400, 30), "целая копия знает свои 30 нт");
-    assert_eq!(own(830), (830, 30), "целая копия знает свои 30 нт");
+    assert_eq!(own(400), (400, 30), "a whole copy knows its 30 nt");
+    assert_eq!(own(830), (830, 30), "a whole copy knows its 30 nt");
     // The truncated copy has its own match of 25 nt: the base to its left happens to match the base to the left of the
     // copy at 830, so the pair was extended by 1 nt. This is a single match, not a union of several.
     assert_eq!(own(1260), (1259, 25));
@@ -1005,9 +1005,9 @@ fn fixset_tm_batch_matches_one_by_one_calls() {
                               b"".to_vec(), b"ACGTX".to_vec(), vec![b'A'; 60]].iter().cloned().collect();
     let batch = thermo::tm_batch(&seqs, &c);
     let one: Vec<Option<f64>> = seqs.iter().map(|s| thermo::tm(s, &c)).collect();
-    assert_eq!(batch, one, "набор считается так же, как по одной");
+    assert_eq!(batch, one, "a set is calculated the same as one at a time");
     assert!(batch[0].is_some() && batch[1].is_some() && batch[4].is_some(), "{batch:?}");
-    assert_eq!((batch[2], batch[3]), (None, None), "пусто и недопустимая буква — None");
+    assert_eq!((batch[2], batch[3]), (None, None), "empty and an invalid letter give None");
     // Through the bridge: the same answer, with the order preserved.
     let args = serde_json::json!([["ACGTACGTACGTACGTACGT", "", "ACGTX"], {}]);
     let out = gclab_core::api::call("thermo.tmBatch", &serde_json::to_vec(&args).unwrap()).unwrap();
@@ -1068,7 +1068,7 @@ fn fixset_reference_resistance_genes_are_in_the_library() {
     assert_eq!(rows.len(), 32);
     for row in &rows {
         let (gene, product, seq) = (row[0], row[2], row[4].as_bytes());
-        let e = lib.iter().find(|e| e.bases == seq).unwrap_or_else(|| panic!("{gene}: нет в базе"));
+        let e = lib.iter().find(|e| e.bases == seq).unwrap_or_else(|| panic!("{gene}: not in the database"));
         let names: Vec<&str> = std::iter::once(e.name.as_str()).chain(e.synonyms.iter().map(|s| s.as_str())).collect();
         assert!(names.contains(&gene) && names.contains(&product) && (e.kind == "CDS" || e.kind == "gene"), "{gene}: {names:?} {}", e.kind);
     }
@@ -1088,7 +1088,7 @@ fn fasta_digits_only_is_not_a_sequence() {
     use gclab_core::seqio;
     // Digits alone without a ">": this is "not a sequence", not "there is no sequence".
     let e = seqio::read_bytes(b"12345 67890\n", "fa", "digits").unwrap_err();
-    assert!(e.value.get("notSequence").is_some() && e.message.starts_with("Не похоже на последовательность"), "{}", e.message);
+    assert!(e.value.get("notSequence").is_some() && e.message.starts_with("Does not look like a sequence"), "{}", e.message);
     // With a header but without bases it is still an empty record; an empty file likewise.
     for data in [&b">x\n12345\n"[..], &b""[..], &b"\n\n"[..]] {
         let e = seqio::read_bytes(data, "fa", "x").unwrap_err();

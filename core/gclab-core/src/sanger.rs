@@ -42,8 +42,8 @@ impl SangerTrace {
     }
 }
 
-fn not_abif() -> Error { Error::typed("SangerError", serde_json::json!({"notABIF": {}}), "Это не файл секвенатора в формате ABIF (.ab1)") }
-fn damaged(what: &str) -> Error { Error::typed("SangerError", serde_json::json!({"damaged": {"_0": what}}), &format!("Файл .ab1 повреждён: {what}")) }
+fn not_abif() -> Error { Error::typed("SangerError", serde_json::json!({"notABIF": {}}), "This is not a sequencer file in ABIF format (.ab1)") }
+fn damaged(what: &str) -> Error { Error::typed("SangerError", serde_json::json!({"damaged": {"_0": what}}), &format!("The .ab1 file is damaged: {what}")) }
 
 struct Entry { size: usize, length: usize, offset: usize, inline: [u8; 4], count: usize }
 
@@ -61,7 +61,7 @@ pub fn parse(b: &[u8]) -> Result<SangerTrace, Error> {
         (format!("{}{}", name, u32_(o + 4)), Entry { size: u16_(o + 10), count: u32_(o + 12), length: u32_(o + 16), offset: u32_(o + 20), inline: [b[o + 20], b[o + 21], b[o + 22], b[o + 23]] })
     };
     let root = entry(6).1;
-    if !(root.count > 0 && root.count < 100_000 && root.offset + root.count * 28 <= b.len()) { return Err(damaged("каталог за пределами файла")); }
+    if !(root.count > 0 && root.count < 100_000 && root.offset + root.count * 28 <= b.len()) { return Err(damaged("directory beyond the end of the file")); }
     let mut dir: HashMap<String, Entry> = HashMap::new();
     for i in 0..root.count { let (k, e) = entry(root.offset + i * 28); dir.insert(k, e); }
     let bytes = |key: &str| -> Option<Vec<u8>> {
@@ -86,8 +86,8 @@ pub fn parse(b: &[u8]) -> Result<SangerTrace, Error> {
     let mut t = SangerTrace { channels: vec![vec![]; 4], ..Default::default() };
     let called = bytes("PBAS2").or_else(|| bytes("PBAS1")).filter(|c| !c.is_empty()).ok_or_else(|| {
         // Fragment analysis files (.fsa, GeneMapper) carry the signal and the size standard, but no called bases.
-        if dir.contains_key("DATA1") || dir.contains_key("DATA9") { damaged("нет прочитанных оснований (PBAS): это файл фрагментного анализа, а не рид секвенирования") }
-        else { damaged("нет прочитанных оснований (PBAS)") }
+        if dir.contains_key("DATA1") || dir.contains_key("DATA9") { damaged("no called bases (PBAS): this is a fragment-analysis file, not a sequencing read") }
+        else { damaged("no called bases (PBAS)") }
     })?;
     // A non-printable byte inside PBAS becomes an N rather than being dropped: otherwise the qualities (PCON) and peaks
     // (PLOC) after it shifted by one position relative to the bases (acceptance set, item 5.3). A tail of such bytes is
@@ -172,8 +172,8 @@ pub fn write(t: &SangerTrace) -> Vec<u8> {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum ReadKind { #[serde(rename = "замена")] Mismatch, #[serde(rename = "вставка")] Insertion, #[serde(rename = "делеция")] Deletion }
-impl ReadKind { pub fn raw(&self) -> &'static str { match self { ReadKind::Mismatch => "замена", ReadKind::Insertion => "вставка", ReadKind::Deletion => "делеция" } } }
+pub enum ReadKind { #[serde(rename = "substitution")] Mismatch, #[serde(rename = "insertion")] Insertion, #[serde(rename = "deletion")] Deletion }
+impl ReadKind { pub fn raw(&self) -> &'static str { match self { ReadKind::Mismatch => "substitution", ReadKind::Insertion => "insertion", ReadKind::Deletion => "deletion" } } }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

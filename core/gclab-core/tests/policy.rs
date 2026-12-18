@@ -53,7 +53,7 @@ fn packing_round_trips() {
         let p = Policies { tm_long_seq: a, tm_degenerate: b, hairpin_select: c, weak_structure_tm: d,
             dpal_end_score: e, dpal_degenerate: f, terminal_site: g, protein_pka: h, rare_hydropathy: u, hairpin_min_stem: stem };
         policy::set(p);
-        assert_eq!(policy::get(), p, "набор не прочитался обратно");
+        assert_eq!(policy::get(), p, "the set did not read back");
     }}}}}}}}}}
     policy::reset();
     assert_eq!(policy::get(), Policies::DEFAULT);
@@ -68,8 +68,8 @@ fn tm_long_sequence_protocols() {
     let c = TmConditions::primer3();
     let bm = thermo::tm(s, &c).unwrap();
     let nn = with(|p| p.tm_long_seq = TmLongSeq::NearestNeighbor, || thermo::tm(s, &c).unwrap());
-    assert!(near(bm, 65.541, 0.01), "Болтон–Маккарти: {bm}");
-    assert!(near(nn, 60.573, 0.01), "ближайшие соседи: {nn}");
+    assert!(near(bm, 65.541, 0.01), "Bolton–McCarthy: {bm}");
+    assert!(near(nn, 60.573, 0.01), "nearest neighbours: {nn}");
 }
 
 /// Deviation 20: three readings of a degenerate letter.
@@ -82,9 +82,9 @@ fn tm_degenerate_protocols() {
     let avg = thermo::tm(s, &c).unwrap();
     let drop = with(|p| p.tm_degenerate = TmDegenerate::DropDegenerate, || thermo::tm(s, &c).unwrap());
     let skip = with(|p| p.tm_degenerate = TmDegenerate::IgnoreSteps, || thermo::tm(s, &c).unwrap());
-    assert!(near(avg, 53.043, 0.01), "среднее по разложению: {avg}");
-    assert!(near(drop, thermo::tm(b"TCGAGTCACGGACC", &c).unwrap(), 1e-9), "удаление буквы: {drop}");
-    assert!(skip < drop, "пропуск шагов даёт меньшую Tm: {skip} против {drop}");
+    assert!(near(avg, 53.043, 0.01), "mean over expansions: {avg}");
+    assert!(near(drop, thermo::tm(b"TCGAGTCACGGACC", &c).unwrap(), 1e-9), "letter removal: {drop}");
+    assert!(skip < drop, "skipping steps gives a lower Tm: {skip} versus {drop}");
 }
 
 /// Deviation 22: a hairpin with a stem of two pairs.
@@ -93,10 +93,10 @@ fn hairpin_minimum_stem() {
     let _g = lock();
     let s = b"CGCTTGCGGAGAA";
     let c = TmConditions::default();
-    let h = fold::hairpin(s, &c).expect("шпилька со стеблем 2 без ограничения");
+    let h = fold::hairpin(s, &c).expect("a hairpin with a 2-pair stem without a limit");
     assert_eq!(h.stem, 2);
     let strict = with(|p| p.hairpin_min_stem = 3, || fold::hairpin(s, &c));
-    assert!(strict.map_or(true, |x| x.stem >= 3), "при пороге 3 структуры со стеблем 2 не сообщаются");
+    assert!(strict.map_or(true, |x| x.stem >= 3), "with a threshold of 3, structures with a 2-pair stem are not reported");
 }
 
 /// Deviation 21: Tm of a structure weaker than the warning threshold.
@@ -105,12 +105,12 @@ fn weak_structure_tm_protocol() {
     let _g = lock();
     let c = TmConditions::default();
     let (a, _) = fold::dimer(b"ACCGTATGGTCGTAGTAAGAGGGGG", Some(b"GTACCATGCCGCACC"), &c);
-    let d = a.expect("димер найден");
-    assert!(d.tm < 0.0 && d.dg37 > -9.0, "слабый димер с отрицательной Tm: {} / {}", d.tm, d.dg37);
+    let d = a.expect("dimer found");
+    assert!(d.tm < 0.0 && d.dg37 > -9.0, "weak dimer with a negative Tm: {} / {}", d.tm, d.dg37);
     let q = with(|p| p.weak_structure_tm = WeakStructureTm::Undefined,
                  || fold::dimer(b"ACCGTATGGTCGTAGTAAGAGGGGG", Some(b"GTACCATGCCGCACC"), &c).0.unwrap());
-    assert!(q.tm <= -273.0, "Tm не определена: {}", q.tm);
-    assert!(near(q.dg37, d.dg37, 1e-9), "ΔG₃₇ не меняется");
+    assert!(q.tm <= -273.0, "Tm undefined: {}", q.tm);
+    assert!(near(q.dg37, d.dg37, 1e-9), "ΔG₃₇ does not change");
 }
 
 /// Deviation 23: a negative score in END mode.
@@ -120,8 +120,8 @@ fn dpal_end_score_protocol() {
     let s = b"CAGCGTGTGG";
     let clamped = thermo::dpal::self_complementarity(s).1;
     let raw = with(|p| p.dpal_end_score = DpalEndScore::Raw, || thermo::dpal::self_complementarity(s).1);
-    assert!(near(clamped, 0.0, 1e-9), "libprimer3 обрезает до нуля: {clamped}");
-    assert!(near(raw, -1.0, 1e-9), "ntdpal печатает как есть: {raw}");
+    assert!(near(clamped, 0.0, 1e-9), "libprimer3 clips to zero: {clamped}");
+    assert!(near(raw, -1.0, 1e-9), "ntdpal prints as is: {raw}");
 }
 
 /// Deviation 8: degenerate codes in the complementarity score.
@@ -131,8 +131,8 @@ fn dpal_degenerate_protocols() {
     let masks = thermo::dpal::align(b"ACGNACGT", b"ACGTTCGT", thermo::dpal::Mode::Local);
     let penal = with(|p| p.dpal_degenerate = DpalDegenerate::PenalizeN,
                      || thermo::dpal::align(b"ACGNACGT", b"ACGTTCGT", thermo::dpal::Mode::Local));
-    assert!(near(masks, 6.0, 1e-9), "маски: {masks}");
-    assert!(near(penal, 4.75, 1e-9), "соглашение libprimer3: {penal}");
+    assert!(near(masks, 6.0, 1e-9), "masks: {masks}");
+    assert!(near(penal, 4.75, 1e-9), "libprimer3 convention: {penal}");
 }
 
 /// Deviation 16: a site at the very end of a linear molecule.
@@ -142,9 +142,9 @@ fn terminal_site_protocol() {
     let e = enzymes::db().enzymes.iter().find(|e| e.name == "Hpy99I").expect("Hpy99I").clone();
     let mut r = SeqRecord::default();
     r.bases = b"AAAACGACG".to_vec();
-    assert_eq!(enzymes::sites(&e, &r).len(), 1, "EMBOSS restrict сообщает сайт");
+    assert_eq!(enzymes::sites(&e, &r).len(), 1, "EMBOSS restrict reports the site");
     let hidden = with(|p| p.terminal_site = TerminalSite::Hide, || enzymes::sites(&e, &r).len());
-    assert_eq!(hidden, 0, "Biopython такой сайт прячет");
+    assert_eq!(hidden, 0, "Biopython hides such a site");
 }
 
 /// Deviation 25: the pK table.
@@ -154,8 +154,8 @@ fn protein_pka_protocol() {
     let p = b"DDDEEECYHKR";
     let expasy = protein::isoelectric_point(p).unwrap();
     let emboss = with(|x| x.protein_pka = ProteinPka::Emboss, || protein::isoelectric_point(p).unwrap());
-    assert!(near(emboss, 4.073, 0.01), "pepstats даёт 4,073: {emboss}");
-    assert!((expasy - emboss).abs() > 0.1, "таблицы различаются: {expasy} против {emboss}");
+    assert!(near(emboss, 4.073, 0.01), "pepstats gives 4.073: {emboss}");
+    assert!((expasy - emboss).abs() > 0.1, "the tables differ: {expasy} versus {emboss}");
 }
 
 /// Hydropathy of U and O: the Kyte–Doolittle scale does not contain them, four variants to choose from.

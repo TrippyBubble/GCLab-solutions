@@ -1,0 +1,11 @@
+name: Idea or wish
+description: Something GCLab should do, or do more conveniently.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the task you want to do in the lab and how GCLab could help. You may write in Russian.
+    validations:
+      required: true

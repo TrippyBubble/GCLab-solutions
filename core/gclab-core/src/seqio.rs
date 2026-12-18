@@ -12,19 +12,23 @@ pub mod format {
     pub fn is(list: &[&str], ext: &str) -> bool { list.contains(&ext) }
 }
 
-pub fn err_empty() -> Error { Error::typed("SeqIOError", serde_json::json!({"empty": {}}), "В файле нет последовательности") }
+pub fn err_empty() -> Error { Error::typed("SeqIOError", serde_json::json!({"empty": {}}), "The file has no sequence") }
+pub fn err_truncated(declared: i64, found: i64) -> Error {
+    Error::typed("SeqIOError", serde_json::json!({"truncated": {"declared": declared, "found": found}}),
+        &format!("The file is cut short: LOCUS declares {declared} bp, but read {found}"))
+}
 pub fn err_not_sequence(s: &str) -> Error {
-    Error::typed("SeqIOError", serde_json::json!({"notSequence": {"_0": s}}), &format!("Не похоже на последовательность: {s}"))
+    Error::typed("SeqIOError", serde_json::json!({"notSequence": {"_0": s}}), &format!("Does not look like a sequence: {s}"))
 }
 pub fn err_bad_location(s: &str) -> Error {
-    Error::typed("SeqIOError", serde_json::json!({"badLocation": {"_0": s}}), &format!("Не разобрать локацию признака: {s}"))
+    Error::typed("SeqIOError", serde_json::json!({"badLocation": {"_0": s}}), &format!("Cannot parse the feature location: {s}"))
 }
 
 fn ext_of(path: &Path) -> String { path.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase() }
 fn stem_of(path: &Path) -> String { path.file_stem().and_then(|e| e.to_str()).unwrap_or("").to_string() }
 
 fn read_file(path: &Path) -> Result<Vec<u8>, Error> {
-    std::fs::read(path).map_err(|e| Error::io( &format!("Не открыть файл {}: {e}", path.display())))
+    std::fs::read(path).map_err(|e| Error::io( &format!("Cannot open the file {}: {e}", path.display())))
 }
 
 fn first_nonspace_is_gt(p: &[u8]) -> bool { p.iter().find(|&&b| b != 32 && b != 9 && b != 10 && b != 13) == Some(&62) }
@@ -48,7 +52,7 @@ pub fn read_bytes(data: &[u8], ext: &str, stem: &str) -> Result<SeqRecord, Error
     }
     if looks_genbank(data, ext) { return genbank::parse(data); }
     let mut r = fasta::parse(data)?;
-    if r.name.is_empty() || r.name == "Новая" { r.name = stem.to_string(); }
+    if r.name.is_empty() || r.name == "New" { r.name = stem.to_string(); }
     Ok(r)
 }
 
@@ -64,12 +68,11 @@ pub fn read_all_bytes(data: &[u8], ext: &str, stem: &str) -> Result<Vec<SeqRecor
     if let Some(other) = crate::seqio_formats::parse_extra(data, ext)? { return Ok(other); }
     if looks_genbank(data, ext) { return genbank::parse_all(data); }
     let mut out = fasta::parse_all(data)?;
-    if out.len() == 1 && (out[0].name.is_empty() || out[0].name == "Новая") { out[0].name = stem.to_string(); }
+    if out.len() == 1 && (out[0].name.is_empty() || out[0].name == "New") { out[0].name = stem.to_string(); }
     Ok(out)
 }
 
-/// File text or bytes in the format implied by the extension: .dna is SnapGene, FASTA is FASTA, any other extension is
-/// GenBank.
+/// File text or bytes in the format given by the extension: .dna is SnapGene, FASTA by its extensions, anything else GenBank.
 pub fn write_bytes(r: &SeqRecord, ext: &str, original: Option<&[u8]>) -> Result<Vec<u8>, Error> {
     let ext = ext.to_lowercase();
     if format::is(format::SNAPGENE, &ext) { return crate::snapgene_write::write(r, original); }
@@ -82,8 +85,8 @@ pub fn write(r: &SeqRecord, path: &Path, original: Option<&[u8]>) -> Result<(), 
     let data = write_bytes(r, &ext_of(path), original)?;
     // Atomic write: into a temporary file alongside it, then a rename.
     let tmp = path.with_extension(format!("{}.tmp-gclab", ext_of(path)));
-    std::fs::write(&tmp, &data).map_err(|e| Error::io( &format!("Не записать файл {}: {e}", path.display())))?;
-    std::fs::rename(&tmp, path).map_err(|e| { let _ = std::fs::remove_file(&tmp); Error::io( &format!("Не записать файл {}: {e}", path.display())) })
+    std::fs::write(&tmp, &data).map_err(|e| Error::io( &format!("Cannot write the file {}: {e}", path.display())))?;
+    std::fs::rename(&tmp, path).map_err(|e| { let _ = std::fs::remove_file(&tmp); Error::io( &format!("Cannot write the file {}: {e}", path.display())) })
 }
 
 // MARK: GenBank
@@ -124,6 +127,7 @@ pub mod genbank {
         let mut feature_lines: Vec<(usize, usize)> = vec![];
         let mut seq: Vec<u8> = Vec::with_capacity(n / 2);
         let (mut records, mut ended) = (0i64, false);
+        let mut declared: Option<i64> = None;
         let mut i = 0;
         macro_rules! flush { () => { if !header_block.is_empty() { r.header_extra.push(header_block.join("\n")); header_block.clear(); } } }
         while i < n {
@@ -137,7 +141,7 @@ pub mod genbank {
             if ended { continue; }
             if hi > lo && p[lo] != 32 {
                 let text = bytes::string(p, lo, hi);
-                if text.starts_with("LOCUS") { parse_locus(&text, &mut r); section = "LOCUS"; continue; }
+                if text.starts_with("LOCUS") { declared = parse_locus(&text, &mut r); section = "LOCUS"; continue; }
                 let key = trim_ws(text::prefix(&text, 12)).to_string();
                 let value = if text::char_count(&text) > 12 { text::drop_first(&text, 12).to_string() } else { String::new() };
                 if section == "HEADER" && !["FEATURES", "ORIGIN", "DEFINITION", "ACCESSION", "VERSION"].contains(&key.as_str()) { flush!(); }
@@ -171,6 +175,12 @@ pub mod genbank {
         if r.definition.ends_with('.') { r.definition.pop(); }
         r.bases = seq;
         if r.bases.is_empty() { return Err(err_empty()); }
+        // A file cut off mid-ORIGIN used to load as a shorter molecule without a word, and every coordinate
+        // after the cut was then wrong. Only one record's worth of bases is read here, so the check is skipped
+        // for a multi-record file.
+        if let Some(d) = declared {
+            if records <= 1 && d != r.length() { return Err(err_truncated(d, r.length())); }
+        }
         r.features = parse_features(p, &feature_lines, r.length(), r.circular)?;
         Ok(r)
     }
@@ -182,7 +192,9 @@ pub mod genbank {
             && c[3..6].iter().all(|x| x.is_ascii_uppercase()) && c[6] == '-' && c[7..11].iter().all(|x| x.is_ascii_digit())
     }
 
-    fn parse_locus(line: &str, r: &mut SeqRecord) {
+    /// Returns the length declared in LOCUS (the number before `bp` or `aa`), so the caller can check the
+    /// sequence it read against it: a truncated file used to load silently as a shorter molecule.
+    fn parse_locus(line: &str, r: &mut SeqRecord) -> Option<i64> {
         let t = text::split_nonempty(line, ' ');
         if t.len() > 1 { r.name = t[1].to_string(); }
         r.circular = t.iter().any(|x| x.to_lowercase() == "circular");
@@ -192,6 +204,10 @@ pub mod genbank {
             let div = t[t.len() - 2];
             if text::char_count(div) == 3 && div == div.to_uppercase() && !div.chars().any(|c| c.is_numeric()) { r.division = div.to_string(); }
         }
+        t.iter().position(|x| { let u = x.to_lowercase(); u == "bp" || u == "aa" })
+            .filter(|&k| k > 0)
+            .and_then(|k| t[k - 1].parse::<i64>().ok())
+            .filter(|&n| n > 0)
     }
 
     /// A feature table apart from the record (EMBL): the lines are the same as in the FEATURES section. The length and
@@ -331,17 +347,15 @@ pub mod genbank {
             let t: String = self.s[start..self.idx].iter().collect();
             text::parse_int(&t).ok_or_else(|| self.bad())
         }
-        /// The partiality mark before a position. By meaning `<` stands at the start and `>` at the end, but both also occur
-        /// at the other end: `<90..<90` is written by Biopython (that is how it reads a lone `<90`), and `>100` is a single
-        /// position.
+        /// The partial mark before a position. By meaning "<" goes with the start and ">" with the end, but they also occur at the other end:
+        /// Biopython writes `<90..<90` (that is how it reads a single `<90`), and `>100` is a single position.
         fn mark(&mut self) {
             if self.idx >= self.s.len() { return; }
             match self.s[self.idx] { '<' => self.partial_start = true, '>' => self.partial_end = true, _ => return }
             self.idx += 1;
         }
-        /// A position: a number, or the deprecated INSDC forms one-of(a,b,…) and (a.b). The extreme alternative is
-        /// taken — the smallest for a start and the largest for an end, as in Biopython (OneOfPosition, WithinPosition);
-        /// the alternatives themselves are not stored.
+        /// A position: a number, or the obsolete INSDC forms one-of(a,b,…) and (a.b). Of the variants the outermost is taken: the smallest
+        /// for a start and the largest for an end, as in Biopython (OneOfPosition, WithinPosition); the variants themselves are not kept.
         fn position(&mut self, start: bool) -> Result<i64, Error> {
             let (skip, separator) = if self.has_prefix("one-of(") { (7, ',') } else if self.has_prefix("(") { (1, '.') } else { return self.number() };
             self.idx += skip;
@@ -483,9 +497,8 @@ pub mod genbank {
         out += "ORIGIN\n";
         let lower: Vec<u8> = r.bases.iter().map(|b| b | 0x20).collect();
         if lower.is_ascii() {
-            // The usual case: the ORIGIN lines are written as bytes, without an intermediate string per group. The output
-            // is the same as below: the number of the first base right-aligned in nine columns, then groups of ten
-            // separated by spaces.
+            // The usual case: ORIGIN lines are written as bytes, without an intermediate string for each group. The output is the same
+            // as below: the number of the first base right-aligned in nine columns, then groups of ten separated by spaces.
             let mut buf = std::mem::take(&mut out).into_bytes();
             buf.reserve(lower.len() + lower.len() / 6 + 16 * (lower.len() / 60 + 1));
             for (line, chunk) in lower.chunks(60).enumerate() {
@@ -658,8 +671,7 @@ pub mod fasta {
         let tab = clean_table();
         let mut seq = Vec::with_capacity(n);
         let (mut i, mut line_no) = (0, 0usize);
-        // The first non-empty line before a header: if the file has neither a header nor a single nucleotide letter, it
-        // is not FASTA.
+        // The first non-empty line before a header: if the file has neither a header nor a single nucleotide letter, it is not FASTA.
         let mut first_text: Option<String> = None;
         while i < n {
             let e = bytes::line_end(p, i);
@@ -695,7 +707,7 @@ pub mod fasta {
         if seq.is_empty() {
             // Neither a header nor a single IUPAC letter, only digits, punctuation and spaces: the file does not look like
             // a sequence, and saying that the file contains no sequence would be imprecise.
-            if headers == 0 { if let Some(t) = first_text { return Err(err_not_sequence(&format!("нет ни заголовка FASTA, ни букв нуклеотидов: {t}"))); } }
+            if headers == 0 { if let Some(t) = first_text { return Err(err_not_sequence(&format!("no FASTA header and no nucleotide letters: {t}"))); } }
             return Err(err_empty());
         }
         seq.shrink_to_fit();
@@ -705,7 +717,7 @@ pub mod fasta {
 
     fn err_foreign(p: &[u8], a: usize, b: usize, ch: u8, line_no: usize) -> Error {
         let line = bytes::string(p, a, b.min(a + 40));
-        err_not_sequence(&format!("буква «{}» в строке {line_no} — не код IUPAC для нуклеотидов; похоже на белковую последовательность, а редактор хранит только ДНК: {line}", ch as char))
+        err_not_sequence(&format!("the letter “{}” on line {line_no} — is not an IUPAC nucleotide code; looks like a protein sequence, and the editor stores DNA only: {line}", ch as char))
     }
 
     pub fn write(r: &SeqRecord) -> String {
@@ -807,7 +819,7 @@ pub mod snapgene {
                     Ok(Event::Empty(e)) => { let name = String::from_utf8_lossy(e.name().as_ref()).into_owned(); let a = attrs(&e); self.start(&name, &a); self.end(&name); }
                     Ok(Event::End(e)) => { let name = String::from_utf8_lossy(e.name().as_ref()).into_owned(); self.end(&name); }
                     Ok(Event::Eof) => break,
-                    Err(_) => break, // The XML parser likewise stops at an error, keeping what has already been parsed.
+                    Err(_) => break, // XMLParser also stops at an error, keeping what it has parsed.
                     _ => {}
                 }
                 buf.clear();

@@ -45,45 +45,45 @@ function AnnotationCard({ d }: { d: Doc }) {
   const chosen = shown.filter((r) => p.picked.includes(r.key))
   const go = () => run(async () => {
     const defaults = await rpc<any>('app.defaults')
-    const found = await rpc<Found>('app.annotationHits', [d.record, { ...defaults.annotation, minIdentity: p.minIdentity }], 'Ищу известные элементы')
+    const found = await rpc<Found>('app.annotationHits', [d.record, { ...defaults.annotation, minIdentity: p.minIdentity }], 'Finding known elements')
     setP({ rows: found.hits, library: found.library, picked: found.hits.map((r, i) => (r.exact ? i : -1)).filter((i) => i >= 0) })
   })
   const add = () => run(async () => {
     if (!chosen.length) return
     const features = await rpc<Feature[]>('annotation.features', [chosen.map((r) => r.hit), n])
-    addFeatures(d.id, features, 'Разметка по базе')
+    addFeatures(d.id, features, 'Annotation from the database')
     const done = new Set(chosen.map((r) => r.key))
     setP({ picked: [], rows: (p.rows ?? []).filter((_, i) => !done.has(i)) })
-    toast(`${plural(features.length, 'Добавлен признак', 'Добавлено признака', 'Добавлено признаков')}`, 'ok')
+    toast(`${plural(features.length, 'Feature added', 'Features added', 'Features added')}`, 'ok')
   })
   const toggle = (key: number) => setP({ picked: p.picked.includes(key) ? p.picked.filter((x) => x !== key) : [...p.picked, key] })
   return (
-    <Card title="Разметка по базе" icon={SparkleIcon} actions={
-      <button className="pill accent sm" disabled={busy || n < 20} onClick={go}><Search size={13} />Найти элементы</button>
+    <Card title="Annotation from the database" icon={SparkleIcon} actions={
+      <button className="pill accent sm" disabled={busy || n < 20} onClick={go}><Search size={13} />Find elements</button>
     }>
       <div className="small muted">
-        Ядро ищет в молекуле известные элементы: промоторы, терминаторы, ориджины, гены устойчивости, метки.
-        База собрана из аннотированных записей GenBank{p.library ? `: ${fmtInt(p.library)} элементов` : ''}.
+        The core searches the molecule for known elements: promoters, terminators, origins, resistance genes, tags.
+        The database is built from annotated GenBank records{p.library ? `: ${fmtInt(p.library)} elements` : ''}.
       </div>
       <div className="row wrap">
-        <Num label="Совпадение не ниже" value={p.minIdentity} onChange={(minIdentity) => setP({ minIdentity })} unit="%" min={50} max={100} />
-        <Switch checked={p.onlyNew} onChange={(onlyNew) => setP({ onlyNew })} label="Только новые" title="Не показывать то, что уже размечено в этом месте" />
+        <Num label="Identity at least" value={p.minIdentity} onChange={(minIdentity) => setP({ minIdentity })} unit="%" min={50} max={100} />
+        <Switch checked={p.onlyNew} onChange={(onlyNew) => setP({ onlyNew })} label="New only" title="Do not show what is already annotated at this place" />
         <span className="grow" />
-        {p.rows && <Chip>{plural(shown.length, 'находка', 'находки', 'находок')}</Chip>}
-        {p.rows && shown.length < p.rows.length && <Chip tone="warn" title="Уже размечены в этом месте">скрыто {p.rows.length - shown.length}</Chip>}
+        {p.rows && <Chip>{plural(shown.length, 'hit', 'hits', 'hits')}</Chip>}
+        {p.rows && shown.length < p.rows.length && <Chip tone="warn" title="Already annotated at this place">hidden {p.rows.length - shown.length}</Chip>}
         {shown.length > 0 && (
           <button className="pill sm" onClick={() => setP({ picked: p.picked.length === shown.length ? [] : shown.map((r) => r.key) })}>
-            {p.picked.length === shown.length ? 'Снять все' : 'Выбрать все'}
+            {p.picked.length === shown.length ? 'Clear all' : 'Select all'}
           </button>
         )}
         {shown.length > 0 && (
-          <button className="pill accent sm" disabled={!chosen.length} onClick={add}><Check size={13} />Добавить отмеченные ({chosen.length})</button>
+          <button className="pill accent sm" disabled={!chosen.length} onClick={add}><Check size={13} />Add the checked ({chosen.length})</button>
         )}
       </div>
       <ErrorNote error={error} />
-      {busy && <Wait text="Ищу известные элементы" inline />}
+      {busy && <Wait text="Finding known elements" inline />}
       {p.rows && !busy && (shown.length === 0
-        ? <div className="small muted">{p.rows.length ? 'Всё найденное уже размечено в записи. Снимите «Только новые», чтобы увидеть всё.' : 'Знакомых элементов не нашлось. Попробуйте снизить порог совпадения.'}</div>
+        ? <div className="small muted">{p.rows.length ? 'Everything found is already annotated in the record. Turn off “New only” to see all.' : 'No known elements found. Try lowering the identity threshold.'}</div>
         : shown.map((r) => {
           const on = p.picked.includes(r.key)
           const whole = r.hit.element.bases.length
@@ -93,14 +93,14 @@ function AnnotationCard({ d }: { d: Doc }) {
               <span className="bold ellipsis" style={{ width: 190 }}>{r.hit.element.name}</span>
               <Chip>{r.type}</Chip>
               <span className="mono small num" style={{ width: 130 }}>{rangeText(r.hit.start, (r.hit.start + r.hit.length) % Math.max(n, 1), n)}</span>
-              <Chip>{r.hit.strand > 0 ? 'прямая' : 'обратная'}</Chip>
-              <Chip tone={r.exact ? 'ok' : 'warn'}>{r.exact ? 'точно' : `${fmt(r.hit.identity, 1)}%`}</Chip>
-              {r.hit.protein && <Chip tone="warn" title="Найден по белку: ген — гомолог записи базы">по белку</Chip>}
+              <Chip>{r.hit.strand > 0 ? 'forward' : 'reverse'}</Chip>
+              <Chip tone={r.exact ? 'ok' : 'warn'}>{r.exact ? 'accurate' : `${fmt(r.hit.identity, 1)}%`}</Chip>
+              {r.hit.protein && <Chip tone="warn" title="Found by protein: the gene is a homologue of the database entry">by protein</Chip>}
               {r.hit.missing > 0
-                ? <Chip tone="warn" title="Легла только часть элемента">кусок {fmt(((whole - r.hit.missing) / Math.max(whole, 1)) * 100, 0)}%</Chip>
-                : r.hit.gapped ? <Chip tone="warn" title="Элемент лёг со вставкой или делецией">с пропусками</Chip> : null}
+                ? <Chip tone="warn" title="Only part of the element matched">partial {fmt(((whole - r.hit.missing) / Math.max(whole, 1)) * 100, 0)}%</Chip>
+                : r.hit.gapped ? <Chip tone="warn" title="The element matched with an insertion or deletion">with gaps</Chip> : null}
               <span className="grow" />
-              <button className="pill sm" onClick={(e) => { e.preventDefault(); setSel({ start: r.hit.start, end: (r.hit.start + r.hit.length) % Math.max(n, 1) }) }}>Показать</button>
+              <button className="pill sm" onClick={(e) => { e.preventDefault(); setSel({ start: r.hit.start, end: (r.hit.start + r.hit.length) % Math.max(n, 1) }) }}>Show</button>
             </label>
           )
         }))}
@@ -120,46 +120,46 @@ function CompareCard({ d }: { d: Doc }) {
   const go = () => run(async () => {
     if (!p.other) return
     const defaults = await rpc<any>('app.defaults')
-    const result = await rpc<Pair | null>('compare.align', [d.record.bases, p.other.record.bases, defaults.cloneCompare.maxLength], 'Сравниваю последовательности')
-    setP({ result, note: result ? null : `последовательности слишком длинные для полного сравнения (до ${fmtInt(defaults.cloneCompare.maxLength)} п.н. каждая)` })
+    const result = await rpc<Pair | null>('compare.align', [d.record.bases, p.other.record.bases, defaults.cloneCompare.maxLength], 'Comparing the sequences')
+    setP({ result, note: result ? null : `the sequences are too long for a full comparison (up to ${fmtInt(defaults.cloneCompare.maxLength)} bp each)` })
   })
-  const differences = (p.result?.blocks ?? []).filter((b) => b.kind !== 'совпадение')
+  const differences = (p.result?.blocks ?? []).filter((b) => b.kind !== 'match')
   const short = (b: number[]) => { const s = text(b); return s.length <= 24 ? s : `${s.slice(0, 12)}…${s.slice(-8)} (${b.length})` }
   return (
-    <Card title="Сравнение с другой последовательностью" icon={ArrowLeftRight} actions={
-      <button className="pill accent sm" disabled={!p.other || busy} onClick={go}><Equal size={13} />Сравнить</button>
+    <Card title="Comparison with another sequence" icon={ArrowLeftRight} actions={
+      <button className="pill accent sm" disabled={!p.other || busy} onClick={go}><Equal size={13} />Compare</button>
     }>
-      <div className="small muted">Выравнивает эту молекулу с выбранной целиком и показывает все отличия: замены, вставки и делеции.</div>
+      <div className="small muted">Aligns this molecule with the chosen one as a whole and shows every difference: substitutions, insertions and deletions.</div>
       <div className="row wrap">
-        <Field label="С чем"><MoleculePicker value={p.other} onChange={(other) => setP({ other, result: null })} exclude={d.id} width={300} /></Field>
+        <Field label="With"><MoleculePicker value={p.other} onChange={(other) => setP({ other, result: null })} exclude={d.id} width={300} /></Field>
       </div>
       <ErrorNote error={error} />
       <Notes items={[p.note]} />
-      {busy && <Wait text="Сравниваю последовательности" inline />}
+      {busy && <Wait text="Comparing the sequences" inline />}
       {p.result && !busy && (
         <>
           <div className="stats">
-            <Stat label="Совпадение" value={fmt(p.result.length ? (p.result.matches / p.result.length) * 100 : 0, 2)} unit="%" />
-            <Stat label="Длина выравнивания" value={fmtInt(p.result.length)} unit="п.н." />
-            <Stat label="Отличий" value={fmtInt(differences.length)} tone={differences.length ? 'warn' : 'ok'} />
-            {p.result.flipped && <Stat label="Вторая молекула" value="обратный комплемент" wide />}
+            <Stat label="Identity" value={fmt(p.result.length ? (p.result.matches / p.result.length) * 100 : 0, 2)} unit="%" />
+            <Stat label="Alignment length" value={fmtInt(p.result.length)} unit="bp" />
+            <Stat label="Differences" value={fmtInt(differences.length)} tone={differences.length ? 'warn' : 'ok'} />
+            {p.result.flipped && <Stat label="Second molecule" value="reverse complement" wide />}
           </div>
           {differences.length === 0
-            ? <div className="small success-text">Последовательности совпадают полностью.</div>
+            ? <div className="small success-text">The sequences are identical.</div>
             : (
               <>
                 {differences.slice(0, 200).map((b, i) => (
                   <div key={i} className="frag-row">
-                    <Chip tone={b.kind === 'замена' ? 'warn' : 'bad'}>{b.kind}</Chip>
+                    <Chip tone={b.kind === 'substitution' ? 'warn' : 'bad'}>{b.kind}</Chip>
                     <span className="mono small num" style={{ width: 80 }}>{fmtInt(b.a + 1)}</span>
                     <span className="mono small num muted" style={{ width: 80 }}>{fmtInt(b.b + 1)}</span>
                     <span className="mono small ellipsis grow">
                       <span className="muted">{b.first.length ? short(b.first) : '—'}</span> → {b.second.length ? short(b.second) : '—'}
                     </span>
-                    <button className="pill sm" onClick={() => setSel({ start: Math.min(b.a, Math.max(n - 1, 0)), end: Math.min(b.a + Math.max(b.first.length, 1), n) })}>Показать</button>
+                    <button className="pill sm" onClick={() => setSel({ start: Math.min(b.a, Math.max(n - 1, 0)), end: Math.min(b.a + Math.max(b.first.length, 1), n) })}>Show</button>
                   </div>
                 ))}
-                {differences.length > 200 && <div className="small muted">Показаны первые 200 отличий из {fmtInt(differences.length)}.</div>}
+                {differences.length > 200 && <div className="small muted">Showing the first 200 differences of {fmtInt(differences.length)}.</div>}
               </>
             )}
         </>
@@ -208,59 +208,59 @@ function CalcCard({ d }: { d: Doc }) {
     return () => { alive = false }
   }, [JSON.stringify(v), used, factor])
   return (
-    <Card title="Расчёты" icon={Calculator}>
-      <div className="small bold">Масса ↔ количество</div>
+    <Card title="Calculators" icon={Calculator}>
+      <div className="small bold">Mass ↔ amount</div>
       <div className="row wrap">
-        <Num label="Масса" value={v.nanograms} onChange={(nanograms) => set({ nanograms })} unit="нг" step={10} min={0} width={90} />
-        <Num label={v.length === 0 ? 'Длина (этой молекулы)' : 'Длина'} value={v.length} onChange={(length) => set({ length })} unit={v.doubleStranded ? 'п.н.' : 'нт'} step={100} min={0} width={90} />
-        <Switch checked={v.doubleStranded} onChange={(doubleStranded) => set({ doubleStranded })} label="Двуцепочечная" />
+        <Num label="Mass" value={v.nanograms} onChange={(nanograms) => set({ nanograms })} unit="ng" step={10} min={0} width={90} />
+        <Num label={v.length === 0 ? 'Length (of this molecule)' : 'Length'} value={v.length} onChange={(length) => set({ length })} unit={v.doubleStranded ? 'bp' : 'nt'} step={100} min={0} width={90} />
+        <Switch checked={v.doubleStranded} onChange={(doubleStranded) => set({ doubleStranded })} label="Double-stranded" />
         <span className="grow" />
-        <Stat label="Количество" value={fmt(out?.pmol, 3)} unit="пмоль" />
-        <Stat label="Молекул" value={copiesOf(out?.copies ?? 0, fmt)} />
+        <Stat label="Amount" value={fmt(out?.pmol, 3)} unit="pmol" />
+        <Stat label="Molecules" value={copiesOf(out?.copies ?? 0, fmt)} />
       </div>
-      {v.length === 0 && <div className="tiny muted">Длина не задана: считаем по открытой молекуле «{d.record.name}», {fmtInt(n)} {v.doubleStranded ? 'п.н.' : 'нт'}.</div>}
-      <div className="small bold">Сколько вставки взять к вектору</div>
+      {v.length === 0 && <div className="tiny muted">Length not set: using the open molecule “{d.record.name}”, {fmtInt(n)} {v.doubleStranded ? 'bp' : 'nt'}.</div>}
+      <div className="small bold">How much insert to take for the vector</div>
       <div className="row wrap">
-        <Num label="Вектор" value={v.vectorNanograms} onChange={(vectorNanograms) => set({ vectorNanograms })} unit="нг" step={10} min={0} width={80} />
-        <Num label="Длина вектора" value={v.vectorLength} onChange={(vectorLength) => set({ vectorLength })} unit="п.н." step={100} min={1} width={90} />
-        <Num label="Длина вставки" value={v.insertLength} onChange={(insertLength) => set({ insertLength })} unit="п.н." step={100} min={1} width={90} />
-        <Num label="Вставка : вектор" value={v.ratio} onChange={(ratio) => set({ ratio })} step={0.5} min={0.1} width={70} />
+        <Num label="Vector" value={v.vectorNanograms} onChange={(vectorNanograms) => set({ vectorNanograms })} unit="ng" step={10} min={0} width={80} />
+        <Num label="Vector length" value={v.vectorLength} onChange={(vectorLength) => set({ vectorLength })} unit="bp" step={100} min={1} width={90} />
+        <Num label="Insert length" value={v.insertLength} onChange={(insertLength) => set({ insertLength })} unit="bp" step={100} min={1} width={90} />
+        <Num label="Insert : vector" value={v.ratio} onChange={(ratio) => set({ ratio })} step={0.5} min={0.1} width={70} />
         <span className="grow" />
-        <Stat label="Вставки" value={fmt(out?.insert, 1)} unit="нг" />
-        <Stat label="В пикомолях" value={fmt(out?.insertPmol, 3)} />
+        <Stat label="Insert" value={fmt(out?.insert, 1)} unit="ng" />
+        <Stat label="In picomoles" value={fmt(out?.insertPmol, 3)} />
       </div>
-      <div className="tiny muted">Молярное соотношение {fmt(v.ratio, 1)}:1. Для тупых концов берут 1:1, для липких — 3:1.</div>
-      <div className="small bold">Разведение и растворение</div>
+      <div className="tiny muted">Molar ratio {fmt(v.ratio, 1)}:1. For blunt ends 1:1 is usual, for sticky ends 3:1.</div>
+      <div className="small bold">Dilution and dissolving</div>
       <div className="row wrap">
-        <Num label="Исходная" value={v.stock} onChange={(stock) => set({ stock })} unit="мкМ" step={10} min={0} width={80} />
-        <Num label="Нужна" value={v.final} onChange={(final) => set({ final })} unit="мкМ" step={1} min={0} width={80} />
-        <Num label="Объём" value={v.volume} onChange={(volume) => set({ volume })} unit="мкл" step={5} min={0} width={80} />
+        <Num label="Stock" value={v.stock} onChange={(stock) => set({ stock })} unit="µM" step={10} min={0} width={80} />
+        <Num label="Needed" value={v.final} onChange={(final) => set({ final })} unit="µM" step={1} min={0} width={80} />
+        <Num label="Volume" value={v.volume} onChange={(volume) => set({ volume })} unit="µl" step={5} min={0} width={80} />
         <span className="grow" />
         {out?.take == null
-          ? <div className="small danger-text">нужная концентрация выше исходной</div>
+          ? <div className="small danger-text">the needed concentration is above the stock</div>
           : <>
-            <Stat label="Взять" value={fmt(out.take, 2)} unit="мкл" />
-            <Stat label="Добавить буфера" value={fmt(v.volume - out.take, 2)} unit="мкл" />
+            <Stat label="Take" value={fmt(out.take, 2)} unit="µl" />
+            <Stat label="Add buffer" value={fmt(v.volume - out.take, 2)} unit="µl" />
           </>}
       </div>
       <div className="row wrap">
-        <Num label="Сухой олигонуклеотид" value={v.nanomoles} onChange={(nanomoles) => set({ nanomoles })} unit="нмоль" step={5} min={0} width={90} />
+        <Num label="Dry oligonucleotide" value={v.nanomoles} onChange={(nanomoles) => set({ nanomoles })} unit="nmol" step={5} min={0} width={90} />
         <span className="grow" />
-        {out?.resuspend != null && <Stat label={`Буфера до ${fmt(v.stock, 0)} мкМ`} value={fmt(out.resuspend, 0)} unit="мкл" />}
+        {out?.resuspend != null && <Stat label={`Buffer up to ${fmt(v.stock, 0)} µM`} value={fmt(out.resuspend, 0)} unit="µl" />}
       </div>
-      <div className="small bold">Концентрация по поглощению</div>
+      <div className="small bold">Concentration from absorbance</div>
       <div className="row wrap">
         <Num label="A₂₆₀" value={v.a260} onChange={(a260) => set({ a260 })} step={0.05} min={0} width={80} />
         <Num label="A₂₈₀" value={v.a280} onChange={(a280) => set({ a280 })} step={0.05} min={0} width={80} />
-        <Num label="Разведение" value={v.dilution} onChange={(dilution) => set({ dilution })} unit="раз" step={1} min={1} width={80} />
+        <Num label="Dilution" value={v.dilution} onChange={(dilution) => set({ dilution })} unit="times" step={1} min={1} width={80} />
         <span className="grow" />
-        <Stat label="Концентрация" value={fmt(out?.concentration, 1)} unit="нг/мкл" />
+        <Stat label="Concentration" value={fmt(out?.concentration, 1)} unit="ng/µl" />
         {v.a280 > 0 && <Stat label="260/280" value={fmt(v.a260 / v.a280, 2)} help={out?.purity} />}
       </div>
       <div className="tiny muted">
-        Коэффициент {factor} нг/мкл на единицу A₂₆₀ — для {v.doubleStranded ? 'двуцепочечной' : 'одноцепочечной'} ДНК.
-        {out?.purity ? ` Чистота: ${out.purity}` : ''}
-        <Help>Все числа считает ядро GCLab (labMath), интерфейс ничего не пересчитывает.</Help>
+        Coefficient {factor} ng/µl per A₂₆₀ unit — for {v.doubleStranded ? 'double-stranded' : 'single-stranded'} DNA.
+        {out?.purity ? ` Purity: ${out.purity}` : ''}
+        <Help>All numbers are calculated by the GCLab core (labMath); the interface recalculates nothing.</Help>
       </div>
     </Card>
   )

@@ -3,7 +3,7 @@
 #   tools/build-mac.sh [build-number]        → dist/GCLab.app, version from tauri.conf.json, CFBundleVersion = build number
 # Needs: Node 22+, Rust, Xcode 26 (actool for the glass icon). The core is vendored in core/gclab-core.
 # Signs with the Developer ID from the keychain when it is there (SIGN=- for ad hoc).
-# Notarization: NOTARIZE=1 with a stored notarytool profile (NOTARY_PROFILE, default "gclab"), or with
+# Notarization: NOTARIZE=1 with a stored notarytool profile (NOTARY_PROFILE, default «gclab»), or with
 # APPLE_API_KEY / APPLE_API_ISSUER / APPLE_API_KEY_PATH. The ticket is stapled into the app.
 # Long: run it with nohup and a log, e.g.
 #   nohup NOTARIZE=1 tools/build-mac.sh 1 > build-1.log 2>&1 &
@@ -25,7 +25,10 @@ json.dump(c, open(p, "w"), ensure_ascii=False, indent=2)
 open(p, "a").write("\n")
 PY
 
-[ -d node_modules ] || npm ci --no-audit --no-fund
+# (again when package.json gained a package since the last install)
+{ [ -d node_modules ] && npm ls --silent >/dev/null 2>&1; } || npm ci --no-audit --no-fund
+# installed copies check every update against this key (see docs/updates.md)
+grep -q '"pubkey": "REPLACE_WITH' src-tauri/tauri.conf.json && echo "warning: no update key in tauri.conf.json yet: this build can look for updates but will refuse every one" >&2
 # app icons for Tauri (png/icns/ico) from the 1024 px picture, once
 # (rendered from the Icon Composer file with ictool)
 if [ ! -f src-tauri/icons/icon.icns ]; then

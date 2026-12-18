@@ -32,21 +32,21 @@ export async function exportMap(name: string, format: 'svg' | 'png') {
   if (getState().tab !== 'map' || getState().view.mapMode === 'sequence') { setTab('map'); setView({ mapMode: 'map' }) }
   await new Promise((r) => setTimeout(r, 120))
   const svg = document.querySelector<SVGSVGElement>('svg.map-svg')
-  if (!svg) { toast('Карта не нарисована: откройте вкладку «Карта»', 'error'); return }
+  if (!svg) { toast('The map is not drawn: open the “Map” tab', 'error'); return }
   const root = document.documentElement
   const theme = root.dataset.theme
   root.dataset.theme = 'light'
   let text: string
   try { text = standalone(svg) } finally { root.dataset.theme = theme }
   try {
-    if (format === 'svg') { if (await saveText(`${name}.svg`, text)) toast('Карта сохранена', 'ok'); return }
+    if (format === 'svg') { if (await saveText(`${name}.svg`, text)) toast('Map saved', 'ok'); return }
     const img = new Image()
     const [, , w, h] = (svg.getAttribute('viewBox') ?? '0 0 1000 780').split(/\s+/).map(Number)
-    await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error('Картинку не удалось нарисовать')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text) })
+    await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error('Could not draw the picture')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text) })
     const canvas = document.createElement('canvas')
     canvas.width = w * 2
     canvas.height = h * 2
     canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
-    if (await saveBytes(`${name}.png`, canvas.toDataURL('image/png').split(',')[1])) toast('Карта сохранена', 'ok')
+    if (await saveBytes(`${name}.png`, canvas.toDataURL('image/png').split(',')[1])) toast('Map saved', 'ok')
   } catch (e) { fail(e) }
 }

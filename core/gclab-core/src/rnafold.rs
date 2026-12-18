@@ -139,16 +139,16 @@ impl From<ParametersIn> for Parameters {
         match p {
             ParametersIn::Preset { preset } => {
                 if preset != PRESETS[0] {
-                    let why = format!("неизвестный набор параметров «{preset}»; известные наборы: «{}» (набор ДНК даёт метод rnafold.dnaSantaLucia2004)", PRESETS.join("», «"));
-                    return Parameters { name: format!("неизвестный набор {preset}"), stack: vec![], rejected: Some(why), ..Parameters::default() };
+                    let why = format!("unknown parameter set “{preset}”; known sets: “{}” (the DNA set is given by the method rnafold.dnaSantaLucia2004)", PRESETS.join("”, “"));
+                    return Parameters { name: format!("unknown set {preset}"), stack: vec![], rejected: Some(why), ..Parameters::default() };
                 }
                 turner2004().clone()
             }
             ParametersIn::Cached { cached } => {
                 let sent = SENT.lock().unwrap_or_else(|e| e.into_inner());
                 sent.iter().find(|x| x.0 == cached).map(|x| x.1.clone())
-                    .unwrap_or_else(|| Parameters { name: format!("набор {cached} не найден"), stack: vec![],
-                        rejected: Some(format!("набор параметров с номером {cached} ядру не присылали (или ядро перезапущено): пришлите набор целиком")),
+                    .unwrap_or_else(|| Parameters { name: format!("set {cached} not found"), stack: vec![],
+                        rejected: Some(format!("parameter set number {cached} was never sent to the core (or the core restarted): send the whole set")),
                         ..Parameters::default() })
             }
             ParametersIn::Full(f) => { let f = *f; let cache_id = f.cache_id; let p = Parameters {
@@ -242,7 +242,7 @@ pub fn fold(bases: &[u8], params: &Parameters, options: &Options, progress: &mut
     if !params.is_valid() {
         // Every unusable set has a reason (acceptance set, §5.3: a set given by number had none). The calling layer
         // reads only the outcome itself from the binary reply, and the tail with the reason does not disturb it.
-        let reason = params.rejected.clone().unwrap_or_else(|| "у таблиц набора неверные размеры: расчёт не начинался".into());
+        let reason = params.rejected.clone().unwrap_or_else(|| "the set’s tables have wrong sizes: the calculation did not start".into());
         return Outcome::InvalidParameters { reason: Some(reason) };
     }
     if !accepts(bases, params) { return Outcome::AlphabetMismatch {}; }
@@ -991,13 +991,13 @@ pub fn turner2004() -> &'static Parameters {
         let mut p = Parameters::default();
         p.name = "Turner 2004 (NNDB)".into();
         p.alphabet = Alphabet::Rna;
-        p.source = "Mathews et al. (2004) PNAS 101:7287; опубликованные таблицы набора Turner 2004 в базе NNDB (Turner & Mathews 2010, Nucleic Acids Research 38:D280, rna.urmc.rochester.edu/NNDB); член мультипетли на спираль (−0,9) — значение набора Turner 2004 для модели без коаксиального стэкинга (то же, что MLintern в rna_turner2004.par ViennaRNA)".into();
+        p.source = "Mathews et al. (2004) PNAS 101:7287; the published Turner 2004 tables in the NNDB database (Turner & Mathews 2010, Nucleic Acids Research 38:D280, rna.urmc.rochester.edu/NNDB); the multiloop per-helix term (−0.9) is the Turner 2004 value for a model without coaxial stacking (the same as MLintern in ViennaRNA’s rna_turner2004.par)".into();
         p.caveats = vec![
-            "Концы спиралей в мультипетле и внешней петле — по упрощённому правилу (как у RNAfold -d2); коаксиального стэкинга нет. Поэтому член мультипетли на спираль — −0,9, как в такой модели (Mathews et al. 2004; RNAfold).".into(),
-            "Не применяются поправки набора: за петлю шпильки с парой G·U после двух G, за петли из одних C, за выпетливание C рядом с C, на число положений выпетливания, на асимметрию и напряжение мультипетли.".into(),
-            "Внутренние петли 1×1 и 1×2 с буквой не из A, C, G, U не образуются, петля 2×2 с такой буквой считается общей формулой.".into(),
-            "Точность таблиц — 0,1 ккал/моль; только 37 °C и 1 М NaCl: нет ΔH, ΔS и поправки на соль.".into(),
-            "Сверка: с этим набором ΔG сравнена с ViennaRNA 2.8.0 (RNAfold -d2) на 9592 последовательностях (ArchiveII 3966, bpRNA-new 5401, случайные 225); совпадение в пределах 0,005 ккал/моль у 100 %, 99,85 % и 100 %. Исключения: последовательности с буквами не из A, C, G, U (рядом с N правила разные) и петли длиннее 30 нт (другое округление, до 0,01 ккал/моль). С программами, которые считают коаксиальный стэкинг и остальные поправки набора, совпадения ждать нельзя: у них другая модель.".into(),
+            "Helix ends in multiloops and the exterior loop follow a simplified rule (as RNAfold -d2); there is no coaxial stacking. Hence the multiloop per-helix term is −0.9, as in such a model (Mathews et al. 2004; RNAfold).".into(),
+            "Not applied from the set: the bonuses and penalties for a hairpin loop with a G·U pair after two Gs, for all-C loops, for a bulged C next to a C, for the number of bulge positions, and for multiloop asymmetry and strain.".into(),
+            "1×1 and 1×2 internal loops with a letter other than A, C, G, U do not form; a 2×2 loop with such a letter uses the general formula.".into(),
+            "The tables are precise to 0.1 kcal/mol; 37 °C and 1 M NaCl only: no ΔH, ΔS or salt correction.".into(),
+            "Check: with this set ΔG was compared with ViennaRNA 2.8.0 (RNAfold -d2) on 9592 sequences (ArchiveII 3966, bpRNA-new 5401, random 225); agreement within 0.005 kcal/mol for 100 %, 99.85 % and 100 %. Exceptions: sequences with letters other than A, C, G, U (the rules near N differ) and loops longer than 30 nt (different rounding, up to 0.01 kcal/mol). Programs that include coaxial stacking and the set’s other corrections cannot be expected to agree: they use another model.".into(),
         ];
         for &(a, c) in &PAIR_ROWS { p.can_pair[a * 4 + c] = true; }
         p.stack = quad_table(&t::STACK_ROWS, f64::INFINITY);
@@ -1037,15 +1037,15 @@ pub fn turner2004() -> &'static Parameters {
 pub fn dna_santalucia2004(c: Option<&TmConditions>, multibranch: Option<Multibranch>) -> Parameters {
     let mut p = Parameters::default();
     p.alphabet = Alphabet::Dna;
-    p.source = "SantaLucia & Hicks (2004) Annu Rev Biophys Biomol Struct 33:415 — таблицы Thermo.swift, Folding.swift, FoldParameters.swift".into();
+    p.source = "SantaLucia & Hicks (2004) Annu Rev Biophys Biomol Struct 33:415 — the tables of Thermo.swift, Folding.swift, FoldParameters.swift".into();
     if multibranch.is_none() {
-        p.name = "SantaLucia & Hicks 2004 (ДНК, без разветвлений)".into();
-        p.caveats = vec!["В таблицах ДНК нет параметров мультипетли: разветвлённые структуры не рассматриваются.".into()];
+        p.name = "SantaLucia & Hicks 2004 (DNA, no branching)".into();
+        p.caveats = vec!["The DNA tables have no multiloop parameters: branched structures are not considered.".into()];
     } else {
-        p.name = "SantaLucia & Hicks 2004 (ДНК) с подставленными параметрами мультипетли".into();
-        p.caveats = vec!["Параметры мультипетли не из таблиц ДНК, а подставлены вызывающим: энергии разветвлённых структур ориентировочные.".into()];
+        p.name = "SantaLucia & Hicks 2004 (DNA) with multiloop parameters supplied".into();
+        p.caveats = vec!["The multiloop parameters are not from the DNA tables but supplied by the caller: energies of branched structures are approximate.".into()];
     }
-    p.caveats.push("Не учтены измеренные пары мисматчей подряд (тандем G·T) и одиночный мисматч с N.".into());
+    p.caveats.push("Measured tandem mismatches (tandem G·T) and a single mismatch with N are not taken into account.".into());
     let mut salt = 0.0;
     if let Some(c) = c {
         let na = (c.monovalent_mm + divalent_to_monovalent(c.divalent_mm, c.dntp_mm)) / 1000.0;
@@ -1246,7 +1246,7 @@ mod tests {
     fn same_tables(bases: &[u8], p: &Parameters) {
         let m = Model::new(&fold::encode(bases), p);
         let n = m.n;
-        let fast = fill(&m, &mut |_| true).expect("не прерывали");
+        let fast = fill(&m, &mut |_| true).expect("not interrupted");
         let (vt, wm, wm1, f) = fill_plain(&m);
         let text = String::from_utf8_lossy(bases);
         for i in 0..n { for j in 0..n {
@@ -1311,7 +1311,7 @@ mod tests {
                 let m = Model::new(&fold::encode(&s), p);
                 let raw = run(&m, None, 1, &mut |_| true).unwrap();
                 let exact = brute_force(&m);
-                assert!((raw.energy - exact).abs() < 1e-9, "набор {k} {}: fold {} перебор {exact}", String::from_utf8_lossy(&s), raw.energy);
+                assert!((raw.energy - exact).abs() < 1e-9, "set {k} {}: fold {} enumeration {exact}", String::from_utf8_lossy(&s), raw.energy);
                 assert_eq!(evaluate(&raw.pairs, &m).map(|e| (e - raw.energy).abs() < 1e-9), Some(true));
             }
         }
@@ -1393,13 +1393,13 @@ mod tests {
         let pair = |a: i64, b: i64| BasePair { first: a, second: b };
         assert_eq!(energy(&[], b"GGGAAACCC", p), Some(0.0));
         assert!(energy(&[pair(0, 8), pair(1, 7), pair(2, 6)], b"GGGAAACCC", p).is_some());
-        assert_eq!(energy(&[pair(0, 8), pair(1, 9)], b"GGGAAACCCC", p), None, "пересекающиеся пары");
-        assert_eq!(energy(&[pair(0, 8), pair(0, 7)], b"GGGAAACCC", p), None, "основание в двух парах");
-        assert_eq!(energy(&[pair(3, 5)], b"GGGAAACCC", p), None, "A·A не пара, и петля короче трёх");
-        assert_eq!(energy(&[pair(2, 5)], b"GGGAACCCC", p), None, "петля шпильки из двух нуклеотидов");
-        assert_eq!(energy(&[pair(0, 9)], b"GGGAAACCC", p), None, "позиция за концом");
-        assert_eq!(energy(&[pair(8, 0)], b"GGGAAACCC", p), None, "first должен быть меньше second");
-        assert_eq!(energy(&[pair(0, 8)], b"GGGAAACCU", &dna_santalucia2004(None, None)), None, "U при наборе ДНК");
+        assert_eq!(energy(&[pair(0, 8), pair(1, 9)], b"GGGAAACCCC", p), None, "crossing pairs");
+        assert_eq!(energy(&[pair(0, 8), pair(0, 7)], b"GGGAAACCC", p), None, "a base in two pairs");
+        assert_eq!(energy(&[pair(3, 5)], b"GGGAAACCC", p), None, "A·A not a pair, and the loop is shorter than three");
+        assert_eq!(energy(&[pair(2, 5)], b"GGGAACCCC", p), None, "a hairpin loop of two nucleotides");
+        assert_eq!(energy(&[pair(0, 9)], b"GGGAAACCC", p), None, "position past the end");
+        assert_eq!(energy(&[pair(8, 0)], b"GGGAAACCC", p), None, "first must be smaller than second");
+        assert_eq!(energy(&[pair(0, 8)], b"GGGAAACCU", &dna_santalucia2004(None, None)), None, "U with the DNA set");
         // A branched structure with a set that has no multibranch loop is outside the model.
         let f = folded(TRNA, p, &Options::default());
         let dna_letters: Vec<u8> = TRNA.iter().map(|&c| if c == b'U' { b'T' } else { c }).collect();
@@ -1425,9 +1425,9 @@ mod tests {
     fn unknown_preset_keeps_the_old_shape_and_says_why() {
         // Not a bridge error: the calling layer crashes the process on a core error in these calls. The outcome is
         // the former one, the reason is inside it.
-        let out = crate::api::call("rnafold.fold", br#"["GGGAAACCC", {"preset": "turner1999"}, {}]"#).expect("не ошибка моста");
+        let out = crate::api::call("rnafold.fold", br#"["GGGAAACCC", {"preset": "turner1999"}, {}]"#).expect("not a bridge error");
         let v: serde_json::Value = serde_json::from_slice(&out).unwrap();
-        let reason = v["invalidParameters"]["reason"].as_str().expect("причина в исходе");
+        let reason = v["invalidParameters"]["reason"].as_str().expect("the cause is in the outcome");
         assert!(reason.contains("turner1999") && reason.contains("turner2004"), "{reason}");
         // A set given by a number the core has not seen, and tables of the wrong size, also come with a reason
         // (acceptance set, §5.3). The binary reply begins just as the former one without a reason did: the calling
@@ -1439,8 +1439,8 @@ mod tests {
         assert!(crate::api::call_binary("rnafold.fold", unknown_id).unwrap().starts_with(&plain));
         let mut broken = turner2004().clone();
         broken.stack.pop();
-        let Outcome::InvalidParameters { reason: Some(why) } = fold(b"GGGAAACCC", &broken, &Options::default(), &mut |_| true) else { panic!("исход") };
-        assert!(why.contains("размер"), "{why}");
+        let Outcome::InvalidParameters { reason: Some(why) } = fold(b"GGGAAACCC", &broken, &Options::default(), &mut |_| true) else { panic!("outcome") };
+        assert!(why.contains("size"), "{why}");
         // The energy of a structure with an unknown set is null, as it was before.
         assert_eq!(crate::api::call("rnafold.energy", br#"[[{"first":0,"second":8}], "GGGAAACCC", {"preset": "nope"}]"#).unwrap(), b"null");
         // A set handed out does not contain the `rejected` field.
@@ -1468,7 +1468,7 @@ mod tests {
         let mut seen = vec![];
         let r = fold(&s, turner2004(), &Options::default(), &mut |x| { seen.push(x); true });
         assert!(matches!(r, Outcome::Folded { .. }));
-        assert_eq!(seen.len(), s.len() + 1, "по вызову на строку и один в конце");
+        assert_eq!(seen.len(), s.len() + 1, "one call per line and one at the end");
         assert!(seen.windows(2).all(|w| w[0] <= w[1]) && seen[0] == 0.0 && *seen.last().unwrap() == 1.0);
         let mut calls = 0;
         let r = fold(&s, turner2004(), &Options::default(), &mut |_| { calls += 1; calls < 10 });
