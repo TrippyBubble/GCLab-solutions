@@ -1,0 +1,21 @@
+Control figures for elements-seen.tsv / elements-seen-md5.tsv
+(corpus annotation with the element database elements-v2 @ 36e6030, run finished 2026-12-18 04:52)
+
+1. Rows. 2929 data rows plus a header: one row per record of elements.json, not per library element.
+   Distinct seq_md5: 2748, the same as the distinct `key` values and the merged elements of the library.
+   Each key maps to exactly one seq_md5. No blank seq_md5 or key.
+
+2. Records that share a sequence (107 groups with more than one row) carry the SAME seen_new: it is the
+   count of the sequence, repeated on every record of the group, not split between them (0 groups disagree).
+   Example, seq_md5 adbb78ae5d2bf458996f31604fe94c9c (11 rows, shared_with = 10): "ori" (i=1),
+   "high-copy-number colE1/pMB1/pBR322/pUC origin of replication" (i=62), "pBR322 origin of replication"
+   (i=226), "colE1" (i=478), "ColE1 ori" (i=479), ... - each has seen_new = 13776.
+
+3. Sums of seen_new:
+   (a) over distinct seq_md5 (each sequence once): 2926961
+   (b) over all 2929 rows:                       3494708
+   seen_new_total = 3494708 in seen-report.json is (b), the row sum, so it counts shared sequences once
+   per record. The number of element occurrences in distinct molecules is (a), 2926961.
+
+4. seen_new = 0 in 493 rows (484 distinct sequences). All are the integer 0; no blank or non-numeric
+   values in the column.

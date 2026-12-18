@@ -1,0 +1,2930 @@
+i	name	type	length	key	seen_old	seen_new	hits	shared_with
+0	AmpR promoter	regulatory	105	1cff2af1b62fbd86	125	11900	12460	1
+1	ori	rep_origin	589	9373496ee5e93ec6	104	13776	13841	10
+2	SmR	CDS	792	e1ef4a8f677c7928	104	177	177	0
+3	bla	gene	861	8ed0ab871576343c	34	9685	9772	6
+4	pVS1 StaA	CDS	630	34c47765721f6983	23	5446	5719	0
+5	ampR	gene	861	8ed0ab871576343c	21	9685	9772	6
+6	aph(3')-IIIa (kanamycin resistance)	gene	795	756d97994eb0baf2	20	1528	1544	2
+7	lacI	CDS	1083	efe9e500d39d7c01	20	1804	1854	3
+8	ECK120033736 terminator	regulatory	53	e1c09d2a055df89e	19	148	251	0
+9	nptII	gene	795	c40d2b4c2327ee50	18	633	668	0
+10	araC	gene	879	85fbfba92dc8057e	16	42	42	0
+11	htk	gene	762	8fea91e151217ad9	16	41	41	0
+12	rop	CDS	192	ba5fb7103e39592c	16	3383	3649	3
+13	terminator	regulatory	48	b4e7c3ec48522379	15	1095	1193	2
+14	psbZ	gene	189	22b79e6d0f2c323c	14	34	34	0
+15	kanR	gene	816	a10b1e7db719b89d	13	7041	8203	2
+16	L3S2P21	misc_feature	60	abf0caaad0a90520	13	13	13	0
+17	pUC Ori	rep_origin	764	456a59daf27fbc90	13	2240	2245	0
+18	AmpR terminator	regulatory	94	715923f1b7af9e2d	13	21572	23264	0
+19	kanR	gene	762	eb28c8dcc68bff7d	12	370	402	0
+20	psaB	gene	324	812ab830270defb4	12	39	39	0
+21	pVS1 StaA	gene	1176	50416dc249f4790c	12	1827	1833	1
+22	traJ	gene	285	6e19d11f8850eb31	12	42	43	0
+23	6xHis affinity tag	misc_feature	21	43bee9502c7a00d9	11	663	743	1
+24	aadA	gene	792	ee0ce40a5800dbca	11	1010	1010	1
+25	AmpR	CDS	861	f9a8b2dcaa683a3d	11	636	643	1
+26	RB T-DNA repeat	misc_feature	25	9b835f69c2e48114	11	3217	3237	4
+27	AC4	gene	177	b3c8aad77af18f23	10	6	6	0
+28	aph(3')-Ia	gene	816	a10b1e7db719b89d	10	7041	8203	2
+29	AV2	gene	339	222951d806fef684	10	5	5	0
+30	blaTEM	gene	861	8ed0ab871576343c	10	9685	9772	6
+31	CaMV poly(A) signal	misc_feature	175	f8a309059b7a70bb	10	1270	1417	0
+32	lacI	gene	1083	efe9e500d39d7c01	10	1804	1854	3
+33	promoter	regulatory	78	7dc5102400c74faf	10	2663	2770	1
+34	promoter	regulatory	19	5acefe83c31fa129	10	322	332	1
+35	rep	gene	663	d1b49c0acbdd2c5a	10	678	690	1
+36	rop	gene	192	ba5fb7103e39592c	10	3383	3649	3
+37	rps14	gene	303	be1346bc582c0aec	10	203	203	0
+38	cat promoter	regulatory	103	12943a9dc676415f	9	2843	2911	0
+39	CmR	CDS	660	6618d5c7200edc3d	9	338	339	0
+40	E. coli catabolite activator protein	protein_bind	22	898df72d04b6dfe9	9	9854	10203	2
+41	int3	CDS	1416	39a618b2a81a97e8	9	35	35	0
+42	lac repressor encoded by lacI	protein_bind	17	1a37dcb7d824ad98	9	9359	9731	4
+43	pBAD promoter	regulatory	288	e3ac925021363b39	9	92	96	0
+44	araC RBS	regulatory	28	a099780446eca699	9	361	361	0
+45	T-DNA left border	misc_feature	25	cc99f39cd7b10f8d	9	3233	3270	4
+46	T-DNA right border	misc_feature	25	9b835f69c2e48114	9	3217	3237	4
+47	AC2	gene	405	bc43acb12ef872a0	8	12	12	0
+48	AC3	gene	405	dce0d74d106ce6b1	8	10	10	0
+49	AC4	gene	294	2ecf61f2af25b40c	8	11	15	0
+50	aph(3')-II	gene	795	078313d236e27ff7	8	1635	1666	4
+51	cat	gene	651	350dfadef1ddad78	8	163	164	0
+52	eGFP	gene	726	186116f5738b62b3	8	10	10	0
+53	EGFP	gene	720	77154b6b580488dc	8	783	788	2
+54	sfgfp	gene	717	42f52fefdc4c6eea	8	210	212	0
+55	3' UTR (deltaU3) = SIN	misc_feature	193	17fd85d4538fbc9e	7	8	9	0
+56	3' UTR (deltaU3) = SIN	misc_feature	41	13f2b7c1e3a7955a	7	268	319	0
+57	5' LTR (truncated)	misc_feature	181	d9404a422e494541	7	22	24	0
+58	bla	gene	861	66c17e762215388f	7	10194	10941	3
+59	bla	regulatory	105	1cff2af1b62fbd86	7	11900	12460	1
+60	cPPT/CTS	misc_feature	118	03a041d1f90b9a8c	7	234	234	0
+61	f1 ori	rep_origin	456	43f7c6aca1aa9315	7	2524	2559	0
+62	high-copy-number colE1/pMB1/pBR322/pUC origin of replication	rep_origin	589	9373496ee5e93ec6	7	13776	13841	10
+63	HIV-1 psi	misc_feature	126	d8d138ee98ff5c2c	7	8	8	0
+64	pBluescript II SK(-) backbone	misc_feature	2204	ee1ab4998a665e28	7	0	0	0
+65	pBluescript II SK(-) backbone	misc_feature	657	3ea23d6c13f8a9ba	7	0	0	0
+66	promoter for the E. coli lac operon; label: lac promoter	regulatory	31	f4aacb129f8df6d2	7	8009	8227	2
+67	pVS1 RepA	gene	1176	50416dc249f4790c	7	1827	1833	1
+68	ribosome_binding_site	regulatory	23	6b071ce53c329ec8	7	430	431	0
+69	RRE	misc_feature	234	6caeeca234eb896d	7	20	20	0
+70	RSV	misc_feature	230	238d75cf7a9fad06	7	81	81	0
+71	SV40 ori	rep_origin	136	85036f814974734e	7	911	955	0
+72	SV40 polyA	misc_feature	122	c1c7a878dc241508	7	3212	3554	0
+73	trnfM-CAU	gene	74	5a41db651b57fd1c	7	35	36	0
+74	trnG-GCC	gene	71	0b5041828ad6095f	7	34	34	0
+75	trnS-UGA	gene	21	0e74fbb6952caaf0	7	16	16	0
+76	WPRE	misc_feature	589	e76ea4707af1edf5	7	451	455	0
+77	5' UTR of amp, incl. RBS	misc_feature	35	bdafcaf7bc1dd6d3	6	19966	21092	0
+78	aadA	gene	792	be36b85504ab9acc	6	16852	17264	1
+79	aadA1	gene	792	be36b85504ab9acc	6	16852	17264	1
+80	AC2	gene	420	9e7c5474b73ada12	6	4	4	0
+81	AC2	gene	405	da9a030ddc229daf	6	3	3	0
+82	AC3	gene	411	4d4947973582efe1	6	4	4	0
+83	AC3	gene	411	b5550fcc509f7317	6	3	3	0
+84	araBAD promoter	gene	285	512952580fb1ee1e	6	110	113	0
+85	AraC	CDS	930	60308d350e07f5e1	6	354	354	0
+86	AV2	gene	339	5414b82aa00410a6	6	3	3	0
+87	bar	gene	552	42a11c0fd000c16d	6	3006	4130	0
+88	BioBrick suffix	misc_feature	21	6b1bca8eacd43cf0	6	416	434	0
+89	CaMV poly-A signal; derived from pRT103	misc_feature	201	88c19d46fdf37e19	6	516	570	0
+90	ColE1	rep_origin	674	1625e4a4dcb616ec	6	16337	16372	0
+91	ColE1 origin of replication, E. coli	regulatory	600	40b76ea95d0f87bb	6	881	887	0
+92	hCMV-IE promoter and enhancer	regulatory	568	bdd152987ad4acdf	6	1108	1159	0
+93	hptII	gene	1026	dbd6dfe5fcf4e8f3	6	170	172	0
+94	HSV-TK polyA	regulatory	70	b62129b6be274ae0	6	452	457	0
+95	I0500	misc_feature	1210	e7ebe81f37562cb5	6	0	0	0
+96	LacI repressor	CDS	1083	b979a7d48a2a823f	6	9	9	0
+97	left border repeat from nopaline C58 T-DNA; LB T-DNA repeat	misc_feature	25	cc99f39cd7b10f8d	6	3233	3270	4
+98	loxP	protein_bind	34	74517f12d72283dc	6	2125	2718	2
+99	NOS promoter	misc_feature	307	969f69d4701e3196	6	415	415	0
+100	NOS terminator	misc_feature	256	34084bc79a3808ba	6	1677	2319	0
+101	origin of transfer for conjugation, contains traJ and oriT	regulatory	522	ab344ceb5cf8a315	6	31	32	0
+102	oriT (origin of transfer)	regulatory	237	79ad1fc4d6ca3839	6	1402	1415	0
+103	p15A ori	rep_origin	546	c17db2be4d51dadb	6	1845	1988	1
+104	pBAD	regulatory	131	1ad1842bd2dd5a39	6	374	387	0
+105	PC	regulatory	72	93f41dd4aaa5d4cc	6	379	386	0
+106	pMB1 ori	rep_origin	327	f8ba7412f88a00c0	6	7295	7410	0
+107	pUB origin of replication, Bacillus	regulatory	1168	55ce2904bf0dc012	6	762	825	0
+108	pUC ori; derived from pUC19	misc_feature	589	581ef765ffa9d7e9	6	3601	3613	1
+109	RB 'overdrive' sequence	misc_feature	24	009c0535feac8008	6	1222	1222	0
+110	SV40 early promoter	regulatory	282	82ae74009c1c12cd	6	612	630	0
+111	SV40 ori	rep_origin	76	c069c38f25caf1fb	6	294	294	0
+112	SV40 polyA early	regulatory	97	8345fdfc308fa468	6	330	355	1
+113	SV40 polyA late	regulatory	97	8345fdfc308fa468	6	330	355	1
+114	T7 promoter	regulatory	20	a2b5c23e99bda80c	6	2198	2346	0
+115	T7 terminator	regulatory	48	b4e7c3ec48522379	6	1095	1193	2
+116	3' Hairpin	misc_feature	22	2eab3cc672fa9b95	5	1269	1420	0
+117	basis of mobility region from pBR322	misc_feature	141	54ea05ce3bb07052	5	3804	3877	1
+118	BioBrick prefix	misc_feature	22	fb8fd50d14694463	5	409	415	0
+119	Chlamydomonas reinhardtii atpB terminator	regulatory	173	2ca5177c0c51a024	5	21	21	0
+120	Chlamydomonas reinhardtii psaA promoter	regulatory	235	654334ada47b2f2f	5	14	14	0
+121	CM resistance protein	CDS	660	6ff2d6660d63fee9	5	1697	1867	0
+122	his operon terminator	regulatory	64	f305df5b2cbfa54d	5	419	419	0
+123	origin of replication for the Pseudomonas plasmid pVS1	rep_origin	195	091371abfe4ec58a	5	1572	1573	1
+124	promoter for the E. coli lac operon; lac promoter	regulatory	31	f4aacb129f8df6d2	5	8009	8227	2
+125	similar to 3x Myc protein	misc_feature	102	d787d823baebcfb8	5	0	0	0
+126	unnamed protein product; Tn5 neomycin resistance	CDS	795	e75aa7562fb07e17	5	634	634	3
+127	A118B-GG (attB)	misc_feature	49	242cc7b32f27a05c	4	51	53	0
+128	A118P-GG (attP)	misc_feature	49	7f4788ce3f88a5f4	4	33	33	0
+129	aadA	gene	795	93b9c3f9a1df8ac8	4	74	74	0
+130	AC1	gene	1086	8134883299783886	4	7	7	0
+131	AC1	gene	1086	8fb2ed997a580964	4	3	3	0
+132	AC1	gene	1086	59e31381a0a40e09	4	11	11	0
+133	aph(3')-Ia	gene	816	a10b1e7db719b89d	4	7041	8203	2
+134	aph(3')-Ia	gene	816	6f7437afa1349701	4	296	296	2
+135	aph(3')-II or nptII	gene	795	5cc28d47d75cdf6c	4	88	88	1
+136	aph(3')-IIa	gene	795	5cc28d47d75cdf6c	4	88	88	1
+137	aphA	CDS	816	6f7437afa1349701	4	296	296	2
+138	AtHSP18.2	gene	249	437df3e90dc42443	4	66	67	0
+139	AtOLE1	gene	1482	6cacdf9325dc2177	4	28	28	0
+140	AtU6-26	gene	388	5cd59dd874b2c8ba	4	29	32	0
+141	AtYAO	gene	1592	56f7e6587b0a2d36	4	6	6	0
+142	AV1	gene	771	6af02e6aaab1b832	4	6	6	0
+143	AV2	gene	357	458d1983fd5120bd	4	4	7	0
+144	B0064	misc_feature	12	a7aee574d34d4b77	4	0	0	0
+145	basis of mobility region from pBR322; bom	misc_feature	141	49c7aa4a36d4f8e0	4	8	8	0
+146	BBa_B0034	regulatory	12	a869ac69abf96669	4	0	0	4
+147	ble	gene	375	219a7402b2f5b063	4	65	67	0
+148	CaMV 35S promoter	misc_feature	420	ce72688cc17b2071	4	2061	2587	0
+149	CaMV 35S promoter (enhanced)	regulatory	678	3b5c811a072e5518	4	379	409	0
+150	cat	gene	651	aa904e6a52dec226	4	563	574	0
+151	chloramphenicol resistant gene	gene	651	c44b20755c7e9e8d	4	36	36	0
+152	Cut190	gene	906	81a48f40f3899099	4	7	7	0
+153	DAS degradation tag	misc_feature	33	16faa647307aa910	4	27	29	0
+154	DsRed	gene	678	38237516745b5d60	4	14	15	0
+155	E. coli catabolite activator protein	protein_bind	22	898df72d04b6dfe9	4	9854	10203	2
+156	ECK120010818 terminator	regulatory	54	87d9fecad957aa34	4	132	149	1
+157	EGFP	gene	717	2052d01537cd6366	4	468	473	1
+158	hygromycin resistance protein	CDS	1026	adf36ea8fec007e4	4	285	285	1
+159	Insulator B2	misc_feature	144	9c334b84d0e7527a	4	4	4	0
+160	Insulator C3	misc_feature	187	1ae3bccc2bd9bdfd	4	4	4	0
+161	int12	CDS	1416	d3fc239537e27c63	4	34	36	0
+162	kanamycin resistance protein	CDS	795	756d97994eb0baf2	4	1528	1544	2
+163	L3S2P55 - 99.6% efficiency	regulatory	57	ec27fdf1c96c77e8	4	36	36	0
+164	L3S3P21 - 99.6% efficiency	regulatory	53	a6c4a9119c99b869	4	132	132	3
+165	lac promoter	regulatory	84	b018c19b4c52f7e0	4	9920	10156	0
+166	lac repressor encoded by lacI	protein_bind	17	1a37dcb7d824ad98	4	9359	9731	4
+167	lacI promoter	regulatory	78	7dc5102400c74faf	4	2663	2770	1
+168	lacIQ promoter	regulatory	78	0c690eafc549fa21	4	417	420	2
+169	LB T-DNA repeat	misc_feature	25	cc99f39cd7b10f8d	4	3233	3270	4
+170	LuxR	CDS	810	cd6158365d864545	4	85	86	0
+171	msfGFP	gene	726	557acf8486e8db70	4	74	74	0
+172	neo	gene	804	0e34092d73d1ce07	4	266	267	0
+173	neomycin phosphotransferase	CDS	795	e75aa7562fb07e17	4	634	634	3
+174	NOS	gene	253	bef1292439ab8842	4	1623	1674	0
+175	p15A ORI	rep_origin	826	acc32f3883af4d8a	4	725	729	0
+176	p15A origin of replication	rep_origin	546	c17db2be4d51dadb	4	1845	1988	1
+177	PiggiBac left ITR	misc_feature	312	cd35930b2897d71d	4	192	196	0
+178	PiggyBac right ITR	misc_feature	242	14eed77bf48333de	4	187	192	0
+179	Promoter/RBS	regulatory	79	9271a3d7eed945d7	4	7605	8049	0
+180	PtetL	regulatory	208	ea9ab9bbdb7dab3d	4	471	481	0
+181	RB	gene	25	9b835f69c2e48114	4	3217	3237	4
+182	repA	gene	699	3c697316d7a7cce5	4	398	422	0
+183	repC	gene	210	85fcbe100b5bd9d7	4	117	121	0
+184	RiboJ 60	misc_feature	53	5390dc9d942589ad	4	27	29	0
+185	sgRNA_scaffold	gene	76	f8b98d8fd940f07b	4	534	671	0
+186	similar to TurboID protein	misc_feature	960	433f5bca88ec9b69	4	0	0	0
+187	SPLipB-Cel8A-His6	CDS	1362	9f56b64fdaa3df08	4	6	6	1
+188	T7 promoter	regulatory	17	9e315b1cb30258ad	4	179	189	0
+189	T7Te terminator	regulatory	28	47c6482d67bc80de	4	598	688	0
+190	terminator	regulatory	61	18f47f9e17c5685c	4	166	171	1
+191	tetR	gene	624	c84fd4479c820b67	4	2222	2250	0
+192	TetR	CDS	624	eb74743ac79e2ea0	4	282	284	0
+193	tonB terminator	regulatory	32	c1624391ddc53bb2	4	277	277	0
+194	xylA	gene	1164	a8bc8d8e9b404ffe	4	28	29	0
+195	xylB	gene	1467	477eac031458bba0	4	449	474	0
+196	xylF	gene	1047	f4641ae4e90376b7	4	186	189	0
+197	ampicillin promoter	regulatory	96	68d9fe044282338b	3	8802	9965	2
+198	araC	CDS	840	039e6d2d3ab30f67	3	12	17	0
+199	basis of mobility region from pBR322; bom	misc_feature	141	54ea05ce3bb07052	3	3804	3877	1
+200	BBa_B0062-R terminator	regulatory	41	8aa35761efdb31c5	3	551	555	0
+201	beta-lactamase	CDS	861	66c17e762215388f	3	10194	10941	3
+202	ble	CDS	375	b66b9c04314be23c	3	12	12	0
+203	CaMV 35S promoter (enhanced)	regulatory	751	29ec9a0571a63ae8	3	383	414	0
+204	cauliflower mosaic virus 35S polyA signal	regulatory	746	9eb91e7ccc8c3ef1	3	26	26	0
+205	derived from pBBR1MCS-2	misc_feature	1774	7a97a5c92bff5b7b	3	0	0	1
+206	derived from pBBR1MCS-2	misc_feature	1245	f3e7a108fd57dc0f	3	0	0	1
+207	derived from plasmid pBluescript SK(+)	misc_feature	2955	d3df78ea3e178a40	3	0	0	1
+208	ECK120029600 terminator	regulatory	90	03980f896cfbe41c	3	144	147	1
+209	folA	CDS	237	fa2808a7c69e6322	3	143	143	0
+210	insulator (RiboJ)	misc_feature	75	04e711996a32b282	3	393	432	1
+211	J23105	misc_feature	29	794098256c2a62bc	3	127	134	0
+212	L3S2P11 - 99.6% efficiency	regulatory	57	7e0f62a903bf8f6f	3	36	40	0
+213	L3S2P21 - 99.7% efficiency	regulatory	61	18f47f9e17c5685c	3	166	171	1
+214	L3S3P21	misc_feature	53	a6c4a9119c99b869	3	132	132	3
+215	lacI	protein_bind	17	1a37dcb7d824ad98	3	9359	9731	4
+216	MCS-2; derived from pBBR1	misc_feature	1774	7a97a5c92bff5b7b	3	0	0	1
+217	MCS-2; derived from pBBR1	misc_feature	1245	f3e7a108fd57dc0f	3	0	0	1
+218	modified cauliflower mosaic virus 35S promoter	regulatory	814	327d92e94a7c4b26	3	1264	1304	0
+219	modified cauliflower mosaic virus 35S promoter	regulatory	392	b39dace345d8bf41	3	437	485	0
+220	mScarlet cassette	misc_feature	1014	4ae5c045557697d3	3	102	112	0
+221	mScarlet cassette	misc_feature	1014	dcb4f85eb49d4bfd	3	0	0	0
+222	native araC terminator 2snp	regulatory	117	08d5f7c08011ca52	3	402	402	0
+223	p15a origin	rep_origin	555	a6a82f787269be18	3	412	422	0
+224	PBAD Promoter	regulatory	331	4b0ba900d8075cb8	3	187	187	1
+225	pBluescript II	misc_feature	2856	2cc774ebf709581f	3	0	0	0
+226	pBR322 origin of replication	misc_feature	589	9373496ee5e93ec6	3	13776	13841	10
+227	pre-J23105 random DNA	misc_feature	15	0fd4b1b9d56bc060	3	18	18	0
+228	pVS1 RepA	gene	1074	25c53b8f06eb4ee7	3	110	110	0
+229	replication protein	CDS	1254	a2bfb14642a94cd4	3	294	315	0
+230	Rluc	gene	936	1c79370505a105bf	3	77	77	0
+231	SPLipB-Cel8A-His6	gene	1464	98f338334bed9863	3	13	13	0
+232	SPLipB-Cel8A-His6	CDS	84	7c1caf780c316cb1	3	0	0	0
+233	unnamed protein product; ampicillin resistance	CDS	861	8ed0ab871576343c	3	9685	9772	6
+234	unnamed protein product; EGFP	CDS	720	77154b6b580488dc	3	783	788	2
+235	unnamed protein product; EGFP	CDS	717	2052d01537cd6366	3	468	473	1
+236	YFP 3snp	misc_feature	720	57d488099c06bda6	3	1	1	1
+237	3' UTR from the chloroplast rbcL gene of C. reinhardt	regulatory	454	1989aed512ea4f32	2	48	56	0
+238	5' UTR of lacZ, incl. RBS	misc_feature	38	ee9febdd5eb37d39	2	8816	9067	0
+239	aac(3)-Ia	gene	534	2301cb7f030ee9ca	2	160	160	1
+240	aacC1	gene	534	3d5071b1ae00495c	2	251	252	1
+241	AC4	gene	423	374c309044144191	2	4	5	0
+242	AC5	gene	726	02800a8d41c252e8	2	0	0	0
+243	ACT1	gene	1148	0172efece9174c36	2	3	3	0
+244	agg Operator	misc_feature	20	509a372248d698a3	2	30	43	0
+245	Amp	gene	861	8ed0ab871576343c	2	9685	9772	6
+246	ampicillin resistance promoter	regulatory	96	68d9fe044282338b	2	8802	9965	2
+247	ampicillin resistance protein	CDS	861	8ed0ab871576343c	2	9685	9772	6
+248	ampicillin resistance protein	CDS	861	66c17e762215388f	2	10194	10941	3
+249	ampR	gene	663	d8ef2c247b71c637	2	202	205	0
+250	AmpR promoter	regulatory	70	626c02622eb92a77	2	5	5	0
+251	ampR promoter	regulatory	29	4b85ae6177da08b4	2	9191	10444	0
+252	antitoxic protein	CDS	276	20359184f34080ac	2	29	30	0
+253	aph	gene	795	a88616e6adc7288e	2	141	142	0
+254	aphA-3	gene	795	756d97994eb0baf2	2	1528	1544	2
+255	arsR	gene	315	30338a60dc7ef975	2	895	975	0
+256	AtaPT	gene	1359	dd7826496d3b1862	2	1	1	0
+257	AtaPT	gene	1275	e4015e7fbd937e7b	2	14	14	0
+258	AtaPT E91A	gene	1359	7548a681e719cfc4	2	1	1	0
+259	AtaPT E91D	gene	1359	48b5c69e73645619	2	1	1	0
+260	AtaPT E91Q	gene	1359	cc09f2c804910aa6	2	1	1	0
+261	AtaPT E91Q/Y344S	gene	1359	bed5b49958b06486	2	1	1	0
+262	AtaPT E91Q/Y344S/Y413S	gene	1359	191d81375d63ba72	2	1	1	0
+263	AtaPT E91Q/Y413S	gene	1359	0021f0ab1d444192	2	1	1	0
+264	AtaPT Y344S	gene	1359	e8eb3af9d6189d2a	2	1	1	0
+265	AtaPT Y344S/Y413S	gene	1359	94c59e004d029f7e	2	1	1	0
+266	AtaPT Y413S	gene	1359	5639c2e407a435f6	2	1	1	0
+267	AtOLE1_GFP	gene	1257	e7e851cc5f115ef1	2	5	5	1
+268	ATP-binding cassette domain-containing protein	CDS	750	e898b2fc7b0523ce	2	5438	12188	0
+269	AV1	gene	777	31da378484da5bac	2	2	2	0
+270	AV1	gene	771	497328d7220e4200	2	3	3	0
+271	B0034 RBS	misc_feature	12	a869ac69abf96669	2	0	0	4
+272	BCD2	misc_feature	84	dd2176b63155c975	2	71	72	0
+273	BGH polyA	regulatory	225	4356285c4cc5ae51	2	1246	1322	0
+274	ble-Sh	gene	375	d3249af8781f42c3	2	359	362	0
+275	BxBI	CDS	1503	7b382e7b08f4fa9c	2	8	8	0
+276	BxBI	CDS	1503	7c23e83a3d3de653	2	28	28	0
+277	CaMV 35S promoter	regulatory	345	4f717f0835cffa3e	2	232	246	0
+278	cas12f1	gene	1269	018569487a53bea0	2	1	1	0
+279	cas12f1	gene	1269	2ddf6ad16acaa790	2	1	1	0
+280	cas12f1	gene	1269	e1cde076b19e53c8	2	44	45	0
+281	CAT	gene	660	a6db16f521b4597a	2	2088	2108	0
+282	cauliflower mosaic virus 35S polyA signal	regulatory	705	3032d9bbc46f40b8	2	23	23	0
+283	cerulean	gene	717	4368459f75eee3dc	2	76	76	0
+284	chimeric PylRS variant	CDS	1260	32ff649d2b92be01	2	3	3	0
+285	ColE1_ori	rep_origin	589	4daaac0ca0e2933c	2	1144	1144	0
+286	Cre recombinase	protein_bind	34	74517f12d72283dc	2	2125	2718	2
+287	Cut190	misc_feature	796	753c22633b906b2c	2	0	0	0
+288	Cut190	misc_feature	18	3b2d2e067b24a410	2	685	740	9
+289	E+ KSL	CDS	1014	6b24b9b40a65b9da	2	813	845	0
+290	E6	CDS	1152	5d2f72287bac895b	2	2	2	0
+291	ecfp	gene	720	c31e50daeadcdc41	2	207	208	0
+292	ermAM	gene	738	75b5a3ab8f8d543d	2	1554	1721	1
+293	ermC	gene	735	1706c9eb9a5734f8	2	582	610	2
+294	ermE	gene	1146	c992d16f52e66217	2	1	1	0
+295	ermF	gene	801	27754a1950eace82	2	167	179	0
+296	eryth	CDS	735	cb16c2357824e312	2	8	8	0
+297	f1 ori	rep_origin	429	acaef784a3f474d1	2	161	161	0
+298	from Nicotiana benthamiana chloroplast genome	misc_feature	1013	de9a57347f3d5fe0	2	0	0	0
+299	from Nicotiana longiflora chloroplast genome	misc_feature	1013	8728c65326da4c95	2	0	0	0
+300	g7	gene	231	8ce50c34609b8622	2	55	55	0
+301	gac Operator	misc_feature	16	4fee39d68bc26633	2	0	0	0
+302	Gateway cassette rfcA	misc_feature	1705	bf462ad9ac44b430	2	0	0	0
+303	gfpmut3	gene	717	9d35cad618c7df0b	2	926	941	0
+304	gnt	gene	534	cb7f76260b298126	2	1289	1289	0
+305	GPPS	gene	894	693da1176452aac7	2	480	485	0
+306	GST	misc_feature	21	19ab0d0ff3325d61	2	29	29	0
+307	HA-L AAVS1	misc_feature	805	b333e702964c4817	2	129	129	0
+308	HA-R	misc_feature	530	91721e0aaeddab31	2	130	130	0
+309	hCMV-IE promoter and enhancer	regulatory	584	ff258f7daddee5d0	2	321	331	0
+310	His-Tag	misc_feature	20	38e6ebd394a28f22	2	247	251	0
+311	HPT	gene	1026	75b9a6a77912e10a	2	1568	1586	0
+312	hptII	gene	1026	adf36ea8fec007e4	2	285	285	1
+313	Insert 2	misc_feature	787	4292a245c269d465	2	0	0	0
+314	IR	misc_feature	28	bd99703cc4eb14f6	2	7	12	0
+315	kana/neo	gene	795	e75aa7562fb07e17	2	634	634	3
+316	KanR	CDS	795	b38da69deccd1c5a	2	863	903	0
+317	lac	gene	21	e0ad66f9ac685daa	2	3180	3322	0
+318	lac repressor	CDS	1083	04011ad9b2e5d100	2	154	154	0
+319	lac1 RBS	regulatory	28	1cf86727374dbb9e	2	3223	3378	0
+320	lacI promoter	regulatory	49	39234933df3bb77d	2	171	171	1
+321	lacI promoter	regulatory	49	39234933df3bb77d	2	171	171	1
+322	lacIq	gene	1083	efe9e500d39d7c01	2	1804	1854	3
+323	lacZ	gene	324	6786cb6fbda51736	2	694	697	0
+324	lacZalpha	gene	157	5204043c2b6519e6	2	5570	5625	0
+325	loxP site	misc_feature	34	74517f12d72283dc	2	2125	2718	2
+326	luc+	gene	1653	648b06714ac4e74c	2	396	398	0
+327	mCherry	gene	711	fa3ea5cfb88d0153	2	97	98	0
+328	MCS; polylinker; derived from pBluescript	misc_feature	147	dc049f5f41035b0f	2	24	24	0
+329	MCS; polylinker; derived from pBluescript	misc_feature	112	a3c3113e0a2a7168	2	582	603	0
+330	MCS; polylinker; derived from pBluescript	misc_feature	90	f71e3531d428ac54	2	1231	1232	0
+331	minimal CaMV 35S promoter	regulatory	47	a8a8d7b98ce015ce	2	2450	2709	0
+332	mob	gene	1128	b9e5980b466c353b	2	20	20	0
+333	mScarlet cassette	misc_feature	988	05e9cae190ebf8c4	2	1	1	0
+334	mScarlet_NLS	CDS	786	df4bd1e446dd257d	2	59	59	0
+335	mTagBFP2	gene	696	a602eaf6df6e65be	2	77	77	0
+336	N-GST-OAC	gene	1059	49779625473f0ef5	2	140	140	0
+337	neo4	gene	2006	f71c5c7b7c7000cb	2	7	7	0
+338	neomycin phosphotransferase	CDS	795	e0a515228256e996	2	12	12	0
+339	Nisin A promoter region	regulatory	184	01a94a5624e83f52	2	31	32	0
+340	nos	gene	315	2278c253fadaff44	2	10	10	0
+341	nos	gene	288	cf7e99393ca08e3e	2	1675	1738	0
+342	nos terminator	regulatory	256	39ad7eafcc535afb	2	10	10	0
+343	nptII	gene	795	071e53d236dd9325	2	20	20	0
+344	nptII	gene	795	8734baf98f82e423	2	5	5	0
+345	OLE1_GFP	gene	1257	e7e851cc5f115ef1	2	5	5	1
+346	orfG	gene	357	10f3fbdf8e805ee2	2	3083	3369	0
+347	P02218 promoter from P. polymyxa DSM292	regulatory	412	128de6281bc57f0d	2	2	2	0
+348	P03468 promoter from P. polymyxa DSM292	regulatory	258	166e917e0b058df5	2	2	2	0
+349	paaA2-like	gene	294	6dcde43b90d9c5e7	2	0	0	0
+350	parE2-like	gene	270	d810faf0e7d735b1	2	0	0	0
+351	pBluescript II	misc_feature	2202	87dc301752491583	2	0	0	0
+352	pBluescript II	misc_feature	653	f2e36e6bd4a3a417	2	0	0	0
+353	pCMV	misc_feature	550	b8cdd42abad5b586	2	46	46	0
+354	pea rbcS-3A	regulatory	461	f67a1bdaa87d7e16	2	23	23	1
+355	PhoCl1	gene	768	08ceef117c707bc5	2	0	0	0
+356	Pkneo	gene	804	0a569f859312b344	2	1	1	0
+357	pLTetO promoter	regulatory	54	308b143340d7969e	2	273	306	0
+358	pLTetO promoter	regulatory	48	5874cef51d88c676	2	10	10	0
+359	pLuxB	regulatory	48	1256efbb371a0ac7	2	63	68	0
+360	pLuxB	regulatory	14	1e03618b91fde65f	2	0	0	0
+361	pLuxB(1)	regulatory	26	93ae23d553adc7f6	2	0	0	0
+362	pMB1 ori	rep_origin	403	f934d5b04d4d6a13	2	14543	14548	0
+363	pMB1 ori	rep_origin	403	908b806fed92039d	2	10265	10409	0
+364	promoter for bacteriophage T7 RNA polymerase; T7 promoter	regulatory	19	5acefe83c31fa129	2	322	332	1
+365	pSa_ori	rep_origin	436	22c5b415ef2a265f	2	29	29	0
+366	psaB	gene	324	f01b8f14e595de86	2	1	1	0
+367	R+ GKR	CDS	999	944fb87ab161d643	2	1841	2577	0
+368	region necessary for plasmid replication	misc_feature	697	23cd3eb8ce0573b6	2	7393	7407	0
+369	Region: HA	misc_feature	27	7e7e204cbc928458	2	23	23	0
+370	Region: VSVG Tag	misc_feature	33	5909a80bbcd59525	2	3	3	0
+371	rep	gene	1644	b756afbaee3190fe	2	104	120	0
+372	repC	gene	1215	af4e1da7016aa8c4	2	2918	3044	0
+373	replication origin identified in pTT8	rep_origin	1986	c9583551a2e20b61	2	12	12	0
+374	rps14	gene	303	c090cd7d2d587142	2	6	6	0
+375	rps14	gene	303	edd095b86b93e8b6	2	1	1	0
+376	rRNA operon promoter from N. tabacum	regulatory	92	3a2508c976d0d0b1	2	119	165	0
+377	similar to citrine protein; enhanced variant of YFP	misc_feature	714	7fb794ab7828a69a	2	0	0	0
+378	SP6 promoter	regulatory	18	76658d5a82998015	2	2393	2430	0
+379	SPnat-Cel8A-His6	CDS	1362	9f56b64fdaa3df08	2	6	6	1
+380	strong bacterial ribosome binding site	regulatory	12	a869ac69abf96669	2	0	0	4
+381	SV40 early promoter	regulatory	283	b09e3a404e4748e1	2	643	643	0
+382	SV40 ori	rep_origin	76	198f5b03b9d1fe29	2	767	774	0
+383	SV40 polyA early	regulatory	75	8483736a2b4fe440	2	70	71	1
+384	SV40 polyA late	regulatory	75	8483736a2b4fe440	2	70	71	1
+385	SV40 polyA region	misc_feature	700	c5a090b52570cd97	2	214	230	0
+386	synthetic Shine-Dalgarno sequence (ribosome-binding site)	misc_feature	12	f222c20a1234b426	2	0	0	0
+387	terminator of gene 32 (T32)	regulatory	72	c89e4e9bc23c8efa	2	190	296	0
+388	lambda t0 terminator	regulatory	103	be29a593a8186963	2	622	622	1
+389	terminator T500	regulatory	30	3c8dd23310924a6d	2	28	28	0
+390	tet	gene	1191	976d72b294dd81d8	2	1896	2325	0
+391	tetA	gene	1200	0121715e471b52ef	2	1	1	0
+392	tetA	gene	1191	487367ee8d3153e9	2	574	587	0
+393	tetR	gene	651	6fd02ed1e0749d96	2	6372	6725	0
+394	thrombin recognition and cleavage site	misc_feature	18	0af4ab4fc4091f77	2	79	81	0
+395	TKS	gene	1158	d6c138bae9392d49	2	44	47	0
+396	TMV omega sequence	misc_feature	67	701686f8ba021012	2	180	219	0
+397	Tn7L	misc_feature	166	2c7e2ab05ae98eb2	2	534	537	0
+398	Tn7R	misc_feature	199	d53ac628b6303f93	2	194	194	0
+399	tnp	gene	1047	8f691380f096a4a6	2	13	13	0
+400	tnpA	CDS	1431	111003f9cc7e2340	2	31	32	0
+401	ToLCKV-T	misc_feature	1686	fb0f975128fc80ec	2	0	0	0
+402	ToLCKV-T	misc_feature	1530	277fce824c433ce4	2	0	0	0
+403	ToLCKV-T	misc_feature	658	bef8beb3604232d0	2	0	0	0
+404	ToLCNDV-T&C	misc_feature	1282	26590c15db910229	2	0	0	0
+405	toxic protein	CDS	261	d9768b301a364acf	2	62	63	0
+406	Tp-sul	gene	1011	06a97ee4d81d0ff3	2	475	484	0
+407	TRP1	gene	675	e3ec1e7aa4d2b945	2	266	270	0
+408	TUB1	gene	158	0f57487069e69f21	2	3	3	0
+409	uidA	gene	1812	5f2999315fd966e0	2	439	446	1
+410	unnamed protein product; Tn5 neomycin resistance	CDS	795	078313d236e27ff7	2	1635	1666	4
+411	23E5 promoter region from C. jejuni	regulatory	98	9bf1ca0694116b4c	1	1	1	0
+412	3xNLS	misc_feature	80	c0f9bf9500350a84	1	18	18	0
+413	5' UTR of amyE	misc_feature	116	35c72e072dac3d34	1	85	85	0
+414	5' UTR of gapA	misc_feature	41	2e587871bfdabf3d	1	1	1	0
+415	5' UTR of lacZ, incl. RBS	misc_feature	36	af1e36b082cdea2e	1	403	424	0
+416	6xHis affinity tag	misc_feature	18	8e325850ddbb1634	1	213	218	1
+417	9(5)	gene	2264	16249ef2bf9e664a	1	12	12	0
+418	A118	CDS	1383	3b74e1d37ffeefe0	1	34	34	0
+419	A118L-GG (attL)	misc_feature	49	fbce938d78d12752	1	1	1	0
+420	aacC1	CDS	534	2301cb7f030ee9ca	1	160	160	1
+421	ABE8e	CDS	657	41f0aba3d91f8fea	1	60	61	0
+422	ACMV DNA-A monomer unit, nick site to nick site	misc_feature	2781	e83ff799c1411f7b	1	0	0	0
+423	Actin	misc_feature	1153	60bdb16443797911	1	11	11	0
+424	aminoglycoside 3'-phosphotransferase II	CDS	795	078313d236e27ff7	1	1635	1666	4
+425	aminoglycoside phosphotransferase	CDS	795	078313d236e27ff7	1	1635	1666	4
+426	amp promoter	regulatory	96	68d9fe044282338b	1	8802	9965	2
+427	AP r	CDS	861	f9a8b2dcaa683a3d	1	636	643	1
+428	AraC* Transcription Unit	misc_feature	968	cee747521e6bce8b	1	0	0	1
+429	AraC* Transcription Unit; AraC* Transcription Unit	misc_feature	968	cee747521e6bce8b	1	0	0	1
+430	AtaPT	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+431	AtaPT E91A	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+432	AtaPT E91A	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+433	AtaPT E91D	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+434	AtaPT E91D	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+435	AtaPT E91Q	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+436	AtaPT E91Q	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+437	AtaPT E91Q/Y344S	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+438	AtaPT E91Q/Y344S	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+439	AtaPT E91Q/Y344S/Y413S	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+440	AtaPT E91Q/Y344S/Y413S	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+441	AtaPT E91Q/Y413S	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+442	AtaPT E91Q/Y413S	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+443	AtaPT Y344S	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+444	AtaPT Y344S	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+445	AtaPT Y344S/Y413S	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+446	AtaPT Y344S/Y413S	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+447	AtaPT Y413S	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+448	AtaPT Y413S	misc_feature	18	3b2d2e067b24a410	1	685	740	9
+449	AX771_05170	gene	1052	aa6759c1b2515a4e	1	2	2	0
+450	AX771_05180	gene	170	e543c6b6ab9325b2	1	17	17	0
+451	B0034	misc_feature	12	a869ac69abf96669	1	0	0	4
+452	BAC/F/repE	rep_origin	756	d193181a70219392	1	2486	2494	0
+453	BBA_B0010 terminator	regulatory	80	03bb3672cb4b2f2c	1	506	590	1
+454	BBA_B0010 terminator	regulatory	80	03bb3672cb4b2f2c	1	506	590	1
+455	BBa_B0062-R terminator	regulatory	41	bfa58a8d7f93f382	1	6	6	0
+456	BBa_B1006 terminator	regulatory	39	fa898ac4df5ba7bf	1	74	75	0
+457	beta-lactamase	CDS	861	8ed0ab871576343c	1	9685	9772	6
+458	bGH poly(A) signal	regulatory	128	ae9be0c7b912970e	1	1	1	0
+459	bGH poly(A) signal	regulatory	128	702ce0b6ef3dc256	1	8	8	0
+460	BioBrick prefix	misc_feature	22	95517cd5a1787fd1	1	2	2	0
+461	ble; fragment	misc_feature	153	e936946affb7f685	1	2119	2172	0
+462	bom; fragment	misc_feature	52	c2bc8be462a67ad1	1	7263	7366	0
+463	BSD	CDS	399	6945d3a7121c8a86	1	219	224	0
+464	BTU1 3' flanking	misc_feature	399	0df6db1f0cf09cc5	1	7	7	0
+465	C-terminal EGFP-tagging cassette for Tetrahymena	misc_feature	3166	935fab1fd5dea8c4	1	0	0	0
+466	camR	CDS	660	c461a34657c0c3c9	1	520	522	2
+467	CaMV 35S promoter	regulatory	854	69ba28abf1d4a4e4	1	319	319	0
+468	CaMV 35S promoter (enhanced)	regulatory	57	70c0b055d03469d4	1	1861	2202	0
+469	CAP binding site	protein_bind	22	898df72d04b6dfe9	1	9854	10203	2
+470	Cas12a	CDS	3834	00ad26570edc969a	1	8	8	0
+471	cauliflower mosaic virus 35S polyA signal	regulatory	706	1d8aa1f26f29469f	1	37	38	0
+472	CcdB	CDS	306	8bd28e32255df61e	1	5553	5850	0
+473	cggR promoter	regulatory	230	d26eabddd225ec41	1	1	1	0
+474	CmR	gene	660	c461a34657c0c3c9	1	520	522	2
+475	CmR	CDS	660	c461a34657c0c3c9	1	520	522	2
+476	CMV immediate early enhancer	regulatory	407	37a50cfe26faa01f	1	2222	2319	0
+477	CMV immediate early promoter	regulatory	580	703e365115388945	1	73	73	0
+478	colE1	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+479	ColE1 ori	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+480	ColE1 ori	rep_origin	379	07eab858183e5433	1	4384	4613	0
+481	ColE1 origin	rep_origin	629	8b7a746c56042616	1	3383	3400	0
+482	ColE1-like origin of replication	regulatory	589	bde7371bd4a982c0	1	2	2	0
+483	Cre_recombinase	CDS	1038	2cc0b69350c50346	1	377	385	0
+484	CVT45_04745	gene	990	f7f7bd827c013fc5	1	1	1	0
+485	CVT45_04755	gene	78	3aa3998a0ceb02af	1	3	3	0
+486	CyOFP1	CDS	708	a6c4b34aaefc3f3b	1	1	1	0
+487	Cytb-AS; partial human cytochrome B antisense sequence	misc_feature	114	d6aec9c88838f5c8	1	2	2	0
+488	Cytokeratin_18	CDS	1347	4c7c91e1bdedd686	1	14	14	0
+489	derived from binary vector pBIN19 and pBI101	misc_feature	2478	21126130e914b283	1	0	0	0
+490	derived from Bremia lactucae ham34 gene	regulatory	656	ed71d171ccc5597e	1	0	0	0
+491	derived from Bremia lactucae ham34 gene	regulatory	550	33de642567176c3b	1	0	0	0
+492	derived from Bremia lactucae hsp70 gene	regulatory	500	ea02e0674e98d5a8	1	0	0	0
+493	derived from Escherichia coli plasmid pWLK1	misc_feature	2275	d14fcd7c2dcdfbde	1	0	0	0
+494	derived from gene 2x35S	regulatory	767	b527ba8412a6488d	1	0	0	0
+495	derived from pBluescript II SK(+)	misc_feature	2166	ba800a29c7421caf	1	0	0	0
+496	derived from pBlueScript SK(+) vector	misc_feature	2240	b33e25d895633913	1	0	0	0
+497	derived from pBlueScript SK(+) vector	misc_feature	719	66ebc0eb1b526a73	1	0	0	0
+498	derived from Phytophthora sojae Rpl41 gene	regulatory	1963	90b1596fda8e89d3	1	0	0	0
+499	derived from plasmid pBluescript II SK(+)	misc_feature	2955	d3df78ea3e178a40	1	0	0	1
+500	derived from plasmid pBluescript SK(+)	misc_feature	2912	120cdcfeb91ee5d2	1	0	0	0
+501	Direct repeat	misc_feature	25	75053ee12f376303	1	4	4	0
+502	disabled human H1 RNA promoter	regulatory	216	928446f88406ab7c	1	32	32	0
+503	DNA alkylation repair protein	CDS	732	97696c33fa5ba6c8	1	7	7	0
+504	E+ GKR	CDS	1014	70cd3bf4b5fa6db3	1	854	949	0
+505	EBFP2-I-PhoC1-HCVp	CDS	2256	f1bc171c60a5743a	1	36	36	0
+506	ECK120010799 terminator	regulatory	60	0d8d8e54904ad63d	1	102	110	1
+507	ECK120010799 terminator	regulatory	60	0d8d8e54904ad63d	1	102	110	1
+508	ECK120010818	regulatory	54	87d9fecad957aa34	1	132	149	1
+509	ECK120015440 terminator	regulatory	49	ea7b7546753cf471	1	18	22	0
+510	ECK120029600	regulatory	90	03980f896cfbe41c	1	144	147	1
+511	ECK120029600 terminator	regulatory	85	394ad7e9e22d754a	1	0	0	0
+512	ef1 alpha B 3' UTR	misc_feature	750	363b15094854a3c5	1	2	2	0
+513	ef1 alpha B 5' UTR	misc_feature	764	05c254c567893d29	1	2	3	0
+514	EL with stop	misc_feature	34	5097b1c7822b547a	1	10	10	0
+515	EL with stop	misc_feature	30	f9c56f3e68567bec	1	0	0	1
+516	EL_stop	regulatory	30	f9c56f3e68567bec	1	0	0	1
+517	emm6.1	gene	963	530c33093e78037b	1	0	0	0
+518	emm6.1	CDS	942	9eb21479c0ae5f2b	1	1	1	0
+519	emm6.1	misc_feature	422	d41b669963169d61	1	0	0	0
+520	enAsCas12a_HF1_nucleoplasmin	CDS	3975	68ce45ddd34ae922	1	0	0	0
+521	encodes cAMP-dependent protein kinase recognition site	misc_feature	15	7c103e6f05481419	1	7	8	0
+522	encodes thrombin recognition site	misc_feature	18	38e41210ac971de2	1	7	7	0
+523	enhanced green fluorescent protein	CDS	798	f33f5a973eb915cb	1	78	78	0
+524	ErmA	CDS	846	e4c081bba8451368	1	84	87	0
+525	ERT2	misc_feature	946	c72a8304d6fda7f4	1	9	9	0
+526	ERT2	misc_feature	945	90fca48e6bd8864a	1	5	5	0
+527	eryC1 (fragment)	gene	91	46e34c19444c930b	1	7	7	0
+528	erythromycin ribosomal methylase	CDS	738	75b5a3ab8f8d543d	1	1554	1721	1
+529	f1 ori	gene	430	757ec3ce68ed76cb	1	1637	1639	0
+530	f1 origin	rep_origin	441	c150daae2b7eb210	1	156	156	0
+531	from Nicotiana benthamiana chloroplast genome	misc_feature	1101	b418a30bc2b3c919	1	0	0	0
+532	from Nicotiana benthamiana chloroplast genome	misc_feature	1100	8815602ca1b53300	1	0	0	0
+533	from Nicotiana glauca chloroplast genome	misc_feature	1101	c3fa288b930a6ce2	1	0	0	0
+534	from Nicotiana glauca chloroplast genome	misc_feature	1013	67b1d17c769561cf	1	0	0	0
+535	from Nicotiana langsdorffii chloroplast genome	misc_feature	1086	1316cda87bfbf9d3	1	0	0	0
+536	from Nicotiana langsdorffii chloroplast genome	misc_feature	1013	d19d8c99fae3e4b3	1	0	0	0
+537	from Nicotiana longiflora chloroplast genome	misc_feature	1102	828c041a8dc8c19c	1	0	0	0
+538	from Nicotiana longiflora chloroplast genome	misc_feature	1101	8397fea644c00599	1	0	0	0
+539	from Nicotiana otophora chloroplast genome	misc_feature	1085	8df720462cb83340	1	0	0	0
+540	from Nicotiana otophora chloroplast genome	misc_feature	1013	1249d9b5d6232518	1	0	0	0
+541	from pSC101 (bp 1860-1986)	misc_feature	127	e22d24542b075c11	1	0	0	0
+542	G10-90 promoter	regulatory	243	16650e700a5cc9d9	1	12	12	0
+543	gac Operator 1	misc_feature	17	65edcaace8c90a66	1	21	26	0
+544	gac Operator 2	misc_feature	20	a072884f7fca858d	1	16	21	0
+545	gentamicin 3'-n-acetyltransferase	CDS	534	3d5071b1ae00495c	1	251	252	1
+546	GFP	CDS	720	b6697c9de1c9e2ec	1	226	228	0
+547	gfp/ova fusion protein	CDS	792	701e93351759142a	1	19	19	0
+548	glutathione S-transferase	CDS	720	2c38d3fad9e4fca3	1	24	24	0
+549	Glycine max heat shock protein 17.3B promoter	regulatory	506	858bb8278db274d0	1	11	11	0
+550	golgi_localisation_signal	CDS	273	9e1bb6fa3b320e4d	1	3	3	0
+551	green fluorescent protein	CDS	720	77154b6b580488dc	1	783	788	2
+552	GSG_Linker	misc_feature	36	37754b636261d3b2	1	1	1	0
+553	GSG_Linker	misc_feature	34	d9b98a8afb3cf761	1	1	1	0
+554	GSG_Linker	misc_feature	34	eeb0cc0cf8ce4631	1	1	1	0
+555	GST	gene	752	bd6239050aeed8ae	1	5	5	0
+556	GST	gene	746	3c0ad78ea75d0eda	1	3	3	0
+557	guide RNA cloning region	misc_feature	67	90b1b22cc7b2a8ba	1	1	1	0
+558	H-strand Y effector site	misc_feature	157	4f82472333cda017	1	8276	8510	0
+559	high copy number ColE1/pMB1/pBR322/pUC origin of replication	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+560	high-copy-number origin of replication	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+561	histone_H2B	CDS	402	3a43861a6b563d7a	1	53	53	0
+562	homology arm 1	misc_feature	1100	637e21ed41998384	1	0	0	0
+563	homology arm 1	misc_feature	1044	84e59912ba579555	1	0	0	0
+564	homology arm 2	misc_feature	1000	fad632939c9c3843	1	0	0	0
+565	hsp70 promoter region	regulatory	247	fc8ae4f36a05c605	1	162	169	0
+566	hypothetical protein	CDS	1047	d593ace7a095314e	1	32	32	1
+567	hypothetical protein	CDS	399	f40027c9aeb273ac	1	0	0	0
+568	iLOV	CDS	336	3a61f0d750b3abc8	1	389	429	0
+569	incP origin of transfer	oriT	110	67ff6d2a84df932b	1	1846	1863	1
+570	insulator RiboJ	misc_feature	75	04e711996a32b282	1	393	432	1
+571	int2	CDS	1530	f24906f3fdf7baf4	1	9	9	0
+572	IRES	misc_feature	595	340d93a55cc2f9d4	1	2	2	0
+573	IRES	misc_feature	595	2bc9f29a55d828bd	1	1	1	0
+574	kan promoter	regulatory	81	b5e2b4ce6b81f566	1	7056	7255	0
+575	kanamycin	CDS	816	6f7437afa1349701	1	296	296	2
+576	KP6	CDS	2277	d9bf238231e1d49f	1	3	3	0
+577	KP6	CDS	2277	a15f6abd7beeb7f8	1	63	65	0
+578	KP6	CDS	2277	58a221dc2f41c61f	1	1	1	0
+579	KRAB-MeCP2	misc_feature	1174	64c8acff8f93e947	1	2	2	0
+580	KS primer, pBluescript II universal sequencing primer	regulatory	17	c86e94248098073b	1	2307	2354	0
+581	L-strand Y effector site	misc_feature	64	633a845d40584aa0	1	32183	32848	0
+582	L3S3P21 terminator	regulatory	53	a6c4a9119c99b869	1	132	132	3
+583	lac operator	protein_bind	17	1a37dcb7d824ad98	1	9359	9731	4
+584	lac operator; LacO	misc_feature	17	1a37dcb7d824ad98	1	9359	9731	4
+585	lac promoter	gene	32	6a913c0a88a35bd1	1	911	929	0
+586	lac promoter	regulatory	31	f4aacb129f8df6d2	1	8009	8227	2
+587	Lac-operon	misc_feature	230	7c0f718b6454e218	1	10588	10849	0
+588	Lac-Operon	misc_feature	158	a6f4c89a73d83935	1	4914	5054	0
+589	lacI (fragment)	gene	94	7c9ce2ce5d4db5b3	1	25119	25402	0
+590	lacIQ promoter	regulatory	78	0c690eafc549fa21	1	417	420	2
+591	lacIQ promoter	regulatory	54	7ee608c776af633d	1	85	88	0
+592	lacIq promoter, incl. RBS	regulatory	78	0c690eafc549fa21	1	417	420	2
+593	lacUV5 promoter	regulatory	50	20e8da40374dfea0	1	80	85	0
+594	LB T-DNA repeat	misc_feature	25	cc99f39cd7b10f8d	1	3233	3270	4
+595	Lifeact	misc_feature	75	4bb76d8ec705298f	1	2	2	0
+596	LoxP_site	misc_feature	46	0ba4808c897017e4	1	1	1	0
+597	LoxP_site	misc_feature	44	8fa123ffa587f24f	1	3	3	0
+598	LoxP_site	misc_feature	43	e39f033d75d27199	1	2	2	0
+599	M13 forward, universal sequencing primer	regulatory	17	4ad66dac0619a53a	1	21322	21550	0
+600	M13mp19	misc_feature	447	e96faeb31eec07ed	1	0	0	0
+601	Mariner	misc_feature	1047	d593ace7a095314e	1	32	32	1
+602	mCherry	CDS	711	78c2191f448eb503	1	329	332	0
+603	mCherry-4A/4B-CAAX	CDS	825	293fc2438d4aae7c	1	59	59	0
+604	mCitrine	CDS	720	e64f2ee46b03abba	1	97	97	0
+605	mCitrine	CDS	717	def65073cd76b5e9	1	8	8	0
+606	mCitrine	CDS	714	b805bc4420576628	1	363	363	0
+607	mClover3	CDS	717	4fc2456601f00436	1	11	11	0
+608	mCMV-promoter; mouse cytomegalovirus promoter	regulatory	523	feb81213016d76d2	1	97	97	0
+609	MCS; multiple cloning site	misc_feature	19	52cf66afc0812aae	1	2	2	0
+610	mgfp5	gene	717	d0ba89c485b67f37	1	112	112	0
+611	minimal origin of replication for Acinetobacter spp.	regulatory	972	a4f7d14bcb53c249	1	29	31	0
+612	miRFP670_nano	CDS	447	b0e5ebd7b9a6f3cb	1	40	44	0
+613	miRFP680	CDS	954	be7c32ef02191c26	1	158	162	0
+614	mitohondrial_localisation_signal	CDS	114	47e4f042ceff4bfa	1	4	4	0
+615	mNeonGreen	CDS	714	621dfd220ced6981	1	4	4	0
+616	mosaic element I	misc_feature	19	a198437fc8c224cc	1	141	219	3
+617	mosaic element I (ME-I)	misc_feature	19	a198437fc8c224cc	1	141	219	3
+618	mosaic element O	misc_feature	19	a198437fc8c224cc	1	141	219	3
+619	mosaic element O (ME-O)	misc_feature	19	a198437fc8c224cc	1	141	219	3
+620	mphA	CDS	906	6e1a9765f3b033cb	1	4212	4347	2
+621	MphR	CDS	585	42bca9e2611901f5	1	2	2	0
+622	mScarlet	CDS	702	e300effd7f1fb46d	1	16	16	0
+623	mTurquoise2	CDS	723	cd8da52177a67be2	1	61	61	0
+624	N-GST-OAC	misc_feature	654	48fe7672eb48f275	1	3	3	0
+625	N-GST-OAC	misc_feature	21	7649f3fe6b58c54e	1	1987	1995	10
+626	NBid-mMaple-CBid	CDS	1359	0ab0a0599d77b9d0	1	5	5	0
+627	NBid-PhoCl1-CBid	CDS	1377	45d2155efba6c90f	1	2	2	0
+628	NBid-PhoCl2c-CBid	CDS	1377	37eb8b53637ddecf	1	2	2	0
+629	neomycin phosphotransferase II	CDS	795	39da1fbe17281e00	1	355	355	0
+630	NeonGreen_NLS	CDS	798	4b650d995a2b7529	1	62	62	0
+631	NeoR	CDS	795	078313d236e27ff7	1	1635	1666	4
+632	NES	misc_feature	85	519a1cc20b36cba6	1	1	1	0
+633	NES-DEVD-mCardinal-NLS	CDS	906	6ae317c44e0db915	1	13	13	0
+634	NES-PhoCl-mCherry	CDS	1551	99912d2beee5b3ac	1	34	34	0
+635	NES-PhoCl2c-mCherry	CDS	1542	1ef6da0017673bce	1	1	1	0
+636	NES-PhoCl2f-mCherry	CDS	1542	f3bb893d15c30abe	1	2	2	0
+637	NLS-mCitrine-GUS	CDS	2634	8a664295727c1e1d	1	0	0	0
+638	NLS-PhoCl-mCherry	CDS	1521	1ff4c5b62a4bd748	1	1	1	0
+639	NLS_FokI	CDS	705	02d699504db2f6bf	1	54	65	0
+640	nopaline synthase promoter	regulatory	326	0d44e0ec6cd06c6e	1	124	124	0
+641	nopaline synthase terminator	regulatory	242	f04995e014074625	1	23	23	0
+642	nos terminator	regulatory	251	3b4e1848fe6c3a40	1	45	46	0
+643	NRSE sequence; 4 fold	misc_feature	113	bc3daf103b2f270b	1	3	3	0
+644	nSaCas9_KKH_NLS	CDS	3258	6fca73a65554edb2	1	5	5	0
+645	pUC ori	gene	590	5a18e2516d997278	1	24	24	0
+646	oriR6K	misc_feature	392	d27c94271c9a8e54	1	484	484	3
+647	oriR6K	misc_feature	392	d27c94271c9a8e54	1	484	484	3
+648	oriR6K; oriR6K	misc_feature	392	d27c94271c9a8e54	1	484	484	3
+649	oriT - incP origin of transfer	misc_feature	110	67ff6d2a84df932b	1	1846	1863	1
+650	oriV	rep_origin	618	32b70d99e07caa62	1	789	791	0
+651	OSER	CDS	144	a3eefc7feff308e0	1	2	2	0
+652	P04737 promoter from P. polymyxa DSM292	regulatory	411	012dfdfdf9995e9f	1	2	2	0
+653	P04737 promoter from P. polymyxa DSM292	regulatory	407	6ef9e428fcb0093a	1	0	0	0
+654	p15A	rep_origin	912	8aebf151e9973da9	1	0	0	0
+655	P2A	misc_feature	73	29d4285e3bf30149	1	0	0	0
+656	P2A	misc_feature	72	b63ee9d2f512c575	1	0	0	0
+657	PANX(HCVp)	CDS	1281	a3b364629486c893	1	2	2	0
+658	paxillin	CDS	1809	505b82a28e41cf12	1	1	1	0
+659	pBAD	misc_feature	331	4b0ba900d8075cb8	1	187	187	1
+660	pBBR1 Rep	CDS	663	d1b49c0acbdd2c5a	1	678	690	1
+661	pBBR1 Rep	gene	663	830a67d08de3108b	1	95	96	1
+662	pBBR1 Rep	CDS	663	830a67d08de3108b	1	95	96	1
+663	pBluescript II SK	misc_feature	2937	d28e5e1f8176cb10	1	0	0	0
+664	pBluescript multiple cloning site	misc_feature	25	4488e5f2659c0868	1	2137	2164	0
+665	pBR322	misc_feature	2002	520757050f641b2f	1	0	0	0
+666	pBR322	misc_feature	137	fb590bde50638bae	1	0	0	0
+667	pBR322	misc_feature	100	3ce655375a75cf30	1	0	0	0
+668	pBR322 origin	rep_origin	620	8c2607962b33c70d	1	1684	1684	1
+669	pBR322 origin of replication; ori	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+670	pBR322 replication origin	rep_origin	620	8c2607962b33c70d	1	1684	1684	1
+671	pBR322 replication origin	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+672	pCMV	regulatory	555	ca040d7fabeef09b	1	4	4	0
+673	pea 3A terminator	regulatory	468	531de01ec51d070a	1	48	48	0
+674	Pea rbcS terminator	regulatory	461	f67a1bdaa87d7e16	1	23	23	1
+675	pGEX_3_primer	misc_feature	23	958f95f4366d6a9c	1	0	0	0
+676	PGK terminator	regulatory	251	a15c6bd8cf031803	1	1	1	0
+677	PGK terminator	regulatory	251	f2916bca8e26627b	1	2	2	0
+678	PGK terminator	regulatory	251	8a735bd8c51b4b94	1	1	1	0
+679	PhlF	CDS	603	35ef779d25337c71	1	148	150	0
+680	PhoCl-mCherry-myc	CDS	1509	b448903bd331344c	1	7	7	0
+681	Physcomitrium patens PTA1 3' targeting site	misc_feature	1025	e33cb51f1115e078	1	7	7	0
+682	Physcomitrium patens PTA1-2 5' targeting site	misc_feature	1813	9b45100710844a85	1	3	3	0
+683	pMB1	rep_origin	589	9373496ee5e93ec6	1	13776	13841	10
+684	PolIII_stop	regulatory	25	8453fe956b89b034	1	1	1	0
+685	PolIII_stop	regulatory	25	08c830d054bc550e	1	1	1	0
+686	PolIII_stop	regulatory	25	a375113702a238e4	1	1	1	0
+687	PolIII_stop_SV40_mScarlet_BGH	regulatory	1320	f9f4876dd9034b49	1	1	1	0
+688	PolIII_stop_SV40_mScarlet_BGH	regulatory	1320	f497877e8ddf5651	1	1	1	0
+689	PolIII_stop_SV40_mScarlet_BGH	regulatory	1320	10ddf76de2eb21ea	1	22	22	0
+690	PolIII_stop_SV40_mScarlet_NLS_BGH	misc_feature	1320	57be3f83b56338e8	1	0	0	0
+691	PolIII_stop_SV40_mScarlet_NLS_stop	misc_feature	1230	398f52b5d6d6baa5	1	0	0	0
+692	PolIII_stop_SV40_mScarlet_stop	regulatory	1230	4b06b31fb375865d	1	1	1	0
+693	PolIII_stop_SV40_mScarlet_stop	misc_feature	1230	a359332dccfa53c5	1	0	0	0
+694	PolIII_stop_SV40_mScarlet_stop	regulatory	1230	603ca31fbd46361e	1	1	1	0
+695	pPGK	regulatory	514	ebc1e1b0b59d0d83	1	29	29	0
+696	pPhlF	regulatory	51	f76dd59890025e11	1	45	45	0
+697	promoter for bacteriophage T3 RNA polymerase	regulatory	19	ee35a2ec6803be8e	1	8	8	1
+698	promoter for the E. coli lac operon	regulatory	18	1ec6086b6512a4a4	1	1825	1962	0
+699	Promoter/RBS	regulatory	79	872ac48173c97a9a	1	1988	2077	0
+700	pSa replication origin	regulatory	472	4ed1c5b4e86960a8	1	1145	1145	0
+701	pUC ori	regulatory	589	581ef765ffa9d7e9	1	3601	3613	1
+702	pUC replication origin	regulatory	589	9373496ee5e93ec6	1	13776	13841	10
+703	pUC18/19 multiple cloning site; MCS	misc_feature	57	1b56aa4dc5700e76	1	1480	1535	0
+704	pUC ori	misc_feature	790	bf68b55847105dec	1	16981	18590	0
+705	pVS1 RepA	CDS	1107	f706909207cf1e47	1	216	219	0
+706	pVS1 replication origin	rep_origin	195	091371abfe4ec58a	1	1572	1573	1
+707	PXQ-ASU36_00490	regulatory	128	8b262715f66d7809	1	2	2	0
+708	R6K	rep_origin	392	d27c94271c9a8e54	1	484	484	3
+709	RB T-DNA repeat	misc_feature	25	9b835f69c2e48114	1	3217	3237	4
+710	RB short	misc_feature	128	0b41546458f006d7	1	1892	1909	0
+711	RbGlob_terminator	regulatory	544	6a32a30c4ac3d697	1	29	29	0
+712	RbGlob_terminator	regulatory	544	aad822fbbbce1f2f	1	35	35	0
+713	RbGlob_terminator	regulatory	544	39d2130c3f822478	1	422	437	0
+714	Region: 2xNLS; Simian virus 40 nuclear localization signal	misc_feature	45	0917be02175554ef	1	12	12	0
+715	Region: GUS; beta-glucuronidase	misc_feature	1812	5f2999315fd966e0	1	439	446	1
+716	Region: mCitrine; mCitrine yellow fluorescent protein	misc_feature	717	d16d7a5ace997661	1	15	39	0
+717	repA	CDS	951	02ae371eeab892ab	1	895	926	0
+718	repABC promoter from pAtC58	regulatory	257	6eec0188fe6e1419	1	13	14	0
+719	repABC terminator from pAtC58	regulatory	286	1dcabd537dfd853a	1	13	14	0
+720	RepB family plasmid replication initiator protein	CDS	1056	3acf50d5181f9121	1	1133	1287	0
+721	RepB origin of replication	rep_origin	1005	7cbe73c4567152ee	1	535	553	0
+722	RepF origin of replication, temperature-sensitive	rep_origin	600	3ff35398f38c5e88	1	67	67	1
+723	RepF; temperature-sensitive	rep_origin	600	3ff35398f38c5e88	1	67	67	1
+724	replication origin cassette for Agrobacterium	regulatory	1796	92fe57ea908a9eca	1	0	0	0
+725	replication origin identified in pTT8	rep_origin	1092	8821767747312da1	1	3	3	0
+726	replication origin identified in pTthSNM1-1d	rep_origin	2327	e1727ff7c5f0613f	1	0	0	0
+727	replication origin identified in pTthSNM1-1e	rep_origin	1653	68a52e2c969a9c4d	1	10	11	0
+728	replication origin identified in pTthSNM1-1f	rep_origin	1710	17884754f4582ae5	1	8	8	0
+729	replication origin identified in pTthSNM1-7e	rep_origin	1665	6c247c2b501dd257	1	4	4	0
+730	replication origin identified in pTthSNM3-3d	rep_origin	2309	4667018a1fc9b41e	1	8	8	0
+731	replication protein	CDS	1365	6ab5772dc5d6bc20	1	13	13	0
+732	replication protein	CDS	1332	58d1196748c02806	1	14	14	0
+733	RepRC origin of replication	rep_origin	923	e4bb6d0be4ae565b	1	81	94	0
+734	Rho-independent transcription terminator from phage lambda	regulatory	95	1808a51644f25ab0	1	1099	1175	0
+735	ribosome_binding_site	regulatory	26	2423fd5426ade146	1	495	540	0
+736	ribosome_binding_site	regulatory	20	5035b165cdc07c86	1	32	34	0
+737	rifampin ADP-ribosylating transferase	CDS	792	c8b1e198ce9af2ef	1	552	565	0
+738	RK2 trfa(no Esp3I)	misc_feature	1482	13bb80cd497fe612	1	33	36	0
+739	ROK family transcriptional regulator	CDS	1122	c2dd5695a1cc8a86	1	51	52	0
+740	Rop family plasmid primer RNA-binding protein	CDS	192	ba5fb7103e39592c	1	3383	3649	3
+741	ROP protein	CDS	192	ba5fb7103e39592c	1	3383	3649	3
+742	rrnB T1 terminator	regulatory	87	4fd8e6442c22ca96	1	1323	1558	0
+743	SaCas9_KKH_NLS	CDS	3258	272fa7467dfe2120	1	4	4	0
+744	SacB	CDS	1461	144ee26b14a58353	1	320	325	0
+745	sfGFP	CDS	714	c06cc826aed86b49	1	1	1	0
+746	similar to 6xHis affinity tag	misc_feature	21	43bee9502c7a00d9	1	663	743	1
+747	similar to 6xHis affinity tag	misc_feature	18	8e325850ddbb1634	1	213	218	1
+748	similar to mCherry	misc_feature	708	2f8a6ce19b1587bf	1	0	0	0
+749	similar to S. aureus plasmid pE194, Genbank no. V01278.1	misc_feature	1199	301ed1673d62faa1	1	0	0	0
+750	similar to TurboID protein	misc_feature	960	527a8c2875ed4170	1	0	0	0
+751	SK primer, pBluescript II universal sequencing primer	regulatory	17	d8ae0bfbe155fd7f	1	2210	2264	0
+752	SmR	CDS	792	ee0ce40a5800dbca	1	1010	1010	1
+753	sopA/parA	CDS	1167	fab9abcee6f8898e	1	4031	4048	0
+754	sopB/parB	CDS	972	7ed73fa36be2e074	1	4044	4118	0
+755	sopC/parC	misc_feature	475	8af16f156f903181	1	2173	2183	0
+756	SPnat-Cel8A-His6	gene	1470	1191a0a40eefe3f9	1	2	2	0
+757	SPnat-Cel8A-His6	gene	1467	734b87e324aaca1a	1	2	2	0
+758	ssrA degradation tag	misc_feature	24	8e4683325e454832	1	13	13	0
+759	stem-loop	misc_feature	549	e3e5971ed404d6b4	1	2	2	0
+760	stop-GSG_linker	regulatory	34	ea23f6b589a83b1f	1	1	1	0
+761	Stop_linker	regulatory	38	903d599285e2e1b0	1	1	1	0
+762	Stop_linker	regulatory	35	34026ccbc0bf2b6e	1	1	1	0
+763	Strep-tag II	misc_feature	24	4d1cb7599c49b3ec	1	106	135	0
+764	strong bacterial ribosome binding site	regulatory	12	a869ac69abf96669	1	0	0	4
+765	sTRSV HHRz	misc_feature	50	612b3ceb24523705	1	45	45	0
+766	sugar ABC transporter permease	CDS	1011	2075b85e4b7401ca	1	1358	1945	0
+767	SV40 enhancer region	regulatory	237	671e51c4bfce53b3	1	1111	1129	0
+768	SV40 promoter region	regulatory	203	dc266f8eddb971d0	1	233	234	0
+769	SV40 small T antigen	misc_feature	851	06ddc098c2d8accc	1	312	327	0
+770	SV40-pA; SV40 polyadenylation sequence	regulatory	161	b46078cad2b169e6	1	20	20	0
+771	SV40_terminator	regulatory	379	41ff17ff2aa15f4f	1	1	1	0
+772	SV40_terminator	regulatory	379	36cc97ec27ac5267	1	3	3	0
+773	SV40_terminator	regulatory	379	119887ff1f5f0a10	1	3446	3463	0
+774	T-DNA left border (LB)	misc_feature	25	cc99f39cd7b10f8d	1	3233	3270	4
+775	T-DNA right border (RB)	misc_feature	25	9b835f69c2e48114	1	3217	3237	4
+776	lambda t0 terminator	regulatory	103	be29a593a8186963	1	622	622	1
+777	rrnB T1 terminator	regulatory	105	149b526f530e1a45	1	898	924	2
+778	T1d4::nptII gene expression cassette	misc_feature	2110	7e6d4b0fb1a97d59	1	0	0	0
+779	T2A	misc_feature	70	189ed3f9a4b69921	1	1	1	0
+780	T2A	misc_feature	69	5b0e6d44e621e275	1	1	1	0
+781	T2A_LoxP_mScarlet_LoxP	misc_feature	844	1b1b5f9e4c455650	1	5	5	0
+782	T2A_LoxP_mScarlet_LoxP	misc_feature	841	4797d25d40b1df96	1	0	0	0
+783	T2A_mScarlet_BGH	regulatory	974	1fbbb0776d3f6841	1	0	0	0
+784	T2A_mScarlet_BGH	regulatory	974	04deb085b0fe6d49	1	0	0	0
+785	T2A_mScarlet_NLS_BGH	regulatory	974	369f207777269bc2	1	0	0	0
+786	T2A_mScarlet_NLS_stop	misc_feature	884	c9ff98e38628d8e6	1	0	0	0
+787	T2A_mScarlet_stop	misc_feature	884	b4d9a8e37c59dc25	1	0	0	0
+788	T2A_mScarlet_stop	regulatory	884	58fc28f409dd258d	1	1	1	0
+789	T3 promoter	gene	20	011067b4be5d2f8b	1	3234	3294	0
+790	T3 promoter	regulatory	19	ee35a2ec6803be8e	1	8	8	1
+791	T7 promoter	regulatory	23	9ac7bdf7939aad27	1	1239	1245	0
+792	T7 RNA Polymerase	CDS	2652	21d4863f21fa9c6e	1	85	93	0
+793	T7 terminator	regulatory	47	0e315bbd3a9f3ef8	1	20	20	0
+794	tac	regulatory	29	9be524bb9219e16b	1	220	231	0
+795	tac promoter	regulatory	43	f0d6055fc790c038	1	274	283	0
+796	TagBFP2	CDS	708	813a9b9724691771	1	25	25	0
+797	bGH poly(A) signal	regulatory	128	c3cc70c7c2e2b4ad	1	1	1	0
+798	TDNA-LB	misc_feature	148	4e3d8e17e9f9206a	1	1915	1926	0
+799	TDT12	misc_feature	1541	b7014c689e3f3e10	1	1	1	0
+800	TDT12	misc_feature	1541	16eacce4b0125125	1	1	1	0
+801	terminator L3S3P21	regulatory	53	a6c4a9119c99b869	1	132	132	3
+802	rrnB T1 terminator	regulatory	105	149b526f530e1a45	1	898	924	2
+803	rrnB T1 terminator	regulatory	105	149b526f530e1a45	1	898	924	2
+804	tet(M) leader peptide	CDS	87	f20b254c6b535a09	1	750	757	0
+805	Tet-OnA(R) 3G	misc_feature	746	cae24ed8c0575417	1	21	21	0
+806	TetM	CDS	1920	d4e231ec4914967c	1	1021	1038	0
+807	tetracycline efflux MFS transporter Tet(C)	CDS	879	51f65f56d308d5f6	1	168	170	0
+808	thrombin recognition site	misc_feature	18	84e80cd2e190b1e2	1	97	106	0
+809	thyA	gene	911	b9235ddaa4cd9242	1	2	2	0
+810	thyA	gene	904	08cd4c4ac4a20d81	1	1	1	0
+811	thyA	gene	44	3ed2fbeac7ba3ee2	1	2	2	0
+812	ToLCNDV-C	misc_feature	1477	81f305703c7f4622	1	0	0	0
+813	ToLCNDV-C	misc_feature	1269	c58be76f944cd854	1	2	3	0
+814	ToLCNDV-C	misc_feature	1262	d8192838b78b29d6	1	0	0	0
+815	ToLCNDV-T&C	misc_feature	3135	fd76b0f9e705cde6	1	0	0	0
+816	ToLCNDV-T&C	misc_feature	3135	f62933716d7ca17b	1	0	0	0
+817	tPGK	regulatory	243	20ee7a53f891abc3	1	0	0	0
+818	tpnA; fragment	misc_feature	324	e1dbf96e6b238546	1	1799	1908	0
+819	TraJ	CDS	372	180b4b5d55ca276e	1	1453	1468	0
+820	transcription terminator for bacteriophage T7 RNA polymerase	regulatory	48	b4e7c3ec48522379	1	1095	1193	2
+821	transposase PiggyBac	misc_feature	1781	8ee23e9ffcbb5ae3	1	0	0	0
+822	TRP1 promoter	regulatory	281	e970dbfe9f2a7881	1	133	133	0
+823	truncated beta-catenin Tcf7l1 fusion protein	CDS	2034	d438b05113267f9d	1	3	3	0
+824	tSV40	misc_feature	371	31adebf3020cbbd1	1	132	135	0
+825	Tubulin	misc_feature	1378	54e04fd5d2b37d3f	1	4	4	0
+826	twin-streptag	misc_feature	90	724cb1e4a9e7b151	1	7	7	0
+827	TyrRS variant	CDS	921	e96a8666be4eded3	1	13	13	0
+828	UGI_UGI_NLS	misc_feature	622	b3434cfa1778626f	1	1	1	0
+829	unnamed protein product; ampicillin resistance	CDS	861	66c17e762215388f	1	10194	10941	3
+830	unnamed protein product; amyE fragment	CDS	804	64206f428a7419f6	1	0	0	0
+831	unnamed protein product; amyE fragment	CDS	540	38d97061cf8ae0e2	1	0	0	0
+832	unnamed protein product; GST	CDS	654	52371dd6fb208a1d	1	0	0	0
+833	unnamed protein product; h-beta-catenin	CDS	2346	6391d9181a9c394a	1	0	0	0
+834	unnamed protein product; hNF-kappaB p65	CDS	1653	a6362d0d6b1a4ce1	1	0	0	0
+835	unnamed protein product; hnRNPC1	CDS	909	d13c2874d5d49289	1	0	0	0
+836	unnamed protein product; hTRAP1	CDS	2091	582b91537a7d18f3	1	0	0	0
+837	unnamed protein product; kanamycin/ neomycin	CDS	795	e75aa7562fb07e17	1	634	634	3
+838	unnamed protein product; lacI	CDS	1083	efe9e500d39d7c01	1	1804	1854	3
+839	unnamed protein product; lacZ fragment, incl. lacZalpha	CDS	441	4b595c7f7fea8564	1	0	0	0
+840	unnamed protein product; LC3	CDS	378	ed5804c413bf8315	1	0	0	0
+841	unnamed protein product; mABIN-1 mutant	CDS	1944	59f73c44de939d9a	1	0	0	0
+842	unnamed protein product; mature hTRAP1	CDS	1938	d4d66e161998b676	1	0	0	0
+843	unnamed protein product; mCASP-8	CDS	1443	1d53128085e4ae94	1	0	0	0
+844	unnamed protein product; SV40 large T NLS	CDS	23	a026f43600914548	1	0	0	0
+845	URA3	gene	1031	2b7f03de018c66ad	1	0	0	0
+846	URA3	CDS	804	8bcc0a68f8c1948c	1	901	902	0
+847	URA3	regulatory	226	375071da8c311016	1	124	124	0
+848	vimentin	CDS	1428	3dac73b590298a98	1	9	9	0
+849	VPR	misc_feature	1602	454788728aa9077b	1	16	16	0
+850	XVE fusion protein	CDS	1452	0be94b16d5811206	1	95	95	0
+851	YE1-BE4max	CDS	843	97c26458e524b7e7	1	25	25	0
+852	YFP	CDS	720	57d488099c06bda6	1	1	1	1
+853	zinc metalloproteinase	CDS	1059	22fcf0c5b417ad68	1	17	17	0
+854	attB1	protein_bind	25	7d308d7aeec4766b	132	2657	3640	0
+855	attB2	protein_bind	25	5ad64e4f93ff9a6c	134	2617	3638	0
+856	attR1	protein_bind	125	ab10ee6d301ec73c	74	1775	2282	0
+857	attR2	protein_bind	125	8f424da69afd7650	72	1572	1618	0
+858	OCS terminator	regulatory	708	0bace375bd391766	111	1140	1160	0
+859	blaKPC-2	CDS	882	3228ebe869e670c4	2	4128	4325	1
+860	carbapenem-hydrolyzing class A beta-lactamase KPC-2	CDS	882	3228ebe869e670c4	1	4128	4325	1
+861	blaCTX-M-15	CDS	876	eb2a137bed1db7d4	2	3761	3868	1
+862	extended-spectrum class A beta-lactamase CTX-M-15	CDS	876	eb2a137bed1db7d4	1	3761	3868	1
+863	blaSHV-1	CDS	861	73fc70c149904913	2	1731	1854	1
+864	broad-spectrum class A beta-lactamase SHV-1	CDS	861	73fc70c149904913	1	1731	1854	1
+865	blaOXA-1	CDS	831	eec988ca53071dba	2	3572	3709	1
+866	oxacillin-hydrolyzing class D beta-lactamase OXA-1	CDS	831	eec988ca53071dba	1	3572	3709	1
+867	blaOXA-48	CDS	798	32f00d1d8f5cc909	2	2092	2238	1
+868	OXA-48 family carbapenem-hydrolyzing class D beta-lactamase OXA-48	CDS	798	32f00d1d8f5cc909	1	2092	2238	1
+869	blaNDM-1	CDS	813	1d22e3d2ad84def6	2	2982	3116	1
+870	subclass B1 metallo-beta-lactamase NDM-1	CDS	813	1d22e3d2ad84def6	1	2982	3116	1
+871	blaVIM-1	CDS	801	e9f16f3be7356aff	2	393	417	1
+872	subclass B1 metallo-beta-lactamase VIM-1	CDS	801	e9f16f3be7356aff	1	393	417	1
+873	blaIMP-1	CDS	741	d75d1cb434345698	2	669	685	1
+874	subclass B1 metallo-beta-lactamase IMP-1	CDS	741	d75d1cb434345698	1	669	685	1
+875	blaCMY-2	CDS	1146	528e80e2ab59ed98	2	972	1013	1
+876	extended-spectrum class C beta-lactamase CMY-2	CDS	1146	528e80e2ab59ed98	1	972	1013	1
+877	aac(3)-IIa	CDS	861	2ef39ece5dc1d9b1	2	4	4	1
+878	aminoglycoside N-acetyltransferase AAC(3)-IIa	CDS	861	2ef39ece5dc1d9b1	1	4	4	1
+879	aph(3'')-Ib	CDS	804	6615730a690c872e	2	6135	6575	1
+880	aminoglycoside O-phosphotransferase APH(3'')-Ib	CDS	804	6615730a690c872e	1	6135	6575	1
+881	aph(6)-Id	CDS	837	af1ec98ee4064e96	2	6369	6816	1
+882	aminoglycoside O-phosphotransferase APH(6)-Id	CDS	837	af1ec98ee4064e96	1	6369	6816	1
+883	ant(2'')-Ia	CDS	534	a07ae4a1e6cc96f7	2	664	696	1
+884	aminoglycoside nucleotidyltransferase ANT(2'')-Ia	CDS	534	a07ae4a1e6cc96f7	1	664	696	1
+885	tet(A)	CDS	1200	000af2244a006fbf	2	4954	5138	1
+886	tetracycline efflux MFS transporter Tet(A)	CDS	1200	000af2244a006fbf	1	4954	5138	1
+887	tet(B)	CDS	1206	fb32850d969a1a89	2	1318	1327	1
+888	tetracycline efflux MFS transporter Tet(B)	CDS	1206	fb32850d969a1a89	1	1318	1327	1
+889	tet(K)	CDS	1380	e139cb4ab0754b1d	2	282	300	1
+890	tetracycline efflux MFS transporter Tet(K)	CDS	1380	e139cb4ab0754b1d	1	282	300	1
+891	tet(L)	CDS	1377	de6f570e4da654af	2	526	547	1
+892	tetracycline efflux MFS transporter Tet(L)	CDS	1377	de6f570e4da654af	1	526	547	1
+893	tet(M)	CDS	1920	924db5f491e42521	2	256	260	1
+894	tetracycline resistance ribosomal protection protein Tet(M)	CDS	1920	924db5f491e42521	1	256	260	1
+895	floR	CDS	1215	d284d9fe67db9285	2	193	198	1
+896	chloramphenicol/florfenicol efflux MFS transporter FloR	CDS	1215	d284d9fe67db9285	1	193	198	1
+897	cmlA1	CDS	1260	73a4fa87cf49ae8b	2	1686	1835	1
+898	chloramphenicol efflux MFS transporter CmlA1	CDS	1260	73a4fa87cf49ae8b	1	1686	1835	1
+899	fexA	CDS	1428	46f4f7701168b0e0	2	319	327	1
+900	chloramphenicol/florfenicol efflux MFS transporter FexA	CDS	1428	46f4f7701168b0e0	1	319	327	1
+901	catB3	CDS	633	e2a290d1bdea5eea	2	3078	3309	1
+902	type B-3 chloramphenicol O-acetyltransferase CatB3	CDS	633	e2a290d1bdea5eea	1	3078	3309	1
+903	erm(B)	CDS	738	0e6d3427498234f3	2	47	48	1
+904	23S rRNA (adenine(2058)-N(6))-methyltransferase Erm(B)	CDS	738	0e6d3427498234f3	1	47	48	1
+905	erm(C)	CDS	735	1706c9eb9a5734f8	2	582	610	2
+906	23S rRNA (adenine(2058)-N(6))-methyltransferase Erm(C)	CDS	735	1706c9eb9a5734f8	1	582	610	2
+907	mph(A)	CDS	906	6e1a9765f3b033cb	2	4212	4347	2
+908	Mph(A) family macrolide 2'-phosphotransferase	CDS	906	6e1a9765f3b033cb	1	4212	4347	2
+909	ere(A)	CDS	1227	0e0887e5a7f59822	2	644	844	1
+910	EreA family erythromycin esterase	CDS	1227	0e0887e5a7f59822	1	644	844	1
+911	sul1	CDS	840	3e6feb60caacc5aa	2	8114	10838	1
+912	sulfonamide-resistant dihydropteroate synthase Sul1	CDS	840	3e6feb60caacc5aa	1	8114	10838	1
+913	sul2	CDS	816	0ae6351b7c1f30ab	2	6264	6480	1
+914	sulfonamide-resistant dihydropteroate synthase Sul2	CDS	816	0ae6351b7c1f30ab	1	6264	6480	1
+915	dfrA1	CDS	474	fd21f99c0ef9f7a0	2	1074	1109	1
+916	trimethoprim-resistant dihydrofolate reductase DfrA1	CDS	474	fd21f99c0ef9f7a0	1	1074	1109	1
+917	qacEdelta1	CDS	348	2b0a632d0962aa89	2	8441	11239	1
+918	quaternary ammonium compound efflux SMR transporter QacE delta 1	CDS	348	2b0a632d0962aa89	1	8441	11239	1
+919	ble-MBL	CDS	366	a2795255a149d450	2	3148	3282	1
+920	bleomycin binding protein Ble-MBL	CDS	366	a2795255a149d450	1	3148	3282	1
+921	mcr-1.1	CDS	1626	5c8984d55ea3e707	2	2189	2215	1
+922	phosphoethanolamine--lipid A transferase MCR-1.1	CDS	1626	5c8984d55ea3e707	1	2189	2215	1
+923	streptomycin/spectinomycin resistance (aadA)	CDS	1011	4aa209a367c41e30	12513	0	0	0
+924	T2 terminator	regulatory	28	e59e2e28de804889	12508	15074	15189	0
+925	T1 terminator	regulatory	44	5ce3673cce58fad2	12507	15108	15201	0
+926	Gateway recombination site attL2	regulatory	98	b4a36279c2978650	12506	13976	13978	0
+927	Gateway recombination site attL1	regulatory	98	a4fb0072b4924f07	12505	14150	14160	0
+928	vpu	misc_feature	83	2e1b9a562c766648	2245	3	3	0
+929	tat	misc_feature	46	435c8e98ec430ffa	1573	249	249	0
+930	nef	misc_feature	167	5fbcf2fca8d8f391	1255	0	0	0
+931	rev	misc_feature	275	6de32e9fc6451500	537	0	0	0
+932	vpr	CDS	306	f0fccde609470e5a	347	0	0	0
+933	vpx	CDS	339	deb24a250b5cddc6	340	1	1	0
+934	pol	CDS	300	bcf93b68b0a0fa7f	331	16	16	0
+935	vif	CDS	645	8af8768a8809be1f	321	0	0	0
+936	3' LTR U3 repeat region	repeat_region	518	8956d88187a5e5e3	301	0	0	0
+937	tat protein	CDS	306	2e84f92c1662d1df	287	9	9	0
+938	3' R repeat	repeat_region	149	ceecc9053982d78a	272	1	2	0
+939	rev protein	CDS	351	6d45363e78e8b33b	263	0	0	0
+940	3' LTR repeat region	repeat_region	667	c20ecf233183ad04	210	0	0	0
+941	Escherichia coli rrnB T1	regulatory	98	1673b2aac44f894d	67	15552	15834	0
+942	3' R repeat	repeat_region	145	ff8226087cae866d	66	0	0	0
+943	R-ITR	misc_feature	141	7facd0c23b2f74bd	64	223	326	0
+944	L-ITR	misc_feature	130	fcd0ab33f10bb27f	63	34	34	0
+945	FRT; Flp recombinase target site	misc_feature	48	5d7330089023377d	59	686	886	0
+946	WPRE3	misc_feature	246	e0e0873f82543426	56	253	255	0
+947	3' LTR repeat region	repeat_region	663	d7fe93c7d3b8c792	55	0	0	0
+948	10aa	misc_feature	30	fe549e43fc72bfe4	54	2	2	0
+949	SYFP2-10aa-H2B	CDS	1125	c58412cb242e0029	53	0	0	0
+950	Beta globin minimal promoter	misc_feature	53	f05bbdf4b10f601e	44	5	5	0
+951	gag	CDS	1533	52c27e2272abe818	41	12	12	0
+952	L200 (an essential Tol2-transposon sequence)	misc_feature	200	d27e7ff4435bafb8	40	114	115	0
+953	FRT site; Flp recognition site	misc_recomb	34	09c7a1359673045c	39	324	498	0
+954	R175 (an essential Tol2-transposon sequence)	misc_feature	175	95c54e3da763867b	35	59	59	0
+955	lox5171	misc_recomb	34	993b54e26d517e14	35	48	80	0
+956	FRT; Flp recombinase target site	misc_feature	48	346b1b8ef47d9ce4	33	135	140	0
+957	ITR	repeat_region	103	eac0860f8b8524f4	33	191	347	0
+958	human cytomegalovirus immediate early enhancer; CMV enhancer	regulatory	380	969d852156400695	31	420	426	0
+959	CEN4 of Saccharomyces cerevisiae Chr IV (Saccharomyces Genome Database)	misc_feature	111	ddaaae809133c5b9	29	76	76	0
+960	URA3 promoter region	regulatory	216	0fd30254da809da9	29	490	535	0
+961	polyA_signal_sequence	regulatory	49	376c732625eb5cd9	29	186	198	0
+962	ARS1 of yCP50 (Genbank: X70276.1)	misc_feature	745	74f0589da5161f33	28	269	271	0
+963	downstream sequence of Cluster Integration Site (I-SceI)	misc_feature	120	5f5abdce0c2695fa	26	27	27	0
+964	downstream sequence of marker slot (SalI/PI-PspI)	misc_feature	40	6bdc1484fec3bb8c	26	27	27	0
+965	downstream sequence of promoter slot (AsiSI/PI-SceI)	misc_feature	40	cd3209137da81c74	26	27	27	0
+966	downstream sequence of reporter slot (MauBI/I-CeuI)	misc_feature	40	5af51c6e050e560d	26	27	27	0
+967	upstream sequence of Cluster Integration Site (I-SceI)	misc_feature	120	c01d34e5b582dbd9	26	27	27	0
+968	upstream sequence of marker slot (SalI/PI-PspI)	misc_feature	40	0f028a6f77b6b376	26	27	27	0
+969	upstream sequence of promoter slot (AsiSI/PI-SceI)	misc_feature	40	8123d35e99f87fbc	26	27	27	0
+970	upstream sequence of reporter slot (MauBI/I-CeuI)	misc_feature	40	c7d749e84c2eb9c9	26	27	27	0
+971	10X CS1	misc_feature	22	a36622fcb0e8a602	25	0	0	0
+972	5' LTR	repeat_region	818	4158cfc4f6980dab	23	0	0	0
+973	5' LTR U5 region	repeat_region	124	28ca8433185b5d69	23	1	2	0
+974	5' R repeat	repeat_region	176	ebfedf8f1d1d46c0	23	0	0	0
+975	RSV/HIV-1 5' LTR	regulatory	329	d9af65e7d034f468	22	106	106	0
+976	RSV/HIV-1 dU3/3' LTR	regulatory	235	c9fb1345246870c8	22	17	17	0
+977	puromycin N-acetyltransferase	CDS	600	b86819c14a5f4a08	22	209	209	0
+978	sacB	CDS	1422	a504a34f61adce5c	22	0	0	0
+979	tnsA	CDS	822	d822ad2a0da10f9b	22	337	340	0
+980	tnsB	CDS	2109	4ab9aecf22dde427	22	267	270	0
+981	tnsC	CDS	1668	1cadb2ebdaf4ee5f	22	296	301	0
+982	tnsD	CDS	1527	8dd8b3b85ce02cc6	22	193	201	0
+983	3' broccoli	misc_feature	27	db89307ea172fd94	21	2	5	0
+984	3' tornado ribozyme	misc_feature	71	2a6757287b2d251e	21	2	2	0
+985	5' broccoli	misc_feature	22	b8c62f613aad58ea	21	2	5	0
+986	5' tornado ribozyme	misc_feature	69	1a149453cf315584	21	2	2	0
+987	U6 promoter	misc_feature	241	a7e09837824900b2	21	50	86	0
+988	U6 start	misc_feature	33	e7344f95ed1ff49d	21	12	12	0
+989	U6 terminator	misc_feature	21	221d03fc1f90a28b	21	4	4	0
+990	green fluorescent protein/2A peptide/luciferase	CDS	1341	2f25754728b9b2c2	21	0	0	0
+991	synthetic bacterial promoter; EM7 promoter	regulatory	48	7479c6e1004b8598	21	60	61	0
+992	incC	misc_feature	251	0f033ba868f82fc1	20	2559	2568	0
+993	3' deltaLTR	repeat_region	234	3572e86d6a461316	19	30	30	0
+994	6xHis affinity tag; 6xHis	misc_feature	21	e532b2e65d00b1c7	19	289	297	0
+995	sopC	misc_feature	474	d4dda56cc587074f	19	378	379	0
+996	DsRed2	CDS	678	4086f5123f56a086	18	86	87	0
+997	env	CDS	2637	3cbfc8442a2e687b	18	0	0	0
+998	epitope tag from simian virus 5; V5 tag	misc_feature	42	765606f4e10b2f9a	18	130	133	0
+999	pX	misc_feature	243	c1bf1bb2f0b57046	18	151	151	0
+1000	DBP	CDS	1590	5894d3a956eac7b9	17	248	248	0
+1001	E4 ORF4	CDS	345	4eacd86de3ef5d20	17	258	263	0
+1002	E4 ORFB	CDS	393	e52fd4fb3279b874	17	219	220	0
+1003	E4 orf 1	CDS	387	22ef6b420378ecb7	17	214	214	0
+1004	E4 orf 3	CDS	351	2e41044a5357c5df	17	225	228	0
+1005	E4 orf 6	CDS	885	254aebe90eaf17df	17	236	268	0
+1006	E4 orf 6/7	CDS	453	729c4c662aa33f8e	17	188	193	0
+1007	EBNA1	misc_feature	1926	ab7fcc843fa88698	17	0	0	0
+1008	cPPT	regulatory	118	b625b7f2375f80a6	17	44	44	0
+1009	fiber	CDS	1746	5ad1e12bff713e36	17	162	163	0
+1010	hEF1a-HTLV promoter	regulatory	544	4a47eb4dfec0024d	17	0	0	0
+1011	mob	CDS	1020	b410e24602514b92	17	452	468	0
+1012	pIIIa	CDS	1758	a79ff908cc842f09	17	153	153	0
+1013	pVI	CDS	753	c80c3876839b023a	17	150	150	0
+1014	pVII	CDS	597	b0e9959a0ececa23	17	186	186	0
+1015	DLX2.0	misc_feature	392	18597b6ee896a42b	16	3	3	0
+1016	rare-cutting endonuclease multiple cloning site I	misc_feature	34	0dede75cd81c37c5	16	1	1	0
+1017	IX	CDS	429	5b88998641dab47c	15	21	21	0
+1018	RP4 origin of transfer	misc_feature	1484	24b0a2e43b7d6311	15	0	0	0
+1019	copGFP	CDS	759	cc637396e64da048	15	30	30	0
+1020	pIX	CDS	423	733bb5dacf37e8f8	15	161	161	0
+1021	rare-cutting endonuclease multiple cloning site II	misc_feature	33	1fcb3acab8b9db2c	15	1	1	0
+1022	rev protein	CDS	351	23ab574e28c74c10	15	0	0	0
+1023	tnp	CDS	1443	dc6b865da4d71a69	15	184	195	0
+1024	transposon:pBAC 3'	mobile_element	779	217f48bbb92ba847	15	0	0	0
+1025	E2A	CDS	1539	b8a4bfcd52ee2495	14	26	26	0
+1026	L1	CDS	1173	a1cc15c854bf7ec8	14	20	20	0
+1027	L2	CDS	1608	7c3f520d93f73081	14	39	39	0
+1028	L2	misc_feature	582	0259bf201c9058f8	14	19	19	0
+1029	L2	CDS	1026	29d155b88ea6fa0e	14	190	190	0
+1030	L3	CDS	621	3313ea0a63a0caa8	14	24	24	0
+1031	L4	CDS	684	727fca08e55dd162	14	38	38	0
+1032	SV40 enhancer and early promoter	regulatory	358	42085b887b0d0f6e	14	474	507	0
+1033	Tn7R	misc_feature	225	ca53e2fae9f23bda	14	180	180	0
+1034	oriT; origin of transfer	misc_feature	269	7c8cabdb8cd09125	14	169	171	0
+1035	protease	CDS	615	7e6605bc4da1be82	14	175	175	0
+1036	region with Multiple Cutters EcoRI,MluI,NcoI,XhoI,SacI,KpnI	misc_feature	56	6bbdc4e158cc6177	14	27	27	0
+1037	tnp	CDS	1431	d6623ea914e1bc8b	14	291	330	0
+1038	E1B	CDS	1479	4d2c2a678d485848	13	16	16	0
+1039	E2A	CDS	1554	40a3b3df67e2c72f	13	15	15	0
+1040	E2B	CDS	3369	3ad8e11b28b47e7c	13	0	0	0
+1041	E2B	CDS	522	322d3698105bc075	13	17	17	0
+1042	E2B	CDS	1923	8d5ee27c02216517	13	15	15	0
+1043	E4	CDS	900	2703a147c01a5d67	13	27	27	0
+1044	E4	CDS	900	e9fd31f73545f9f8	13	16	16	0
+1045	E4	CDS	369	a33dd88db371dacb	13	4	4	0
+1046	ITR	repeat_region	136	53ea383e9f54ad33	13	15	16	0
+1047	L1	CDS	1158	1f13824990affdc5	13	17	17	0
+1048	L1	CDS	1767	8586de9a45635696	13	38	38	0
+1049	L3	CDS	753	2f6e9e70c675ff71	13	38	38	0
+1050	L3	CDS	2835	10c5c7edfbdc5ada	13	17	17	0
+1051	L4	CDS	2487	016f44c49d0127d5	13	46	46	0
+1052	L4	misc_feature	874	13a993f6ff5ca5e7	13	0	0	0
+1053	L6	CDS	510	ac7172fed1860676	13	18	18	0
+1054	Mo-MuLV 3' long terminal repeat	repeat_region	594	cb91ec1076456088	13	0	0	0
+1055	Ptnp - transposon Tn5 transposase promoter sequence	regulatory	31	13df9b441cb61066	13	132	167	0
+1056	ZsGreen	CDS	696	22ca3a87c2ab92aa	13	70	71	0
+1057	bla	CDS	861	4021ee09c0049f99	13	120	127	0
+1058	11.5 kDa early protein	CDS	321	e870dc038f46e590	12	27	27	0
+1059	14.1 kDa early protein	CDS	675	d5e89d94c094e852	12	19	19	0
+1060	19.4 kDa early protein	CDS	570	3363cefe415c6362	12	31	31	0
+1061	E1A	misc_feature	880	70ae4683ed8e671d	12	1	1	0
+1062	E1A	CDS	786	343107d69784bd44	12	29	29	0
+1063	E1A	CDS	693	cb890d7a92ee47cb	12	0	0	0
+1064	E1B	CDS	537	f64cb92ef718f0ae	12	27	27	0
+1065	E1B	misc_feature	1372	0f4e8f460a917337	12	14	14	0
+1066	ITR	repeat_region	137	dbaf11f5ddec310a	12	16	16	0
+1067	IVa2	CDS	1347	415b3af0584f0f73	12	23	23	0
+1068	IVa2	misc_feature	1625	0c8d160700136aa9	12	0	0	0
+1069	IVa2	CDS	1347	bce056a41e01a65c	12	17	17	0
+1070	IX	CDS	417	72a95717257323db	12	17	17	0
+1071	L5	CDS	1278	2b3e017cd40f313a	12	25	25	0
+1072	Mo-MuSV 5' long terminal repeat	repeat_region	589	b485813de947fc2f	12	109	152	0
+1073	agnoprotein	CDS	594	156575daaf7d0fe2	12	19	19	0
+1074	ori2	rep_origin	220	829cb0a416a90fb2	12	873	875	0
+1075	lox2272	misc_feature	34	583377d4349cd70d	12	76	116	0
+1076	pac	CDS	603	6f594a6c16ed4462	12	111	111	0
+1077	phiC31 attP	misc_recomb	258	7b7f0e0e1ef4a590	12	90	99	0
+1078	piggyBac end	mobile_element	684	db49dfa5b859ca16	12	0	0	0
+1079	polyhedrin promoter	regulatory	129	070768863584f8cc	12	80	90	0
+1080	self-inactivating 3' LTR	repeat_region	234	29c4d47d5d94c4c0	12	2	2	0
+1081	tat protein	CDS	306	56b1a4f83247540d	12	0	0	0
+1082	Drosophila melanogaster hsp70 polyA region	misc_feature	246	e347b79665dabe14	11	42	44	0
+1083	K10 3'UTR	regulatory	782	2e43e152a7a1849a	11	54	54	0
+1084	L5	CDS	960	2ad4ee2a65204b50	11	22	22	0
+1085	UL45	CDS	519	377ed9f864975c99	11	4	4	0
+1086	extended packaging signal	regulatory	810	8df7b41fe5b047b9	11	0	0	0
+1087	green fluorescent protein	CDS	720	1f175f3017af5206	11	24	24	0
+1088	hCMVTRE promoter	regulatory	268	090af9bea4110966	11	99	99	0
+1089	cos	misc_feature	399	d384056133376eb6	11	390	413	0
+1090	pMB1 narrow-host-range origin of replication	rep_origin	711	3cbca2abd6465e2c	11	259	277	0
+1091	pMB1 oriP	rep_origin	1772	ef4c7e9e1eb1fef8	11	0	0	0
+1092	trfA	CDS	1149	49125cd789d3f7ae	11	874	876	0
+1093	8xHis affinity tag; 8xHis	misc_feature	27	a8ab4ca6734f5d85	10	17	17	0
+1094	CMV IE enhancer	regulatory	466	2d575f34216e3369	10	19	19	0
+1095	DSCP; Drosophila synthetic core promoter	regulatory	78	a67d81a3f4889ccb	10	14	14	0
+1096	HAdV-C5 packaging signal (psi sequence)	misc_feature	151	32aa20e2859f05e2	10	185	185	0
+1097	Hr5-IE1 promoter	regulatory	1202	4850264f525a749a	10	40	40	0
+1098	Human serum albumin secretion signal; Human serum albumin	misc_feature	54	2910ad03ac8672d3	10	10	10	0
+1099	TagRFP	CDS	714	04f89e22a6babf63	10	165	172	0
+1100	UL33	CDS	393	e7b63e30f236a10a	10	12	12	0
+1101	adeno associated virus inverted terminal repeat	stem_loop	167	1b4a6d5cc1c1132d	10	204	304	0
+1102	cI	CDS	714	f81391b57123a072	10	347	362	0
+1103	mob	CDS	999	c9521a1fdc00597c	10	38	39	0
+1104	mobA	CDS	2130	2c25a579e926decb	10	0	0	0
+1105	mobB	CDS	414	3cc4d3e5930c1cbd	10	271	288	0
+1106	mobC	CDS	285	5e5cfd04fbeb8281	10	828	898	0
+1107	sacB	misc_feature	87	f4f65fc55bf6a0f4	10	298	299	0
+1108	synthetic EM7 promoter	regulatory	66	098d6e2a1fdf049a	10	39	39	0
+1109	100K	CDS	2424	6bd8fe75963d0f63	9	157	157	0
+1110	121_promoter	regulatory	1333	872a49b71153b304	9	5	5	0
+1111	22K	CDS	585	23516f07da3aa0fd	9	152	152	0
+1112	2A peptide from Thosea asigna virus	misc_feature	54	6ef0a3f84865e69e	9	139	149	0
+1113	33K	CDS	684	44489d3e9a40cf88	9	10	10	0
+1114	3xP3	regulatory	229	fbbc65c578f031d8	9	93	103	0
+1115	52K	CDS	1248	686beb86e8b23afd	9	121	121	0
+1116	Csy4 rpt	misc_feature	28	e6637d866d8ed5fb	9	37	237	0
+1117	DsRed	CDS	681	cd9bcfc222ccb693	9	12	12	0
+1118	E2B pTP 75K	CDS	1962	b01336bc112c4e82	9	153	153	0
+1119	E3 12.5K	CDS	324	c20a3e936bf0fff4	9	98	98	0
+1120	E4 orf 3/4	CDS	186	0bb7c3827d7fe4cd	9	0	0	0
+1121	HSVtk	CDS	1128	8035806341954de0	9	14	14	0
+1122	NLS	misc_feature	27	cc97af5e1de452a2	9	58	63	0
+1123	Nluc	CDS	516	051bdf1d70246167	9	0	0	0
+1124	PA1/04/03	regulatory	79	36d395c075ad84fe	9	0	0	0
+1125	Pr	regulatory	103	caae3c3a24d4a210	9	179	185	0
+1126	R region	repeat_region	177	0a129a2caada3bf5	9	0	0	0
+1127	SV40 poly(A) signal	regulatory	232	5994b05ccbce65dc	9	1090	1151	0
+1128	U5 region	misc_feature	124	7b00baaced9934a6	9	0	0	0
+1129	UL49A	CDS	276	84ff4a054c61d7fd	9	4	4	0
+1130	attP50	misc_feature	50	2367d2bf711a3fd7	9	168	186	0
+1131	b-globin	misc_feature	573	17e75038481250b1	9	86	91	0
+1132	cac	CDS	207	1e29b7a667548797	9	300	313	0
+1133	chicken beta-actin promoter	regulatory	278	a5085d7e248bcf78	9	345	345	0
+1134	hok-sok toxin-antitoxin system	misc_feature	580	b609d436137057b2	9	5427	6175	0
+1135	Hexon	CDS	2859	e20a142777ff1ddc	9	114	114	0
+1136	PIX promoter	regulatory	33	4414d92aa3eb8bd5	9	136	136	0
+1137	lacUV5 promoter	regulatory	53	9d9948fc98109a81	9	1849	1966	0
+1138	loxP	misc_feature	34	79c233ed9344d97e	9	38	46	0
+1139	mob RP4	misc_feature	774	250ec8a5403dc3c3	9	0	0	0
+1140	mouse phosphoglycerate kinase 1 promoter	regulatory	500	c228d46bb2a54b96	9	160	172	0
+1141	pVIII	CDS	684	2484da5118244184	9	133	133	0
+1142	piggyBac	misc_feature	701	9c2c7517c65ff3b9	9	0	0	0
+1143	pki; Trichoderma reesei pyruvate kinase I promoter; accession CP016233	regulatory	747	e7c9052e21d3bf8e	9	12	12	0
+1144	protein E	CDS	213	314f0085aa129377	9	239	253	0
+1145	repA	CDS	840	ee3dc0696d7685db	9	1211	1239	0
+1146	repB	CDS	972	df00ff78a1a4446e	9	338	359	0
+1147	repC	CDS	852	d4aaec4b6ee7604f	9	90	90	0
+1148	tRNA-Asn	misc_RNA	76	1479bfc3c6d8445f	9	23	23	0
+1149	tat protein	CDS	261	5132e58093a589dd	9	13	13	0
+1150	tet promoter region (Harley et al 1988, PMID: 3045754)	misc_feature	60	e301cb1d601852a2	9	727	738	0
+1151	tnpA	CDS	1431	b2b75a554e13fd6f	9	8	8	0
+1152	transposon:pBAC 5'	mobile_element	683	d41cc3d310e6e6d3	9	0	0	0
+1153	100K	CDS	2424	107049428664ad0a	8	39	39	0
+1154	22K	CDS	591	e032f4315ec0b741	8	72	72	0
+1155	33K	CDS	690	7b8b1442365fa030	8	23	23	0
+1156	52K	CDS	1248	8a15b0844fc4121e	8	35	35	0
+1157	Adenovirus splice acceptor	misc_feature	104	678e35fe7da70a7a	8	193	193	0
+1158	EM7 promoter	regulatory	67	2b9fe19427f54021	8	260	262	0
+1159	Lchsp83	regulatory	2210	cbaecd4a8a922089	8	0	0	0
+1160	MCS; multiple cloning site	misc_feature	78	187cc9ffc11c86ec	8	69	69	0
+1161	PylRS	CDS	1365	2ec0aa40237b6a46	8	19	19	0
+1162	TK	regulatory	248	7ae1ea778713f134	8	59	59	0
+1163	Tn7 left end	repeat_region	232	69af93a7ea6b2bc4	8	31	31	0
+1164	Tn7 right end	repeat_region	212	8100b2c0b7bfc435	8	31	43	0
+1165	US9	CDS	273	e5e43b8a03532705	8	4	4	0
+1166	cbh2; Trichoderma reesei cellobiohydrolase II terminator; accession CP016238	regulatory	730	94f0409bb218ca5e	8	14	14	0
+1167	chicken beta-actin promoter	regulatory	276	a97737ecbee40b76	8	191	195	0
+1168	chim intron	misc_feature	133	7b352d53f54e1815	8	329	358	0
+1169	constitutive pc promoter	regulatory	225	1ff30ff5f848d617	8	71	89	0
+1170	enhancer for the SV40 early promoter	regulatory	192	ca1dd825f8c68e2c	8	81	81	0
+1171	hSyn promoter	misc_feature	448	35706403d117a47b	8	66	70	0
+1172	hexon	CDS	2859	b8658544518e1704	8	39	39	0
+1173	deleted Pol (var)	CDS	2598	527278f7477d80eb	8	0	0	0
+1174	oriS	rep_origin	266	e56e6c313aa167cc	8	1607	1610	0
+1175	tetracycline response element (fragment)	protein_bind	21	1e60e2256148f0af	8	1395	2104	0
+1176	oriT; origin of transfer	regulatory	268	6883efa8d13e4584	8	31	31	0
+1177	pSC101 temperature-sensitive origin of replication	rep_origin	1371	9e668a5076ad9241	8	0	0	0
+1178	pTP	CDS	2016	1637d7f662355131	8	35	35	0
+1179	pVIII	CDS	684	22a38418299648fd	8	36	36	0
+1180	psi+; extended packaging signal	regulatory	905	8ac51055f75ec005	8	0	0	0
+1181	tRNA-Pyl	misc_RNA	69	03d4b0c2b23abc4c	8	12	18	0
+1182	tTAo	CDS	1017	beac99c85592d828	8	13	13	0
+1183	21 kDa precursor protein	CDS	549	a4bb147fda2d5e32	7	8	8	0
+1184	3' LTR	repeat_region	634	c7ed3a714b293403	7	0	0	0
+1185	39 kDa core protein	CDS	846	fdb5d25903a3d5a2	7	8	8	0
+1186	54bp repeat	misc_feature	54	2b73309f649a867c	7	8	60	0
+1187	6 kDa intracellular viral protein	CDS	234	64a5568385c61cbf	7	9	9	0
+1188	AAV ITR	repeat_region	145	0c3c2c7290f97617	7	71	104	0
+1189	ATPase	CDS	1896	4e31662115343ac5	7	8	8	0
+1190	BacMam seq1 primer	primer_bind	24	2412db5fbde918d2	7	338	348	0
+1191	C-type lectin-like type-II membrane protein	CDS	507	5d38c70757e3281c	7	11	11	0
+1192	CAG_enhancer	regulatory	288	32ef9a69ab3f85ed	7	868	891	0
+1193	CD47-like putative membrane protein	CDS	834	d8c367e750a151df	7	8	8	0
+1194	CMV_immearly_promoter	regulatory	553	e39f78ff40ca4e2d	7	0	0	0
+1195	CMV_promoter	regulatory	82	e257339428bf3f33	7	2031	2146	0
+1196	Concatemer Resolution Site	misc_feature	20	c4336ce1857a8d31	7	24	32	0
+1197	Cytb-AS; partial human cytochrome B antisense sequence	misc_feature	132	58b4eebb3076b586	7	12	12	0
+1198	DHFR gene cassette	misc_feature	781	94d7f44649e10be9	7	122	124	0
+1199	DNA helicase	CDS	1482	973628a10c423ba3	7	8	8	0
+1200	DNA ligase	CDS	1659	6570fd83a6c85cb3	7	10	10	0
+1201	DNA polymerase	CDS	3018	083352573636daf6	7	8	8	0
+1202	DNA-binding core protein	CDS	939	5a252e209cc9eabe	7	8	8	0
+1203	DNA-dependent RNA polymerase subunit rpo132	CDS	3495	18319b7b64d6360a	7	8	8	0
+1204	DNA-dependent RNA polymerase subunit rpo147	CDS	3861	c1d73b1838994198	7	8	8	0
+1205	DNA-dependent RNA polymerase subunit rpo18	CDS	486	abfabb1889b5a3d0	7	8	8	0
+1206	DNA-dependent RNA polymerase subunit rpo19	CDS	495	9d4d3c3e7c44edaa	7	8	8	0
+1207	DNA-dependent RNA polymerase subunit rpo22	CDS	558	0988b2cadb45451d	7	8	8	0
+1208	DNA-dependent RNA polymerase subunit rpo35	CDS	918	54637b8499dd77ba	7	8	8	0
+1209	DNA-dependent RNA polymerase subunit rpo7	CDS	192	b6481e78b8c8ea5e	7	8	8	0
+1210	EEV membrane phosphoglycoprotein	CDS	558	5d312d2603883651	7	8	8	0
+1211	EEV type-I membrane glycoprotein	CDS	954	104178fcf6af2b99	7	9	11	0
+1212	GA_LITR_ACAM2000	misc_feature	379	1f741d2adc5803bb	7	8	16	0
+1213	HSV	misc_feature	450	832dc94c03d6842a	7	0	0	0
+1214	HSV-TK promoter	regulatory	753	8e41bfd7ba05da2c	7	0	0	0
+1215	HaloTag	misc_feature	891	af25031eadf1ec21	7	4	4	0
+1216	IEV transmembrane phosphoprotein	CDS	666	418c3797b16ed52a	7	8	8	0
+1217	IFN-alpha/beta-receptor- likesecretedglycoprotein	CDS	798	d146b70a407e1117	7	9	9	0
+1218	IL-1 convertase	CDS	381	2acf5e6745ae0ad0	7	18	18	0
+1219	IL-1 convertase	CDS	669	9837f035f457975f	7	33	34	0
+1220	IL-1-beta-inhibitor	CDS	981	7162bcdc934b4662	7	9	9	0
+1221	IMV heparin binding surface protein	CDS	975	fb1511e4df3d04be	7	8	8	0
+1222	IMV membrane protein	CDS	915	004ef2f8b0b53393	7	13	13	0
+1223	IMV membrane protein	CDS	327	dff42ec3b5361f96	7	8	8	0
+1224	IMV membrane protein	CDS	213	f53bde9465e563ff	7	8	8	0
+1225	IMV protein	CDS	234	dd26a18350769cd6	7	8	8	0
+1226	IMV protein VP13	CDS	240	e4bbba40ca7cef58	7	8	8	0
+1227	IMV surface protein	CDS	333	35c79c7f9c4b7f5e	7	8	8	0
+1228	Mo-MuLV pol region containing splice acceptor	misc_feature	378	9987f45b7c008171	7	8	8	0
+1229	NTPase	CDS	2358	6a9efe1490d2a802	7	8	8	0
+1230	P10 3'UTR	regulatory	666	695b2428859c4f81	7	56	57	0
+1231	PGK	regulatory	509	cfef822425703490	7	0	0	0
+1232	Polyhedrin promoter	regulatory	128	25e422d0a3ba4643	7	3	3	0
+1233	Pox E/L Promoter	repeat_region	40	a81ee054feef7c14	7	26	37	0
+1234	R-U5 region of MuLV 5' LTR	repeat_region	296	7b6abd86b3603bcb	7	179	244	0
+1235	RAP94	CDS	2388	5f93591439275b3c	7	8	8	0
+1236	RNA-helicase	CDS	2031	b2010d4bebec3c76	7	8	8	0
+1237	RRE	misc_feature	858	bace173231568338	7	0	0	0
+1238	iG6PSnFR	misc_feature	1632	7d997607c24afacf	7	27	27	0
+1239	iG6PSnFR-D	misc_feature	1638	4cd984989fd2cf23	7	46	65	0
+1240	S-S bond formation pathway protein	CDS	639	50a97dce0c1cb28b	7	8	8	0
+1241	S-S bond formation pathway protein	CDS	288	31273128366dbe1f	7	8	8	0
+1242	S-S bond formation pathway protein	CDS	375	fe7e3d9955ad2e56	7	8	8	0
+1243	TEF	regulatory	344	d194091e341af563	7	328	329	0
+1244	TFIIS-like; similar to VACWR060, VACCP-E4L; synVACV_070	CDS	780	21f1d0b62baf51c8	7	9	9	0
+1245	TNF-alpha-receptor-like	CDS	441	fdfc2c69f7d82838	7	9	17	0
+1246	TNF-alpha-receptor-like	CDS	369	938b6b592a219e62	7	8	16	0
+1247	Tn7R	misc_recomb	220	356d25cb0896a720	7	0	0	0
+1248	Toll/IL1-receptor [TIR]-like	CDS	723	039796ee452de3da	7	8	8	0
+1249	Toll/IL1-receptor [TIR]-like	CDS	573	a98dbd174a03dcce	7	8	8	0
+1250	UL23	CDS	1131	d3e73d45a8962529	7	73	73	0
+1251	UL35	CDS	339	d90680c7e4921f92	7	2	2	0
+1252	US8A	CDS	480	480508706abb1740	7	5	5	0
+1253	WR Duplex (Hairpin extenstion)	misc_feature	58	5bc5d4da34d69c93	7	8	16	0
+1254	YFP/gpt cassette	misc_feature	1221	588f998e28ea2281	7	220	224	0
+1255	alpha-amanitin target	CDS	528	53879389baecf04e	7	8	8	0
+1256	ankyrin-like	CDS	336	0c2d75347540f802	7	7	14	0
+1257	ankyrin-like	CDS	387	6dffbfc97ac03738	7	8	16	0
+1258	ankyrin-like	CDS	414	b8f01fb00c0dfea1	7	8	16	0
+1259	chemokine-binding protein	CDS	726	662038cd3702b36f	7	8	16	0
+1260	core protein	CDS	579	3b7d1306e14070cf	7	8	8	0
+1261	core protein 4a precursor	CDS	2676	2c294120fd2da090	7	8	8	0
+1262	core protein 4b precursor	CDS	1935	fab1ebc1fa892513	7	8	8	0
+1263	core protein vp8	CDS	756	1ad5809109af0964	7	8	8	0
+1264	cowpox A-type inclusion protein	CDS	198	621d9475a637ad5f	7	8	8	0
+1265	cowpox A-type inclusion protein	CDS	465	3c78764dcf97f4a1	7	8	8	0
+1266	cowpox A-type inclusion protein	CDS	684	cfc627bc5acd4de6	7	8	8	0
+1267	dUTPase	CDS	444	1c5d8e8785f14426	7	263	264	0
+1268	double-stranded RNA binding protein	CDS	573	9a001c02f47acb80	7	9	9	0
+1269	early gene transcription factor VETF 70 kDa small subunit	CDS	1914	6360d87c14a48bda	7	8	8	0
+1270	early gene transcription factor VETF 82 kDa large subunit	CDS	2133	6d04f3f26690f5b2	7	8	8	0
+1271	ermC	misc_feature	84	575f7c8cd1cbb273	7	811	952	0
+1272	gRNA1	misc_feature	104	e4470019d906195c	7	40	40	0
+1273	guanylate kinase	CDS	456	72f8a50f5c10d261	7	14	14	0
+1274	hemagglutinin	CDS	930	8b5d3b8de60df343	7	9	9	0
+1275	hydroxysteroid dehydrogenase	CDS	1041	b264001c7aa4b9e9	7	10	10	0
+1276	iActA-like proline repeat-containing protein	CDS	198	94a76af19415aa1e	7	8	8	0
+1277	inactive Cu-Zn superoxide dismutase-like	CDS	378	eea9b4dabba096c5	7	8	8	0
+1278	insulin metalloproteinase-like	CDS	1776	26ccf1c857b85992	7	8	8	0
+1279	interferon resistance protein	CDS	267	86fb841540f1f5bf	7	8	8	0
+1280	interleukin-18-binding protein	CDS	375	98d303f19acfd972	7	8	15	0
+1281	intermediate gene transcription factor VITF-345kDa large subunit	CDS	1149	8b19da7e6670232d	7	8	8	0
+1282	kelch-like	CDS	1521	7e7b47d06ffc9fe9	7	9	9	0
+1283	kelch-like	CDS	1443	8812cbd24960ae82	7	8	8	0
+1284	kelch-like	CDS	1695	719beb73753ba575	7	8	8	0
+1285	late 16 kDa putative membrane protein	CDS	402	08ee3ca42283f674	7	8	8	0
+1286	late gene transcription factor VLTF-1	CDS	783	2728bc1179a0abac	7	8	8	0
+1287	late gene transcription factor VLTF-2	CDS	453	0fac774b8ed5a649	7	10	10	0
+1288	late gene transcription factor VLTF-3	CDS	675	c74691f546a3b32f	7	8	8	0
+1289	late gene transcription factor VLTF-4	CDS	612	1cb88c03c4a20a62	7	8	8	0
+1290	late transcription elongation factor	CDS	663	8ff205f795386a2f	7	8	8	0
+1291	linker 1	misc_feature	30	ec372c40679c49ea	7	12	12	0
+1292	mRNA capping enzyme large subunit	CDS	2535	6af42eead937060e	7	9	9	0
+1293	mRNA capping enzyme small subunit	CDS	864	7a30dcc5312ef522	7	11	11	0
+1294	membrane protein	CDS	822	5f2caef099d40354	7	8	8	0
+1295	myristylprotein	CDS	501	df7aadac014c7f67	7	8	8	0
+1296	myristylprotein	CDS	1023	4327f1057a74d936	7	8	8	0
+1297	neutralizing antibody IMV membrane proteintarget	CDS	753	9193b57483cf7cf3	7	8	8	0
+1298	nonessential glutaredoxin	CDS	327	d3fd802849540d40	7	12	12	0
+1299	nonessential hydrophobic IV/IMV membrane protein	CDS	162	a2bf2e23e1beb86e	7	8	8	0
+1300	oriT; RK2	misc_feature	246	144ddf12b24c0c33	7	1661	1662	0
+1301	pUC ori	misc_feature	671	8f0cf204c61326d8	7	1847	1849	0
+1302	palmitylprotein	CDS	564	04e4c005391d2d88	7	8	8	0
+1303	palmytilated EEV membrane protein	CDS	1119	d1b28b8dbbff1470	7	8	8	0
+1304	phospholipase-D-like	CDS	1275	8697cda98e3eca3e	7	12	12	0
+1305	phosphorylated IMV membrane protein	CDS	273	3133b5b123c26e33	7	8	8	0
+1306	piggyBac	misc_feature	827	0aba10de0fa6cf30	7	0	0	0
+1307	piggyBac left arm (long)	misc_recomb	1430	3d0e079181a5c99c	7	17	17	0
+1308	piggyBac right (3') inverted repeat	repeat_region	63	df1b3b12c8a33ade	7	197	202	0
+1309	poly-A polymerase catalytic subunit VP55	CDS	1440	d666a552f7fead67	7	8	8	0
+1310	possible host defense modulator	CDS	453	a8fc43ab88a019d5	7	8	8	0
+1311	profilin-like	CDS	402	abd03b1f2cf79702	7	12	12	0
+1312	putative ATPase	CDS	813	1cf3275e25910896	7	8	8	0
+1313	putative DNA-binding phosphoprotein	CDS	306	78cbe7d205a6a175	7	8	8	0
+1314	putative membrane protein	CDS	387	85f7d4955238cf0a	7	8	8	0
+1315	putative monoglyceride lipase	CDS	411	cbfd89d2dac71922	7	10	10	0
+1316	putative monoglyceride lipase	CDS	246	f6e483b93933df39	7	14	14	0
+1317	putative type-I membrane glycoprotein	CDS	585	78c630ef1204bde5	7	8	8	0
+1318	ribonucleotide reductase large subunit	CDS	2316	ef0cf6a93cd9f5a0	7	277	278	0
+1319	ribonucleotide reductase small subunit	CDS	960	ff98e605cfbd8f86	7	39	40	0
+1320	rifampicin target	CDS	1656	ff5be2237ea19af5	7	8	8	0
+1321	secreted TNF-receptor-like protein	CDS	399	98dd73035a5e631c	7	25	25	0
+1322	secreted complement C3b/C4b-binding protein	CDS	792	73647dd17a9777c8	7	16	16	0
+1323	secreted epidermal growth factor-like	CDS	420	44d0b867a5a05f7e	7	8	15	0
+1324	secreted glycoprotein	CDS	660	e23146da6b071fef	7	8	8	0
+1325	semaphorin-like	CDS	399	7ea2a0d4b6945367	7	8	8	0
+1326	semaphorin-like	CDS	429	3efaf94f87b41dfa	7	8	8	0
+1327	serine protease inhibitor-like	CDS	1110	52a86f55e108926d	7	8	8	0
+1328	serine protease inhibitor-like SPI-1	CDS	1074	7f525e799e2f216a	7	18	25	0
+1329	serine/threonine kinase	CDS	1320	d533c59329fd9431	7	8	8	0
+1330	serine/threonine kinase	CDS	903	b58cd18cbfdec033	7	9	9	0
+1331	serine/threonine protein kinase-like	CDS	852	e5891c70854ea233	7	13	13	0
+1332	soluble interferon-gamma receptor-like	CDS	819	a1d17db21f58b4e5	7	8	8	0
+1333	soluble myristylprotein	CDS	1137	75882d3f183c8774	7	8	8	0
+1334	ssDNA-binding phosphoprotein	CDS	810	7ce9cd04a365a9b1	7	8	8	0
+1335	sv40	regulatory	229	0f1229bd1b6d786f	7	38	38	0
+1336	synVACV_009	CDS	546	75edf0e77cd54779	7	8	16	0
+1337	synVACV_010	CDS	270	f8a5232a87d5e1b6	7	8	15	0
+1338	synVACV_011	CDS	156	3bc264e6e2d70d3d	7	8	15	0
+1339	synVACV_012	CDS	573	6068225b59348d57	7	8	15	0
+1340	synVACV_015	CDS	996	cc738cf7eefbdcd4	7	8	15	0
+1341	synVACV_025	misc_feature	168	52a3ed53ec69d661	7	8	15	0
+1342	synVACV_027	CDS	534	6976acad7c26867c	7	8	8	0
+1343	synVACV_029	CDS	456	3ef36ef23fa73d87	7	8	8	0
+1344	synVACV_030	CDS	615	d694c1c7d7b5c943	7	8	8	0
+1345	synVACV_031	CDS	189	7620470b4d1c09a7	7	8	8	0
+1346	synVACV_032	CDS	411	67b598076f03eeaf	7	8	8	0
+1347	synVACV_033	CDS	180	8604a8abb273d842	7	9	9	0
+1348	synVACV_036	CDS	675	9fd877aa45adeeac	7	8	8	0
+1349	synVACV_042	CDS	663	079ead4c492fd875	7	8	8	0
+1350	synVACV_049	CDS	450	ffa4115b4263e640	7	8	8	0
+1351	synVACV_050	CDS	681	a1745eaa56ebb91e	7	8	8	0
+1352	synVACV_054	CDS	966	6f2518cd52cfbf2b	7	8	8	0
+1353	synVACV_055	CDS	225	74f59037fd1bb9b4	7	8	8	0
+1354	synVACV_056	CDS	243	e4929954b90467f7	7	8	8	0
+1355	synVACV_060	CDS	1047	5b9d4a442361f10f	7	8	8	0
+1356	synVACV_061	CDS	1908	ce524e3df84bc355	7	8	8	0
+1357	synVACV_063	CDS	222	c4195db9c8c5d9b4	7	8	8	0
+1358	synVACV_064	CDS	477	aa26c1173a94f95c	7	8	8	0
+1359	synVACV_065	CDS	696	bfe28dbf90a80778	7	8	8	0
+1360	synVACV_068	CDS	2214	11764dd06359084f	7	9	9	0
+1361	synVACV_073	CDS	1704	db37801993e83d8c	7	8	8	0
+1362	synVACV_079	CDS	2001	8b25143a01940b7e	7	8	8	0
+1363	synVACV_082	CDS	222	9b5eed95794fd789	7	8	8	0
+1364	synVACV_086	CDS	1149	be99a54327193b32	7	8	8	0
+1365	synVACV_090	CDS	336	6a973e00c0162766	7	8	8	0
+1366	synVACV_093	CDS	1305	c6e70b159f42b3eb	7	8	8	0
+1367	synVACV_095	CDS	498	e63759470eb5b78a	7	8	8	0
+1368	synVACV_100	CDS	258	04547a68d77518cf	7	8	8	0
+1369	synVACV_101	CDS	1053	5eff0a5b7e339a3b	7	8	8	0
+1370	synVACV_111	CDS	570	cc9b77b6759f9731	7	8	8	0
+1371	synVACV_116	CDS	441	0f019fe4e79ace6b	7	8	8	0
+1372	synVACV_125	CDS	642	076897810fa74898	7	8	8	0
+1373	synVACV_126	CDS	747	9d1e566e6ef1467f	7	8	8	0
+1374	synVACV_136	CDS	1119	601c069d007e4092	7	8	8	0
+1375	synVACV_141	CDS	957	4d076628957d121b	7	8	8	0
+1376	synVACV_1446	CDS	285	2e3d781960809aec	7	8	8	0
+1377	synVACV_150	CDS	234	d025a4c9a3d1eeee	7	8	8	0
+1378	synVACV_151	CDS	354	5aa7587e4a6620a6	7	8	8	0
+1379	synVACV_162	CDS	441	aa98436bdd9a3106	7	8	8	0
+1380	synVACV_165	CDS	375	0e99c5ae31dac276	7	8	8	0
+1381	synVACV_168	CDS	507	27cb0514f6cf0dc8	7	8	8	0
+1382	synVACV_169	CDS	531	e00ee030f2ddb15d	7	8	8	0
+1383	synVACV_171	CDS	792	e7d3e1f7e3b36a8e	7	8	8	0
+1384	synVACV_172	CDS	189	d6241e70316be38c	7	8	8	0
+1385	synVACV_182	CDS	489	3482d65a7db5e6b3	7	8	8	0
+1386	synVACV_184	CDS	735	0c94cd8b307a26b9	7	8	8	0
+1387	synVACV_188	CDS	210	94697e1f4e915651	7	9	9	0
+1388	synVACV_188.1	CDS	801	9c6b062814ca7738	7	9	9	0
+1389	synVACV_195	CDS	660	1506f37819874227	7	8	8	0
+1390	synVACV_196	CDS	375	e863a356c48a1223	7	8	8	0
+1391	synVACV_203	CDS	501	e5c0740f55a8ea78	7	9	9	0
+1392	synVACV_204	misc_feature	219	c5294356821872a3	7	8	8	0
+1393	synVACV_208	CDS	450	02488c5e10cf2590	7	8	8	0
+1394	synVACV_210	CDS	1023	f7a2335bbeac0fbf	7	8	8	0
+1395	thymidylate kinase	CDS	615	5e9845bca055d5b6	7	11	11	0
+1396	topoisomerase type IB	CDS	945	10baa2b075302dae	7	8	8	0
+1397	transcription factor VITF-3 32 kDa small subunit	CDS	867	6b243e04ec595591	7	8	8	0
+1398	tyrosine/serine protein phosphatase	CDS	516	3e6e3aa25ec8061c	7	9	9	0
+1399	uracil-DNA glycosylase	CDS	657	2fac8ba6dfdaf8ec	7	8	8	0
+1400	viral DNA polymerase processivity factor	CDS	1281	464390e1e53d2d9b	7	8	8	0
+1401	viral core cysteine proteinase	CDS	1272	1935cd46899340e2	7	8	8	0
+1402	virion core protein	CDS	390	4e858089c9425611	7	8	8	0
+1403	virion core protein	CDS	441	c66acab627099219	7	8	8	0
+1404	virion core protein	CDS	714	36049dd2f85d18b1	7	8	8	0
+1405	virion structural protein	CDS	1116	4d7c23731279c0fe	7	8	8	0
+1406	virokine	CDS	354	377fd6b52bc64ec3	7	8	8	0
+1407	virosome component	CDS	570	0e41fc9a4d6855d4	7	8	8	0
+1408	virosome component	CDS	450	a1b5d867374ac1e0	7	8	8	0
+1409	zinc finger-like	misc_feature	135	569bcc847af15701	7	0	0	0
+1410	zinc finger-like	CDS	252	9683ac463e8cf616	7	8	15	0
+1411	zinc finger-like	CDS	189	5fdd6fa4ed2d6167	7	9	16	0
+1412	3Flag	misc_feature	66	522e573b17c49790	6	100	100	0
+1413	3xP3	regulatory	266	ccc28081d9687442	6	21	21	0
+1414	5'-LTR	repeat_region	728	c45a786f4907bb27	6	16	17	0
+1415	AAV degradation tag	misc_feature	33	3502fb028438aaab	6	33	33	0
+1416	AmpR	misc_feature	997	dc3785ff6693b6d5	6	0	0	0
+1417	AttB	misc_recomb	56	423a46665e956e7e	6	14	22	0
+1418	CAG	regulatory	935	a43c827ee49d42e5	6	0	0	0
+1419	CMV	regulatory	585	2cf2bdc66e7896f7	6	0	0	0
+1420	DsRed	CDS	759	cf99dcc753ccecd0	6	0	0	0
+1421	DsRedexpress2	CDS	678	9c7c392bd37cbcb9	6	27	27	0
+1422	Gal4 delta	CDS	786	17cdb4199d8e033c	6	0	0	0
+1423	H2B	misc_feature	378	36973e3471bd91bf	6	0	0	0
+1424	HSV	misc_feature	453	796de238ee0816f1	6	0	0	0
+1425	LNCX_primer	primer_bind	25	4662431e2b038847	6	1254	1322	0
+1426	Lchsp70	regulatory	289	74d25da74a102a14	6	6	6	0
+1427	MCS'; multiple cloning site	misc_feature	20	35010097c1a6a74a	6	29	30	0
+1428	PhiC31 attB	misc_recomb	70	e8b162e4867a5870	6	41	47	0
+1429	R region of Moloney Murine Leukemia Virus	misc_feature	68	19051394685752bd	6	164	280	0
+1430	RNA polymerase II large subunit promoter	regulatory	707	dc3700f55490eb21	6	46	46	0
+1431	RPBSA	regulatory	612	50d53ce814e8c496	6	26	26	0
+1432	(G4S)3 peptide linker	misc_feature	45	397623353323fd8a	6	14	16	0
+1433	3xGGGGS	misc_feature	42	a112fb1789be60f2	6	37	37	0
+1434	3xGGGGS	misc_feature	42	3e971c3fa309350b	6	8	8	0
+1435	NLS	misc_feature	48	2571b8af037c1a11	6	120	120	0
+1436	miRFP670nano3	misc_feature	441	3a9d4440c2b03bd9	6	8	8	0
+1437	Rho basal promoter	misc_feature	120	e8d2f997ff0c4686	6	0	0	0
+1438	SV40	regulatory	230	2433cd2415df60b0	6	175	180	0
+1439	SV40 polyA region	misc_feature	228	1fea7848bc598ad6	6	35	35	0
+1440	SYFP2	misc_feature	717	b274428bc5f9f6ae	6	0	0	0
+1441	SYFP2-10aa-H2B	CDS	1125	76532a78e8df76f2	6	0	0	0
+1442	T2A	misc_feature	54	3c0d77c50d048b81	6	32	36	0
+1443	U3 region	misc_feature	517	8cb79b8eecdad50b	6	0	0	0
+1444	UL18	CDS	957	ee5ff239c67dd084	6	6	6	0
+1445	UL31	CDS	921	be0a2e1b7f84efbc	6	12	12	0
+1446	UL40	CDS	1023	61ed1cb1ee545b12	6	8	8	0
+1447	US12	CDS	267	aed812db8a96ff87	6	0	0	0
+1448	aminoglycoside 3-N-acetyltransferase type IV	CDS	804	de1092c87ce863a4	6	15	15	0
+1449	cre	CDS	1053	229c7ad766b4e850	6	1462	1470	0
+1450	cytosine deaminase; CodA	misc_feature	1284	ad5dc70d3238493f	6	50	50	0
+1451	herpesvirus thymidine kinase polyadenylation signal; HSV TK, poly(A) signal	regulatory	270	715fb0cce5455d11	6	308	309	0
+1452	insulator (CTFC)	misc_feature	53	e9d2d80851c21e22	6	39	39	0
+1453	left side of integron landing pad sequence	misc_feature	500	0a47ecdb3cea4fea	6	7	7	0
+1454	luciferase	CDS	1653	d30171ffbab87338	6	185	185	0
+1455	luciferase signal peptide from Gaussia princeps	misc_feature	51	4a0b9a8189f31956	6	45	45	0
+1456	mScarlet_I	CDS	699	9d4a0978601e799c	6	31	31	0
+1457	mouse Igk signal peptide	misc_feature	54	ba1645a9b8bef3eb	6	7	7	0
+1458	multiple cloning site from pBluescript II KS+	misc_feature	143	95de635a8cfbd909	6	162	164	0
+1459	p2A	misc_feature	66	4e0c68c527c22bd6	6	0	0	0
+1460	p36	misc_feature	91	690e652f53dbe262	6	0	0	0
+1461	p9	misc_feature	91	5215501624e69eca	6	0	0	0
+1462	pBlueBac Primer 1	primer_bind	25	a6a4be0a52048fc8	6	94	105	0
+1463	pCEP_fwd_primer	primer_bind	20	5250a4cf54e67526	6	152	154	0
+1464	packaging signal	regulatory	810	0820a85cd3b36fd5	6	0	0	0
+1465	product of CodA::upp recombinant fusion gene	CDS	2052	59fa8b10dde9f49c	6	0	0	0
+1466	puro-delta-tk	CDS	1602	54652d9db69c63ad	6	38	38	0
+1467	rev protein	CDS	351	e85d53eb955349df	6	23	23	0
+1468	ribosome_binding_site	regulatory	610	12a284ef99687f7f	6	0	0	0
+1469	right side of integron landing pad sequence	misc_feature	500	bb1229020a421ca7	6	7	7	0
+1470	rtTA3	CDS	699	60518e3f391c3af0	6	81	83	0
+1471	sleeping beauty transposon site	misc_feature	231	a413b1da48f986b1	6	51	52	0
+1472	sleeping beauty transposon site	misc_feature	228	18d18552e433ce89	6	50	50	0
+1473	stem loop	misc_feature	31	61455f83537e17a2	6	0	0	0
+1474	transcriptional_cis_regulatory_region	regulatory	43	e0fd0557805e3b5b	6	6	6	0
+1475	transposon:3'PBAC	mobile_element	780	181c18c96cc3ec67	6	0	0	0
+1476	virion protein	CDS	462	55bb98f22f1b9e95	6	21	21	0
+1477	white	CDS	2064	eb1c1a9faf3ef163	6	192	285	0
+1478	3' LTR of Mo-MuLV	repeat_region	592	03024e7a2575ef48	5	0	0	0
+1479	3' long terminal repeat	repeat_region	818	4177e927c28abc61	5	0	0	0
+1480	3xP3	regulatory	251	59d9c2d95ba68912	5	17	17	0
+1481	5' LTR	repeat_region	634	643fcb30892ac9a2	5	94	123	0
+1482	5'ITR	repeat_region	101	1cb102f55efcd1c1	5	393	669	0
+1483	AAV ITR	repeat_region	130	a96e17618984858c	5	156	219	0
+1484	AAV2 ITR	repeat_region	144	1c8ae9334d88a03e	5	1	1	0
+1485	Anopheles gambiae U6 RNA polymerase III promoter	regulatory	143	bedf3e2e370447a0	5	7	9	0
+1486	BGH-pA	misc_feature	204	2896164dc7248d45	5	22	22	0
+1487	CEN/ARS	misc_feature	504	8e42b6617d267263	5	316	316	0
+1488	Chtra	misc_feature	2973	11186d3ea7ed98c3	5	9	9	0
+1489	ColE1 Ori	rep_origin	881	1dcfffdffa693c11	5	0	0	0
+1490	EF-1-alpha promoter	regulatory	1179	c213f9a567be97bd	5	325	341	0
+1491	EMCV-IRES; internal ribosomal entry site from encephalomyocarditis virus	misc_feature	576	adb8d6c2098a6e33	5	222	266	0
+1492	GFP	CDS	720	1b26c052344d232b	5	17	17	0
+1493	Gal4	CDS	2646	e0f7d9da61751ec5	5	0	0	0
+1494	Gluc-T2A-GFP fusion protein	CDS	1407	0b0d0f04886492ca	5	0	0	0
+1495	HSYN-promoter; human synapsin 1 gene promoter (-422 to +53)	regulatory	470	44d17967a1ae87f5	5	0	0	0
+1496	Hr5ie1	regulatory	1199	2fe20f9f3e098b88	5	24	24	0
+1497	J23119 promoter	regulatory	35	d93648d86a8a431d	5	350	386	0
+1498	MALAT1_3 triplex	misc_feature	110	74514695cba732cd	5	15	15	0
+1499	MHC splice acceptor site	misc_feature	100	b80eae51f7707103	5	26	28	0
+1500	Myc epitope tag	misc_feature	30	b7ca8e0f75d691fe	5	123	126	0
+1501	NLS	misc_feature	36	3da9ffcf550705eb	5	47	47	0
+1502	Opie2	regulatory	541	ef6399e579da32bb	5	32	36	0
+1503	R6K origin of replication	rep_origin	328	0440965830116f50	5	280	280	0
+1504	RK2 oriV	rep_origin	526	9ad1fb612cc4667d	5	369	370	0
+1505	SV40 late promoter	regulatory	268	8d524882147f2a5e	5	287	318	0
+1506	SarJ	misc_feature	79	8656bb607ad837d3	5	22	22	0
+1507	T7 promoter	regulatory	21	555e005f3d44fe3d	5	15394	15433	0
+1508	TEF	regulatory	195	6d8d19e043a3659b	5	286	289	0
+1509	TP901	CDS	1560	9d002c4a2df60dac	5	0	0	0
+1510	TSO	misc_feature	30	8929ae2f80e6f87c	5	3	3	0
+1511	Tribolium castaneum hsp68 basic promoter	regulatory	151	b16f869efba2b5bd	5	14	14	0
+1512	UL10	CDS	1422	c0e947bfa7eb3578	5	7	7	0
+1513	UL11	CDS	291	09779bf14fbdb62b	5	4	4	0
+1514	UL12	CDS	1881	1b60e5b7f0dc9f7c	5	12	12	0
+1515	UL16	CDS	1122	24ba81ae40daecd9	5	12	12	0
+1516	UL17	CDS	2112	2b64c979bef9a21a	5	7	7	0
+1517	UL20	CDS	669	5b925a81150221d1	5	4	4	0
+1518	UL21	CDS	1608	6606f3a2d5f0a858	5	8	8	0
+1519	UL22	CDS	2517	df9f022571ca4809	5	57	59	0
+1520	UL25	CDS	1743	574ab49d54d34670	5	9	9	0
+1521	UL26	CDS	1908	75e9c0ad7062afc0	5	0	0	0
+1522	UL26.5	CDS	990	6fac078abc458620	5	21	21	0
+1523	UL28	CDS	2358	dab2e6303bc619a2	5	4	4	0
+1524	UL3	CDS	708	42eef8e502c4431d	5	12	12	0
+1525	UL30	CDS	3708	f9817a7c4612da31	5	6	6	0
+1526	UL32	CDS	1788	69a0e02d003116d4	5	7	7	0
+1527	UL40	CDS	1023	9afd781136aa8e2c	5	4	4	0
+1528	UL42	CDS	1467	b2bcca3c651e5db5	5	4	4	0
+1529	UL43	CDS	1248	9ca63be73557f260	5	4	4	0
+1530	UL47	CDS	2082	9a40c2ea9b2d7c0d	5	4	4	0
+1531	UL48	CDS	1473	b1a315f721381435	5	45	45	0
+1532	UL49	CDS	906	822d5df5d13f207b	5	27	27	0
+1533	UL51	CDS	735	e4c32a90c7aea3a2	5	7	7	0
+1534	UL52	CDS	3171	7b0eea8ccb65601a	5	12	12	0
+1535	UL53	CDS	1017	94264ef34ffdc340	5	4	4	0
+1536	UL54	CDS	1539	df128cf40f78323d	5	3	3	0
+1537	UL55	CDS	561	8d4510a11579cfd8	5	6	6	0
+1538	UL7	CDS	891	71353afb9229fc7c	5	7	7	0
+1539	US10	CDS	912	5c7f04ecfef75652	5	5	5	0
+1540	US11	misc_feature	459	2f9ba9c0c3f19cd1	5	4	4	0
+1541	US3	CDS	1446	6bc8cefd8cdab97e	5	4	4	0
+1542	US4	CDS	717	52cca90de5e9fe4a	5	4	4	0
+1543	US5	CDS	279	b1a60f61f2761d8d	5	4	4	0
+1544	US6	CDS	1185	c8dd23a3a7dd61e0	5	4	4	0
+1545	bet	CDS	786	866bb9d38383d537	5	93	94	0
+1546	bovine growth hormone polyA signal: bGH pA	misc_feature	211	c7af1757c8f372a6	5	163	167	0
+1547	contains phosphoglycerate kinase 1 polyA signal	misc_feature	211	807453cc8540267f	5	45	48	0
+1548	f1 Origin	misc_feature	307	e40f9e6ab9b7e1e0	5	1000	1016	0
+1549	from human cytomegalovirus immediate-early region	regulatory	752	3be2e9f1bb8b4dae	5	0	0	0
+1550	gam	CDS	417	dc263b3d4e79a99f	5	74	74	0
+1551	hCas9	CDS	4272	c179a8b143441688	5	0	0	0
+1552	hRluc reporter	CDS	936	e2ef09c136336848	5	65	66	0
+1553	hSyn	regulatory	481	3248f782c3bf0f65	5	0	0	0
+1554	human U6 (RNU6-1) RNA polymerase III promoter	regulatory	241	7c11a1039a39d888	5	47	48	0
+1555	insulator (CTFC)	misc_feature	57	9c9047b924aa6e7c	5	38	38	0
+1556	intron 16S mRNA of SV40 VP1	misc_feature	938	461fe6dbe0d516c3	5	31	31	0
+1557	repE	misc_feature	756	2075b0a03b4f107a	5	143	160	0
+1558	lacI promoter	regulatory	78	9f1bc9a7ada5cb3e	5	18	18	0
+1559	linker 2	misc_feature	30	a17a22762690b0da	5	5	5	0
+1560	mariner end	repeat_region	28	13c709128f230ba7	5	1	1	0
+1561	miR30-shRNA	misc_RNA	348	058e4e3e50d038a7	5	17	17	0
+1562	phiC31 attB site	misc_recomb	100	784a42cd41939cc8	5	165	184	0
+1563	phosphoglycerate kinase 1 promoter	regulatory	512	493c3e7abe7bbab0	5	23	25	0
+1564	piggyBac right arm (long)	misc_recomb	1049	1d59a34eb831dc8a	5	5	5	0
+1565	promoter EF-1alpha	misc_feature	1184	f9f2406cd21e0731	5	0	0	0
+1566	rnaI transcriptional terminator	regulatory	46	306e3e96b13450ac	5	30197	30414	0
+1567	rrnB T2 transcriptional terminator	regulatory	44	8fccb6d4ea096166	5	14850	14920	0
+1568	ttg Operator 2	misc_feature	20	55729007120fafea	5	35	46	0
+1569	vpu protein	CDS	246	ea42f5d9e77bb6fa	5	15	15	0
+1570	10aa	misc_feature	30	a291d0fd56047374	4	0	0	0
+1571	12xUAS	regulatory	228	ddedf05a4328aa19	4	85	85	0
+1572	2mu ori	rep_origin	981	0ddb26b8f358729f	4	445	467	0
+1573	3' ITR	misc_feature	190	4176ab089523d3ba	4	153	230	0
+1574	38.3 UL113 P	misc_feature	1097	806384085ff5eda2	4	4	4	0
+1575	42.8 UL89 (CHS)	misc_feature	1126	293ee4521cbef40b	4	4	4	0
+1576	5' LTR	repeat_region	186	0776d68cc2fad0d0	4	87	90	0
+1577	5' long terminal repeat	repeat_region	530	ee36c8ed83f47829	4	0	0	0
+1578	5UTR	misc_feature	207	81ea1d2de376ca90	4	49	49	0
+1579	8xHis-FGFP(A207K)	CDS	753	c22f9ad8a8c094be	4	0	0	0
+1580	9/20 family of repeats (Epstein-Barr virus)	regulatory	256	e06cb3e35a0a0f82	4	3	3	0
+1581	9/20 family of repeats (Epstein-Barr virus)	regulatory	261	1cb090f68ebae0d4	4	42	82	0
+1582	ADH1 promoter	regulatory	404	cab9d85a06baefbf	4	134	134	0
+1583	ADH1 terminator	regulatory	102	4ba8e35664f83ad3	4	446	453	0
+1584	Adenovirus tripartite leader and major late promoter	regulatory	486	c7132f4eaa098b5b	4	0	0	0
+1585	AmCyan	CDS	705	51b958aef81cc472	4	54	57	0
+1586	BBR1 oriV	rep_origin	770	e474906abe7e397e	4	565	572	0
+1587	BORG	misc_feature	23	7253bf202c2ad51d	4	0	0	0
+1588	CAG	regulatory	1592	3f9a642160a5dca8	4	0	0	0
+1589	CAG promoter	regulatory	1740	3c40077b252bf5fc	4	0	0	0
+1590	CCR5TC	misc_feature	522	53260624b559871e	4	4	4	0
+1591	CMV promoter	regulatory	655	cb31a9230cd5f573	4	0	0	0
+1592	CaMV35S; 35S promoter from CaMV	regulatory	781	1bc3300c899e5a99	4	0	0	0
+1593	DsRed	CDS	681	96b0df4bc7d71db5	4	33	33	0
+1594	DsRed.T3	CDS	678	c2f30d5e6c1b7c22	4	153	209	0
+1595	E1b 19K	CDS	531	3cb67d4308689be3	4	26	26	0
+1596	EGFP	CDS	789	0378e94df157f655	4	0	0	0
+1597	EM7	regulatory	80	73a673c72026126d	4	4	4	0
+1598	GA repeat	misc_feature	717	bb871b683e58df0e	4	0	0	0
+1599	GALbd	CDS	441	f145b503ad14479e	4	0	0	0
+1600	GSSG-StrepTag linker	misc_feature	171	38dc8ab257ed676c	4	0	0	0
+1601	Gal4 DBD	misc_feature	440	8c918fa4ca415ead	4	184	184	0
+1602	Gensat intron	misc_feature	69	88efa94d933f6405	4	95	96	0
+1603	HA epitope	misc_feature	27	3311806d47a1bfdb	4	27	38	0
+1604	HIV-1 packaging signal	regulatory	116	f26df0ea129a2e9c	4	4	4	0
+1605	HSV-TK promoter	regulatory	111	3c9f1b3600f9cc7f	4	119	121	0
+1606	Human cytomegalovirus immediate-early enhancer and promoter	regulatory	602	2ef8bc548f8351f9	4	0	0	0
+1607	I-SceI	CDS	702	32d52e978ea5b16e	4	37	37	0
+1608	IL6ST	misc_feature	829	90b8d45fa001ad62	4	57	57	0
+1609	Lchsp83	regulatory	2214	9797ae75a7af8f24	4	21	21	0
+1610	LoxP RE	misc_feature	34	9be592d19f262414	4	75	77	0
+1611	M112	misc_feature	1415	42ac147b6016f0e0	4	4	4	0
+1612	MCS; multiple cloning site	misc_feature	49	3d2a7ede1aec33ca	4	3	3	0
+1613	MWO-rv-1; reverse sequencing primer	primer_bind	23	4904e38fa60e88e9	4	1130	1249	0
+1614	Mob	CDS	999	79f1fb3711aeefbc	4	187	188	0
+1615	Myc epitope	misc_feature	30	8a3a9fd0f627cd70	4	39	39	0
+1616	NS4A	misc_feature	162	ac510698aee0fabd	4	0	0	0
+1617	NS4B	misc_feature	783	fcb079a811a0aa43	4	0	0	0
+1618	NS5A	misc_feature	1341	1fc6d74706d609e5	4	0	0	0
+1619	NS5B	misc_feature	1773	ae4222d9124420ab	4	0	0	0
+1620	PUb	regulatory	1998	4638a9bfa9985c0a	4	29	29	0
+1621	PUb promoter	regulatory	1391	921d6a7856d5e3aa	4	46	46	0
+1622	Pc promoter	regulatory	29	c186ca48a2a31827	4	24528	26204	0
+1623	PlacUV5	regulatory	126	7f41143ef8b3d508	4	0	0	0
+1624	Psi+; extended viral packaging signal	misc_feature	1287	1ab782e6aefbc08e	4	0	0	0
+1625	R6K origin of replication	rep_origin	433	58c122e2054b9a95	4	17	17	0
+1626	R; 3' copy	repeat_region	98	d194b802eba5a779	4	300	560	0
+1627	RL1	misc_feature	747	509b5d24dc822de6	4	4	4	0
+1628	HaloTag	misc_feature	891	fbc0e037f1e1eab8	4	0	0	0
+1629	SV40 polyA region	misc_feature	244	d8c919ada05adf46	4	839	890	0
+1630	SV40 polyA signal	regulatory	135	751ddefda1a83ceb	4	2493	2808	0
+1631	SV40pA	misc_feature	243	6286243cc89808e5	4	25	25	0
+1632	SYFP2-AAV	CDS	753	6ec36ad2ff7a8abb	4	243	244	0
+1633	Scarlet-I3-AAV	CDS	723	b526fb8a7e00b9d5	4	27	27	0
+1634	TRE promoter	regulatory	440	d816c4eac4c429eb	4	0	0	0
+1635	U3	misc_feature	229	5c8e5bda6cfd0219	4	1	2	0
+1636	UL1	CDS	675	7a973413d967ed80	4	6	6	0
+1637	UL102 (HP)	CDS	2439	db8ec7808cc97a10	4	5	5	0
+1638	UL103 (85)	CDS	954	db3fec32ea72b9ec	4	5	5	0
+1639	UL104	CDS	2115	1d71ba4a40165681	4	6	6	0
+1640	UL105 (Hel)	CDS	2847	4c3c4e5b3a7b2711	4	6	6	0
+1641	UL11	CDS	291	5798835baec10957	4	0	0	0
+1642	UL114 (UNG)	CDS	789	5abd293f55f22797	4	81	82	0
+1643	UL115 (gL)	CDS	825	314031f94e46682b	4	5	5	0
+1644	UL116	CDS	1938	83b8fae39c475381	4	4	4	0
+1645	UL122 (IE2)	misc_feature	1538	2487601f12828a66	4	4	4	0
+1646	UL18	CDS	957	e272a6aee9993605	4	6	6	0
+1647	UL23 (GF2)	CDS	1605	e5c053a9f99b6190	4	4	4	0
+1648	UL23 (GF2) P	CDS	1176	c244e30ce5a2935a	4	4	4	0
+1649	UL24 (GF2)	CDS	972	f1761ce4bf424da1	4	4	4	0
+1650	UL25 (GF1)	CDS	2799	4ddc827a58669716	4	4	4	0
+1651	UL26	CDS	579	fc4e0967b3d9ebb8	4	4	4	0
+1652	UL26.5	CDS	990	353a6fee028b1462	4	30	30	0
+1653	UL27	CDS	2049	406c6d99da3f82e1	4	4	4	0
+1654	UL28	CDS	1293	5896bde8d79f99b4	4	4	4	0
+1655	UL31	CDS	1551	c73cd69066fcc0e6	4	4	4	0
+1656	UL32 (pp150)	CDS	2157	afecd8776eda41d4	4	7	7	0
+1657	UL34	CDS	2565	5efd3b91a6ad0c69	4	7	7	0
+1658	UL35	CDS	339	6399bf42d72ad13f	4	4	4	0
+1659	UL35 (GF1)	CDS	1560	9515635334fa3285	4	5	5	0
+1660	UL38	CDS	1398	b458c4ee3fbb2210	4	12	12	0
+1661	UL38 (72)	CDS	1494	5cb5509786fe42b6	4	4	4	0
+1662	UL41	CDS	1470	b57a73c018f400f7	4	12	12	0
+1663	UL43 P	CDS	1794	47426e74f4cb3ce9	4	4	4	0
+1664	UL44 (DPAP)	CDS	1236	b10529857d57fbcc	4	5	5	0
+1665	UL46	CDS	2154	599c8dd422852551	4	5	5	0
+1666	UL46	CDS	885	74638d0f2d9d217b	4	6	6	0
+1667	UL49	CDS	1611	1e1ec14a242558a5	4	6	6	0
+1668	UL5	CDS	2649	691f752f59b35849	4	12	12	0
+1669	UL50	CDS	951	7fcecc1b4ab64a52	4	4	4	0
+1670	UL51; translation started on the 2nd methionine	CDS	702	736b613f2c39495b	4	4	4	0
+1671	UL52	CDS	1554	f235b51dcc9cfeab	4	6	6	0
+1672	UL53	CDS	1002	ef135304eae0a9d6	4	4	4	0
+1673	UL55 (gB)	CDS	2814	e0dd9362363ec51a	4	4	4	0
+1674	UL56	CDS	705	644280e129a7c664	4	5	5	0
+1675	UL56 (NM)	CDS	2397	921a2ec697630142	4	6	6	0
+1676	UL69	CDS	2529	ff67943bb472805b	4	4	4	0
+1677	UL7	CDS	891	24278e59b5c0b44a	4	0	0	0
+1678	UL70 (HP) (34)	CDS	2895	84ccd2a8868e6c34	4	6	6	0
+1679	UL71	CDS	900	fa47b9a7a237163a	4	5	5	0
+1680	UL72 (dUTPase) (118)	CDS	1206	ae563ed61875b788	4	4	4	0
+1681	UL73	CDS	420	362977cca656644b	4	5	5	0
+1682	UL74 P	CDS	1317	301f302d8791d54c	4	4	4	0
+1683	UL75 (gH)	CDS	2178	ba321b3c9bcea0e2	4	4	4	0
+1684	UL76	CDS	765	57ba46359e33a762	4	6	6	0
+1685	UL77	CDS	1887	f7114051e581ec13	4	4	4	0
+1686	UL78	CDS	1416	45ed8125930272ca	4	4	4	0
+1687	UL79	CDS	777	fa01c512a490149a	4	6	6	0
+1688	UL80 (AP)	CDS	2094	e1c7a01785a7da02	4	5	5	0
+1689	UL82 (pp71)	CDS	1797	9c071d5d004b2f64	4	4	4	0
+1690	UL83 (pp65)	CDS	2430	b1fcf10ece323cf9	4	4	4	0
+1691	UL84	CDS	1764	c02527615962e788	4	4	4	0
+1692	UL85	CDS	936	63246a8ec4e37877	4	6	6	0
+1693	UL87	CDS	2781	46ef357ea622f47a	4	6	6	0
+1694	UL88	CDS	1281	6fa0098266f44d24	4	4	4	0
+1695	UL91	CDS	405	b0964cb400e76458	4	5	5	0
+1696	UL92	CDS	693	cee54cf61b9bb5cb	4	6	6	0
+1697	UL93	CDS	1548	fa106cbccf77b87e	4	4	4	0
+1698	UL94	CDS	1038	e5cf163e9bee7e50	4	5	5	0
+1699	UL95	CDS	1254	ec3781ef35146077	4	6	6	0
+1700	UL96	CDS	390	b7bb0dffb7881c4b	4	4	4	0
+1701	UL99 (pp28)	CDS	339	461bc645688ead69	4	4	4	0
+1702	US1	CDS	1263	4d1fe30d76f69fde	4	4	4	0
+1703	US12	CDS	267	fe948f8fad0c4fd4	4	4	4	0
+1704	US22 (GF2)	CDS	1413	6d8405fcca7681e5	4	0	0	0
+1705	US22 (GF2)	CDS	1935	5af9284e5044f684	4	4	4	0
+1706	US22 (GF2); translation started on the 2nd methionine	CDS	972	3e2e497a95c058e7	4	4	4	0
+1707	US22 family-like protein	CDS	1284	f386676210e861c6	4	0	0	0
+1708	US23 (GF2)	CDS	1455	2af11f092de51958	4	5	5	0
+1709	US23 (GF2)	CDS	1674	ad9b70a13bfb060a	4	4	4	0
+1710	US24 (GF2)	CDS	1527	da471644244f20b7	4	4	4	0
+1711	US26 (GF2)	CDS	1308	a36aa607b1de6282	4	4	4	0
+1712	US7	CDS	1173	a63c2bc4af92c8a2	4	4	4	0
+1713	US8	CDS	1659	c4e1c44f866b5c75	4	4	4	0
+1714	Ubiqutin	misc_feature	225	66f34baa7c827ce5	4	7	7	0
+1715	VSV epitope	misc_feature	33	583ef5f3cba678a0	4	6	6	0
+1716	VSV epitope	misc_feature	33	58502a7fc340e986	4	4	4	0
+1717	ZsGreen	CDS	792	349fed51d9d7b0b7	4	0	0	0
+1718	ampR	CDS	861	d30982de4fcca221	4	125	125	0
+1719	bGH poly(A) signal	misc_feature	112	6d23606033a19ef6	4	1298	1375	0
+1720	beta-galactosidase	CDS	3063	31f560be30a531cb	4	2310	2437	0
+1721	beta-globin	misc_feature	573	0546c35ef525bd85	4	39	42	0
+1722	carp beta-actin trx start	misc_feature	32	636fd001345663cb	4	33	33	0
+1723	cloning vector pBR322	misc_feature	1938	043d08515add3852	4	0	0	0
+1724	cmlc2 promoter	regulatory	899	4c38ca30b883e790	4	8	8	0
+1725	codA:upp	CDS	1941	ed49b8900a7c85a4	4	0	0	0
+1726	competence protein ComEA	CDS	330	b14cb237d7d8e71f	4	36	47	0
+1727	contains SV40 polyA signal	misc_feature	457	718374f81a4badd2	4	0	0	0
+1728	copia promoter	regulatory	247	f58ada95037d4ce9	4	6	6	0
+1729	dTomato	misc_feature	702	e6e47b5457b7c981	4	6	6	0
+1730	dihydrofolate reductase	CDS	564	9e45bfa625c4a368	4	124	126	0
+1731	encephalomyocarditis virus internal ribosome entry site; IRES	misc_feature	581	9c3a13581122d994	4	54	58	0
+1732	exonuclease	CDS	1686	3f0d52829e865902	4	6	6	0
+1733	fcr1 Fc receptor glycoprotein	CDS	1710	8318a2d9fcf5b6aa	4	4	4	0
+1734	from Himar1	repeat_region	29	cda47d49cfe63b4e	4	37	70	0
+1735	glycoprotein	CDS	1038	7051ed664e813fe9	4	4	4	0
+1736	glycoprotein M	CDS	1116	0cf3d4d7798fbe39	4	5	5	0
+1737	his terminator	regulatory	38	308dd6da815bdf9e	4	24	24	0
+1738	human cytomegalovirus (hCMV) promoter	regulatory	619	9bd16e7471a61a0a	4	0	0	0
+1739	human downstream homology	misc_feature	450	6ac351f8d933d5d9	4	0	0	0
+1740	human upstream homology	misc_feature	450	065fedf515501579	4	0	0	0
+1741	hygR	CDS	999	c5dabd046ade8dd2	4	105	105	0
+1742	internal ribosome entry site (IRES)	misc_feature	611	89d3c28e684c7795	4	0	0	0
+1743	internal ribosome entry site; IRES	misc_feature	624	033808d341574a67	4	0	0	0
+1744	intracellular domain	misc_feature	836	c87d88b11a12a634	4	0	0	0
+1745	attB site	misc_feature	285	8d0d37785071eb4e	4	157	159	0
+1746	E. Coli IS5 Transposon	mobile_element	1195	d807f57616a02212	4	1420	1980	0
+1747	lacZ	CDS	3075	fc86c7acc3bcf371	4	0	0	0
+1748	mKate2	CDS	708	3c7972fd47054769	4	181	182	0
+1749	mammalian codon-optimized; AcGFP1	CDS	720	20559f3017bfcb7c	4	0	0	0
+1750	modified bacterial dehalogenase	CDS	894	3a0d56314207f440	4	211	214	0
+1751	monomeric red fluorescent protein	CDS	675	bf58fb280b51a3a4	4	178	179	0
+1752	neomycin	misc_feature	983	2bd118b6f53e4a0b	4	0	0	0
+1753	nluc	misc_feature	513	140cb96959c07fc3	4	146	146	0
+1754	orfC	misc_feature	162	afbfd977d19a232d	4	103	104	0
+1755	phosphotransferase	CDS	1932	d11407c3acb4df6b	4	5	5	0
+1756	piggyBac	CDS	1785	c5179e977bc67a5a	4	88	122	0
+1757	piggybac flank	misc_feature	677	cb3cac6345bfce0d	4	0	0	0
+1758	prfA	misc_feature	359	dd97bb95dd6d49a3	4	0	0	0
+1759	puro-deltaTK	CDS	1602	9b0be5e24b0b7bbf	4	8	8	0
+1760	puromycin N-acetyltransferase	CDS	600	ff8257bac91b528f	4	211	211	0
+1761	putative MGP	CDS	957	ea8f0fb8451ede13	4	4	4	0
+1762	putative glycoprotein	CDS	492	b4350287f0e0ad7b	4	4	4	0
+1763	putative glycoprotein	CDS	918	251c2c7956f2a852	4	4	4	0
+1764	putative glycoprotein	CDS	936	744aac2c7c8f2ee2	4	4	4	0
+1765	rabbit beta-globin exon	misc_feature	53	2a49bf8a205bcbef	4	540	548	0
+1766	region containing pSC101 origin of replication	misc_feature	1946	67a2ea8071c04164	4	0	0	0
+1767	region derived from transposon Tn903, GenBank Accession Number J01839	misc_feature	1699	6bb96462fde7592a	4	0	0	0
+1768	right end of Tol2	mobile_element	200	a57db0f0c7a8069e	4	39	40	0
+1769	right end of Tol2	misc_feature	150	c39f4695fde839c1	4	74	74	0
+1770	rox	misc_feature	32	b18a99348f5cf8f0	4	282	288	0
+1771	rpS terminator	regulatory	38	0a350f2cacdb5098	4	26	26	0
+1772	rre	misc_feature	242	26bbecd6683996bd	4	303	303	0
+1773	rsv	regulatory	230	abeaba6a7c1dc0ef	4	104	105	0
+1774	sffv	regulatory	483	c02dddb24bfd4950	4	23	24	0
+1775	tPA prepro (secretory signal peptide)	misc_feature	105	2a2618e20ed77061	4	17	17	0
+1776	tTA	CDS	1017	5d9caf129fa12f7b	4	13	13	0
+1777	tTA	CDS	1008	1c748cd9cc02e1b5	4	47	49	0
+1778	tdTomato	CDS	1500	33b1d69e33ef1d71	4	0	0	0
+1779	tetO(x21)	regulatory	709	f3b2dc61bfc2bd74	4	0	0	0
+1780	transmembrane	misc_feature	69	2721d4f5f9d435dc	4	70	70	0
+1781	transposon:Tol2	mobile_element	192	12129db87097a7e5	4	0	0	0
+1782	transposon:mariner	mobile_element	3699	5c315509a667c302	4	0	0	0
+1783	u exon	CDS	168	92b235a0b9ac3cd0	4	191	191	0
+1784	uracil phosphoribosyltransferase; upp	misc_feature	624	fb4d1ad1df7c8633	4	18	18	0
+1785	viral inhibitor of RIP activation	CDS	2739	3526a0d02df315a2	4	4	4	0
+1786	3' LTR	repeat_region	594	cec0bc10767099d8	3	0	0	0
+1787	3' LTR	repeat_region	634	747a1467748b0d41	3	0	0	0
+1788	3' LTR of MuLV	repeat_region	593	1093775c6f4d2e68	3	0	0	0
+1789	3' long terminal repeat	repeat_region	694	737f61c647755ee3	3	0	0	0
+1790	3' long terminal repeat (LTR) from HIV-1	repeat_region	634	fa20532ccc0f911c	3	0	0	0
+1791	5'	repeat_region	552	f1ec7157217c92c2	3	0	0	0
+1792	5' ITR	mobile_element	134	17fb39e12b91a2e7	3	38	41	0
+1793	5' inverted terminal repeat derived from IS10	repeat_region	70	01fb7bd91e7a1819	3	4026	5424	0
+1794	5' long terminal repeat	repeat_region	301	c2aec23127838b56	3	0	0	0
+1795	DNA-pol	CDS	2955	055d846074f0ba85	3	1	1	0
+1796	E1b 55K	CDS	1491	7420093f2e4b6068	3	37	40	0
+1797	E3 12.5K	CDS	324	9d727a10d930a3ff	3	49	49	0
+1798	E3 14.7K	CDS	387	a6509b1204a3c9ea	3	47	47	0
+1799	E3 CR1-alpha0	CDS	192	e4f7d1d33ac95861	3	6	6	0
+1800	E3 RID-alpha	CDS	276	8347dea53b79d22b	3	12	12	0
+1801	E3 RID-beta	CDS	399	12e77dff52238fd4	3	12	12	0
+1802	E3 gp19K	CDS	483	b88e8316e14a5e98	3	6	6	0
+1803	E3-20.5K	CDS	570	22c371348365c0f9	3	4	4	0
+1804	FLAG epitope	misc_feature	24	208faaacf5741013	3	325	362	0
+1805	IRES; internal ribosome entry sequence from encephalomyocarditis virus	misc_feature	558	e4c9ecf7737f68be	3	86	90	0
+1806	P10 3'UTR	regulatory	669	91d7ac95cabce962	3	0	0	0
+1807	P2A peptide	misc_feature	57	93e8ec175de07f7c	3	187	199	0
+1808	PH	CDS	738	6a3af3a30a201faa	3	5	5	0
+1809	Packaging Signal; misc_signal	regulatory	149	eb7933a4d5d7bc2c	3	185	185	0
+1810	PiggyBac vector	misc_feature	4073	308f907aaf7c551f	3	0	0	0
+1811	PiggyBac vector	misc_feature	2656	d9f14bea0e7f0707	3	0	0	0
+1812	Psi	misc_feature	138	d9fbae9965213120	3	287	287	0
+1813	RL2	CDS	2331	bc15691bfd028359	3	0	0	0
+1814	RL2	CDS	2307	af9639c26e4afdea	3	4	4	0
+1815	Human adenovirus type 5 fiber protein; amino-terminus	misc_feature	249	1b940ebb8602f98e	3	162	162	0
+1816	P2A peptide	misc_feature	57	492fac31a0f9280d	3	34	34	0
+1817	TK poly_A	regulatory	272	f47299cc63178214	3	134	138	0
+1818	UL23	CDS	1131	306388859e54dcd9	3	0	0	0
+1819	aden associated virus inverted terminal repeat	stem_loop	177	c6c0fa3f47141231	3	12	15	0
+1820	copia LTR	repeat_region	285	6c58ed7db8447b7f	3	6	6	0
+1821	gp41	CDS	1230	cdfdd3cce3ebcb48	3	1	1	0
+1822	gp41 peptide	misc_feature	45	37ad298330f4e1be	3	290	290	0
+1823	nef protein	CDS	621	88198bd9d9883e12	3	51	52	0
+1824	packaging signal	misc_feature	810	620078aace0e0875	3	0	0	0
+1825	piggyBac left arm	misc_feature	679	38487a178c0a64e1	3	0	0	0
+1826	piggyBac right arm (long)	misc_recomb	1050	2bb8c3d7e25793df	3	41	41	0
+1827	piggybac flank	misc_feature	984	71b9c30074c38e77	3	0	0	0
+1828	transposon:piggyBac transposable element	mobile_element	610	249d895530c8d1b7	3	53	53	0
+1829	transposon:piggyBac transposable element	mobile_element	450	53606da2458b34fc	3	101	105	0
+1830	yellow	regulatory	667	7611483e95d86fac	3	0	0	0
+1831	3' LTR U3 region	repeat_region	429	b47f4c0d444381b1	2	0	0	0
+1832	3' LTR U3 repeat region	repeat_region	518	2e3f4c8eca609671	2	1	2	0
+1833	3' LTR U3 repeat region	repeat_region	479	c453ce17a4defde0	2	0	0	0
+1834	3' LTR from lentivirus	repeat_region	502	87423d7818fb4a55	2	0	0	0
+1835	3' LTR of Mo-MuLv	repeat_region	592	d014ca6d1607d3ac	2	0	0	0
+1836	3' LTR repeat region	repeat_region	667	d057dc3e87a75bc2	2	0	0	0
+1837	3' R repeat	repeat_region	97	94c4e2b7b76146a4	2	1	1	0
+1838	3'LTR	misc_feature	236	8628b92f0a0c5459	2	166	166	0
+1839	3xFLAG	misc_feature	66	a1d8ecb7a9add1bb	2	0	0	0
+1840	5' ITR	misc_feature	186	df9e5b5fc4bf29e5	2	2	2	0
+1841	5' ITR	misc_feature	191	1ff066f91eb118b3	2	16	16	0
+1842	5' inverted terminal repeat	repeat_region	279	de9ec6a11a64c337	2	8	16	0
+1843	5' long terminal repeat	repeat_region	818	5f0babda709bfb84	2	0	0	0
+1844	5'LTR	misc_feature	635	7a8fc7fddbba6904	2	0	0	0
+1845	5'LTR (MESV)	repeat_region	516	55019c74b182a831	2	23	26	0
+1846	AcOrf-137	CDS	285	23f0642b1ea22ad7	2	1	1	0
+1847	BmNPV p10 gene recombination sequence	misc_feature	232	1f75ac5733a4dd68	2	6	6	0
+1848	BmNPV p10 gene recombination sequence	misc_feature	118	64089379b363a7ab	2	3	3	0
+1849	CRU5 chimeric CMV promoter, MoMLV and MSCV 5' LTR	repeat_region	746	e8272a02761e7818	2	17	19	0
+1850	E1Adelta24	misc_feature	962	979baba6bf308df0	2	14	14	0
+1851	E1Adelta24	CDS	846	38d4b67bdb487ebc	2	0	0	0
+1852	E3-10.2K	misc_feature	209	51f848813877f1f8	2	1	1	0
+1853	E3B	CDS	234	80c58a7d5782642b	2	1	1	0
+1854	E4 ORF6/7	CDS	426	a79d6d89fbde5b2d	2	21	21	0
+1855	EBNA-1	CDS	1239	756d67104de6e575	2	355	570	0
+1856	EBV-oriP	rep_origin	728	7bd2d43754e4d61a	2	0	0	0
+1857	ECMV IRES	misc_feature	601	e2886517bc30438f	2	3	3	0
+1858	FMDV 2A self-cleaving linker region	misc_feature	85	29a070cba6107e41	2	26	28	0
+1859	Geneious type: primer_bind_reverse; p1502 MreI rev	misc_feature	31	348703f1919b042e	2	4	4	0
+1860	Geneious type: primer_bind_reverse; p1856 SmaI PTB rev	misc_feature	37	d30e50518972208c	2	5	5	0
+1861	HSV thymidine kinase	CDS	1131	47a793be364a308b	2	17	18	0
+1862	HSV-TK	CDS	1131	8fe6b5b9edf94eab	2	4	4	0
+1863	His-CifA-T2A-CifB (wAlbB TIV)	CDS	3636	6c4cbbba43044500	2	6	6	0
+1864	IRES; internal ribosome entry site	misc_feature	596	beac1e56b32aa61d	2	2	2	0
+1865	MDV036	CDS	1059	bdb6148016dda6d7	2	7	7	0
+1866	P2A [Esp3I]	misc_feature	66	4f0cd325b93be7ef	2	2	2	0
+1867	R-U5 region of MuLv 5' LTR	repeat_region	296	b8a17001730f4ccf	2	13	13	0
+1868	REV LTR	repeat_region	539	8f77a06d067d32fa	2	0	0	0
+1869	RSV-HIV-1 hybrid 5' LTR	repeat_region	411	fc931aa1bd769b50	2	0	0	0
+1870	RSV-LTR	regulatory	183	baee858ea29e3d8d	2	1	1	0
+1871	SIN self-inactivating LTR with U6 expression cassette	repeat_region	908	243fcd8ad795e345	2	0	0	0
+1872	SYFP2	misc_feature	715	3d3b22bff894abe2	2	29	39	0
+1873	SYFP2-P2A-3xFLAG-10aa-H2B	CDS	1269	33c4a2d6a15109d0	2	0	0	0
+1874	SYFP2-P2A-3xFLAG-10aa-H2B	misc_feature	78	4edfa48b4f660d56	2	0	0	0
+1875	T2A	misc_feature	54	286956763737226f	2	13	15	0
+1876	T2A peptide from Thosea asigna virus capsid protein	misc_feature	63	02f3e232a0336c79	2	54	54	0
+1877	U5 region	misc_feature	76	7e04e60724ab399f	2	162	308	0
+1878	UL23	CDS	1131	c8c727b55cd39bd0	2	3	3	0
+1879	dCas9-VPR	CDS	5799	1ce3662916c13bdf	2	0	0	0
+1880	defective polyhedrin gene	misc_feature	431	1b55dd8794a93cab	2	42	42	0
+1881	env-prot	CDS	2073	1cd721ac09ab4959	2	2	2	0
+1882	envelope glycoprotein	CDS	2553	154c759485bb3ba0	2	261	261	0
+1883	gag protein	CDS	1539	d17afd8ae35e894b	2	0	0	0
+1884	gp64	CDS	1593	dd7903d4b80f1e1a	2	0	0	0
+1885	gp64 signal peptide	misc_feature	114	d80a7fdf8ac42600	2	9	9	0
+1886	hexon	CDS	2811	193a828de213f1b1	2	21	21	0
+1887	human T-cell leukemia virus type 1 long terminal repeat	misc_feature	288	a6539d17367df4e3	2	99	103	0
+1888	internal ribosome entry sequence from encephalomyocarditis virus	misc_feature	575	1ab25caf6c4ff347	2	0	0	0
+1889	internal ribosome entry site	misc_feature	586	fe4d8d046989f90b	2	6	6	0
+1890	inverted terminal repeat	misc_feature	29	fe24dfa7a704c385	2	4	7	0
+1891	mPB-L3-ERT2	CDS	2799	2090218aea15ffdd	2	2	2	0
+1892	mini Tol2 ITR-L	mobile_element	262	18984f3df2f6dec2	2	29	29	0
+1893	moxGFP-P2A-NanoLuc	CDS	1488	9bdc54f7a2aa1dd9	2	0	0	0
+1894	nls-DsRED-nls-T2A-ubi-tTAV	CDS	2070	6519fb9310c412a3	2	0	0	0
+1895	nonfunctional E1B 55K due to mutation	misc_feature	357	fb6d03cccc3494ec	2	16	16	0
+1896	p10	regulatory	114	7c83b896e1a04760	2	0	0	0
+1897	p10	regulatory	117	d6f166f641085a32	2	0	0	0
+1898	p10+5'UTR	regulatory	115	9844b8616358dd13	2	0	0	0
+1899	p1867 T2A PTB	primer_bind	60	b1b55b2b7b328d48	2	0	0	0
+1900	p2a	misc_feature	82	1b5166a9188c82ca	2	0	0	0
+1901	pIX	misc_feature	99	66009dc4602cd47b	2	50	50	0
+1902	packaging signal for adenovirus serotype 5; misc_signal	regulatory	151	62b06b4948b72c8c	2	2	2	0
+1903	packaging signal of Moloney Murine Leukemia Virus	misc_feature	1281	6f0c7260d222b7f5	2	0	0	0
+1904	packaging signal of SARS-CoV-2	misc_feature	1092	669a11a0364e5d0c	2	16	16	0
+1905	piggyBac 3' terminal repeat	repeat_region	450	b4c0849dae4d76d4	2	0	0	0
+1906	piggyBac 5' terminal repeat	repeat_region	527	1c23f7ecf04d4fa4	2	0	0	0
+1907	piggyBac left arm (short)	misc_recomb	678	04b6de955b696f10	2	0	0	0
+1908	piggyBac pA	misc_feature	225	db79e7173cfe74e2	2	119	124	0
+1909	piggyBac right arm (long)	misc_recomb	1049	2cf29d9ad6c61607	2	0	0	0
+1910	piggyBac transposase	CDS	1785	a1ed68f22941dcab	2	6	6	0
+1911	piggyBac transposase	CDS	1785	5bf3c4829178a8d8	2	8	8	0
+1912	pol protein	CDS	2220	50cc71526c4e93bf	2	0	0	0
+1913	pol region containing splice accetor site	misc_feature	376	f3b54995cf7d1314	2	106	106	0
+1914	polh	regulatory	122	7c62d08db411eaa1	2	8	8	0
+1915	polyhedrin promoter	regulatory	93	ca137e9702378e25	2	4	4	0
+1916	psi+; MuLV extended packaging signal	misc_feature	911	97ae12f161493cc5	2	0	0	0
+1917	psi+; chimeric MoMLV/MSCV extended packaging signal	misc_feature	918	3e66b6d0ce67f7ba	2	0	0	0
+1918	tTA2-P2A-mRuby3	CDS	1539	ce1d0ca16baf50ca	2	38	38	0
+1919	transmembrane domain and cytoplasmic tail domain of VSV-G	misc_feature	210	180953a2479cd607	2	20	20	0
+1920	transposon:Piggybac	mobile_element	673	46259913ab16d1d6	2	89	89	0
+1921	transposon:Tol2	mobile_element	262	ed0aa0e441bc60e5	2	6	6	0
+1922	transposon:piggyBac 3'	mobile_element	1049	506199db3fdc0096	2	0	0	0
+1923	transposon:piggyBac 5'	mobile_element	675	9503dab70eb5bc6c	2	0	0	0
+1924	truncated 5' long terminal repeat (LTR) from HIV-1	repeat_region	258	6e11414217483ac7	2	180	232	0
+1925	truncated gag gene	misc_feature	518	2b4ab16e0480a80c	2	0	0	0
+1926	AAV-2 major coat protein VP1	CDS	2208	e370fcae3d3e178d	1	0	0	0
+1927	AAV-2 major coat protein VP2	CDS	1797	4aae1cb7e33c0124	1	0	0	0
+1928	AAV-2 assembly activating protein AAP	CDS	615	a1d12a05d01b9c46	1	123	123	0
+1929	AAV-2 major coat protein VP3	CDS	1602	6c73380a4b4656f0	1	20	20	0
+1930	AAV-2 Rep 78 protein	CDS	1866	935e6279237338c2	1	0	0	0
+1931	AAV-2 inverted terminal repeat	repeat_region	145	dcf1810d439222e4	1	81	114	0
+1932	AAV-2 Rep 52 protein	CDS	1194	2442403ed3991878	1	50	54	0
+1933	AAV-2 Rep 68 protein	CDS	1611	82cde0eb948cdb42	1	0	0	0
+1934	AAV-2 Rep 40 protein	CDS	939	def95e3f6a7afcc8	1	6	6	0
+1935	AAV-4 rep	CDS	1872	92fa8db37a2d8fb4	1	4	4	0
+1936	AAV-5 VP1	CDS	2175	b867d4092ee862d2	1	6	6	0
+1937	AAV-6 capsid protein VP1	CDS	2211	0ce9c275f3ea086f	1	10	10	0
+1938	AAV-6 nonstructural protein Rep78	CDS	1872	fb8e9f86cdfff033	1	7	7	0
+1939	AAV-8 capsid protein	CDS	2217	a2aa3e050572bfa2	1	1	1	0
+1940	AAV-8 nonstructural protein	CDS	1878	e06e8f19c094a8dd	1	4	4	0
+1941	AAV-9 cap	CDS	2211	0c69b5abeb264baa	1	5	5	0
+1942	AAV-rh10 VP1	CDS	2217	bf1543e62b50d328	1	0	0	0
+1943	AcMNPV Ac-gp64	CDS	1539	8008d6a4dbea6a2e	1	1	1	0
+1944	AcMNPV Ac-p10	CDS	285	db35df1ca761520b	1	0	0	0
+1945	AcMNPV Ac-env-prot	CDS	2073	52b93fd8163cdd8c	1	0	0	0
+1946	AcMNPV Ac-39K/pp31	CDS	828	4f50d7192bd0258c	1	1	1	0
+1947	AcMNPV Ac-ORF603	CDS	606	866f5d67e36ffd7f	1	39	39	0
+1948	Adenovirus ITR	repeat_region	102	ef309018217d8575	1	3	4	0
+1949	Adenovirus VAI	misc_feature	157	264040b3734d6098	1	258	258	0
+1950	Adenovirus VAII	misc_feature	158	da58c1bba2ecf1ba	1	234	234	0
+1951	Adenovirus L2	CDS	1716	2524f13f2b3a533a	1	151	151	0
+1952	Adenovirus E1B	misc_feature	2393	b4aefdd140217789	1	0	0	0
+1953	Adenovirus E1B	CDS	528	4d8b37766062f08b	1	1	1	0
+1954	Adenovirus L3	CDS	753	5d8c24f9df56e452	1	1	1	0
+1955	Adenovirus L3	CDS	2907	e4283b3e9d8486f6	1	4	4	0
+1956	Adenovirus E1B	CDS	1488	bff0ed4157a5033d	1	2	2	0
+1957	Adenovirus L3	CDS	615	5cd75f0766fd6bf3	1	15	15	0
+1958	Adenovirus E2A-L	misc_feature	3566	e08769aad82c319f	1	14	14	0
+1959	Adenovirus E2A	misc_feature	4702	c37defa5b35cd280	1	167	167	0
+1960	Adenovirus E2A	CDS	1590	1687b42e004c8847	1	3	3	0
+1961	Adenovirus L4	CDS	2418	d3db3c6ef390dc49	1	16	16	0
+1962	Adenovirus E3A	CDS	324	2880118418258ec0	1	4	4	0
+1963	Adenovirus E3A	CDS	186	d92f9b4a5e4b7da1	1	2	2	0
+1964	Adenovirus E3A	CDS	480	dcb7732491326c6e	1	2	2	0
+1965	Adenovirus E3A	CDS	306	01d8ca0d8e368052	1	2	2	0
+1966	Adenovirus E3B	CDS	276	7fd325d30c917eec	1	3	3	0
+1967	Adenovirus E3B	CDS	393	79fbd43e8d4a867c	1	3	3	0
+1968	Adenovirus E3B	CDS	387	590f2a48c027b66e	1	2	2	0
+1969	Adenovirus L5	CDS	1749	1d844e12f351038f	1	12	12	0
+1970	Adenovirus E4	misc_feature	2840	1642e2c7d716cfbf	1	0	0	0
+1971	Adenovirus E4	CDS	885	7c856c6b8694af03	1	22	22	0
+1972	Adenovirus E4	CDS	345	df9b857e622c4003	1	3	3	0
+1973	Adenovirus E4	CDS	351	505120658a0725df	1	2	2	0
+1974	Adenovirus E4	CDS	393	b2b3fde9e51644d3	1	16	16	0
+1975	Adenovirus E4	CDS	387	46f99318a1b3844b	1	13	13	0
+1976	Adenovirus IX	misc_feature	517	6a1b820a49beae9b	1	0	0	0
+1977	Adenovirus IX	CDS	423	ac57a0776dbf68ca	1	5	5	0
+1978	Adenovirus IVa2	misc_feature	1777	36b2616edcba7fca	1	8	8	0
+1979	Adenovirus E1A	misc_feature	1164	4e8f1687368ff442	1	9	9	0
+1980	Adenovirus E2B	CDS	3597	d106376104d01045	1	0	0	0
+1981	Adenovirus E2B	CDS	2016	3cf0acd9509b7532	1	80	81	0
+1982	Adenovirus E4	CDS	453	a8861b9457c16bfb	1	19	20	0
+1983	Adenovirus E1A	CDS	870	924e4dda623acef9	1	0	0	0
+1984	Adenovirus E1A	CDS	732	fd07223179f70f69	1	3	3	0
+1985	Adenovirus IVa2	CDS	1350	7a8c76ab076d3a76	1	6	6	0
+1986	Adenovirus ITR	repeat_region	137	f256eb6b2cabfc5c	1	1	2	0
+1987	Adenovirus E1B 19K	CDS	543	d4b46e8ef80d30aa	1	2	2	0
+1988	Adenovirus hexon	CDS	2859	7dc63e311672fe3a	1	1	1	0
+1989	Adenovirus E1B 55K	CDS	1485	9e29e28cb6da71e3	1	1	1	0
+1990	Adenovirus protease	CDS	630	7245df1faed20880	1	17	17	0
+1991	Adenovirus DBP	CDS	1557	977441705015a228	1	3	3	0
+1992	Adenovirus E3 12.5K	CDS	318	983a00580a86010d	1	8	8	0
+1993	Adenovirus E3 CR1-alpha0	CDS	396	f357f7f101464d3f	1	4	4	0
+1994	Adenovirus E3 gp19K	CDS	501	4f3bedaa2136675c	1	5	5	0
+1995	Adenovirus E3 CR1-beta1	CDS	546	73556448a2a1250c	1	3	3	0
+1996	Adenovirus E3 CR1-gamma1	CDS	564	6a9c9e5b9da2020e	1	2	2	0
+1997	Adenovirus E3 RID-alpha	CDS	276	0122a066b97f4a6e	1	3	3	0
+1998	Adenovirus E3 RID-beta	CDS	405	8760f0eaa647ec60	1	5	5	0
+1999	Adenovirus E3 14.7K	CDS	408	7e6ebc7bc5ce4ad9	1	9	9	0
+2000	Adenovirus fiber	CDS	972	08b55f7b7ac85dbe	1	68	68	0
+2001	Adenovirus E4 34K	CDS	900	150032d14fccbb30	1	3	3	0
+2002	Adenovirus E4 ORF4	CDS	369	9ca9217248bb47c3	1	21	21	0
+2003	Adenovirus E4 ORF3	CDS	354	544c693c2f81e3f0	1	48	48	0
+2004	Adenovirus E4 ORF2	CDS	390	17322cc03e1865ba	1	41	41	0
+2005	Adenovirus E4 ORF1	CDS	378	d2d6b0f158080a8c	1	45	45	0
+2006	Adenovirus IX	CDS	420	1431ad476512f3a9	1	1	1	0
+2007	Adenovirus pol	CDS	3582	c4459bfbdd10dd9d	1	155	155	0
+2008	Adenovirus E4 ORF6/7	CDS	426	7dd939ed7f6d39c9	1	20	20	0
+2009	Adenovirus IVa2	CDS	1347	3e1a4f2e2a2a81b5	1	1	1	0
+2010	Adenovirus E1A	CDS	789	d2191fa9e33070f4	1	1	1	0
+2011	Adenovirus 10.5 kD protein	CDS	282	5b2e83a16b2214af	1	11	11	0
+2012	Adenovirus pol	CDS	3597	3bc1a85ea4176b5a	1	0	0	0
+2013	Adenovirus E1A	CDS	870	8af88e1d76661dbb	1	3	3	0
+2014	Adenovirus IVa2	CDS	1350	08d25c95b9de1f04	1	156	156	0
+2015	BK VP1	CDS	1089	d92b9a414cccda85	1	2	3	0
+2016	BK small t antigen	CDS	519	1359d37a608cca6d	1	3	3	0
+2017	BK VP2	CDS	1056	ad068f8282c01182	1	0	0	0
+2018	BK VP3	CDS	699	15697c3340388dec	1	1	1	0
+2019	BK large T antigen	CDS	2088	35880bd23a535e6c	1	2	2	0
+2020	EBV BBRF3	CDS	1218	8b64a7caf551d829	1	0	0	0
+2021	EBV BGLF1	CDS	1524	bf4d9ac625976b54	1	0	0	0
+2022	EBV BDLF3	CDS	705	0b9f8751a0bc596d	1	25	25	0
+2023	EBV BDLF2	CDS	1263	57ea519d20bef07f	1	0	0	0
+2024	EBV BXLF2	CDS	2121	5fb31c31e9575671	1	0	0	0
+2025	EBV BXLF1	CDS	1824	d382d40b63c5a680	1	1	1	0
+2026	EBV BVRF1	CDS	1713	9ca66e115c10a1fe	1	0	0	0
+2027	EBV BVRF2	CDS	1818	3cfbc3351ff1506a	1	0	0	0
+2028	EBV BILF2	CDS	747	a56f0bd3f3b15bd8	1	0	0	0
+2029	EBV BALF5	CDS	3048	17107857f0c95762	1	1	1	0
+2030	EBV BALF4	CDS	2574	5eb670c65f1b1444	1	0	0	0
+2031	EBV BALF3	CDS	2058	fbd031cea1070786	1	0	0	0
+2032	EBV LMP-1	misc_feature	2606	3140588fafb9544d	1	0	0	0
+2033	EBV LMP-2A	repeat_region	176	e26d76fde2c2dbeb	1	1	1	0
+2034	EBV TR	repeat_region	2137	1b07a9701d14d32f	1	1	1	0
+2035	EBV EBNA-2	misc_feature	1464	b8ae47eb4f542f1a	1	0	0	0
+2036	EBV EBNA-LP	repeat_region	123	a689621852076982	1	0	0	0
+2037	EBV EBNA-LP	repeat_region	54	a91126c19296a6e3	1	25	25	0
+2038	EBV EBNA-3A	repeat_region	1538	476157b83b3b28f3	1	0	0	0
+2039	EBV BFLF1	CDS	1578	ea26542bb699ef34	1	0	0	0
+2040	EBV BFRF1A	CDS	408	2bc8d5b83b9c23fb	1	0	0	0
+2041	EBV EBNA-1	repeat_region	247	1524eed919adab4a	1	0	0	0
+2042	EBV EBNA-1	repeat_region	135	cf55870ca9add6cd	1	0	0	0
+2043	EBV EBER-1 (pol III transcript)	misc_RNA	167	43ef2e2a4993e5cf	1	0	0	0
+2044	EBV BMRF1	CDS	1215	117eb4e6345be210	1	0	0	0
+2045	EBV EBER-2 (pol III transcript)	misc_RNA	173	2532928c0d99dfb9	1	0	0	0
+2046	EBV EBNA-1	repeat_region	143	d35c360b4577e716	1	0	0	0
+2047	EBV EBNA-1	repeat_region	90	13b97d2d21657e25	1	0	0	0
+2048	EBV BLRF1	CDS	309	436b41f46a85e97d	1	0	0	0
+2049	EBV BLLF1	CDS	2724	2a04f8e4d92b80d4	1	0	0	0
+2050	EBV EBNA-1	repeat_region	463	e43be4ed15f01eb6	1	0	0	0
+2051	EBV EBNA-1	repeat_region	70	760a85fcf7194ce6	1	0	0	0
+2052	EBV EBNA-1	repeat_region	26	b2ee26fa2f80fd2d	1	0	0	0
+2053	EBV EBNA-1	repeat_region	75	32b154ba6c28458f	1	0	0	0
+2054	EBV EBNA-1	repeat_region	26	b27d665852606cd2	1	0	0	0
+2055	EBV EBNA-1	repeat_region	78	dec3fe81cf158802	1	0	0	0
+2056	EBV EBNA-1	repeat_region	71	68361bdebf72ff6c	1	0	0	0
+2057	EBV EBNA-1	repeat_region	78	ae0c2ef30f7b77fa	1	0	0	0
+2058	EBV EBNA-1	repeat_region	71	8c6f08356899adfc	1	0	0	0
+2059	EBV EBNA-1	repeat_region	87	d6be23cd765af2db	1	0	0	0
+2060	EBV EBNA-1	repeat_region	87	87f2df517f89ad78	1	0	0	0
+2061	EBV EBNA-1	repeat_region	177	e27b4a504652b33d	1	0	0	0
+2062	EBV EBNA-1	repeat_region	183	ad07faaed4a15326	1	0	0	0
+2063	EBV EBNA-1	repeat_region	117	82dc0f1816ec56ae	1	0	0	0
+2064	EBV BZLF2	CDS	672	8ebe4c9fd43ab8a3	1	0	0	0
+2065	EBV BZLF1	misc_feature	1106	84a528d8fb06cecd	1	0	0	0
+2066	EBV EBNA-1	repeat_region	72	5200e7baf32ce98d	1	0	0	0
+2067	EBV BRLF1	CDS	1818	266f3f43154ebd54	1	0	0	0
+2068	EBV EBNA-1	repeat_region	708	b0a08e5ccbe9e783	1	33	33	0
+2069	EBV BKRF2	CDS	414	1e79ff250da25c19	1	32	32	0
+2070	EBV BGRF1/BDRF1	CDS	2073	a499aabc74910599	1	0	0	0
+2071	EBV EBNA-LP	misc_feature	1521	85d78d85ec4a6c0b	1	0	0	0
+2072	EBV LMP-2A	CDS	1494	5bdd88202fad8c78	1	0	0	0
+2073	EBV LMP-1	CDS	1161	515dc298aec43d2d	1	0	0	0
+2074	EBV LMP-2B	CDS	1137	1b1a776b72c6ffce	1	2	2	0
+2075	EBV EBNA-3A	CDS	2835	19034002e2694b08	1	0	0	0
+2076	EBV EBNA-3B/EBNA-3C	CDS	2817	4b1a2fdeba1b48ba	1	0	0	0
+2077	EBV EBNA-3B/EBNA-3C	CDS	2979	66e4bbbb784453cb	1	0	0	0
+2078	EBV BZLF1	CDS	738	edb121007b68ecf8	1	0	0	0
+2079	EIAV pol	CDS	3417	f81ca5a19db003c7	1	0	0	0
+2080	EIAV gag	CDS	1461	363de0095b5a169c	1	2	2	0
+2081	EMCV protein 2A	misc_feature	429	d7bf2d7db1e04151	1	1	1	0
+2082	FIV 5' LTR	repeat_region	355	2a449ff8b3b0f9dd	1	1	2	0
+2083	FIV pol	misc_feature	2993	0768d6b96e6872f1	1	1	1	0
+2084	FIV env	CDS	2571	0ef9786ba1202830	1	0	0	0
+2085	FIV gag	CDS	1353	6c152aac91d038ee	1	4	4	0
+2086	FIV env	CDS	207	9a9d63fc4af21aff	1	4	4	0
+2087	FMDV VP2	misc_feature	654	19c2ba27a357dda0	1	0	0	0
+2088	FMDV VP3	misc_feature	660	8f57fcff45789ad0	1	0	0	0
+2089	FMDV VP1	misc_feature	633	87f6fb5c9a4f14bf	1	0	0	0
+2090	FMDV 2A	misc_feature	54	9cdfc50d1c9d3d37	1	12	12	0
+2091	FMDV internal ribosome entry site, IRES	misc_feature	459	639c217b60e5280a	1	1	1	0
+2092	HBV polymerase	CDS	2499	82d9c694cfc43573	1	27	33	0
+2093	HCMV UL73	CDS	408	a998caa47f39e528	1	0	0	0
+2094	HCMV UL74	CDS	1419	fe99f55cf79e5beb	1	0	0	0
+2095	HCMV UL75	CDS	2229	b9af23545d7df634	1	0	0	0
+2096	HCMV UL77	CDS	1911	48d99f998b7d5e6e	1	2	2	0
+2097	HCMV UL80	CDS	2127	dfc63326cbde4d1c	1	0	0	0
+2098	HCMV UL93	CDS	1785	ef57bd37f4f47d1f	1	0	0	0
+2099	HCMV UL4	CDS	450	ad3a95f99679b3c2	1	0	0	0
+2100	HCMV UL100	CDS	1116	175c5fd33769621e	1	1	1	0
+2101	HCMV UL7	CDS	669	a7e906d2da1bb9d1	1	0	0	0
+2102	HCMV UL115	CDS	837	7187455d74751a37	1	0	0	0
+2103	HCMV UL9	CDS	702	81c77d82e33f376c	1	0	0	0
+2104	HCMV UL130	CDS	645	5f0951d459ab05e6	1	0	0	0
+2105	HCMV UL132	CDS	813	5896f474f45d3a92	1	0	0	0
+2106	HCMV UL144	CDS	531	30db9250dc076705	1	0	0	0
+2107	HCMV UL142	CDS	918	8d28fddc75756f14	1	0	0	0
+2108	HCMV UL141	CDS	1017	1604bdbdef3a73a6	1	0	0	0
+2109	HCMV UL11	CDS	819	1718e584ba358110	1	0	0	0
+2110	HCMV UL139	CDS	417	e6f0e57458e18da6	1	0	0	0
+2111	HCMV UL138	CDS	510	2cbc2eb1869581e2	1	0	0	0
+2112	HCMV US2	CDS	600	881fd42d812264c4	1	0	0	0
+2113	HCMV US3	CDS	561	3e7cec4f62c372d0	1	0	0	0
+2114	HCMV US6	CDS	549	840c8d745ce085a9	1	0	0	0
+2115	HCMV US7	CDS	678	68d0fcabf1f04222	1	0	0	0
+2116	HCMV US8	CDS	684	010045879a17b93f	1	0	0	0
+2117	HCMV US9	CDS	744	35fd58e55ac5ca40	1	0	0	0
+2118	HCMV US10	CDS	558	3d5d215a5b970738	1	0	0	0
+2119	HCMV US11	CDS	648	f4794673aba021ad	1	0	0	0
+2120	HCMV US27	CDS	1095	eda16aa07b7c7b73	1	0	0	0
+2121	HCMV UL16	CDS	693	6d726fe33f84c53a	1	0	0	0
+2122	HCMV UL18	CDS	1107	49fecea68f82fafe	1	0	0	0
+2123	HCMV UL40	CDS	666	7d4380fcea8db584	1	0	0	0
+2124	HCMV UL44	CDS	1302	694a51d0eed7095a	1	1	1	0
+2125	HCMV UL51	CDS	474	43ce87a0e2127229	1	0	0	0
+2126	HCMV UL52	CDS	2007	b569f3a45594461e	1	0	0	0
+2127	HCMV UL54	CDS	3729	4fbfd731da99980f	1	6	6	0
+2128	HCMV UL55	CDS	2724	7ad7d3f86651bb89	1	2	2	0
+2129	HCMV UL56	CDS	2553	a1f4d2cb49f38e60	1	0	0	0
+2130	HCMV RL10	CDS	513	cce84952ce88d263	1	0	0	0
+2131	HCMV RL11	CDS	705	45dedfdaf5367b68	1	0	0	0
+2132	HCMV OriLyt	rep_origin	1091	982e11510a4a657b	1	0	0	0
+2133	HCMV OriLyt-associated repeat	repeat_region	140	753c5a9e538dd0ca	1	0	0	0
+2134	HCMV UL74A	CDS	213	15cf8dbaa3cfea16	1	0	0	0
+2135	HCMV UL89	CDS	2025	9cb5b809e6ce73d5	1	0	0	0
+2136	HCMV UL8	CDS	975	63161ef0a3f2ef56	1	0	0	0
+2137	HCMV UL119	CDS	1038	abfd5beeae420e8f	1	0	0	0
+2138	HCMV UL22A	CDS	318	96874f2f4b4bc3a7	1	0	0	0
+2139	HCMV UL33	CDS	1239	05cc6f42d205034b	1	6	6	0
+2140	HCMV UL37	CDS	1467	0f4689ca40896fe9	1	0	0	0
+2141	HIV-1 5' LTR	repeat_region	634	3b7ea4c535522e74	1	0	0	0
+2142	HIV-1 pol polyprotein (NH2-terminus uncertain)	CDS	2739	d47f7e2e4c3a3e11	1	0	0	0
+2143	HIV-1 gag polyprotein	CDS	1503	5a89db056b6590d1	1	0	0	0
+2144	HIV-1 3' LTR	repeat_region	634	321ad69cf1cd875a	1	0	0	0
+2145	HIV-1 tat protein	CDS	261	32840ade30e2bada	1	10	10	0
+2146	HIV-1 p2	misc_feature	42	82cca524c4f85fe4	1	21	21	0
+2147	HIV-1 gag	misc_feature	165	161c0474ed8eb009	1	30	30	0
+2148	HIV-1 p1	misc_feature	48	2cb918c3d7dc7019	1	36	36	0
+2149	HIV-1 Pol	misc_feature	2985	1d214112810cfc98	1	0	0	0
+2150	HIV-1 p6	misc_feature	156	1fb180379da8d735	1	5	5	0
+2151	HIV-1 gag-pol	misc_feature	297	780eec4edb422766	1	26	26	0
+2152	HIV-1 gag-pol	misc_feature	1320	4b9b00d8f80f636e	1	22	22	0
+2153	HIV-1 gag-pol	misc_feature	1680	874b26eb99822eb3	1	4	4	0
+2154	HIV-1 gag-pol	misc_feature	4307	c876ff3f027086a4	1	0	0	0
+2155	HIV-1 gag	misc_feature	396	ecd13d6d8fd997b5	1	298	298	0
+2156	HIV-1 gag-pol	misc_feature	864	130e4373ebfd7146	1	0	0	0
+2157	HIV-1 vif	CDS	579	15870b9d7275db83	1	24	24	0
+2158	HIV-1 tat	misc_feature	2594	b0cba6b498e0c877	1	0	0	0
+2159	HIV-1 rev	misc_feature	2684	58a6374d6f42a26d	1	0	0	0
+2160	HIV-1 vpu	CDS	249	003c76f18baa3799	1	12	12	0
+2161	HIV-1 env	misc_feature	84	cce5d566389b69f4	1	15	15	0
+2162	HIV-1 env	CDS	2571	e312c8ed8df35402	1	0	0	0
+2163	HIV-1 env	misc_feature	1449	cd3c6d8535eecc34	1	279	279	0
+2164	HIV-1 env	misc_feature	1035	4625982a8fedc824	1	0	0	0
+2165	HIV-1 gag	misc_feature	693	90196d4e7cf966c3	1	41	41	0
+2166	HIV-1 nef	misc_feature	621	10db180e407b628e	1	69	69	0
+2167	HIV-1 gag-pol	misc_feature	168	2ccd0e7873f2a8ce	1	20	20	0
+2168	HIV-1 gag-pol	CDS	4308	c8323e894a61f4a9	1	0	0	0
+2169	HIV-1 vpr	CDS	291	b61fc74e2af375e4	1	26	26	0
+2170	HIV-1 rev	CDS	351	db96700956a97a82	1	2	2	0
+2171	HIV-2 5' LTR	repeat_region	855	caaaba4e4e224301	1	0	0	0
+2172	HIV-2 gag-pol	CDS	1566	79ec1045b6b405e0	1	38	38	0
+2173	HIV-2 vif protein	CDS	648	85207ac41f3e5fc3	1	0	0	0
+2174	HIV-2 vpx protein	CDS	342	2988590132195887	1	0	0	0
+2175	HIV-2 vpr protein	CDS	264	73eb9a8f57090dd0	1	0	0	0
+2176	HIV-2 env polyprotein	CDS	2583	165c5dd85fd2a391	1	0	0	0
+2177	HIV-2 nef protein	CDS	774	7a29a6f5d2732193	1	0	0	0
+2178	HIV-2 gag-pol	CDS	4653	4e5f0ca25514c404	1	0	0	0
+2179	HIV-2 tat protein	CDS	393	55846d474a805fe5	1	0	0	0
+2180	HIV-2 rev protein	CDS	312	d837033b503d7e7c	1	0	0	0
+2181	HSV-1 UL48	CDS	1473	2fc20d24790de3b1	1	11	11	0
+2182	HSV-1 UL49A	CDS	276	3b9bf7f1adcc6cb5	1	0	0	0
+2183	HSV-1 UL53	CDS	1017	992e845d093edb54	1	0	0	0
+2184	HSV-1 RL1	misc_feature	747	e5012b5321bc70d2	1	0	0	0
+2185	HSV-1 RS1	CDS	3897	27386273c94a0c32	1	7	11	0
+2186	HSV-1 US4	CDS	717	8cc043116ec4666f	1	0	0	0
+2187	HSV-1 US5	CDS	279	2acab12aed26d74b	1	0	0	0
+2188	HSV-1 US6	CDS	1185	c3adf347ab24920b	1	0	0	0
+2189	HSV-1 US7	CDS	1173	bb4b16f8ccfa4489	1	0	0	0
+2190	HSV-1 US8	CDS	1653	fb3564bccdc47e59	1	0	0	0
+2191	HSV-1 US12	CDS	267	db3f6cc4b25c0b89	1	0	0	0
+2192	HSV-1 UL10	CDS	1422	5e2580688c4568a0	1	0	0	0
+2193	HSV-1 UL17	CDS	2112	fbfcf67d37b7e4c9	1	0	0	0
+2194	HSV-1 UL22	CDS	2517	7433eb6c85f8518f	1	3	3	0
+2195	HSV-1 UL23	CDS	1131	5c7901ba94ea4532	1	1	1	0
+2196	HSV-1 UL25	CDS	1743	4a1b68587816e389	1	3	3	0
+2197	HSV-1 UL26	CDS	1908	0f51add8137632b4	1	8	8	0
+2198	HSV-1 UL27	CDS	2715	2b38a2d9b8d6a597	1	12	12	0
+2199	HSV-1 UL28	CDS	2358	0000ec95e3dfe615	1	8	8	0
+2200	HSV-1 oriL palindrome	stem_loop	144	c8eb26b0d4e6374a	1	1	1	0
+2201	HSV-1 UL30	CDS	3708	b30a67f5675dc5a3	1	22	22	0
+2202	HSV-1 UL32	CDS	1791	edbb2fcc569f4315	1	5	5	0
+2203	HSV-1 UL42	CDS	1467	34d9fa37e5c7421b	1	16	16	0
+2204	HSV-1 UL1	CDS	675	acf3d452f007b197	1	0	0	0
+2205	HSV-1 UL44	CDS	1536	2a8c275c6ff50b5d	1	4	4	0
+2206	HSV-1 RL2	CDS	2328	e0576f1475e819e2	1	2	3	0
+2207	HSV-1 UL15	CDS	2208	5795e79efa44fe21	1	4	8	0
+2208	HTLV-1 pol	CDS	2592	3abc445aa1a3a0a2	1	0	0	0
+2209	HTLV-1 gag	CDS	1290	9d09e0b69e442428	1	0	0	0
+2210	HTLV-1 gag	misc_feature	390	301db468a6ee1cf7	1	0	0	0
+2211	HTLV-1 env	misc_feature	1464	16113692c2dfd8c8	1	0	0	0
+2212	HTLV-1 env	CDS	1467	29d7f8c129efb72a	1	0	0	0
+2213	HTLV-1 env	misc_feature	528	7e123956125e7edf	1	0	0	0
+2214	HTLV-1 gag	misc_feature	645	465a80062a0e7687	1	0	0	0
+2215	HTLV-1 gag-pro-pol	misc_feature	3351	a29876d7ac28ca10	1	0	0	0
+2216	HTLV-1 gag-pro-pol	CDS	4389	ce8349fb2202eb06	1	0	0	0
+2217	HTLV-1 gag-pro	CDS	1956	fc5f06bceccde7a0	1	0	0	0
+2218	MLV gag	misc_feature	789	2ea6256eb19b9845	1	52	52	0
+2219	MLV gag	misc_feature	168	bd3a8347ea51356c	1	53	53	0
+2220	MLV pol	misc_feature	3604	1e1d34305bc0f266	1	47	47	0
+2221	MLV p80 RT	misc_feature	2013	9e3e4e7ae27f5427	1	5	5	0
+2222	MLV gag	CDS	1617	f3c6dbd1e84eb117	1	0	0	0
+2223	MLV gag-pol	misc_feature	5217	f4f0659d4ff942b7	1	0	0	0
+2224	MLV gag	misc_feature	390	edd45ca8649ef4ed	1	154	154	0
+2225	MLV p46 IN	misc_feature	1221	e446eee70f25e59e	1	51	51	0
+2226	MLV env	CDS	1998	4f8d9471b8e0d38d	1	0	0	0
+2227	MLV env	misc_feature	1308	f089e54cfa6c604f	1	0	0	0
+2228	MLV env	misc_feature	540	294e162c186c8983	1	3	3	0
+2229	MLV env	misc_feature	588	46b3a34090a0a0c4	1	0	0	0
+2230	MLV env	misc_feature	48	f2eb6c25f950b83a	1	86	87	0
+2231	MLV gag	misc_feature	252	fdb3d70d0cab79be	1	52	52	0
+2232	MLV p14 PR	misc_feature	375	86593250bf3084a0	1	3	3	0
+2233	MLV Pr180	CDS	5214	58c2d31a8cbce351	1	0	0	0
+2234	MMTV gag	misc_feature	732	2b595ffcfff9676a	1	1	1	0
+2235	MMTV pol	misc_feature	2689	fb12368b0f841559	1	0	0	0
+2236	MMTV gag	CDS	1776	f51060746551ca3c	1	0	0	0
+2237	MMTV gag	misc_feature	294	459cb3a630e837db	1	1	1	0
+2238	MMTV env	CDS	2067	db8158bf5eed1ca1	1	0	0	0
+2239	MMTV env	misc_feature	1128	508a2992c3f268a3	1	1	1	0
+2240	MMTV gag	misc_feature	288	ef2b144e85941bb7	1	1	1	0
+2241	MMTV env	misc_feature	642	78e6970c0d6897ec	1	1	1	0
+2242	MMTV p3	misc_feature	99	0b64f33072963e45	1	1	1	0
+2243	MMTV p8	misc_feature	75	c76e91f919ac563f	1	1	1	0
+2244	MMTV p14 NC	misc_feature	747	15ee4a9eda12962a	1	1	1	0
+2245	MMTV gag-pro-pol	misc_feature	3033	318fc8d33ea8d451	1	1	1	0
+2246	MMTV Pr160	CDS	5268	443b2812a4b2564f	1	0	0	0
+2247	MMTV Pr110	CDS	2583	f749e44280b3325c	1	0	0	0
+2248	MPSV 5' LTR	repeat_region	145	84918a076db573a9	1	11	11	0
+2249	MPSV R region of LTR	misc_feature	69	babdca92ced0037c	1	49	49	0
+2250	MPSV protease	misc_feature	375	ae346c5ceb66930b	1	0	0	0
+2251	MPSV envelope polypeptide	CDS	2010	bbde8129ac65ab17	1	65	65	0
+2252	MPSV gag polypeptide	CDS	1605	952febf55fc19a89	1	44	44	0
+2253	MPSV U5 region of LTR	misc_feature	76	4f57da136897abbc	1	0	0	0
+2254	MPSV U3 region of LTR	misc_feature	372	ff16ca8363665f4d	1	0	0	0
+2255	MPSV 3' LTR	repeat_region	441	dcda9dd6e7f43b14	1	0	0	0
+2256	MPSV pol polypeptide	misc_feature	3615	e5d7f3bf6140abf0	1	0	0	0
+2257	MSCV/MESV p14 PR	misc_feature	378	0fbb781b288d109e	1	50	50	0
+2258	Measles P/V/C	CDS	1524	d8ac1f86b40ec70d	1	19	19	0
+2259	Measles matrix protein	CDS	1008	39235ca1e3541e5f	1	23	23	0
+2260	RSV gag	misc_feature	720	c72a9dad00dc323d	1	2	2	0
+2261	RSV gag	misc_feature	267	4af904bc35aa6bf1	1	2	2	0
+2262	RSV pol	CDS	2709	69986588cce83252	1	0	0	0
+2263	RSV gag-pol	misc_feature	1716	5e0c98389d3c8b41	1	2	2	0
+2264	RSV gag	CDS	2106	7d3ab064d9ea4339	1	0	0	0
+2265	RSV gag	misc_feature	465	74d9ae7d0f95e328	1	2	2	0
+2266	RSV p32 IN	misc_feature	969	35a072c174a1c362	1	2	2	0
+2267	RSV env	misc_feature	1020	5e2cd17625d4939a	1	0	0	0
+2268	RSV env	misc_feature	594	bd5e53e06f958daa	1	2	2	0
+2269	RSV src	CDS	1581	31f36606e5a4807a	1	26	26	0
+2270	RSV gag	misc_feature	186	11109807326029f6	1	2	2	0
+2271	RSV p15 PR	misc_feature	402	34e55098008bb8c6	1	2	2	0
+2272	RSV gag-pol	CDS	4812	f05c0043d0e8a480	1	0	0	0
+2273	RSV env	CDS	1806	11c08032b6c3dc5c	1	0	0	0
+2274	SIVmac239 gag	CDS	1533	043359111aec5ede	1	2	2	0
+2275	SIVmac239 vif	CDS	645	bab9fe62eed158f9	1	4	4	0
+2276	SIVmac239 vpx	CDS	339	fd51612772691c09	1	3	3	0
+2277	SIVmac239 vpr	CDS	306	d88e8d3d3698affa	1	1	1	0
+2278	SIVmac239 tat	misc_feature	2601	751fa738f7075292	1	1	1	0
+2279	SIVmac239 rev	misc_feature	2532	017c2cf55d15ec44	1	0	0	0
+2280	SIVmac239 env	CDS	2640	c40c864e8d659d78	1	0	0	0
+2281	SIVmac239 nef	misc_feature	792	6ad04433db5054b9	1	0	0	0
+2282	SIVmac239 nef	CDS	279	862bcba7c6de45e6	1	1	1	0
+2283	SIVmac239 pol	CDS	3183	1e2a519f4f52267f	1	34	34	0
+2284	SIVmac239 tat	CDS	393	fcca3e024ca7f83b	1	0	0	0
+2285	SIVmac239 rev	CDS	324	c18117fbe096b31f	1	1	1	0
+2286	SV40 VP1 major structural protein	CDS	1095	5252e8485c45ac47	1	118	118	0
+2287	SV40 small t antigen	CDS	525	32cdecce46dc7b15	1	52	86	0
+2288	SV40 VP2 minor structural protein	CDS	1059	57d89db3a82a1fc9	1	0	0	0
+2289	SV40 VP3 minor structural protein	CDS	705	4f5b8e841acba9f5	1	25	25	0
+2290	SV40 putative	CDS	2127	e2d2d2be5af8dac1	1	119	119	0
+2291	Sendai P protein	CDS	1707	c92441b3dcfd8f2e	1	11	11	0
+2292	Sendai matrix protein	CDS	1047	cda93fd0e2bcc894	1	4	4	0
+2293	VSV glycoprotein (G protein) signal peptide	misc_feature	48	b9641e80bd0c41f4	1	7	7	0
+2294	VSV glycoprotein (G protein) precursor	CDS	1536	74fc2efc3f762d78	1	0	0	0
+2295	VSV glycoprotein (G protein) mature peptide	misc_feature	1485	8d323f7cc5fdfeed	1	4	4	0
+2296	WHV DNA polymerase (putative; gene 6); putative	CDS	2640	151d888e70c9645f	1	2	2	0
+2297	WHV DNA polymerase	CDS	2655	0654d60c7065d5be	1	0	0	0
+2298	porcine VP3 protein	misc_feature	726	b4e4de8a7a0257c0	1	0	0	0
+2299	porcine VP1 protein	misc_feature	786	c5c5578bd9d5afaf	1	0	0	0
+2300	porcine 2A protein	misc_feature	63	625220bdeda0fde9	1	49	51	0
+2301	porcine VP2 protein	misc_feature	837	8fa1a62e333df68a	1	0	0	0
+2302	IS6-like element IS26 family transposase	CDS	705	6eb7a0d2c5d0bc71	925	19932	69874	0
+2303	IS6-like element IS6100 family transposase	CDS	765	bacffce7741e7bc6	343	8198	12293	0
+2304	intI1	CDS	1014	6a0567727827b7c6	331	25272	27278	0
+2305	IS6-like element IS26 family transposase	CDS	705	107fbcdac0da5ca3	260	6087	12766	0
+2306	IS1-like element IS1B family transposase	CDS	699	ab1106011384debc	260	7987	13395	0
+2307	mphR(A)	CDS	585	915b44210963bb95	215	4113	4260	0
+2308	mrx(A)	CDS	1239	3f988f79dcce30ee	206	4210	4347	0
+2309	pemK-mt	CDS	333	a6b01173b146bd02	206	4935	5003	0
+2310	GNAT family N-acetyltransferase	CDS	501	e422f8ca290bd292	205	6658	7182	0
+2311	pemI	CDS	258	3bdabded724fb867	204	4417	4465	0
+2312	CPBP family intramembrane glutamic endopeptidase	CDS	654	44666b1a17b603dc	192	4963	5066	0
+2313	ltrA	CDS	1488	9e9cd68f019c4ef1	191	6357	7370	0
+2314	IS110-like element IS5075 family transposase	CDS	1005	838fe0802f2a078d	191	5497	7711	0
+2315	pcoR	CDS	681	94752f5cb563e169	183	6837	7495	0
+2316	pcoC	CDS	381	869d6129023a4a9d	178	4092	4229	0
+2317	transposase	CDS	243	e36952f012ccbc04	171	5436	5673	0
+2318	fluoroquinolone-acetylating aminoglycoside 6'-N-acetyltransferase AAC(6')-Ib-cr5	CDS	555	2d93d6ed646da6e6	171	2919	3018	0
+2319	quinolone resistance pentapeptide repeat protein QnrS1	CDS	657	ba9764fd15c4c09c	169	3797	3934	0
+2320	IS91-like element ISCR1 family transposase	CDS	1542	f16dde22edcb9443	167	3295	4218	0
+2321	IS110-like element IS4321 family transposase	CDS	1005	4bc01979217f073f	165	7151	11334	0
+2322	IS1380-like element ISEcp1 family transposase	CDS	1263	2e5eb313dc7802f1	165	6013	6804	0
+2323	antirestriction protein	CDS	426	12a152a8da7dcfdf	160	12426	13160	0
+2324	phosphoribosylanthranilate isomerase	CDS	639	abd57bfccbe66df5	157	2968	3095	0
+2325	PcoE/SilE family metal-binding protein	CDS	450	54023f3447d64491	155	3707	3733	0
+2326	type II toxin-antitoxin system RelB family anti-toxin	CDS	279	53390adcf06fefb0	151	3224	3256	0
+2327	merE	CDS	237	b54141f13201a657	147	2896	2931	0
+2328	traL	CDS	312	d54699e3478f96b7	145	7137	7206	0
+2329	merD	CDS	363	384b66b794b69c27	143	2947	2984	0
+2330	pcoA	CDS	1818	0af96d4026d196a9	143	4269	4409	0
+2331	pcoB	CDS	891	812dcc3b59342b07	141	3191	3266	0
+2332	cation efflux system protein CusF	CDS	354	e077bd61960accd0	140	3201	3221	0
+2333	traL	CDS	306	179a9c33da36dc61	138	4718	4768	0
+2334	merA	CDS	1695	a39a3ef596c24b36	134	3943	4037	0
+2335	CCDC81 family HU domain 1-containing protein	CDS	231	9dde23a2083719cd	134	10826	11724	0
+2336	chrA	CDS	1206	e5aab737d1f2b913	132	2886	3004	0
+2337	PadR family transcriptional regulator	CDS	306	3158ac03ce01faf6	131	2705	2801	0
+2338	dfrA12	CDS	498	e0273bddb910b778	131	4256	4341	0
+2339	aac(3)-IId	CDS	861	0813cbe87a4b66cd	130	2598	2671	0
+2340	merR	CDS	435	f5bf437af2be1d71	129	3983	4230	0
+2341	silA	CDS	3147	6df875db434386ac	128	5056	5536	0
+2342	mercuric transport protein MerT	CDS	351	cfc66f640dc8b077	127	2900	2999	0
+2343	type II toxin-antitoxin system TacA family antitoxin	CDS	267	3b92188f6f84405b	127	3557	3927	0
+2344	merP	CDS	276	785fb4b8f4b3294a	124	3559	3724	0
+2345	tyrosine-type recombinase/integrase	CDS	741	db68018e8a282482	123	8939	9038	0
+2346	intI1	CDS	1014	191889ffad271aef	122	3364	3849	0
+2347	LysR family transcriptional regulator	CDS	306	4c76925be80f7f8c	122	6281	7403	0
+2348	traK	CDS	729	469f780aee88b2cb	122	6488	6556	0
+2349	merC	CDS	423	f1113290c68efe20	121	3002	3038	0
+2350	traA	CDS	369	ab7e95c1e9c52a5b	120	10650	11055	0
+2351	ccdA	CDS	219	f8cbb3f6702ab9ed	118	4492	4676	0
+2352	type II toxin-antitoxin system RelE/ParE family toxin	CDS	321	49eca986e68e5d93	116	3198	3234	0
+2353	IS91-like element ISCR2 family transposase	CDS	1494	ec8f39a3fffd90fe	115	7577	11512	0
+2354	NAD(+)--rifampin ADP-ribosyltransferase Arr-3	CDS	453	6cfa027c66bdf709	114	2595	2769	0
+2355	translesion error-prone DNA polymerase V autoproteolytic subunit	CDS	438	22d0836ce9e499ba	113	5866	5975	0
+2356	dfrA14	CDS	474	305d7c86bdeda354	113	2749	2841	0
+2357	IS6-like element IS1216 family transposase	CDS	681	292db4b08040c307	111	5315	16195	0
+2358	pcoS	CDS	1401	23f9ff95d28b25d2	110	2513	2568	0
+2359	merR	CDS	456	8b11f4d4a1c22525	110	3122	3355	0
+2360	AAA family ATPase	CDS	543	c88444b0180d43fe	110	3429	3550	0
+2361	DNA cytosine methyltransferase	CDS	1434	b7e5f4ca5a89d964	109	4050	4190	0
+2362	pcoD	CDS	879	b847589e83276f41	108	2919	2943	0
+2363	type II toxin-antitoxin system RelB family anti-toxin	CDS	282	90f43f511cc1581d	108	2457	2594	0
+2364	ISKra4-like element ISKpn19 family transposase	CDS	1392	d2e09d16185760f4	107	2240	2564	0
+2365	Tn3-like element TnAs1 family transposase	CDS	2967	cbd8aefee7ab1938	106	9507	12846	0
+2366	Tn3-like element Tn5403 family transposase	CDS	2898	e2bb0e94dd809e69	105	4590	4989	0
+2367	replication initiation protein	CDS	867	35a165be49e2c486	104	4284	4438	0
+2368	IS1-like element IS1A family transposase	CDS	699	cba99f6a0f17d2a8	103	6617	10164	0
+2369	terC	CDS	1041	587f7277ce5a5ead	101	2150	2161	0
+2370	silP	CDS	2448	46699630295ca38a	101	6976	7863	0
+2371	traQ	CDS	240	19b9644a64db21ab	101	9366	9455	0
+2372	tnpB	CDS	348	7b6cdeec0656d8b6	101	6859	9167	0
+2373	vapB	CDS	231	916ed9d88652f0ea	101	5837	6631	0
+2374	type II toxin-antitoxin system RelE/ParE family toxin	CDS	330	d1d8f043f492cbc0	101	2426	2550	0
+2375	ANT(3'')-Ia family aminoglycoside nucleotidyltransferase AadA2	CDS	792	3eadb9708949647a	98	2877	2961	0
+2376	ISNCY-like element ISKpn21 family transposase	CDS	1404	3978f52e2b4c938a	98	3484	4312	0
+2377	terW	CDS	468	2ca4a8dae2056451	97	1864	1866	0
+2378	type II restriction endonuclease	CDS	1209	ef988b06e073795b	97	3811	3980	0
+2379	traW	CDS	633	96ff3806734e2384	96	11324	11439	0
+2380	silR	CDS	681	dd850bf8cfcc10bb	94	4352	4732	0
+2381	ccdB	CDS	306	59f452acf0e3626f	93	1400	1413	0
+2382	GNAT family N-acetyltransferase	CDS	483	8aa08479fc050758	93	4542	5120	0
+2383	type II toxin-antitoxin system Phd/YefM family antitoxin	CDS	222	9eec4b205e6acfb3	93	1978	1988	0
+2384	merC	CDS	426	27039fc28b824616	91	1886	1954	0
+2385	merP	CDS	276	99d8ad0fe51ed37f	88	2244	2343	0
+2386	antirestriction protein	CDS	426	9e4a29dac676ea41	86	4306	4465	0
+2387	silC	CDS	1386	69d1e0af27d62a53	86	3106	3146	0
+2388	translesion error-prone DNA polymerase V autoproteolytic subunit	CDS	432	4318648d35954d3d	86	8977	9262	0
+2389	traE	CDS	567	a5b6577aa3fb9ba8	85	7061	7134	0
+2390	traF	CDS	753	0bd9098c6f125585	85	10310	10417	0
+2391	traY	CDS	396	e1c1055461c941d3	85	3002	3019	0
+2392	istB	CDS	783	11c9385f23ec0fa0	83	5806	7335	0
+2393	fecE	CDS	768	6064c174ba7c0694	83	7475	10860	0
+2394	vapB	CDS	231	0024484ff2aa4e83	83	2883	2946	0
+2395	IS1 family transposase	CDS	699	5ba230253645bbb3	83	2336	2533	0
+2396	merD	CDS	366	089802c6e7af91f1	83	2678	2885	0
+2397	merE	CDS	237	a28f16b3ed323a7b	83	2562	2676	0
+2398	tnpB	CDS	348	9e620ccd057e2ff1	83	8392	12991	0
+2399	conjugal transfer protein TrbD	CDS	198	4957c597a9f419d3	82	5282	5332	0
+2400	trhB	CDS	1356	c5b4470b8b87849a	81	3065	3079	0
+2401	Hha/YmoA family nucleoid-associated regulatory protein	CDS	213	20b4326d8e5a066a	81	4461	4501	0
+2402	ISL3-like element ISKox3 family transposase	CDS	1221	ed514eb47e1a013d	81	2472	2697	0
+2403	cutA	CDS	330	c2b04c369fc15693	80	1799	1840	0
+2404	conjugal transfer protein	CDS	348	01025193da48d8aa	80	4200	4235	0
+2405	silS	CDS	1476	2bd6affb0c97d4e7	80	2184	2237	0
+2406	hdtA	CDS	453	f68cd7c33d097fe0	80	2894	2902	0
+2407	DNA polymerase III subunit theta	CDS	255	ecb78922000df91f	80	4427	4773	0
+2408	TraE/TraK family type IV conjugative transfer system protein	CDS	789	10bebd81637a71c0	79	2904	2917	0
+2409	IS5-like element IS903B family transposase	CDS	969	de8c0649a0daf39f	79	8467	12266	0
+2410	traR	CDS	222	327fe0a942436a3c	79	4218	4254	0
+2411	conjugal transfer protein TrbE	CDS	255	d74ed4163a1ed919	79	3368	3402	0
+2412	type II toxin-antitoxin system VapC family toxin	CDS	417	85863d159521e8eb	79	7038	7562	0
+2413	IS110-like element IS5075 family transposase	CDS	1005	71bd82f2984401a3	79	2491	3277	0
+2414	terB	CDS	456	bb7acdeaf9aad543	79	3885	3892	0
+2415	terD	CDS	579	aaeae8b76a4a4bc8	79	2160	3930	0
+2416	dfrA17	CDS	474	b7932b561314a8d0	78	1623	1679	0
+2417	HAD family hydrolase	CDS	774	0fe02d1000f718ca	78	4067	4073	0
+2418	sitB	CDS	828	6afd7c34738c7337	78	3132	3255	0
+2419	RepB family plasmid replication initiator protein	CDS	978	c77f8c63da434753	77	7891	8003	0
+2420	trbG	CDS	252	a6a5ccf79c2af7ed	76	2733	2753	0
+2421	traM	CDS	384	bae29ddb0b9c7842	76	7285	7364	0
+2422	sopA	CDS	1167	329ef802e8099876	76	4791	4893	0
+2423	ANT(3'')-Ia family aminoglycoside nucleotidyltransferase AadA5	CDS	789	794538a2b792f5d0	75	1553	1603	0
+2424	type II toxin-antitoxin system VapC family toxin	CDS	417	8f3fdae4e794b446	75	1340	1885	0
+2425	nucleotide-binding protein	CDS	663	4596c32b1c9a226b	75	3534	3576	0
+2426	traH	CDS	459	5a62ec697a20bf71	75	3281	3331	0
+2427	relE	CDS	288	f2ffe1f3f1e914a4	74	5874	6304	0
+2428	RepB family plasmid replication initiator protein	CDS	1011	143703ca6ca08be4	74	10772	12873	0
+2429	psiB	CDS	435	17ced545b218c0b7	73	9152	9320	0
+2430	ABC transporter ATP-binding protein	CDS	696	976bcf72120f6d2a	73	15572	32795	0
+2431	DNA polymerase III subunit theta	CDS	255	6275cb876eb1ddb6	72	1879	1889	0
+2432	merA	CDS	1686	454d7df9efabb28d	72	3833	4037	0
+2433	traS	CDS	189	46590f85b68d42d7	71	1738	1751	0
+2434	IS110 family RNA-guided transposase	CDS	1077	8daf1bfcd7149b15	71	2540	2963	0
+2435	ATP-binding protein	CDS	1059	c85c72af6cd2d7ba	71	2896	2911	0
+2436	transcriptional regulator	CDS	297	a4f39c80aea6e469	71	1801	1884	0
+2437	iron transporter	CDS	528	ecbfd699f27e3bd8	71	1280	1298	0
+2438	sitD	CDS	858	8e9016b5e5b6dd65	71	1619	1639	0
+2439	ATP-dependent nuclease	CDS	1566	f828de73d03c0445	70	1126	1139	0
+2440	ddp1	CDS	546	ee05c02c773349b0	70	2087	2118	0
+2441	traQ	CDS	528	210263f8708d8ddc	70	4158	4183	0
+2442	antirestriction protein KlcA(HS)	CDS	426	620c22576d496b25	70	2098	2188	0
+2443	iucA	CDS	1725	30f2360f50583934	70	1333	1344	0
+2444	AAA family ATPase	CDS	1263	4b8c583658747836	69	1302	1317	0
+2445	TrbM/KikA/MpfK family conjugal transfer protein	CDS	315	0ba74c926e0507e7	69	5227	5308	0
+2446	MerR family transcriptional regulator	CDS	198	223ff0727b6499d8	69	1144	1157	0
+2447	virB10	CDS	1215	750d8b05d4b0af64	69	3053	3096	0
+2448	EexN family lipoprotein	CDS	258	8909cc6cefd0132e	69	2377	2406	0
+2449	type IV secretion system protein	CDS	771	4734eb67ce0f796b	69	2940	2979	0
+2450	mobP1	CDS	1161	c0bf6d8446a6776e	69	0	0	0
+2451	replication initiation protein	CDS	1014	8407d2cbf90f871d	69	3095	3146	0
+2452	nikA	CDS	333	4506a072bcb6b6b1	69	3748	3909	0
+2453	trbB	CDS	558	dccbf3bd8da1bbf4	69	3754	3803	0
+2454	traE	CDS	567	acecac02777bd28b	69	4630	4693	0
+2455	silS	CDS	1476	110e98dc17018c61	69	2064	2081	0
+2456	terC	CDS	1041	bebce64106bc6672	69	1876	1880	0
+2457	ABC transporter permease	CDS	1284	f430a79aea2609c5	69	1278	1295	0
+2458	Fe-S-containing protein	CDS	1380	00a94c7f100b337d	69	1271	1287	0
+2459	crcB	CDS	381	60655ab45d40f200	69	1434	1451	0
+2460	TrbG/VirB9 family P-type conjugative transfer protein	CDS	930	36df4c984f8bcc2c	68	3227	3269	0
+2461	site-specific integrase	CDS	807	a3dcc145243cf670	68	8647	8862	0
+2462	silE	CDS	432	bbb1b10d68d6f710	68	1263	1263	0
+2463	traU	CDS	993	6b5362e996823801	68	6837	6976	0
+2464	plasmid SOS inhibition protein A	CDS	729	0e6f151e7fcd5f37	68	4913	5001	0
+2465	VirB8 family type IV secretion system protein	CDS	729	90b26b07dbf1753a	68	3075	3121	0
+2466	iucC	CDS	1743	d3c5e64f5c30955b	68	1314	1322	0
+2467	arsR	CDS	354	863dc6c5647abd42	68	1099	1128	0
+2468	Tn3 family transposase	CDS	2973	32115a6e9b6702b9	67	3062	3212	0
+2469	type IA DNA topoisomerase	CDS	2328	06fffea4b9034579	67	4642	4705	0
+2470	hha	CDS	210	1321306a9328aa65	67	5405	5461	0
+2471	DeoR/GlpR family DNA-binding transcription regulator	CDS	762	a7a2f8783f42ffd0	66	2686	2894	0
+2472	mobI	CDS	486	474ae1f37e30143e	66	3846	3880	0
+2473	PilN family type IVB pilus formation outer membrane protein	CDS	1683	936fa4f7151d7d5f	66	3818	3873	0
+2474	transcriptional regulator ProR	CDS	303	1889a29bf597c474	65	2852	2964	0
+2475	DNA methylase	CDS	702	d791839c3e8e7c3d	65	3067	3134	0
+2476	ABC transporter ATP-binding protein	CDS	1734	9348038d1ebcbb88	65	2950	4028	0
+2477	IS481-like element ISKpn27 family transposase	CDS	981	85265662f618314e	65	1890	2155	0
+2478	ANR family transcriptional regulator	CDS	213	07d9c29c1faab7e8	65	2071	2088	0
+2479	ParB/RepB/Spo0J family partition protein	CDS	1182	a29539c12591c110	64	1685	1690	0
+2480	trhH	CDS	1416	89d92e50b5299160	64	2636	2644	0
+2481	HumD family translesion DNA polymerase	CDS	357	8b2a7e2e2f0ff4de	64	2275	2299	0
+2482	transposase	CDS	264	3981d506888f23a7	64	1685	1788	0
+2483	C2H2-type zinc finger protein	CDS	327	fe964df12bb95796	64	1187	1215	0
+2484	silB	CDS	1293	46e06440756983a3	64	3624	3669	0
+2485	N-6 DNA methylase	CDS	636	98dfbcea34ad577b	63	1612	1618	0
+2486	virB11	CDS	1035	6c5de55bed279e25	63	4322	4415	0
+2487	ArsR/SmtB family transcription factor	CDS	327	7924aa4367c9fdab	63	3270	3530	0
+2488	sigma-70 family RNA polymerase sigma factor	CDS	546	c7953cb1005b0522	63	1806	1818	0
+2489	arsC	CDS	426	08736c514b82e88f	63	3523	3895	0
+2490	arsB	CDS	1290	bca72b327ef81869	63	1950	2087	0
+2491	ANTAR domain-containing response regulator	CDS	594	372f7b5fec9d9346	63	947	950	0
+2492	tnpA	CDS	426	05280b664fa7b4bc	63	7557	10514	0
+2493	Tn3-like element Tn3 family transposase	CDS	3006	4171a58285773c63	63	12927	15878	0
+2494	parM	CDS	963	76a7d8b68017f2d7	63	2844	2872	0
+2495	tyrosine-type recombinase/integrase	CDS	1011	8acccafb926f328b	62	3018	3037	0
+2496	flagellar transcriptional regulator FlhD	CDS	609	3131b08f238e21af	62	1501	1515	0
+2497	mobI	CDS	540	f143bb4928e39fb4	62	1578	1580	0
+2498	type-F conjugative transfer system secretin TraK	CDS	918	35b89b129460f3ae	62	1833	1850	0
+2499	YkgJ family cysteine cluster protein	CDS	651	a0a38f999166bedd	62	1278	1294	0
+2500	arsD	CDS	363	bbac67498bc6ce41	62	1881	2055	0
+2501	zinc metalloprotease HtpX	CDS	963	80df87f6a7861604	62	1746	1781	0
+2502	IS5-like element ISKpn26 family transposase	CDS	981	ea143d407ff5d975	62	1833	2469	0
+2503	IS1 family transposase	CDS	699	4e4c693b9bd11188	62	6830	10836	0
+2504	antirestriction protein ArdA	CDS	507	4ac0020a7b99a6fd	62	4173	4530	0
+2505	MFS transporter	CDS	1194	ea6be899be0aaf4f	62	1314	1322	0
+2506	DNA-binding protein	CDS	1041	52afd7e2b7f1c124	61	1441	1453	0
+2507	traF	CDS	1041	861b7aec9cbdd9c8	61	2263	2286	0
+2508	FlhC family transcriptional regulator	CDS	552	7d6f9d2b34c75f61	61	1557	1569	0
+2509	H-NS family histone-like protein	CDS	420	68a890d7ccfdf56f	61	1509	1511	0
+2510	traV	CDS	579	446cc24d648e2311	61	1903	1926	0
+2511	Mph(E) family macrolide 2'-phosphotransferase	CDS	885	4e708336b2e13b29	61	1557	1623	0
+2512	IS5-like element ISKpn26 family transposase	CDS	981	3fdb630e2094bb3e	61	5582	8315	0
+2513	arsA	CDS	1752	acc3d3827b37d993	61	1905	1955	0
+2514	arsR	CDS	351	3b790d50e0669327	61	1945	1998	0
+2515	ABC transporter permease	CDS	921	a6b1076862af34c6	61	3829	6013	0
+2516	IS3 family transposase	CDS	1209	6c0ef33278763cb7	61	2490	2929	0
+2517	VirB4 family type IV secretion/conjugal transfer ATPase	CDS	2754	852752837b606947	61	3772	3829	0
+2518	uilS	CDS	861	e6104199e3d04c28	61	3291	3336	0
+2519	traA	CDS	318	a4bc1f0e6f9a0b4c	60	1756	1813	0
+2520	msr(E)	CDS	1476	c411a7cf0c10dda2	60	1686	1739	0
+2521	traT	CDS	732	018c1a07e5fc0c81	60	3275	3419	0
+2522	pcoE	CDS	435	d577547a3a3de857	60	2068	2088	0
+2523	ardK	CDS	342	7ab297e5e77b034a	60	1722	1865	0
+2524	conjugal transfer protein TraH	CDS	1434	8f3c293317fc8c6a	59	1759	1767	0
+2525	single-stranded DNA-binding protein	CDS	528	5321089e225fc405	59	15265	16122	0
+2526	traT	CDS	732	794df81bf333f3e7	59	7088	7174	0
+2527	sul3	CDS	792	a66206470f80bbcb	59	1318	1330	0
+2528	traB	CDS	1428	79777efdce2b8e63	58	10885	11005	0
+2529	site-specific integrase	CDS	777	d6e3edc394dad561	58	8215	8494	0
+2530	DNA cytosine methyltransferase	CDS	1428	583285e25821ca6c	58	1964	1990	0
+2531	sitC	CDS	858	c7b992068391864c	58	1609	1634	0
+2532	traP	CDS	591	5ed236235cd460b6	58	5677	5790	0
+2533	groES	CDS	291	f5dec7f5d94e8f65	57	1281	1314	0
+2534	traJ	CDS	690	dba4db50b2352a53	57	1850	1861	0
+2535	hsp20	CDS	570	58c224d00ca4a47f	57	2023	2460	0
+2536	sopA	CDS	1167	0e224db168657a83	57	2572	2579	0
+2537	replication regulatory protein RepA	CDS	255	37c9303d2448c30b	57	5531	5573	0
+2538	traH	CDS	1374	421ece4704ec11f8	57	10932	11068	0
+2539	pilM	CDS	438	9b36875b2a68e6bd	56	2562	2588	0
+2540	DNA-binding protein	CDS	495	d07ad1f44a94beb9	56	4663	4932	0
+2541	ABC transporter substrate-binding protein	CDS	1605	6a525ca8750c094a	56	1311	1326	0
+2542	antimicrobial resistance protein Mig-14	CDS	903	0f51fc50cac60a2d	56	1236	1246	0
+2543	DNA methylase	CDS	684	3031c0e66eadb17a	56	10996	11357	0
+2544	IS5-like element IS5 family transposase	CDS	981	eec423307503d70c	56	3103	4107	0
+2545	SDR family oxidoreductase	CDS	864	85b98f2d6f73cd08	56	2107	2254	0
+2546	trbI	CDS	387	a6b54083eaafb7c0	56	6471	6523	0
+2547	TrbG/VirB9 family P-type conjugative transfer protein	CDS	885	0bba8cc8ba5d9bc8	55	2191	2224	0
+2548	clpK	CDS	2796	fedd59f815efe2cf	55	2256	2309	0
+2549	transporter substrate-binding protein	CDS	1128	bf95bee912b4e06c	55	1060	1068	0
+2550	fecC	CDS	999	ad915793b14c4f56	55	1841	1881	0
+2551	type II toxin-antitoxin system Phd/YefM family antitoxin	CDS	156	01c2437d5bc830ad	55	5268	5595	0
+2552	PcoE/SilE family metal-binding protein	CDS	435	59bcda5d929de918	55	1373	1406	0
+2553	tnpA	CDS	678	c597f11d5442b46f	55	2725	4176	0
+2554	IS1182-like element ISKpn6 family transposase	CDS	1320	508b64d4a1852085	54	2823	3094	0
+2555	type A-2 chloramphenicol O-acetyltransferase CatII	CDS	642	421c405cc3c23805	54	933	968	0
+2556	methyltransferase	CDS	564	2a7cfcde700d7167	54	5393	5440	0
+2557	H-NS family nucleoid-associated regulatory protein	CDS	411	867e6139b9e478d6	54	793	795	0
+2558	icmT	CDS	261	29a7f726b3bd1af7	54	4196	4246	0
+2559	fecD	CDS	957	31cc3e4fb979b026	54	2369	2674	0
+2560	uilS	CDS	861	09548c13e6ea58f8	54	1332	1337	0
+2561	Tn3-like element IS3000 family transposase	CDS	3018	303f533fffba116c	53	4423	5102	0
+2562	plasmid segregation protein ParM	CDS	981	8b1b53bfce913378	53	1638	1648	0
+2563	fertility inhibition protein FinO	CDS	594	23500fd2b4cebe82	53	4426	4486	0
+2564	istB	CDS	780	09b8459934c563fb	53	7001	9129	0
+2565	TlpA family protein disulfide reductase	CDS	486	7dc3917eff0dfe5b	53	1346	1369	0
+2566	def	CDS	510	d4f29e62bc3382b0	53	1835	1847	0
+2567	dfrA27	CDS	474	c4e803a2b6773fff	53	769	789	0
+2568	traX	CDS	747	f6b05808a3fe75f0	53	12685	12878	0
+2569	ddp1	CDS	354	dd07ecea2471915d	52	2621	2660	0
+2570	IS6-like element IS1006 family transposase	CDS	705	e58fbe07e28b6b4a	52	2019	3333	0
+2571	aac(3)-IIe	CDS	861	bb85561a5ee95c28	52	1197	1223	0
+2572	pcoS	CDS	1401	0b572937db5ac238	52	1961	1980	0
+2573	tetC	CDS	594	e46f004c643e61b0	52	1148	1182	0
+2574	parM	CDS	972	c9eb804a463d5643	52	7920	7995	0
+2575	FTR1 family iron permease	CDS	1887	975c79acb4c5c880	52	1273	1294	0
+2576	sitA	CDS	915	9e9c53609100b560	52	1710	1730	0
+2577	helicase UvrD	CDS	1023	35ae397614f8b991	52	2781	2798	0
+2578	ATP-dependent nuclease	CDS	1563	91d80337b8995abe	52	2165	2217	0
+2579	qac	CDS	333	2e84fa558784deaf	52	3543	3944	0
+2580	Lrp/AsnC family transcriptional regulator	CDS	462	d67baa8968bb3ba5	52	2016	2098	0
+2581	YdgH/BhsA/McbA-like domain containing protein	CDS	261	a105db52a48e6eb7	52	1426	1546	0
+2582	ANT(3'')-Ia family aminoglycoside nucleotidyltransferase AadA16	CDS	846	ab93b1bff58d72a7	52	982	1020	0
+2583	DNA replication terminus site-binding protein	CDS	876	001112fcc403d2da	51	1878	1891	0
+2584	virB10	CDS	1161	76f5500d6f4da49d	51	3196	3237	0
+2585	relB	CDS	240	623c163d8500a64c	51	1690	1747	0
+2586	istA	CDS	1023	d37b8ffc1b24e0b6	51	5096	6042	0
+2587	helix-turn-helix transcriptional regulator	CDS	288	54d4f9710b187e35	51	1407	1411	0
+2588	Tn3-like element TnAs3 family transposase	CDS	2967	f62b404e234edce6	51	3246	3372	0
+2589	ParB/RepB/Spo0J family plasmid partition protein	CDS	972	885516d414c4a441	51	3304	3320	0
+2590	istA	CDS	1026	ebc28a24ad35c42d	51	3285	3919	0
+2591	ardB	CDS	426	c18183e96d7c0d03	51	1268	1286	0
+2592	omptin family outer membrane protease	CDS	954	a0a2c6e6f383a98b	51	1807	1845	0
+2593	Na(+)-translocating NADH-quinone reductase subunit C	CDS	762	538b3522f34aebf0	51	1278	1298	0
+2594	protein disulfide oxidoreductase	CDS	507	7fc296c2026a2d7c	51	1148	1164	0
+2595	ParB/RepB/Spo0J family plasmid partition protein	CDS	972	2d617f696f7321c7	51	2254	2264	0
+2596	iutA	CDS	2202	fff94bfeb20026c6	51	1271	1277	0
+2597	iucC	CDS	1734	2e54ebea379a728b	51	1405	1408	0
+2598	iucB	CDS	948	ba55ff6e4c1481cb	51	1397	1400	0
+2599	c-type lysozyme inhibitor	CDS	318	9ce71fc1326254d3	51	1339	1343	0
+2600	Fe3+-siderophore ABC transporter permease	CDS	447	0c9916cb61b0ffba	50	1531	1533	0
+2601	chromosome segregation protein ParM	CDS	294	1e75e023764bf117	50	1919	1929	0
+2602	transcriptional regulator	CDS	549	8b12c90702824082	50	1419	1424	0
+2603	molybdopterin-guanine dinucleotide biosynthesis protein MobC	CDS	336	11ac5f84198a824e	50	4477	4513	0
+2604	tnpR	CDS	1716	f20c4f8b8fa5c016	50	1421	1696	0
+2605	RES family NAD+ phosphorylase	CDS	471	37d82c2af59ff8c4	50	2595	2778	0
+2606	ISKra4-like element ISKpn19 family transposase	CDS	1392	e9c1f812838ea402	50	1068	1177	0
+2607	HU family DNA-binding protein	CDS	273	91eb8a95b1313970	49	4399	4805	0
+2608	plasmid SOS inhibition protein A	CDS	720	48eafb24e96a6d34	49	10476	10888	0
+2609	lacI	CDS	1083	6a4718348ed53e90	49	1537	1596	0
+2610	mucA	CDS	441	5a7e12a7e8c3d81a	49	4584	4637	0
+2611	phospholipase D family nuclease	CDS	534	332be38919a5ff78	49	8450	8751	0
+2612	iss	CDS	294	e77195f4ad4239a4	49	1085	1101	0
+2613	silE	CDS	432	6d53473c8e345a60	49	2789	2807	0
+2614	Hha/YmoA family nucleoid-associated regulatory protein	CDS	231	e388877cf3c4b414	49	1341	1347	0
+2615	traV	CDS	516	84404231773cc605	49	10256	10355	0
+2616	terE	CDS	576	25a2a811801670c3	49	1592	1631	0
+2617	IS110 family RNA-guided transposase	CDS	996	1d825f085f6fd560	49	3817	4987	0
+2618	TetR/AcrR family transcriptional regulator	CDS	561	f1432fe48efb9957	49	1511	1527	0
+2619	trbJ	CDS	348	24236a09fb13d6b7	49	2255	2274	0
+2620	M14 family metallopeptidase	CDS	852	f577b11fb6a2d7b9	49	1108	1112	0
+2621	IS1-like element IS1A family transposase	CDS	699	bef61778cd8ba383	49	2758	5592	0
+2622	yfbR	CDS	606	8a1a2db67aba5145	48	1200	1206	0
+2623	S49 family peptidase	CDS	960	e98a738778b32033	48	1800	1801	0
+2624	blaI	CDS	381	06064409f7fe1b6a	48	1259	1317	0
+2625	psiB	CDS	432	5df3ef65f44affd5	48	5215	5682	0
+2626	Xre family toxin-antitoxin system antitoxin	CDS	444	641e28ef6aa6a85e	48	2320	2367	0
+2627	iucA	CDS	1725	dbc38b2e4835cbd1	48	1369	1371	0
+2628	traY	CDS	228	401002cb92da753a	48	7441	7768	0
+2629	iroB	CDS	1116	0219a48997bbeee7	48	1391	1418	0
+2630	nitrite reductase	CDS	519	528cf8233f244717	47	1505	1507	0
+2631	single-stranded DNA-binding protein	CDS	531	ba94a1fd058805c4	47	2457	2555	0
+2632	bet	CDS	990	de183dc1d1fb7bca	47	1224	1226	0
+2633	YqaJ viral recombinase family nuclease	CDS	1011	45e8d07ebf43cf7c	47	1480	1486	0
+2634	terD	CDS	579	072dd58305c4c71e	47	1960	5472	0
+2635	ccdA	CDS	219	e96f2247f38daa36	47	3316	3358	0
+2636	repHI2	CDS	1089	a5865470d665a9e8	47	927	929	0
+2637	ltrA	CDS	1509	0fdce6f06b5f4e34	47	4237	6013	0
+2638	pemI	CDS	258	25ac45bc471e122c	47	1090	1102	0
+2639	IS5 family transposase	CDS	969	2983c5b74d156cb5	47	4857	6693	0
+2640	replication regulatory protein RepA	CDS	249	d6e8c297dda83fe8	47	8281	8374	0
+2641	type II toxin-antitoxin system ParD family antitoxin	CDS	180	2eadfef9ecfdb51f	47	1325	1454	0
+2642	KAP family P-loop NTPase fold protein	CDS	2226	6d759fe764a32fb4	47	1781	1789	0
+2643	MFS transporter	CDS	1200	b44898dd926d93c9	47	1328	1330	0
+2644	IS5 family transposase	CDS	969	18c94ac98575ae26	47	1241	2783	0
+2645	3'-5' exonuclease	CDS	870	8ae581096da24982	46	3597	3653	0
+2646	type I toxin-antitoxin system Hok/Gef family toxin	CDS	162	897fec45bc0585aa	46	13284	14070	0
+2647	repC	CDS	852	48fc4277d3cbac55	46	1615	1663	0
+2648	traJ	CDS	1149	11142071207ebe25	46	4525	4584	0
+2649	16S rRNA (guanine(1405)-N(7))-methyltransferase RmtB1	CDS	756	80af3eb2d14201ad	46	2078	2118	0
+2650	hemB	CDS	1023	85a83ce66cf7b53e	46	1171	1173	0
+2651	IS6 family transposase	CDS	753	d0f157c791f9b112	45	1165	1379	0
+2652	type II toxin-antitoxin system HipA family toxin	CDS	1326	3027a598cb57d7ba	45	1174	1175	0
+2653	type II toxin-antitoxin system death-on-curing family toxin	CDS	381	78589896bc57c7c4	45	2219	2237	0
+2654	cyclophilin-like fold protein	CDS	480	5587884e2a86ed39	45	1031	1034	0
+2655	ABC transporter substrate-binding protein	CDS	1527	d814dc8839101536	45	1050	1051	0
+2656	dihydroorotase	CDS	1347	21a783ef50cf8ca8	45	1159	1160	0
+2657	cadR	CDS	435	f971531d5d1e79ee	45	3165	3883	0
+2658	tet(A)	CDS	1200	a62088b6a54c80aa	45	1806	1857	0
+2659	PilI type IV pilus biogenesis protein	CDS	255	c371b3d543c44527	44	1789	1800	0
+2660	division plane positioning ATPase MipZ	CDS	645	c7d5a80049d45198	44	2373	2456	0
+2661	aac(3)-IVa	CDS	777	8bd0c945ee5f272c	44	962	980	0
+2662	ampR	CDS	876	e61395e029177ad5	44	2584	2950	0
+2663	htdT	CDS	753	4360f8a0a407963f	44	925	933	0
+2664	trhF	CDS	513	a54dab40bb2c0dca	44	1035	1042	0
+2665	hha	CDS	207	147b6d1a8c04aaf0	44	4809	4974	0
+2666	pemK-mt	CDS	333	ed808f6c58c28f72	44	1303	1369	0
+2667	ISNCY family transposase	CDS	1341	50eb4689f2b22ae7	44	1003	1038	0
+2668	traM	CDS	384	e831da22bb4d8080	44	3777	4210	0
+2669	trbI	CDS	390	ef9d8d14ceb824e1	44	3805	3846	0
+2670	Fur family transcriptional regulator	CDS	501	5597c3da637012dc	44	1041	1041	0
+2671	hisI	CDS	402	0ad803795d77d5cc	44	1377	2242	0
+2672	ATPase, T2SS/T4P/T4SS family	CDS	996	1aa06b923b17ee9f	43	4012	4084	0
+2673	trhV	CDS	951	dc7e89564bc1a295	43	2233	2242	0
+2674	phospholipase D family nuclease	CDS	552	db3a965d16f75a9f	43	2961	3002	0
+2675	DotI/IcmL family type IV secretion protein	CDS	693	02eaaf8e2a9f2868	43	3313	3347	0
+2676	hypA	CDS	366	434dd7b51cf88292	43	947	1011	0
+2677	floR	CDS	1215	af039cf944a64f06	43	3049	3146	0
+2678	type-F conjugative transfer system secretin TraK	CDS	1272	d4ab6f62a1eef785	43	2910	2920	0
+2679	traP	CDS	705	1ae060a8e1bb2624	43	2674	2697	0
+2680	DotD/TraH family lipoprotein	CDS	501	b90d2d0cef85d148	43	948	953	0
+2681	VirB3 family type IV secretion system protein	CDS	318	e8b8d7a5c4a0d56d	43	1380	1395	0
+2682	SDR family oxidoreductase	CDS	1110	284512cf9ab7e20c	43	1136	1142	0
+2683	stbA	CDS	387	e130e65a9e3f24a4	43	1022	1040	0
+2684	iucB	CDS	948	b92e94d5f2dbbf57	43	1296	1303	0
+2685	iutA	CDS	2202	a99011d3b74c5517	43	1512	1521	0
+2686	IS4-like element IS421 family transposase	CDS	1113	c701672df690d820	43	1398	1591	0
+2687	FecCD family ABC transporter permease	CDS	1005	5b1e80aedec844bb	43	1913	1942	0
+2688	repE	CDS	756	949b631f86e79ccc	43	1189	1204	0
+2689	methyltransferase	CDS	564	ac91cee59f0fed05	43	6119	6215	0
+2690	type II toxin-antitoxin system HigB family toxin	CDS	312	79069fe842520c97	43	1536	1559	0
+2691	lspA	CDS	1077	9430e82118e27a47	43	1006	1013	0
+2692	Tn3 family transposase	CDS	2958	4f585b7da3033d85	43	1492	1527	0
+2693	extended-spectrum class A beta-lactamase CTX-M-14	CDS	876	7e6382813fa75783	43	1587	1627	0
+2694	merT	CDS	366	c459815c605eb3fb	43	3008	3181	0
+2695	IS110-like element IS4321 family transposase	CDS	1005	222ea19615bab3dc	42	938	1314	0
+2696	conjugal transfer protein TrbE	CDS	258	886041ce409835aa	42	5305	5348	0
+2697	trhU	CDS	1056	78249f318749410b	42	2494	2514	0
+2698	VirB8 family type IV secretion system protein	CDS	699	e9ca3d10c3469484	42	1976	2003	0
+2699	ANT(3'')-Ia family aminoglycoside nucleotidyltransferase AadA2	CDS	792	042afc0d0ea9a5f6	42	1172	1251	0
+2700	methyl-accepting chemotaxis protein	CDS	1578	03b046e0176806ae	42	2518	2899	0
+2701	ardR	CDS	405	e2c60a6f4bbdd092	42	1173	1189	0
+2702	HAD family hydrolase	CDS	636	815971d0be32403a	42	2159	2162	0
+2703	IS1182-like element ISCfr1 family transposase	CDS	1371	ad3d7ef7a9d10395	42	1497	1583	0
+2704	aldo/keto reductase	CDS	840	33b12844feb9f90a	42	1522	1582	0
+2705	groL	CDS	1641	8e08740b7bb7796a	41	1835	1888	0
+2706	arsC	CDS	426	66c2583d61e87aae	41	859	865	0
+2707	silB	CDS	1293	89a06fa180b0eecd	41	889	892	0
+2708	quinolone resistance pentapeptide repeat protein QnrB1	CDS	645	32c79c762cdbc490	41	1585	1665	0
+2709	trbC	CDS	639	792a88591b47e4eb	41	4350	4399	0
+2710	htdO	CDS	462	43d83afc3c119fa4	41	942	947	0
+2711	traX	CDS	585	74759895431f4ca0	41	3145	3167	0
+2712	terE	CDS	576	60fddd0756c36dd9	41	2338	2340	0
+2713	arsD	CDS	363	5e739bf1ee1a4ecc	41	2479	2564	0
+2714	senB	CDS	1176	8ba4959cb9716887	41	845	851	0
+2715	ChaN family lipoprotein	CDS	876	fb75731e683b016d	41	816	829	0
+2716	IS66-like element ISKox1 family transposase	CDS	1593	02a2b57470578212	41	5998	8624	0
+2717	pcoD	CDS	879	0ce03c075163d1fd	41	926	947	0
+2718	colicin E1 family microcin immunity protein	CDS	336	1ce20d86c2f1e326	41	1650	1662	0
+2719	yfaE	CDS	225	2c1368c8d3ea0b5a	40	2199	2205	0
+2720	arsH	CDS	705	ec0846578c0e371f	40	976	1001	0
+2721	universal stress protein	CDS	828	c74f7372decb883b	40	859	869	0
+2722	arsH	CDS	714	462287d92234f173	40	2487	2597	0
+2723	LysR family transcriptional regulator	CDS	870	9a66e05635a8b389	40	1057	1071	0
+2724	phnD	CDS	864	92df8b242e6bf0d6	40	882	888	0
+2725	fertility inhibition protein FinO	CDS	561	257283b5371e8593	40	7891	8017	0
+2726	cmi	CDS	354	6a306029507fb3a1	40	1092	1116	0
+2727	CobW family GTP-binding protein	CDS	1200	25836471bc1d87d1	40	1348	2324	0
+2728	IS3 family transposase	CDS	1071	77cd296adbc9f001	40	6408	9388	0
+2729	ABC transporter permease subunit	CDS	1776	3df08e745f3b291e	40	1009	1010	0
+2730	MDR family MFS transporter	CDS	1245	c031911410c041cf	40	1471	1485	0
+2731	IS91 family transposase	CDS	1200	751de6f6f85da4f1	40	5545	10601	0
+2732	yacB	CDS	279	e46a35a23ad9f02c	39	3840	4239	0
+2733	ptxD	CDS	1011	ed882dc352d2b318	39	1609	1661	0
+2734	sensor domain-containing diguanylate cyclase	CDS	948	039420a7837c8f6b	39	2954	3033	0
+2735	trbG	CDS	252	4d494dfc85e02804	39	771	776	0
+2736	DNA adenine methylase	CDS	813	02ba7dc2f3327f69	39	1046	1067	0
+2737	TrbC family F-type conjugative pilus assembly protein	CDS	1512	c39010c8a772e8db	39	1292	1304	0
+2738	CobW family GTP-binding protein	CDS	1194	e148c750a1938608	39	891	904	0
+2739	IS3-like element ISKpn8 family transposase	CDS	1371	8f2e95b65f27ee74	39	1972	2202	0
+2740	ParA family plasmid-partitioning AAA ATPase	CDS	627	1e44c458604c7a7b	39	2872	2904	0
+2741	type II toxin-antitoxin system TacA family antitoxin	CDS	279	bc2ab2964cc3a972	39	1732	1739	0
+2742	class I SAM-dependent methyltransferase	CDS	708	378e7facde938bc0	39	1438	2453	0
+2743	trbB	CDS	546	fc35434abd54c287	39	6736	6795	0
+2744	Rpn family recombination-promoting nuclease/putative transposase	CDS	930	abfb23e61c1421fd	39	7003	7747	0
+2745	H-NS family histone-like protein	CDS	399	dc9d8d7c89c7f9bd	39	6702	6961	0
+2746	arsenic transporter	CDS	1290	85c12649110fbda1	38	1251	1279	0
+2747	repHI2	CDS	1089	e8e597cada340539	38	866	866	0
+2748	trhF	CDS	513	0d439c5f4ac66ce4	38	2209	2210	0
+2749	SulP family inorganic anion transporter	CDS	1479	e6f0cb77afbfe94f	38	1417	1468	0
+2750	IS3-like element IS150 family transposase	CDS	1371	63bafb5c4cda89d7	38	1768	1916	0
+2751	conjugal transfer protein TraC	CDS	684	c0e4cfbb659929f0	38	2882	2911	0
+2752	conjugal transfer protein TraF	CDS	1203	14e685921f78fb1a	38	2578	2624	0
+2753	traU	CDS	960	5508a43e4635928b	38	4830	4879	0
+2754	IS1-like element IS1X3 family transposase	CDS	699	63a3066387549e70	38	3012	3230	0
+2755	PP2C family serine/threonine-protein phosphatase	CDS	1638	4319bf5374b55f79	38	1820	1824	0
+2756	traK	CDS	741	37784fd77afa04f3	38	4496	4537	0
+2757	traI	CDS	1980	359f31a9a5e2e2b6	38	1683	1693	0
+2758	traR	CDS	222	ca0e3947f03392da	38	1268	1275	0
+2759	ArsR/SmtB family transcription factor	CDS	687	830e5bd1f055557c	38	1314	1328	0
+2760	ParA family plasmid-partitioning AAA ATPase	CDS	627	db257abacc46aff3	38	1668	1683	0
+2761	eexN	CDS	228	26e5f868aace63fd	38	1297	1312	0
+2762	glgB	CDS	2193	cc8e0816e99a6ffc	38	883	896	0
+2763	ParB/RepB/Spo0J family partition protein	CDS	1032	3dd02652e2aeb8f7	38	1159	1175	0
+2764	zigA	CDS	1221	4a635a6ebdc9d318	38	1437	1617	0
+2765	dksA	CDS	423	766c01a35c97aaf6	38	1599	1605	0
+2766	MSMEG_0572/Sll0783 family nitrogen starvation response protein	CDS	483	eff79b74602dbae7	38	801	802	0
+2767	TonB-dependent receptor, heme/hemoglobin family	CDS	1971	a3100169dbb681b0	38	1269	1285	0
+2768	trhU	CDS	1056	71fdcb93657e36df	37	1964	1968	0
+2769	traW	CDS	1209	b03dc9ff22c942ae	37	4263	4290	0
+2770	universal stress protein	CDS	828	0de774eda77e986e	37	1184	1206	0
+2771	repA	CDS	858	15856addafa862a0	37	12265	12863	0
+2772	copM	CDS	351	2d2bf9f5473750f3	37	1258	1304	0
+2773	type II toxin-antitoxin system HicB family antitoxin	CDS	459	e55197ea543e890e	37	1842	1861	0
+2774	terA	CDS	1152	c48bc24e59f9d949	37	3882	4052	0
+2775	IS66-like element ISEc23 family transposase	CDS	1614	fcf0f396a5807862	37	7063	10055	0
+2776	IS256-like element ISEf1 family transposase	CDS	1179	fb18c18891696b9a	36	3580	5826	0
+2777	ltnD	CDS	903	8d04b9e25ab4f6fe	36	1765	1889	0
+2778	S49 family peptidase	CDS	1182	b107b0396ebd5097	36	2653	2665	0
+2779	yacA	CDS	270	a2e5df924c2f4c48	36	3006	3250	0
+2780	traI	CDS	819	2be4dad9db0e26ab	36	4372	4426	0
+2781	extended-spectrum class A beta-lactamase CTX-M-65	CDS	876	c48e77bac4f559f2	36	884	959	0
+2782	phnE	CDS	828	b854c45f055da22e	36	1062	1177	0
+2783	fosfomycin resistance glutathione transferase FosA3	CDS	417	d3888a19b6500352	36	1163	1184	0
+2784	HNH endonuclease	CDS	534	e1c43bee2beea391	36	3895	3916	0
+2785	metalloregulator ArsR/SmtB family transcription factor	CDS	354	e6f9a756e47a8bd9	36	1455	1506	0
+2786	SulP family inorganic anion transporter	CDS	1479	210810e936f684a6	36	1101	1133	0
+2787	ccdB	CDS	306	f237c3ab7b281f80	36	1502	1520	0
+2788	ccgD	CDS	297	6c991959f10d897e	36	1601	1634	0
+2789	ANR family transcriptional regulator	CDS	213	211b7a03a3e6de19	36	5687	5763	0
+2790	traC	CDS	2628	f0a8ab5d266587c3	36	10443	10633	0
+2791	DEAD/DEAH box helicase	CDS	963	d4b676727a8c37cf	36	1415	1553	0
+2792	stbA	CDS	387	c3c914fb40b37b0a	36	1759	1785	0
+2793	Fur family transcriptional regulator	CDS	453	d8d9b40da5a49421	36	1342	2298	0
+2794	heavy metal translocating P-type ATPase	CDS	2406	a137704183513bbf	36	3505	4096	0
+2795	class A beta-lactamase LAP-2	CDS	858	b1f3974dd420b4c5	36	572	583	0
+2796	IS30-like element ISAba125 family transposase	CDS	1026	563d8ac25524c2ad	35	8174	11317	0
+2797	pspA	CDS	669	85bd148244accce4	35	698	730	0
+2798	HNH endonuclease signature motif containing protein	CDS	858	a646dbc48ad2cd17	35	1685	1738	0
+2799	rcnR	CDS	273	22325ed57fdf1af8	35	721	725	0
+2800	prepilin peptidase	CDS	657	daedecb4fd8b7fe7	35	1850	1884	0
+2801	ISNCY family transposase	CDS	1347	447643c31e5d86ce	35	3440	4152	0
+2802	IS4-like element ISAba1 family transposase	CDS	1092	2e12e01e6dc8a06a	35	1195	1607	0
+2803	FidL-like protein	CDS	519	2e7dbd963103765e	35	936	948	0
+2804	HNH endonuclease signature motif containing protein	CDS	816	2360f43375576d7c	35	1813	1993	0
+2805	trbA	CDS	1209	27e80abbdf4a6094	35	3673	3713	0
+2806	ccgAI	CDS	180	fa6e309029ecb7a3	35	2402	2419	0
+2807	restriction endonuclease	CDS	588	21f60b091a6d29c7	35	2475	2503	0
+2808	SEN1982 family lipoprotein	CDS	642	4b199a288a2d813e	35	747	753	0
+2809	arsA	CDS	1752	f19a0860829d5a2d	35	1441	1534	0
+2810	cvaC	CDS	312	44819756e4c54bb4	35	817	827	0
+2811	IS3-like element IS2 family transposase	CDS	1230	e707e821ecbe5fc4	35	7876	11431	0
+2812	cation efflux system protein CusF	CDS	363	abcb501da975dcfb	35	892	901	0
+2813	MSMEG_0570 family nitrogen starvation response protein	CDS	291	edb46f131553f797	35	796	797	0
+2814	MSMEG_0568 family radical SAM protein	CDS	1110	5b0494561b8dadab	35	799	799	0
+2815	type IV conjugative transfer system protein TraL	CDS	351	317332643810f25d	35	1962	1962	0
+2816	htdT	CDS	753	28c1c0bbcfe429af	35	1971	1971	0
+2817	tet(D)	CDS	1185	89453079fb668b86	34	732	750	0
+2818	DNA adenine methylase	CDS	813	a72a34a383e87a7b	34	2308	2316	0
+2819	tellurium resistance-associated protein TerZ	CDS	582	50b4be8e17749346	34	3900	3912	0
+2820	CopG family ribbon-helix-helix protein	CDS	285	03afe656d843f94c	34	2364	2399	0
+2821	site-specific DNA-methyltransferase	CDS	1251	4c60cd5d64537dba	34	2039	2057	0
+2822	IS4-like element IS10A family transposase	CDS	1209	47b3ca5a9f2373db	34	637	741	0
+2823	silR	CDS	681	8ccd8133777f83fe	34	3089	3117	0
+2824	IS5-like element IS903B family transposase	CDS	969	162ec18ae108f10c	34	7092	12828	0
+2825	site-specific DNA-methyltransferase	CDS	1251	ca259c3c88234a5b	34	1066	1069	0
+2826	polyamine aminopropyltransferase	CDS	609	d38183f57acc3f85	34	2378	2452	0
+2827	lactococcin 972 family bacteriocin	CDS	294	324ee8a09ad5900f	34	570	603	0
+2828	nhaA	CDS	1182	73a308a0cc445f17	34	906	928	0
+2829	silC	CDS	1386	0a6f141c05e2d196	34	1506	1518	0
+2830	copM	CDS	351	bf4490af0f4697d3	34	2464	2514	0
+2831	MSMEG_0569 family flavin-dependent oxidoreductase	CDS	1266	fac4a9350c617e42	34	1101	1113	0
+2832	sll0787 family AIR synthase-like protein	CDS	963	2a0ae5e994bf4458	34	800	800	0
+2833	trhV	CDS	951	10ba3634d04247ce	34	664	669	0
+2834	metallophosphoesterase	CDS	948	48e17668202fd7b0	34	1985	1995	0
+2835	plasmid transfer protein	CDS	555	3295a3eda96d0095	34	1953	1963	0
+2836	IS256-like element IS256 family transposase	CDS	1173	c6c3d610dbc8b98b	33	1846	3133	0
+2837	S-(hydroxymethyl)glutathione dehydrogenase/class III alcohol dehydrogenase	CDS	1110	a070c07b31c05597	33	2910	3682	0
+2838	TniB family NTP-binding protein	CDS	861	b9fe5d6a7d6d6e6e	33	2631	2884	0
+2839	fecB	CDS	903	142ab38237560647	33	1440	1447	0
+2840	lacY	CDS	1254	cb7a4195af68816d	33	2556	2737	0
+2841	repE	CDS	756	ab23873583b7a2f2	33	2893	2899	0
+2842	translesion error-prone DNA polymerase V subunit UmuC	CDS	1266	27ea9ebfb029eb9b	33	3913	3987	0
+2843	secretion/conjugation apparatus DotM-related subunit	CDS	1308	0fb453a80ebe4321	33	811	816	0
+2844	plasmid segregation protein ParM	CDS	975	a66a1e7b46714b02	33	1763	1774	0
+2845	PP2C family serine/threonine-protein phosphatase	CDS	1734	b772172bdf03ede3	33	1688	1696	0
+2846	trbA	CDS	345	319b1d86014852bf	33	4174	4205	0
+2847	pcoB	CDS	891	9ae78f5ad0d2caf1	33	781	785	0
+2848	MSMEG_0567/Sll0786 family nitrogen starvation N-acetyltransferase	CDS	564	075b66264fcd2db9	33	797	798	0
+2849	type II toxin-antitoxin system HipA family toxin	CDS	1326	f717d8689efa322a	33	944	952	0
+2850	SemiSWEET transporter	CDS	270	d626c99cf25c254c	33	654	659	0
+2851	S-4TM family putative pore-forming effector	CDS	933	abb69b22346e88a9	33	1360	1370	0
+2852	methyl-accepting chemotaxis protein	CDS	1557	2317e2a8eb89bc53	33	1784	1873	0
+2853	pspB	CDS	225	4c874442e9f3252c	32	692	723	0
+2854	quinolone resistance pentapeptide repeat protein QnrB4	CDS	645	8763e3c496f07eca	32	725	763	0
+2855	DNA topoisomerase III	CDS	2193	f7927b01fb6ecc39	32	4367	4565	0
+2856	mobH	CDS	2973	d2512ea8c495c30e	32	1479	1481	0
+2857	TraE/TraK family type IV conjugative transfer system protein	CDS	627	8cefa460523a0e5c	32	1847	1863	0
+2858	DNA replication terminus site-binding protein	CDS	963	6fc097a0bde99c3e	32	1960	1965	0
+2859	plasmid replication DNA-binding protein	CDS	543	e447d65ad8dc6226	32	1605	1757	0
+2860	trbJ	CDS	342	38084124a06f219c	32	3060	3086	0
+2861	fecI	CDS	522	7c940ada5eb70ef9	32	2064	2123	0
+2862	IS481-like element ISKpn28 family transposase	CDS	1080	ab6442056ca8ea28	32	2681	2988	0
+2863	DEAD/DEAH box helicase	CDS	2196	a8f0942e12b75188	32	802	814	0
+2864	plasmid mobilization protein	CDS	342	6d51d7dce8d7ecb6	32	1227	1241	0
+2865	Y-family DNA polymerase	CDS	1272	7f3de77d7410baf1	32	4272	4401	0
+2866	type IV conjugative transfer system protein TraL	CDS	351	b256057b61ebcb03	32	922	926	0
+2867	trhN	CDS	3189	24233ddf7e3a2ce0	32	2134	2143	0
+2868	repA	CDS	1056	4ea9b191cc631ed9	32	6105	6139	0
+2869	DotI/IcmL family type IV secretion protein	CDS	714	b0c372b11e523919	32	807	815	0
+2870	crcB	CDS	375	c2c732d23891197b	32	666	677	0
+2871	nhaA	CDS	1149	6302eb9f04812d10	32	545	557	0
+2872	pgm	CDS	1644	9762f6116bba544e	32	649	656	0
+2873	trbC	CDS	639	55d59da12bcd2947	32	5837	5885	0
+2874	trbF	CDS	393	994eac2763069a22	32	7153	7221	0
+2875	conjugative transfer entry exclusion protein TraS	CDS	480	aceceb1e06539371	32	3822	3856	0
+2876	folE2	CDS	936	89d0bd7156eb400d	32	1261	1262	0
+2877	HNH endonuclease	CDS	909	c2dc52c6a8490917	32	2283	2314	0
+2878	AMP-binding protein	CDS	1500	23a8a7fe85a09905	32	819	822	0
+2879	Nit6803 family nitrilase	CDS	1002	e23022351b04708d	32	1007	1023	0
+2880	TrbC family F-type conjugative pilus assembly protein	CDS	1512	622476268cda21f4	32	1592	1595	0
+2881	Rop family plasmid primer RNA-binding protein	CDS	192	0fc56d083d926384	32	2542	2971	0
+2882	pspD	CDS	231	b927e009c471d882	31	689	715	0
+2883	mobH	CDS	3147	298c47c45f95107b	31	2190	2197	0
+2884	aquaporin	CDS	510	320fc387cf79992a	31	1828	1848	0
+2885	mobC	CDS	267	47914496c1130c5f	31	1592	1618	0
+2886	Ig-like domain repeat protein	CDS	2391	e1b5545d84f0383f	31	1972	1988	0
+2887	traO	CDS	1350	bdc75b02d5c8f32e	31	4148	4177	0
+2888	DotH/IcmK family type IV secretion protein	CDS	1152	a07f5c9ecfbc7355	31	2482	2498	0
+2889	repC	CDS	231	d64db4c073360241	31	799	800	0
+2890	frmR	CDS	276	750711bc45d8a1be	31	1328	1569	0
+2891	IS6-like element ISS1N family transposase	CDS	681	97dd4ad0268c9405	31	2547	5816	0
+2892	arsB	CDS	1290	cbc3d9e066af46f7	31	1375	1506	0
+2893	Tn3-like element ISPa38 family transposase	CDS	2967	20109d844e38bd4e	31	5146	5592	0
+2894	Y-family DNA polymerase	CDS	1272	bfb752f213b25d58	31	12984	13511	0
+2895	non-heme ferritin-like protein	CDS	501	2667864d3707a904	31	543	568	0
+2896	trhI	CDS	1785	0a77e6d5fef53e13	31	2896	2917	0
+2897	extended-spectrum class C beta-lactamase DHA-1	CDS	1140	50f24b39d8fa88bb	31	764	806	0
+2898	traG	CDS	2823	ab5776541c51265b	31	10582	10720	0
+2899	VirB3 family type IV secretion system protein	CDS	321	8ccb66b6b6056edd	31	865	869	0
+2900	helix-turn-helix transcriptional regulator	CDS	288	e855544a70d681a5	31	666	669	0
+2901	restriction endonuclease subunit S	CDS	1317	f36b4a3f5089cbb0	31	981	1004	0
+2902	response regulator transcription factor	CDS	654	23956383eaa92cb0	30	677	722	0
+2903	traD	CDS	2085	a72fbf5b82bcda3c	30	2707	2727	0
+2904	vapC	CDS	399	8d2edf8d2fc0a5b2	30	2262	2310	0
+2905	fecR	CDS	954	43d5f93fbc75a838	30	1971	2006	0
+2906	ATP-binding protein	CDS	1317	38d593526bbfa93d	30	784	792	0
+2907	aac(6')-Ib	CDS	555	7d91a7d555f83ac9	30	2534	2827	0
+2908	conjugal transfer protein	CDS	291	b0e317d7e83970d5	30	921	927	0
+2909	IS4-like element ISVsa5 family transposase	CDS	1209	a053b4fbe1ecfb87	30	3379	4357	0
+2910	antirestriction protein ArdA	CDS	510	ef0d8b1d2ead55f9	30	3526	3573	0
+2911	korA	CDS	282	e88dc446653f668d	30	1407	1423	0
+2912	stbC	CDS	369	f3e597381aeb2709	30	1269	1285	0
+2913	IS1-like element transposase	CDS	276	df1215b9fee3a759	30	17327	42300	0
+2914	response regulator	CDS	921	6f11600eb60a9ace	30	577	583	0
+2915	formamidase	CDS	1008	2adc50ca6fd4bafb	30	847	857	0
+2916	IS4-like element ISVsa5 family transposase	CDS	1209	793b1d112d1b0704	30	1716	1920	0
+2917	IS4-like element IS10A family transposase	CDS	1206	8bdf4339492e95d0	30	338	361	0
+2918	mobA	CDS	528	91f60eb502af18f5	30	1452	1459	0
+2919	alkene reductase	CDS	1107	fb204b84b0f5a64b	30	2065	2180	0
+2920	ISL3-like element ISKpn25 family transposase	CDS	1269	d1bcd690b0314fc6	30	2655	2799	0
+2921	LuxR C-terminal-related transcriptional regulator	CDS	567	5ace7c147fcd606c	30	577	593	0
+2922	htdO	CDS	462	cc3ff962d3dccf87	30	1012	1012	0
+2923	rsp	CDS	4305	5dbf53fea80aa6ad	30	2862	2896	0
+2924	trhN	CDS	3189	a098da84ef4016b8	30	725	729	0
+2925	trypsin-like serine protease	CDS	657	d4da9a470c7e8990	30	690	691	0
+2926	iroN	CDS	2178	4da6598d12ddc0cb	30	1514	1542	0
+2927	threonine--tRNA ligase	CDS	1002	73bbeab3a92ed3e1	30	1193	1194	0
+2928	type I restriction endonuclease subunit R	CDS	3258	e1a278b9157a8aca	30	1174	1201	0
