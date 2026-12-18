@@ -198,6 +198,28 @@ Every release is archived on Zenodo; the DOI that always points at the newest ve
 <a href="https://doi.org/10.5281/zenodo.25375704">10.5281/zenodo.25375704</a>.
 </details>
 
+## Speed and accuracy
+
+<img src=".github/readme/bench-speed.png" alt="Time per call against molecule length, and RNA folding time against length" width="100%">
+
+Time for one call to the core, measured on a cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux, release
+build, GCLab 1.0.1). Inputs are pseudo-random DNA built from a fixed seed; each point is the median of 5 to 20
+repeats after a warm-up call, and the thin bar spans the fastest and slowest repeat. A multiple alignment of eight
+1 kb sequences takes 84 ms on the same machine. Nothing here is a comparison with other software: no other tool was
+run.
+
+<img src=".github/readme/bench-accuracy.png" alt="Predicted against measured melting temperature, and the error of the two salt corrections" width="100%">
+
+Melting temperatures against measurement. The 92 duplexes and their measured Tm are Table 1 of Owczarzy R. et al.,
+*Biochemistry* 2004, 43:3537 (1020 mM Na⁺, 2 µM oligo); GCLab is given the same conditions and predicts each Tm from
+the published nearest-neighbour parameters. Mean absolute error 1.6 °C, 66 of 92 within 2 °C, with a bias of about
+1 °C high that comes from the published model — nothing in GCLab is fitted to these data. On a second check, 480
+cases computed by Primer3's own `calc_tm`, GCLab's default agrees to within 0.00007 °C and its "like Primer3" mode
+to within 0.0034 °C.
+
+How both figures were measured, the full table of timings and the program that produces them are in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md); you can repeat the measurement on your own machine with one command.
+
 ## For developers
 
 GCLab is a Tauri 2 app: a self-contained Rust core does every calculation, and a React interface draws the answer.
