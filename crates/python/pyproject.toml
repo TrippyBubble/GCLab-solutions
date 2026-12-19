@@ -10,7 +10,8 @@ requires-python = ">=3.9"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "ADDITIONAL-TERMS.md"]
 authors = [{ name = "Kirill Kutiavin" }]
-keywords = ["bioinformatics", "gene finding", "prokaryotes", "plasmids", "genbank"]
+keywords = ["bioinformatics", "gene finding", "prokaryotes", "plasmids", "genbank", "restriction",
+            "primers", "crispr", "rna folding", "molecular biology"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
@@ -21,7 +22,9 @@ classifiers = [
     "Programming Language :: Rust",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
-dynamic = ["version"]
+# The package version follows the core's (gclab.__version__), with .postN for a release that changes only the
+# packaging or this description. test_version_matches_core keeps the two in step.
+version = "1.0.2.post1"
 
 [project.optional-dependencies]
 # The pure-Python gene finder (gclab.pure) needs NumPy; the compiled one needs nothing.
@@ -29,7 +32,11 @@ pure = ["numpy>=1.22"]
 test = ["pytest", "numpy>=1.22"]
 
 [project.urls]
-Repository = "https://github.com/TrippyBubble/GCLab-solutions"
+Homepage = "https://github.com/TrippyBubble/GCLab-solutions"
+Documentation = "https://github.com/TrippyBubble/GCLab-solutions/blob/main/crates/python/README.md"
+Source = "https://github.com/TrippyBubble/GCLab-solutions"
+Issues = "https://github.com/TrippyBubble/GCLab-solutions/issues"
+Changelog = "https://github.com/TrippyBubble/GCLab-solutions/releases"
 
 [tool.maturin]
 python-source = "python"

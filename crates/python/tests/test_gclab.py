@@ -34,6 +34,15 @@ def test_version_and_models():
     assert len(json.loads(gclab._core.ready_models_json())["models"]) == 50
 
 
+def test_version_matches_core():
+    """The published package version follows the core's, with .postN for a packaging-only release."""
+    from importlib.metadata import version
+
+    published = version("gclab")
+    core = gclab._core.version()
+    assert published == core or published.startswith(core + ".post"), (published, core)
+
+
 def test_read(pbr322):
     assert len(pbr322) == 4361
     assert pbr322.circular
