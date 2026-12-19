@@ -1,31 +1,39 @@
 #!/usr/bin/env python3
-"""Publish a GCLab release on Zenodo as a new version of the concept record.
+"""Attach the installers of a GCLab release to its Zenodo version.
 
-Each version on Zenodo then carries both the source archive and the ready-made installers,
-instead of the source-only archive that Zenodo's GitHub integration makes.
+Zenodo's GitHub integration archives each release as a new version of the GCLab record, with
+the source archive only. This script waits for that version, unlocks its files (Zenodo lets the
+owner change the files of a version within 30 days of publishing), uploads the given files next
+to the source archive and publishes the version again. Its DOI does not change.
 
 Usage: zenodo_publish.py TAG FILE... [--draft-only]
 
-The metadata comes from .zenodo.json in the repository root; the version is the tag, the
-publication date is today, and a link to the tag's source tree is added. The token is read
-from the ZENODO_TOKEN environment variable (scopes deposit:write and deposit:actions).
-Uses only the Python standard library.
+The token is read from ZENODO_TOKEN (a Zenodo personal token with deposit:write and
+deposit:actions). With --draft-only the files are uploaded but the edit is left unpublished,
+to be checked and published on zenodo.org. Uses only the Python standard library.
 """
 
-import datetime
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 API = os.environ.get("ZENODO_API", "https://zenodo.org/api")
 CONCEPT = os.environ.get("ZENODO_CONCEPT", "25375704")
-REPO = "https://github.com/TrippyBubble/GCLab-solutions"
+WAIT_MINUTES = int(os.environ.get("ZENODO_WAIT_MINUTES", "30"))
 
 
-def request(method, url, token, body=None, data=None, length=None, ctype="application/json"):
+class HTTPFail(Exception):
+    def __init__(self, code, text):
+        super().__init__(f"{code}: {text}")
+        self.code = code
+
+
+def request(method, path, token, body=None, data=None, length=None, ctype="application/json"):
+    url = path if path.startswith("http") else API + path
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     if body is not None:
         data = json.dumps(body).encode()
@@ -38,8 +46,24 @@ def request(method, url, token, body=None, data=None, length=None, ctype="applic
         with urllib.request.urlopen(req, timeout=1800) as resp:
             raw = resp.read()
     except urllib.error.HTTPError as err:
-        sys.exit(f"{method} {url} -> {err.code}: {err.read().decode(errors='replace')[:2000]}")
+        raise HTTPFail(err.code, f"{method} {url} -> {err.read().decode(errors='replace')[:2000]}")
     return json.loads(raw) if raw else {}
+
+
+def find_version(tag, token):
+    """The record id of the version Zenodo made for this tag, waiting for it if needed."""
+    query = urllib.parse.urlencode({"q": f"conceptrecid:{CONCEPT}", "all_versions": "true",
+                                    "sort": "newest", "size": 50})
+    deadline = time.time() + WAIT_MINUTES * 60
+    while True:
+        hits = request("GET", f"/records?{query}", token)["hits"]["hits"]
+        for hit in hits:
+            if hit["metadata"].get("version") == tag:
+                return hit["id"]
+        if time.time() > deadline:
+            sys.exit(f"no Zenodo version {tag} after {WAIT_MINUTES} min: is the GitHub integration on?")
+        print(f"waiting for Zenodo to archive {tag} ...")
+        time.sleep(60)
 
 
 def main():
@@ -55,48 +79,38 @@ def main():
         if not os.path.isfile(path):
             sys.exit(f"missing file: {path}")
 
-    with open(".zenodo.json", encoding="utf-8") as fh:
-        meta = json.load(fh)
-    meta["version"] = tag
-    meta["publication_date"] = datetime.date.today().isoformat()
-    related = [r for r in meta.get("related_identifiers", []) if "/tree/" not in r["identifier"]]
-    related.insert(0, {"identifier": f"{REPO}/tree/{tag}", "relation": "isSupplementTo",
-                       "resource_type": "software", "scheme": "url"})
-    meta["related_identifiers"] = related
+    rid = find_version(tag, token)
+    print(f"Zenodo version {tag}: record {rid}")
 
-    # The newest published version of the concept record is the base of the new one.
-    latest = request("GET", f"{API}/records/{CONCEPT}/versions/latest", token)
-    base_id = latest["id"]
-    print(f"newest published version: {base_id} ({latest['metadata'].get('version')})")
+    # Open an edit of the published version first: the unlock applies to that edit.
+    request("POST", f"/records/{rid}/draft", token)
+    try:
+        request("POST", f"/records/{rid}/file-modification", token, body={})  # needs a JSON body
+        print("files unlocked")
+    except HTTPFail as err:
+        # Already unlocked by an earlier run of this edit is fine; anything else is not.
+        print(f"unlock answered {err}")
 
-    new = request("POST", f"{API}/deposit/depositions/{base_id}/actions/newversion", token)
-    draft_url = new["links"]["latest_draft"]
-    draft = request("GET", draft_url, token)
-    dep_id = draft["id"]
-    print(f"draft: {dep_id}")
-
-    # A new version may start with the previous version's files: drop them.
-    for f in draft.get("files", []):
-        request("DELETE", f"{API}/deposit/depositions/{dep_id}/files/{f['id']}", token)
-        print(f"removed inherited file {f.get('filename')}")
-
-    request("PUT", f"{API}/deposit/depositions/{dep_id}", token, body={"metadata": meta})
-    print("metadata set")
-
-    bucket = draft["links"]["bucket"]
+    present = {e["key"] for e in request("GET", f"/records/{rid}/draft/files", token).get("entries", [])}
     for path in files:
-        name = os.path.basename(path)
+        key = os.path.basename(path)
+        if key in present:
+            print(f"{key} is already there")
+            continue
         size = os.path.getsize(path)
+        q = urllib.parse.quote(key)
+        request("POST", f"/records/{rid}/draft/files", token, body=[{"key": key}])
         with open(path, "rb") as fh:
-            res = request("PUT", f"{bucket}/{urllib.parse.quote(name)}", token,
-                          data=fh, length=size, ctype="application/octet-stream")
-        print(f"uploaded {name} ({size:,} bytes, {res.get('checksum')})")
+            request("PUT", f"/records/{rid}/draft/files/{q}/content", token,
+                    data=fh, length=size, ctype="application/octet-stream")
+        done = request("POST", f"/records/{rid}/draft/files/{q}/commit", token)
+        print(f"uploaded {key} ({size:,} bytes, {done.get('checksum')})")
 
     if draft_only:
-        print(f"left as a draft: https://zenodo.org/uploads/{dep_id}")
+        print(f"left unpublished: https://zenodo.org/uploads/{rid}")
         return
-    done = request("POST", f"{API}/deposit/depositions/{dep_id}/actions/publish", token)
-    print(f"published: {done.get('doi')} https://zenodo.org/records/{done.get('id')}")
+    request("POST", f"/records/{rid}/draft/actions/publish", token)
+    print(f"published: https://zenodo.org/records/{rid}")
 
 
 if __name__ == "__main__":
