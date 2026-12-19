@@ -241,6 +241,8 @@ pub fn call(method: &str, a: &[u8]) -> Result<Vec<u8>, Vec<u8>> {
         "primers.parsePairs"(text: String) => { primers::parse_pairs(&text) }
         "primerDesign.candidates"(t: Seq, s: primers::PrimerDesignSettings, c: TmConditions) => { primers::candidates(&t.0, &s, &c) }
         "primerDesign.pair"(region: Seq, s: primers::PrimerDesignSettings, c: TmConditions) => { primers::pair(&region.0, &s, &c) }
+        "primerDesign.pairs"(region: Seq, s: primers::PrimerDesignSettings, c: TmConditions, limit: i64) => { primers::pairs(&region.0, &s, &c, limit.clamp(0, 64) as usize) }
+        "primerDesign.pairOnRecord"(r: SeqRecord, start: i64, end: i64, s: primers::PrimerDesignSettings, c: TmConditions) => { primers::pair_on_record(&r, start, end, &s, &c) }
 
         // RNA
         "rnafold.turner2004"() => { rnafold::turner2004() }

@@ -464,8 +464,9 @@ fn expand(oligo: &str) -> Vec<String> {
 
 #[test]
 fn p0_3_9_tm_of_a_degenerate_oligo_covers_all_iupac_codes() {
-    // The values of the previous build were computed with the SantaLucia salt correction — the "like Primer3" mode.
-    let c = json!({"salt": "SantaLucia 1998"});
+    // The values of the previous build were computed in the "like Primer3" mode: the SantaLucia 1998 nearest-neighbour
+    // table and its salt correction. Since the 2004 table became the default, the mode has to be named in full.
+    let c = json!({"method": "SantaLucia 1998", "salt": "SantaLucia 1998"});
     // N alone: as before, bit for bit (the values of the previous build).
     assert_eq!(text("thermo.tm", json!(["ATGNCATGCA", c])), "28.895492305142724");
     assert_eq!(text("thermo.tmRange", json!(["ATGNCATGCA", c])), "[26.142513767533387,31.648470842752033]");

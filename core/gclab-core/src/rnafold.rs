@@ -314,6 +314,13 @@ impl<'a> Model<'a> {
         (0..=n).map(|size| if size <= last { table[size] } else { table[last] + coefficient * (size as f64 / last as f64).ln() }).collect()
     }
 
+    /// The initiation term of an internal loop of `size` unpaired bases, the table already extended to the length
+    /// of the chain (`extended`). Past the end of the extension it is impossible, not free.
+    pub fn internal_init(&self, size: usize) -> f64 { self.internal_init.get(size).copied().unwrap_or(f64::INFINITY) }
+
+    /// The same for a bulge loop.
+    pub fn bulge_init(&self, size: usize) -> f64 { self.bulge_init.get(size).copied().unwrap_or(f64::INFINITY) }
+
     pub fn pairs(&self, i: usize, j: usize) -> bool {
         let (a, c) = (self.x[i], self.x[j]);
         a < 4 && c < 4 && j as i64 - i as i64 - 1 >= MIN_HAIRPIN as i64 && self.params.can_pair[a * 4 + c]

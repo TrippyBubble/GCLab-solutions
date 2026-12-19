@@ -710,7 +710,7 @@ mod start_model_tests {
         let pad = "C".repeat(40 - upstream.len());
         let bases = format!("{pad}{upstream}ATG{}TAA", "GCT".repeat(60));
         let m = Molecule { length: bases.len() as i64, circular: false, forward: Strand::new(bases.as_bytes(), false), reverse: Strand::new(&dna::reverse_complement(bases.as_bytes()), false) };
-        let o = Orf { start: 40, end: bases.len() as i64, strand: 1, frame: 1, length: bases.len() as i64 - 40 };
+        let o = Orf { start: 40, end: bases.len() as i64, strand: 1, frame: 1, length: bases.len() as i64 - 40, terminated: true };
         site_mask(&m, &o, &sd_core(&sd_motif("ACCTCCTTA")))
     }
     fn bit(class: usize, distance: usize) -> u32 { 1 << (1 + (class - 3) * 4 + distance) }

@@ -5,7 +5,21 @@ use crate::model::{dna, SeqRecord};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct Orf { pub start: i64, pub end: i64, pub strand: i64, pub frame: i64, pub length: i64 }
+pub struct Orf {
+    pub start: i64,
+    pub end: i64,
+    pub strand: i64,
+    pub frame: i64,
+    pub length: i64,
+    /// Whether a stop codon closes the frame. `false` only when `must_terminate` is off and the frame runs off the
+    /// end of a linear record (or round a circle without a stop): then `length` counts the bases that are there and
+    /// no stop codon is included, so the real protein is longer than the record shows. EMBOSS getorf reports such a
+    /// frame without saying that it is cut off; here the caller can tell the two apart.
+    #[serde(default = "yes")]
+    pub terminated: bool,
+}
+
+fn yes() -> bool { true }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -65,18 +79,18 @@ pub fn find(r: &SeqRecord, cfg: &OrfSettings) -> Vec<Orf> {
         let rc;
         let s: &[u8] = if strand > 0 { &r.bases } else { rc = dna::reverse_complement(&r.bases); &rc };
         let hits = if r.circular { circular(s, &codons, cfg) } else { linear(s, &codons, cfg) };
-        for (start, length) in hits {
+        for (start, length, terminated) in hits {
             let mut lo = if strand > 0 { start } else { n - start - length };
             if r.circular { lo = lo.rem_euclid(n); }
             let hi = if lo + length > n { lo + length - n } else { lo + length };
-            out.push(Orf { start: lo, end: hi, strand, frame: strand * (start % 3 + 1), length });
+            out.push(Orf { start: lo, end: hi, strand, frame: strand * (start % 3 + 1), length, terminated });
         }
     }
     out.sort_by(|a, b| (b.length, a.start, b.strand).cmp(&(a.length, b.start, a.strand)));
     out
 }
 
-fn linear(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64)> {
+fn linear(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64, bool)> {
     let n = s.len();
     let tail = if cfg.include_stop { 3 } else { 0 };
     let mut found = vec![];
@@ -88,7 +102,7 @@ fn linear(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64)> {
             let k = codons.kind(s[p], s[p + 1], s[p + 2]);
             let pi = p as i64;
             if k == 1 {
-                for &st in &open { if pi + tail - st >= cfg.min_length { found.push((st, pi + tail - st)); } }
+                for &st in &open { if pi + tail - st >= cfg.min_length { found.push((st, pi + tail - st, true)); } }
                 open.clear();
             } else if k == 2 && (open.is_empty() || cfg.allow_nested) {
                 open.push(pi);
@@ -96,13 +110,13 @@ fn linear(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64)> {
             p += 3;
         }
         if !cfg.must_terminate {
-            for &st in &open { let l = (n as i64 - st) / 3 * 3; if l >= cfg.min_length { found.push((st, l)); } }
+            for &st in &open { let l = (n as i64 - st) / 3 * 3; if l >= cfg.min_length { found.push((st, l, false)); } }
         }
     }
     found
 }
 
-fn circular(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64)> {
+fn circular(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64, bool)> {
     let n = s.len();
     let tail = if cfg.include_stop { 3 } else { 0 };
     let mut ring = s.to_vec();
@@ -122,7 +136,7 @@ fn circular(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64)> {
             if !cfg.must_terminate && ni / 3 * 3 >= cfg.min_length {
                 p = first;
                 for _ in 0..count {
-                    if codons.kind(ring[p], ring[p + 1], ring[p + 2]) == 2 { found.push((p as i64, ni / 3 * 3)); break; }
+                    if codons.kind(ring[p], ring[p + 1], ring[p + 2]) == 2 { found.push((p as i64, ni / 3 * 3, false)); break; }
                     p += 3; if p >= n { p -= n; }
                 }
             }
@@ -138,7 +152,7 @@ fn circular(s: &[u8], codons: &Codons, cfg: &OrfSettings) -> Vec<(i64, i64)> {
                     // A frame longer than one turn around the circle is not reported. Without nested frames the outer start is the
                     // only candidate: if the frame from it is longer than a turn, the nested start is not reported either (analysis, item 4.9).
                     if (k - sk) * 3 + 3 > ni { if cfg.allow_nested { continue; } else { break; } }
-                    if len >= cfg.min_length { found.push((sp, len)); }
+                    if len >= cfg.min_length { found.push((sp, len, true)); }
                     if !cfg.allow_nested { break; }
                 }
                 open.clear();

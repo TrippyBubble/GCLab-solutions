@@ -541,15 +541,21 @@ fn p1_4_14_table_limit_in_both_modes() {
 #[test]
 fn p1_4_14_auto_mode_and_limits() {
     let mut rng = Rng(0x4_141);
-    // Closely related sequences: "auto" computes fast; the answer is the same as for "fast".
+    // "auto" picks "thorough" for any set that fits the mode, closely related ones included: measured on 300 Rfam seed
+    // families (2026-12-19), "thorough" everywhere it fits gave an SP of 0.922 against 0.913 when the identity decided
+    // at 80 % and 0.878 for "fast" (see `msa::THOROUGH_BELOW`).
     let close = msa_inputs(&evolve(&mut rng, 6, 300, 0.01));
     let auto = msa::align(&close, &msa::Settings::default()).expect("msa");
-    let fast = msa::align(&close, &msa::Settings { refinement: Refinement::Fast, ..msa::Settings::default() }).expect("msa");
-    assert!(!auto.thorough);
-    assert_eq!(auto.rows.iter().map(|r| &r.aligned).collect::<Vec<_>>(), fast.rows.iter().map(|r| &r.aligned).collect::<Vec<_>>());
-    // Strongly divergent ones: "auto" picks "thorough".
+    assert!(auto.thorough);
     let far = msa_inputs(&evolve(&mut rng, 6, 300, 0.2));
     assert!(msa::align(&far, &msa::Settings { adjust_direction: false, ..msa::Settings::default() }).expect("msa").thorough);
+    // Beyond the cell budget of the "auto" mode the computation runs fast, and the answer is then the "fast" one.
+    let big: Vec<msa::Input> = (0..20).map(|k| msa::Input { name: format!("b{k}"), bases: rng.bases(1900) }).collect();
+    assert!(gclab_core::msa_consistency::cells(&big.iter().map(|i| i.bases.clone()).collect::<Vec<_>>()) > gclab_core::msa_consistency::AUTO_MAX_CELLS);
+    let auto_big = msa::align(&big, &msa::Settings { adjust_direction: false, ..msa::Settings::default() }).expect("msa");
+    let fast_big = msa::align(&big, &msa::Settings { adjust_direction: false, refinement: Refinement::Fast, ..msa::Settings::default() }).expect("msa");
+    assert!(!auto_big.thorough);
+    assert_eq!(auto_big.rows.iter().map(|r| &r.aligned).collect::<Vec<_>>(), fast_big.rows.iter().map(|r| &r.aligned).collect::<Vec<_>>());
     // Beyond the limit on the number of rows the "thorough" mode is not switched on and the computation runs fast.
     let many: Vec<msa::Input> = (0..gclab_core::msa_consistency::MAX_ROWS + 1).map(|k| msa::Input { name: format!("s{k}"), bases: rng.bases(60) }).collect();
     assert!(!msa::align(&many, &msa::Settings { adjust_direction: false, refinement: Refinement::Thorough, ..msa::Settings::default() }).expect("msa").thorough);
@@ -559,7 +565,7 @@ fn p1_4_14_auto_mode_and_limits() {
 fn p1_4_14_posterior_of_identical_sequences_is_the_diagonal() {
     let mut rng = Rng(0x4_142);
     let x = rng.bases(200);
-    let p = gclab_core::msa_consistency::posterior(&x, &x, 0.95, gclab_core::msa_consistency::Gaps { open: 0.02, extend: 0.6 });
+    let p = gclab_core::msa_consistency::posterior(&x, &x, 0.95, gclab_core::msa_consistency::Gaps { open: 0.02, extend: 0.6 }, None);
     for (a, row) in p.iter().enumerate() {
         let diagonal = row.iter().find(|e| e.0 as usize == a).map_or(0.0, |e| e.1);
         assert!(diagonal > 0.9, "base {a}: {diagonal}");

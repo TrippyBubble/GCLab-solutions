@@ -7,7 +7,11 @@ import type { TmConditions } from '../lib/types'
 import { fmt } from '../lib/seq'
 import { Help, Num, Select, Switch } from './ui'
 
-const METHODS = ['SantaLucia 1998', 'SantaLucia & Hicks 2004', 'Breslauer 1986']
+const METHODS: { id: string; label: string }[] = [
+  { id: 'SantaLucia & Hicks 2004', label: 'SantaLucia & Hicks 2004' },
+  { id: 'SantaLucia 1998', label: 'SantaLucia 1998 (as Primer3)' },
+  { id: 'Breslauer 1986', label: 'Breslauer 1986' },
+]
 const SALTS: { id: string; label: string }[] = [
   { id: 'Owczarzy 2004/2008', label: 'Owczarzy 2004/2008 (Na⁺ and Mg²⁺)' },
   { id: 'SantaLucia 1998', label: 'SantaLucia 1998 (as Primer3)' },
@@ -32,7 +36,8 @@ export function ConditionsEditor() {
   return (
     <div className="col" style={{ gap: 10 }}>
       <div className="row wrap" style={{ gap: 14 }}>
-        <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Tm method</span><Select value={c.method} onChange={(method) => set({ method })} items={METHODS.map((m) => ({ id: m, label: m }))} /></span>
+        <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Tm method</span><Select value={c.method} onChange={(method) => set({ method })} items={METHODS} />
+          <Help width={340}>The nearest-neighbour table. By default SantaLucia &amp; Hicks 2004: on the 92 measured duplexes of Owczarzy 2004 it is the most accurate of the three (mean error 1.62 °C against 1.63 for the 1998 table and 14.5 for Breslauer 1986). Primer3 uses SantaLucia 1998.</Help></span>
         <span className={`numline ${mg ? 'unused' : ''}`} title={unused}><span className="muted">Salt correction</span><Select value={c.salt} onChange={(salt) => set({ salt })} items={SALTS} />
           <Help>By default Owczarzy 2004 for Na⁺ and the 2008 model for Mg²⁺. “SantaLucia 1998” gives the same numbers as Primer3 with its default settings.</Help></span>
       </div>
@@ -61,7 +66,7 @@ export function ConditionsEditor() {
       </div>
       <div className="row" style={{ gap: 8 }}>
         <button className="pill sm" onClick={() => setTm(defaults.tm)}><RotateCcw size={13} />Reset</button>
-        <button className="pill sm" title="SantaLucia 1998 salt correction: the numbers match Primer3" onClick={() => setTm(defaults.tmPrimer3)}>As Primer3</button>
+        <button className="pill sm" title="The SantaLucia 1998 table and its salt correction: the numbers match Primer3" onClick={() => setTm(defaults.tmPrimer3)}>As Primer3</button>
       </div>
     </div>
   )

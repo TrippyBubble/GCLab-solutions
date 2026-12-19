@@ -4,7 +4,7 @@
 //! (written by tools/reference/make-salt-reference.py); `tests/data/owczarzy2004_92.tsv` — 92 duplexes with measured Tm
 //! (Owczarzy et al., Biochemistry 2004, 43:3537, Table 1; 1020 mM Na⁺, C_T 2 µM).
 
-use gclab_core::thermo::{self, SaltCorrection, TmConditions};
+use gclab_core::thermo::{self, SaltCorrection, TmConditions, TmMethod};
 use serde_json::Value;
 
 const ZERO_C: f64 = 273.15;
@@ -14,19 +14,24 @@ fn primer3_cases() -> Vec<(String, TmConditions, f64, f64)> {
     let v: Value = serde_json::from_str(raw).unwrap();
     v["cases"].as_array().unwrap().iter().map(|c| {
         let f = |k: &str| c[k].as_f64().unwrap();
+        // Primer3 uses the SantaLucia 1998 nearest-neighbour table, so the comparison with `calc_tm` is made with that
+        // table whichever salt correction is checked; the default table of the core is the 2004 one.
         let cond = TmConditions { monovalent_mm: f("monovalentMM"), divalent_mm: f("divalentMM"), dntp_mm: f("dntpMM"),
-                                  oligo_nm: f("oligoNM"), ..TmConditions::default() };
+                                  oligo_nm: f("oligoNM"), method: TmMethod::Santalucia1998, ..TmConditions::default() };
         (c["seq"].as_str().unwrap().to_string(), cond, f("santalucia"), f("owczarzy"))
     }).collect()
 }
 
 /// Mean absolute error of Tm over the 92 measured duplexes for the chosen correction.
-fn measured_mae(salt: SaltCorrection) -> f64 {
-    let c = TmConditions { salt, oligo_nm: 2000.0, monovalent_mm: 1020.0, divalent_mm: 0.0, dntp_mm: 0.0, ..TmConditions::default() };
+fn mae(c: &TmConditions) -> f64 {
     let rows: Vec<(String, f64)> = include_str!("data/owczarzy2004_92.tsv").lines().skip(1).filter(|l| !l.trim().is_empty())
         .map(|l| { let f: Vec<&str> = l.split('\t').collect(); (f[0].to_string(), f[1].parse().unwrap()) }).collect();
     assert_eq!(rows.len(), 92);
-    rows.iter().map(|(s, exp)| (thermo::tm(s.as_bytes(), &c).unwrap() - exp).abs()).sum::<f64>() / rows.len() as f64
+    rows.iter().map(|(s, exp)| (thermo::tm(s.as_bytes(), c).unwrap() - exp).abs()).sum::<f64>() / rows.len() as f64
+}
+
+fn measured_mae(salt: SaltCorrection) -> f64 {
+    mae(&TmConditions { salt, oligo_nm: 2000.0, monovalent_mm: 1020.0, divalent_mm: 0.0, dntp_mm: 0.0, ..TmConditions::default() })
 }
 
 #[test]
@@ -35,7 +40,11 @@ fn default_is_owczarzy_and_primer3_mode_is_santalucia() {
     assert_eq!(TmConditions::default().salt, SaltCorrection::Owczarzy);
     let p3 = TmConditions::primer3();
     assert_eq!(p3.salt, SaltCorrection::Santalucia);
-    assert_eq!(TmConditions { salt: SaltCorrection::Owczarzy, ..p3 }, TmConditions::default(), "the conditions are the same apart from the correction");
+    // The "like Primer3" mode differs from the default in exactly two places: the table and the salt correction.
+    assert_eq!(TmMethod::default(), TmMethod::Santalucia2004);
+    assert_eq!(p3.method, TmMethod::Santalucia1998);
+    assert_eq!(TmConditions { salt: SaltCorrection::Owczarzy, method: TmMethod::Santalucia2004, ..p3 }, TmConditions::default(),
+               "the conditions are the same apart from the table and the correction");
     // Stored conditions without a salt field are read with the default; an explicit choice is preserved.
     let missing: TmConditions = serde_json::from_str(r#"{"monovalentMM":50}"#).unwrap();
     assert_eq!(missing.salt, SaltCorrection::Owczarzy);
@@ -104,6 +113,14 @@ fn owczarzy_is_closer_to_measured_tm() {
     let santalucia = measured_mae(SaltCorrection::Santalucia);
     eprintln!("MAE on 92 duplexes: Owczarzy {owczarzy:.4} °C, SantaLucia {santalucia:.4} °C");
     assert!(owczarzy < santalucia, "{owczarzy} versus {santalucia}");
-    // Cross-check report of 2026-12: 1.635 and 1.674 °C.
-    assert!((owczarzy - 1.635).abs() < 0.0005 && (santalucia - 1.674).abs() < 0.0005, "{owczarzy} {santalucia}");
+    // Cross-check report of 2026-12, with the 2004 table that became the default: 1.619 and 1.658 °C. With the
+    // 1998 table the same measurement gives 1.635 and 1.674 — that is why the 2004 table is the default.
+    assert!((owczarzy - 1.619).abs() < 0.0005 && (santalucia - 1.658).abs() < 0.0005, "{owczarzy} {santalucia}");
+    let old_table = |salt| {
+        let c = TmConditions { salt, method: TmMethod::Santalucia1998, oligo_nm: 2000.0, monovalent_mm: 1020.0,
+                               divalent_mm: 0.0, dntp_mm: 0.0, ..TmConditions::default() };
+        mae(&c)
+    };
+    assert!((old_table(SaltCorrection::Owczarzy) - 1.635).abs() < 0.0005);
+    assert!((old_table(SaltCorrection::Santalucia) - 1.674).abs() < 0.0005);
 }

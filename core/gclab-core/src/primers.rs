@@ -413,12 +413,23 @@ pub struct PrimerDesignSettings {
     #[serde(rename = "endDimerDG")] pub end_dimer_dg: f64,
     pub avoid_hairpins: bool,
     pub shift: i64,
+    /// Shortest acceptable product, in bases (Primer3 `PRIMER_PRODUCT_SIZE_RANGE`). `shift` alone caps how far **each**
+    /// end may move inward, so a pair that needs 90 bases at one end and none at the other is out of reach however
+    /// large the product may be; Primer3 bounds the product instead and is free to move one end further. Given a
+    /// `minProduct`, the search lets either end move up to `region − minProduct` bases inward and keeps only pairs
+    /// whose product is within the range, which is the same requirement Primer3 is given. None — only `shift` applies.
+    #[serde(default)]
+    pub min_product: Option<i64>,
+    /// Longest acceptable product, in bases. None — the whole region.
+    #[serde(default)]
+    pub max_product: Option<i64>,
 }
 
 impl Default for PrimerDesignSettings {
     fn default() -> Self {
         PrimerDesignSettings { min_length: 18, max_length: 30, target_tm: 60.0, tm_tolerance: 3.0, max_tm_difference: 3.0, gc_min: 40.0,
-            gc_max: 60.0, gc_clamp: true, max_poly_x: 4, dimer_dg: DIMER_LIMIT, end_dimer_dg: END_DIMER_LIMIT, avoid_hairpins: true, shift: 0 }
+            gc_max: 60.0, gc_clamp: true, max_poly_x: 4, dimer_dg: DIMER_LIMIT, end_dimer_dg: END_DIMER_LIMIT, avoid_hairpins: true, shift: 0,
+            min_product: None, max_product: None }
     }
 }
 
@@ -448,6 +459,12 @@ pub struct PrimerPair {
     /// only if there is no suitable pair on the region at all (for example, with `shift = 0` the region's ends are fixed).
     #[serde(default)]
     pub acceptable: bool,
+    /// How many products the pair gives on the whole molecule, when the pair was designed on a record (`pair_on_record`)
+    /// and the count could be taken. One is what is wanted; more means the pair also primes somewhere else. Primer3
+    /// cannot see this — it is given the region alone, which is why Primer-BLAST exists beside it — while a design on a
+    /// record can check it before the pair is offered. None when the design was given a bare region.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub products_on_template: Option<i64>,
 }
 
 /// Kinds of design flaw, one bit per kind — in the order of the checks in `candidates`.
@@ -528,11 +545,18 @@ pub(crate) fn screen_hairpin(dg: Option<f64>, penalty: &mut f64, issues: Option<
     flaw::HAIRPIN
 }
 
+/// How far one end of the region may move inward. `shift` is the cap per end; a `minProduct` allows either end to take
+/// the whole budget on its own, as Primer3's product-size range does.
+pub(crate) fn shift_limit(region: i64, s: &PrimerDesignSettings) -> i64 {
+    let by_product = s.min_product.map_or(0, |m| region - m.max(0));
+    s.shift.max(by_product).max(0).min(region)
+}
+
 pub fn candidates(template: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Vec<PrimerCandidate> {
     let mut out = vec![];
     let lo = 8.max(s.min_length);
     let hi = lo.max(s.max_length);
-    for offset in 0..=s.shift.max(0) {
+    for offset in 0..=shift_limit(template.len() as i64, s) {
         for len in lo..=hi {
             if offset + len > template.len() as i64 { continue; }
             let p = &template[offset as usize..(offset + len) as usize];
@@ -560,37 +584,98 @@ pub(crate) fn by_penalty(a: (f64, usize), b: (f64, usize)) -> std::cmp::Ordering
     }
 }
 
-pub fn pair(region: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Option<PrimerPair> {
-    if (region.len() as i64) < 2 * 8.max(s.min_length) { return None; }
-    let f: Vec<PrimerCandidate> = candidates(region, s, c).into_iter().take(12).collect();
-    let r: Vec<PrimerCandidate> = candidates(&dna::reverse_complement(region), s, c).into_iter().take(12).collect();
+/// The candidates the pair search works with: the best twelve overall, and in addition the best one at every offset,
+/// so that no placement of an end is lost to the cut. With `shift = 0` this is the old list unchanged; with a wide
+/// budget it is what lets one end take the whole of it while the other stays put.
+fn pair_candidates(template: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Vec<PrimerCandidate> {
+    let all = candidates(template, s, c);
+    let mut seen: std::collections::BTreeSet<i64> = std::collections::BTreeSet::new();
+    let mut out: Vec<PrimerCandidate> = vec![];
+    for (k, cand) in all.iter().enumerate() {
+        // `all` is sorted by acceptability and then penalty, so the first candidate at an offset is the best one there.
+        if k < 12 || seen.insert(cand.offset) { out.push(cand.clone()); }
+    }
+    out
+}
+
+/// The best pairs on the region, in order, at most `limit` of them. `pair` is this with a limit of one; a design on a
+/// whole record walks down the list until it finds one that primes nowhere else.
+pub fn pairs(region: &[u8], s: &PrimerDesignSettings, c: &TmConditions, limit: usize) -> Vec<PrimerPair> {
+    if (region.len() as i64) < 2 * 8.max(s.min_length) || limit == 0 { return vec![]; }
+    let f: Vec<PrimerCandidate> = pair_candidates(region, s, c);
+    let r: Vec<PrimerCandidate> = pair_candidates(&dna::reverse_complement(region), s, c);
+    let n = region.len() as i64;
+    let min_product = s.min_product.unwrap_or(0);
+    let max_product = s.max_product.unwrap_or(n);
     let mut combos: Vec<(&PrimerCandidate, &PrimerCandidate, f64, f64)> = vec![];
     for a in &f { for b in &r {
-        let product = region.len() as i64 - a.offset - b.offset;
+        let product = n - a.offset - b.offset;
         if product < (a.sequence.len() + b.sequence.len()) as i64 { continue; }
+        if product < min_product || product > max_product { continue; }
         let d = (a.tm - b.tm).abs();
         combos.push((a, b, d, a.penalty + b.penalty + (d - s.max_tm_difference).max(0.0) * 2.0 + d * 0.1));
     } }
     combos.sort_by(|x, y| by_penalty((x.3, 0), (y.3, 0)));
-    // An acceptable pair: both primers without issues and the Tm difference within the given maximum. Such a pair is returned
-    // whenever there is one; the penalty compares pairs with each other but does not override the settings. If there is no acceptable
-    // pair in the region (with shift = 0 both ends are fixed), the best one by penalty is returned with acceptable = false.
-    let (mut best, mut fallback): (Option<(PrimerPair, f64)>, Option<(PrimerPair, f64)>) = (None, None);
+    // An acceptable pair: both primers without issues and the Tm difference within the given maximum. Such pairs are
+    // returned whenever there are any; the penalty compares pairs with each other but does not override the settings. If
+    // there is no acceptable pair in the region (with shift = 0 both ends are fixed), the best one by penalty is returned
+    // with acceptable = false. `score0` can only grow once the dimer penalties are added, so once the list is full and
+    // `score0` has reached its last entry, nothing further can enter it.
+    let mut fits: Vec<(PrimerPair, f64)> = vec![];
+    let mut fallback: Option<(PrimerPair, f64)> = None;
     for (a, b, d, score0) in combos {
-        if let Some((_, bs)) = &best { if score0 >= *bs { break; } }
+        if fits.len() >= limit { if score0 >= fits[fits.len() - 1].1 { break; } }
         let fit = a.acceptable && b.acceptable && d <= s.max_tm_difference;
         let mut score = score0;
         let (any, end) = fold::dimer(&a.sequence, Some(&b.sequence), c);
         let mut note = None;
         if let Some(e) = end.as_ref().filter(|e| e.dg37 < s.end_dimer_dg) { score += s.end_dimer_dg - e.dg37; note = Some(format!("pair dimer with the 3'-end ΔG {}", nf(e.dg37, 1))); }
         else if let Some(x) = any.as_ref().filter(|x| x.dg37 < s.dimer_dg) { score += 0.5 * (s.dimer_dg - x.dg37); note = Some(format!("pair dimer ΔG {}", nf(x.dg37, 1))); }
-        let slot = if fit { &mut best } else { &mut fallback };
-        if slot.as_ref().map_or(true, |(_, bs)| score < *bs) {
-            *slot = Some((PrimerPair { forward: a.clone(), reverse: b.clone(), tm_difference: d, product: region.len() as i64 - a.offset - b.offset,
-                dimer_note: note, limit: s.max_tm_difference, acceptable: fit }, score));
+        let made = PrimerPair { forward: a.clone(), reverse: b.clone(), tm_difference: d, product: n - a.offset - b.offset,
+            dimer_note: note, limit: s.max_tm_difference, acceptable: fit, products_on_template: None };
+        if fit {
+            let at = fits.iter().position(|(_, bs)| score < *bs).unwrap_or(fits.len());
+            if at < limit { fits.insert(at, (made, score)); fits.truncate(limit); }
+        } else if fallback.as_ref().map_or(true, |(_, bs)| score < *bs) {
+            fallback = Some((made, score));
         }
     }
-    best.or(fallback).map(|b| b.0)
+    if fits.is_empty() { fallback.into_iter().map(|x| x.0).collect() } else { fits.into_iter().map(|x| x.0).collect() }
+}
+
+pub fn pair(region: &[u8], s: &PrimerDesignSettings, c: &TmConditions) -> Option<PrimerPair> {
+    pairs(region, s, c, 1).into_iter().next()
+}
+
+/// The 3'-end match on the template that counts as annealing in the specificity check, and how many mismatches are
+/// allowed over the rest of the primer. The same values the PCR-product search uses by default.
+pub const SPECIFICITY_MIN3: i64 = 15;
+pub const SPECIFICITY_MISMATCHES: i64 = 2;
+/// How many ranked pairs are checked against the whole molecule before the search settles for the best of them.
+pub const SPECIFICITY_TRIES: usize = 24;
+
+/// A pair designed on a region of a record **and checked on the whole molecule**: the first pair down the ranked list
+/// that gives exactly one product is returned, and `products_on_template` says what was counted.
+///
+/// Primer3 is given the region alone and cannot know whether the pair primes elsewhere as well — the gap Primer-BLAST
+/// exists to fill, and the one complaint about primer design that comes up most often. Here the molecule is at hand, so
+/// the check happens before the pair is offered, including products that run round the origin of a circular molecule
+/// and ones that anneal with mismatches. If no pair down the list is unique, the best one is returned with the count,
+/// so the caller sees the problem instead of being told nothing.
+pub fn pair_on_record(r: &SeqRecord, start: i64, end: i64, s: &PrimerDesignSettings, c: &TmConditions) -> Option<PrimerPair> {
+    let n = r.length();
+    if n <= 0 { return None; }
+    let (lo, hi) = (start.clamp(0, n), end.clamp(0, n));
+    if hi <= lo { return None; }
+    let region: Vec<u8> = r.bases[lo as usize..hi as usize].to_vec();
+    let mut first: Option<PrimerPair> = None;
+    for mut p in pairs(&region, s, c, SPECIFICITY_TRIES) {
+        let count = products(&p.forward.sequence, &p.reverse.sequence, r, SPECIFICITY_MIN3, SPECIFICITY_MISMATCHES, n).len() as i64;
+        p.products_on_template = Some(count);
+        if count == 1 && p.acceptable { return Some(p); }
+        if first.is_none() { first = Some(p); }
+    }
+    first
 }
 
 // MARK: Parsing a pasted primer list

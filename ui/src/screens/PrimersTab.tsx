@@ -125,7 +125,7 @@ function PrimerPanel({ d }: { d: Doc }) {
           <ConditionsEditor />
         </Expander>
       </Card>
-      <div className="small muted">Tm and ΔG use the nearest-neighbour model (SantaLucia 1998; salt corrections Owczarzy, von Ahsen). Hairpins and dimers: the structure with the lowest ΔG at 37 °C (SantaLucia &amp; Hicks 2004). Annealing: at least 15 bases of the 3'-end; substitutions, insertions and deletions in mutagenic primers are recognised and taken into account in Tm.</div>
+      <div className="small muted">Tm uses the nearest-neighbour model (by default SantaLucia &amp; Hicks 2004, salt corrections Owczarzy and von Ahsen; the “As Primer3” mode uses SantaLucia 1998); ΔG uses SantaLucia 1998. Hairpins and dimers: the structure with the lowest ΔG at 37 °C (SantaLucia &amp; Hicks 2004). Annealing: at least 15 bases of the 3'-end; substitutions, insertions and deletions in mutagenic primers are recognised and taken into account in Tm.</div>
     </div>
   )
 }

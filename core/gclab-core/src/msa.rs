@@ -186,16 +186,35 @@ pub enum Refinement {
     #[serde(rename = "fast")] Fast,
     /// Always "thorough", if the set is within the limits of the mode.
     #[serde(rename = "accurate")] Thorough,
+    /// "Thorough" with the structure of the RNA taken into account: every row is folded, and the probability that a base
+    /// pairs downstream, upstream or not at all enters the pair model as a factor on the emission of the "pair of bases"
+    /// state (`msa_structure`). Each row costs a partition function, so this is the slowest mode by far and is meant for
+    /// non-coding RNA, where the structure is conserved and the sequence often is not. If a row cannot be folded (too
+    /// long for `msa_structure::MAX_LENGTH`), the set is aligned as in "accurate".
+    #[serde(rename = "structure")] Structure,
 }
 
 /// The threshold of the "auto" mode: the mean pairwise identity, in %, below which "thorough" is chosen. On the Rfam seed
 /// reference alignments (476 families), at identities of 60–80 % "thorough" gave an SP of 0.929 against 0.859 for "fast"
-/// in the same time (3 s against 2 s over 150 families); above 80 % the difference in SP is less than 0.01, which is why
-/// the threshold is 80 and not 70.
-pub const THOROUGH_BELOW: f64 = 80.0;
+/// in the same time (3 s against 2 s over 150 families).
+///
+/// It used to be 80, on the ground that above that identity the difference in SP is under 0.01. Measured again on 300
+/// Rfam seed families (2026-12-19, bench `compare_msa.py`, one thread), that ground did not hold: "thorough" everywhere
+/// it fits gave an SP of 0.922 against 0.913 for "auto at 80" and 0.878 for "fast", it was better than "fast" on 235
+/// families and worse on 27 (mean loss 0.013 against a mean gain of 0.058), and the number of families where MAFFT 7.505
+/// `--auto` beat us fell from 99 to 63. The cost is the median time, 34 ms against 4 ms — still under MAFFT's 123 ms. So
+/// the identity no longer decides: what decides is whether the set fits `msa_consistency::AUTO_MAX_CELLS`.
+pub const THOROUGH_BELOW: f64 = 100.0;
 /// How many passes over the branches of the tree to make while refining in the "thorough" mode (a pass without any
 /// improvement stops it earlier).
 pub const REFINE_PASSES: usize = 2;
+/// The default weight of the structural factor in the "structure" mode. Measured on 300 Rfam seed families
+/// (2026-12-19): 0.2 was the best of 0.1, 0.15, 0.2, 0.25, 0.3, 0.5 and 0.75; above 0.5 the structure starts to
+/// overrule the sequence and the alignment gets worse than without it.
+pub const STRUCTURE_WEIGHT: f64 = 0.2;
+/// The default λ of the four-way consistency in the "structure" mode. 1 was the best of 0, 0.2, 0.5, 0.7, 1, 1.5 and
+/// 3; at 3 the structural support outweighs the posteriors themselves and the alignment gets worse.
+pub const STRUCTURE_FOUR_WAY: f64 = 1.0;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -214,11 +233,17 @@ pub struct Settings {
     /// reads on different strands.
     pub adjust_direction: bool,
     pub refinement: Refinement,
+    /// How far the structure is allowed to move the pair model in the "structure" mode: `(1 − w) + w·s/s̄` on the
+    /// emission of the "pair of bases" state. 0 makes the mode the same as "accurate".
+    pub structure_weight: f64,
+    /// λ of the four-way consistency (`msa_consistency::four_way`): how strongly a pair of aligned bases supports the
+    /// alignment of their pairing partners. 0 leaves the posteriors as the pair model gave them.
+    pub structure_four_way: f64,
 }
 impl Default for Settings {
     fn default() -> Self {
         Settings { max_length: 60_000, r#match: 2.0, mismatch: -3.0, gap_open: -6.0, gap_extend: -1.0, weighting: Weighting::Tree, min_weight: 0.1,
-                   adjust_direction: false, refinement: Refinement::Auto }
+                   adjust_direction: false, refinement: Refinement::Auto, structure_weight: STRUCTURE_WEIGHT, structure_four_way: STRUCTURE_FOUR_WAY }
     }
 }
 
@@ -297,12 +322,16 @@ pub fn align(inputs: &[Input], s: &Settings) -> Result<MultipleAlignment, Error>
     let mean_identity = (0..n).flat_map(|i| ((i + 1)..n).map(move |j| (i, j))).map(|(i, j)| identity_m[i][j]).sum::<f64>() / pairs as f64;
     let thorough = msa_consistency::fits(&oriented) && match s.refinement {
         Refinement::Fast => false,
-        Refinement::Thorough => true,
+        Refinement::Thorough | Refinement::Structure => true,
         Refinement::Auto => mean_identity < THOROUGH_BELOW && msa_consistency::cells(&oriented) <= msa_consistency::AUTO_MAX_CELLS,
     };
     let aligned = if thorough {
         let same: Vec<Vec<f64>> = identity_m.iter().map(|r| r.iter().map(|v| v / 100.0).collect()).collect();
-        consistent(&oriented, &same, &tree, s.max_length, finished as f64 / steps as f64)?
+        let structure = if s.refinement == Refinement::Structure {
+            let params = crate::rnafold::turner2004();
+            crate::msa_structure::profiles(&oriented, params, s.structure_weight, s.structure_four_way, |_| true)
+        } else { None };
+        consistent(&oriented, &same, structure.as_deref(), &tree, s.max_length, finished as f64 / steps as f64)?
     } else {
         let mut merged = 0usize;
         report(3, 0, n - 1, finished)?;
@@ -320,7 +349,8 @@ pub fn align(inputs: &[Input], s: &Settings) -> Result<MultipleAlignment, Error>
 /// The "thorough" mode: the table of probabilities with the consistency transformation (stage 4), merging of profiles
 /// along the tree (stage 3) and refinement along the branches of the tree (stage 5). The overall progress fraction runs
 /// from `base` (what was done before this) to 1: stage 4 takes 70 % of the remainder, stage 3 10 % and stage 5 20 %.
-fn consistent(oriented: &[Vec<u8>], same: &[Vec<f64>], tree: &Tree, max_length: i64, base: f64) -> Result<Vec<Vec<u8>>, Error> {
+fn consistent(oriented: &[Vec<u8>], same: &[Vec<f64>], structure: Option<&[crate::msa_structure::Profile]>, tree: &Tree,
+              max_length: i64, base: f64) -> Result<Vec<Vec<u8>>, Error> {
     use msa_consistency as mc;
     let n = oriented.len();
     // The same table limit as in the fast mode (`merge`): no larger than the table of a pairwise alignment at the length
@@ -328,7 +358,7 @@ fn consistent(oriented: &[Vec<u8>], same: &[Vec<f64>], tree: &Tree, max_length: 
     let side = max_length as f64 + 1.0;
     let fits = |a: &mc::Profile, b: &mc::Profile| (a.width() + 1) as f64 * (b.width() + 1) as f64 <= side * side;
     let part = |from: f64, share: f64, done: usize, total: usize| base + (1.0 - base) * (from + share * done as f64 / total.max(1) as f64);
-    let Some(lib) = mc::library(oriented, same, |done, total| crate::progress::report_stage(4, done as i64, total as i64, part(0.0, 0.7, done, total)))
+    let Some(lib) = mc::library(oriented, same, structure, |done, total| crate::progress::report_stage(4, done as i64, total as i64, part(0.0, 0.7, done, total)))
         else { return Err(cancelled()) };
     let mut merged = 0usize;
     fn build(node: &Tree, lib: &mc::Library, merged: &mut usize, n: usize, part: &dyn Fn(f64, f64, usize, usize) -> f64,

@@ -6,10 +6,15 @@
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
+/// The nearest-neighbour table for Tm. The default is `Santalucia2004`: over the 92 measured duplexes of
+/// Owczarzy 2004, Table 1, it is the most accurate of the three (mean absolute error 1.619 °C with the Owczarzy
+/// salt correction, against 1.635 for the 1998 unified table and 14.5 for Breslauer 1986), and with it Tm agrees
+/// with Biopython's `MeltingTemp` NN table 4 to within 0.0044 °C. `Santalucia1998` is what Primer3 uses, and the
+/// "like Primer3" mode keeps it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Default)]
 pub enum TmMethod {
-    #[default]
     #[serde(rename = "SantaLucia 1998")] Santalucia1998,
+    #[default]
     #[serde(rename = "SantaLucia & Hicks 2004")] Santalucia2004,
     #[serde(rename = "Breslauer 1986")] Breslauer1986,
 }
@@ -46,15 +51,18 @@ pub struct TmConditions {
 
 impl Default for TmConditions {
     fn default() -> Self {
-        TmConditions { method: TmMethod::Santalucia1998, salt: SaltCorrection::Owczarzy, oligo_nm: 50.0, monovalent_mm: 50.0,
+        TmConditions { method: TmMethod::Santalucia2004, salt: SaltCorrection::Owczarzy, oligo_nm: 50.0, monovalent_mm: 50.0,
             divalent_mm: 1.5, dntp_mm: 0.6, dmso_percent: 0.0, dmso_factor: 0.6, formamide_m: 0.0, heat_capacity: false,
             magnesium_model: false, hairpins: true }
     }
 }
 
 impl TmConditions {
-    /// The "like Primer3" compatibility mode: the same default conditions, with the SantaLucia 1998 salt correction.
-    pub fn primer3() -> Self { TmConditions { salt: SaltCorrection::Santalucia, ..Default::default() } }
+    /// The "like Primer3" compatibility mode: the same default conditions, with the SantaLucia 1998 nearest-neighbour
+    /// table and its salt correction, which is what Primer3 `calc_tm`/`oligotm` uses with its own defaults.
+    pub fn primer3() -> Self {
+        TmConditions { method: TmMethod::Santalucia1998, salt: SaltCorrection::Santalucia, ..Default::default() }
+    }
 }
 
 pub const MAX_NN_LENGTH: usize = 36;

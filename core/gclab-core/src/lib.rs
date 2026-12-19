@@ -28,6 +28,8 @@ pub mod fold;
 pub mod primers;
 pub mod rnafold_tables;
 pub mod rnafold;
+pub mod msa_structure;
+pub mod rnapf;
 pub mod progress;
 pub mod annotation;
 pub mod homology;
