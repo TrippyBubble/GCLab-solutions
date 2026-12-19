@@ -4,5 +4,5 @@ Gene finding: 200 plasmids	annotated genes found, %	higher	97.77	Pyrodigal 3.7.1
 Multiple alignment: 300 Rfam families	sum-of-pairs score	higher	0.922	MAFFT --auto	0.902
 Multiple alignment: 300 Rfam families	sum-of-pairs score	higher	0.922	MAFFT X-INS-i	0.918
 Multiple alignment: 300 held-out families	sum-of-pairs score	higher	0.948	MAFFT --auto	0.941
-Melting temperature: 92 measured duplexes	mean absolute error, °C	lower	1.619	Biopython 1.89	1.620
-Melting temperature: 92 measured duplexes	mean absolute error, °C	lower	1.619	Primer3 2.4.0	1.675
+Melting temperature prediction: 92 measured duplexes	error against the measured Tm, °C	lower	1.619	Biopython 1.89	1.620
+Melting temperature prediction: 92 measured duplexes	error against the measured Tm, °C	lower	1.619	Primer3 2.4.0	1.675

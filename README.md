@@ -170,10 +170,13 @@ figures from the development of version 1.0.2; a full overnight run will replace
 
 <img src=".github/readme/bench-speed.png" alt="Time for one task in GCLab and in the reference program, for seven tasks" width="100%">
 
+<img src=".github/readme/bench-cores.png" alt="Time for a whole batch on one core and on four cores, GCLab against the reference programs" width="100%">
+
 <img src=".github/readme/bench-accuracy.png" alt="Gene finding, multiple alignment and melting temperature accuracy against Pyrodigal, MAFFT, Biopython and Primer3" width="100%">
 
-All on one cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux), one thread for every program, release
-build. Where GCLab is level rather than better, the figures say so: melting temperature matches Biopython, and gene
+All on one cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux), release build. The first speed figure is one
+task on one thread for every program; the second is a whole batch on one core and on all four, with the reference
+program given the same cores. Where GCLab is level rather than better, the figures say so: melting temperature matches Biopython, and gene
 finding on whole genomes is within 0.1 % of Pyrodigal. The data sets, program versions and notes on every number
 are in [docs/bench/README.md](docs/bench/README.md); the timings of the core alone and how to repeat them are
 in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).

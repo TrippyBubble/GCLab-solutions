@@ -12,6 +12,17 @@ GCLab and the reference programs alike, ran on **one thread**. Timings are of th
 (GCLab's Rust core, Biopython, primer3-py and ViennaRNA from Python) or as a program (MAFFT, Pyrodigal). They are
 wall-clock medians after a discarded warm-up run.
 
+## One core and all cores
+
+The second speed figure times a whole batch, not one task: 200 plasmids for restriction, 400 ArchiveII molecules of
+up to 500 nt for RNA folding, 300 Rfam families for alignment, the E. coli genome and 200 plasmids for gene finding.
+On four cores both sides get all four: the batch is split between four workers (GCLab and MAFFT as four processes
+side by side, Biopython and ViennaRNA as four Python processes), Pyrodigal uses its own `-j 4`, and GCLab finds the
+genes of one genome with its own threads. MAFFT's own `--thread 4`, one family after another, took 39 s, slower
+than four copies side by side, so the figure shows the faster way. The plasmid gene-finding row is timed inside one
+process for both programs, through GCLab's Python package and Pyrodigal; started as a separate process for each
+plasmid, GCLab spends most of its time reading its 1.7 MB of gene models anew each time.
+
 ## Reference programs and versions
 
 Biopython 1.89, primer3-py 2.4.0 (Primer3's own `calc_tm`), ViennaRNA 2.8.0 (Python package), MAFFT 7.526 (built
