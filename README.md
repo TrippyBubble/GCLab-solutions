@@ -161,6 +161,15 @@ The full description, the protocol versions and the layout of the server are in 
 
 </details>
 
+**On a server or in a pipeline**, the same tools come as a Docker image for x86-64 and ARM64, with no window and no
+network access needed. It sees only the folder you mount:
+
+```sh
+docker run --rm -i -v "$PWD:/data" ghcr.io/trippybubble/gclab
+```
+
+How to connect an assistant to it and call the tools from a script is in [docs/docker.md](docs/docker.md).
+
 ## Speed and accuracy
 
 GCLab was compared with the programs labs use for the same jobs, on public reference data. These are preliminary

@@ -120,7 +120,7 @@ GCLab is a desktop program with an MCP mode, not a hosted service, and that show
 
 ## For developers
 
-The server is the `gclab-mcp` crate (`crates/mcp`). It speaks protocol versions `2025-06-18`, `2025-03-26` and
+The server is the `gclab-mcp` crate (`crates/mcp`). Besides the library the app calls, the crate builds a `gclab-mcp` binary that runs the server alone, with no window and no desktop libraries; it is what the Docker image ships (see [docker.md](docker.md)). It speaks protocol versions `2025-06-18`, `2025-03-26` and
 `2024-11-05`, echoing the one the client asks for when it knows it. Every tool is one entry in
 `crates/mcp/src/tools.rs`: a name, a description, its arguments, and a `call` arm that goes through
 `gclab_engine::call`, the same door the window uses. A tool that fails answers with `isError: true` and a

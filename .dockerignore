@@ -1,0 +1,11 @@
+# Only the Rust workspace goes into the image build; the interface, its packages and build output stay out.
+.git
+.github
+target
+node_modules
+ui
+dist
+docs
+tools
+**/*.log
+.DS_Store
