@@ -1,0 +1,63 @@
+name: Zenodo
+
+# Archives a release on Zenodo with the source archive and the installers attached, as a new
+# version of the GCLab record (concept DOI 10.5281/zenodo.25375704). It replaces Zenodo's own
+# GitHub integration, which archives the source only; that integration must stay switched off
+# for this repository, or each release is archived twice.
+# Needs the repository secret ZENODO_TOKEN (a Zenodo token with deposit:write and deposit:actions).
+# Runs when a release is published (gh release create with the files uploads them before it
+# publishes). If an installer was missing, run it again by hand with the tag.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v1.0.3"
+        required: true
+      draft_only:
+        description: "Leave the new version as a draft on Zenodo instead of publishing it"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  zenodo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the tag's tree is archived; the script and .zenodo.json come from main
+
+      - name: Collect the source archive and the installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          ver="${TAG#v}"
+          mkdir -p upload
+          git archive --format=zip --prefix="GCLab-${ver}/" -o "upload/GCLab-${ver}-source.zip" "$TAG"
+          for f in GCLab-mac.dmg GCLab-windows-setup.exe GCLab-windows-arm64-setup.exe \
+                   GCLab-linux.AppImage GCLab-linux.deb GCLab-linux-arm64.AppImage GCLab-linux-arm64.deb \
+                   SHA256SUMS.txt; do
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$f" --dir upload
+          done
+          (cd upload && grep -E ' (GCLab-mac\.dmg|GCLab-windows.*|GCLab-linux.*)$' SHA256SUMS.txt | sha256sum -c -)
+          ls -l upload
+
+      - name: Publish on Zenodo
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          DRAFT: ${{ inputs.draft_only || 'false' }}
+        run: |
+          set -euo pipefail
+          ver="${TAG#v}"
+          flag=""; [ "$DRAFT" = "true" ] && flag="--draft-only"
+          python3 tools/zenodo_publish.py "$TAG" "upload/GCLab-${ver}-source.zip" \
+            upload/GCLab-mac.dmg upload/GCLab-windows-setup.exe upload/GCLab-windows-arm64-setup.exe \
+            upload/GCLab-linux.AppImage upload/GCLab-linux.deb upload/GCLab-linux-arm64.AppImage \
+            upload/GCLab-linux-arm64.deb upload/SHA256SUMS.txt $flag
