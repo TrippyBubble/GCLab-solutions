@@ -161,6 +161,23 @@ The full description, the protocol versions and the layout of the server are in 
 
 </details>
 
+## Speed and accuracy
+
+GCLab was compared with the programs labs use for the same jobs, on public reference data. These are preliminary
+figures from the development of version 1.0.2; a full overnight run will replace them.
+
+<img src=".github/readme/bench-agreement.png" alt="Same answers as Biopython, EMBOSS getorf, ViennaRNA and Primer3" width="100%">
+
+<img src=".github/readme/bench-speed.png" alt="Time for one task in GCLab and in the reference program, for seven tasks" width="100%">
+
+<img src=".github/readme/bench-accuracy.png" alt="Gene finding, multiple alignment and melting temperature accuracy against Pyrodigal, MAFFT, Biopython and Primer3" width="100%">
+
+All on one cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux), one thread for every program, release
+build. Where GCLab is level rather than better, the figures say so: melting temperature matches Biopython, and gene
+finding on whole genomes is within 0.1 % of Pyrodigal. The data sets, program versions and notes on every number
+are in [docs/bench/README.md](docs/bench/README.md); the timings of the core alone and how to repeat them are
+in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
 ## What's new in 1.0.2
 
 - **Works with an AI assistant.** An assistant app such as Cursor, VS Code or Codex can open your files, annotate,
@@ -297,23 +314,6 @@ Every release is archived on Zenodo; the DOI that always points at the newest ve
 <a href="https://doi.org/10.5281/zenodo.25375704">10.5281/zenodo.25375704</a>. The author is
 Kirill Kutiavin, <a href="https://orcid.org/0009-0002-7807-4619">ORCID 0009-0002-7807-4619</a>.
 </details>
-
-## Speed and accuracy
-
-GCLab was compared with the programs labs use for the same jobs, on public reference data. These are preliminary
-figures from the development of version 1.0.2; a full overnight run will replace them.
-
-<img src=".github/readme/bench-agreement.png" alt="Same answers as Biopython, EMBOSS getorf, ViennaRNA and Primer3" width="100%">
-
-<img src=".github/readme/bench-speed.png" alt="Time for one task in GCLab and in the reference program, for seven tasks" width="100%">
-
-<img src=".github/readme/bench-accuracy.png" alt="Gene finding, multiple alignment and melting temperature accuracy against Pyrodigal, MAFFT, Biopython and Primer3" width="100%">
-
-All on one cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux), one thread for every program, release
-build. Where GCLab is level rather than better, the figures say so: melting temperature matches Biopython, and gene
-finding on whole genomes is within 0.1 % of Pyrodigal. The data sets, program versions and notes on every number
-are in [docs/bench/README.md](docs/bench/README.md); the timings of the core alone and how to repeat them are
-in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## For developers
 
