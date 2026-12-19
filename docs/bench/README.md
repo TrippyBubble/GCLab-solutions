@@ -7,10 +7,18 @@ folder, and every number is typed in those tables, not in the script.
 
 ## Machine
 
-A cloud virtual machine: 4 cores of an Intel Xeon at 2.10 GHz, Linux, Rust 1.97, release build. Every program,
-GCLab and the reference programs alike, ran on **one thread**. Timings are of the work itself, called as a library
-(GCLab's Rust core, Biopython, primer3-py and ViennaRNA from Python) or as a program (MAFFT, Pyrodigal). They are
-wall-clock medians after a discarded warm-up run.
+A cloud virtual machine: 4 cores of an Intel Xeon at 2.10 GHz, Linux, Rust 1.97, release build.
+
+## One core and all cores
+
+The speed figure times a whole batch, not one task, as wall-clock time for the batch: 200 plasmids for restriction, 400 ArchiveII molecules of
+up to 500 nt for RNA folding, 300 Rfam families for alignment, the E. coli genome and 200 plasmids for gene finding.
+On four cores both sides get all four: the batch is split between four workers (GCLab and MAFFT as four processes
+side by side, Biopython and ViennaRNA as four Python processes), Pyrodigal uses its own `-j 4`, and GCLab finds the
+genes of one genome with its own threads. MAFFT's own `--thread 4`, one family after another, took 39 s, slower
+than four copies side by side, so the figure shows the faster way. The plasmid gene-finding row is timed inside one
+process for both programs, through GCLab's Python package and Pyrodigal; started as a separate process for each
+plasmid, GCLab spends most of its time reading its 1.7 MB of gene models anew each time.
 
 ## Reference programs and versions
 
@@ -22,9 +30,9 @@ reimplementation of Prodigal 2.6.3, with identical gene calls on the 11 genomes 
 
 | Test | Data |
 |---|---|
-| Restriction | 200 RefSeq plasmids of 2–20 kb, all 587 commercially available enzymes; timing on an 8,234 bp plasmid |
+| Restriction | 200 RefSeq plasmids of 2–20 kb, all 587 commercially available enzymes |
 | Reading frames | the same 200 plasmids |
-| RNA folding | ArchiveII, 3,864 molecules with known structures; timing on a 349-nt molecule; ensemble on the 682 molecules of up to 500 nt |
+| RNA folding | ArchiveII, 3,864 molecules with known structures |
 | Multiple alignment | Rfam seed alignments: 300 families, then 300 further families held out while the method was tuned. Score: sum of pairs against the curated seed alignment |
 | Melting temperature | 92 duplexes with measured Tm, Table 1 of Owczarzy R. et al., *Biochemistry* 2004, 43:3537 (1020 mM Na⁺, 2 µM oligo) |
 | Gene finding, genomes | 8 bacterial genomes from RefSeq, plus 3 held out; a gene counts as found when its 3′ end matches an annotated CDS |
