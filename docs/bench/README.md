@@ -32,9 +32,12 @@ reimplementation of Prodigal 2.6.3, with identical gene calls on the 11 genomes 
 
 ## Notes on individual numbers
 
-- **Restriction, 99.8 %.** 113,000 of 113,200 cut sites are identical. The other 200 are MspJI sites where the
-  recognition sequence matches on both strands at the same place; Biopython's single pattern over both orientations
-  finds it once and reports one cut, while the enzyme cuts on both strands and GCLab reports both.
+- **Restriction, 100 %.** Each of the 566 enzymes both programs know was compared on each of the 200 plasmids, site
+  for site: 113,200 enzyme × plasmid pairs. 113,000 are identical (8 of them need GCLab's terminal-site setting
+  that matches Biopython's convention for a site at base 1 of a linear record). The other 200 are MspJI, one pair
+  on every plasmid: where its recognition sequence matches on both strands at the same place, Biopython's single
+  pattern over both orientations finds it once and reports one cut, while the enzyme cuts on both strands and
+  GCLab reports both. So GCLab finds every site Biopython finds, and these extra MspJI cuts besides.
 - **Reading frames, 100 %.** With "stop codon required" turned off, as getorf does. With it on (GCLab's default), the
   30 frames that run off the end of a linear record are kept apart and marked as open.
 - **RNA free energies, 100 %.** The minimum free energy equals ViennaRNA's on every molecule (largest difference
