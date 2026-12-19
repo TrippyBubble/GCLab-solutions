@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/engine", "crates/devserver", "crates/mcp", "src-tauri", "core/gclab-core"]
+members = ["crates/engine", "crates/devserver", "crates/mcp", "crates/python", "src-tauri", "core/gclab-core"]
 default-members = ["crates/engine", "crates/devserver", "crates/mcp"]
 
 [workspace.package]

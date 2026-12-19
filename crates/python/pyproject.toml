@@ -1,0 +1,36 @@
+[build-system]
+requires = ["maturin>=1.9.4,<2"]
+build-backend = "maturin"
+
+[project]
+name = "gclab"
+description = "The GCLab computational core for Python: gene finding, file formats, primers, folding, alignment."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "ADDITIONAL-TERMS.md"]
+authors = [{ name = "Kirill Kutiavin" }]
+keywords = ["bioinformatics", "gene finding", "prokaryotes", "plasmids", "genbank"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+# The pure-Python gene finder (gclab.pure) needs NumPy; the compiled one needs nothing.
+pure = ["numpy>=1.22"]
+test = ["pytest", "numpy>=1.22"]
+
+[project.urls]
+Repository = "https://github.com/TrippyBubble/GCLab-solutions"
+
+[tool.maturin]
+python-source = "python"
+module-name = "gclab._core"

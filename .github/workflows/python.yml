@@ -1,0 +1,87 @@
+name: Python package
+
+# Builds the `gclab` Python package (crates/python) for Linux, macOS and Windows, tests every wheel on its own
+# platform, and, when started with "publish" ticked, uploads the wheels and the source archive to PyPI.
+# Uploading uses PyPI's trusted publishing: PyPI trusts this workflow of this repository, in the `pypi` environment,
+# so no token or password is stored anywhere. Started by hand only (Actions → Python package → Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload to PyPI after the build and tests pass
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: Wheel (${{ matrix.os }}, ${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64
+          - os: ubuntu-24.04-arm
+            target: aarch64
+          - os: macos-latest
+            target: universal2-apple-darwin
+          - os: windows-latest
+            target: x64
+          - os: windows-11-arm
+            target: aarch64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: "2_28"
+          args: --release --out dist -m crates/python/Cargo.toml
+      - name: Test
+        shell: bash
+        run: |
+          python -m pip install pytest numpy
+          python -m pip install --no-index --find-links dist gclab
+          python -m pytest -q crates/python/tests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.os }}-${{ matrix.target }}
+          path: dist/*.whl
+
+  sdist:
+    name: Source archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist -m crates/python/Cargo.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  publish:
+    name: Upload to PyPI
+    needs: [wheels, sdist]
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/gclab/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
