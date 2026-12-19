@@ -13,8 +13,16 @@
   <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux.AppImage"><img src=".github/readme/btn-linux.png" alt="Download for Linux" width="270"></a>
 </p>
 
+<p align="center"><sub>
+  Other processors:
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-windows-arm64-setup.exe">Windows on ARM</a> ·
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux-arm64.AppImage">Linux ARM64 AppImage</a> ·
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux-arm64.deb">Linux ARM64 .deb</a> ·
+  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux.deb">Linux x86-64 .deb</a>
+</sub></p>
+
 <p align="center">
-  <a href="https://github.com/TrippyBubble/GCLab-solutions/releases/latest">What's new</a> ·
+  <a href="#whats-new-in-102">What's new</a> ·
   <a href="https://github.com/TrippyBubble/GCLab-solutions/releases">All versions</a> ·
   <a href="#install-in-three-steps">How to install</a> ·
   <a href="#help-and-feedback">Report a problem</a> ·
@@ -23,12 +31,30 @@
 
 <p align="center"><sub>GCLab is developed and tested on macOS first. The Windows and Linux versions get less testing, so they may have bugs and rough edges in the interface: please <a href="#help-and-feedback">tell us</a> if you meet one.</sub></p>
 
-<p align="center"><sub>Mac: Apple silicon (M1 and newer), macOS 13 or later. Windows: 10 or 11, 64-bit. Linux: 64-bit (x86-64), AppImage or .deb.</sub></p>
+<p align="center"><sub>Mac: one app for Apple silicon and Intel, macOS 13 or later. Windows: 10 or 11, x64 or ARM64. Linux: x86-64 or ARM64, AppImage or .deb.</sub></p>
 
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.25375704"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25375704.svg" alt="DOI"></a>
   <a href="https://orcid.org/0009-0002-7807-4619"><img src="https://img.shields.io/badge/ORCID-0009--0002--7807--4619-A6CE39?logo=orcid&logoColor=white" alt="ORCID"></a>
 </p>
+
+## What's new in 1.0.2
+
+- **Works with an AI assistant.** An assistant app such as Cursor, VS Code or Codex can open your files, annotate,
+  digest and design primers through GCLab; see [below](#work-with-it-from-an-ai-assistant).
+- **Builds for more computers.** The Mac app now runs on Intel Macs as well as Apple silicon, and there are new
+  Windows on ARM and Linux ARM64 versions.
+- **Better gene finding.** 50 ready-made models trained on reference genomes. In the default Auto mode a molecule
+  under 100 kb, such as a plasmid, is scored with them, and a longer one with a model trained on itself.
+- **A larger element library.** Automatic annotation now knows 2,929 elements instead of 924, and finds the same
+  elements wherever a circular molecule starts and on either strand. The protein search behind it has three
+  speeds in the settings: balanced (default), fast and exact.
+- **Primers and Tm.** Melting temperature uses the SantaLucia & Hicks 2004 table by default; the “As Primer3”
+  setting switches to Primer3's table and salt correction together.
+- **Reading frames** that run to the end of a sequence without a stop codon are marked as such.
+- **Tidier settings**, split into sections, and window corners that match macOS.
+
+The full list is on the [release page](https://github.com/TrippyBubble/GCLab-solutions/releases/tag/v1.0.2).
 
 ## What you can do
 
@@ -159,6 +185,8 @@ The full description, the protocol versions and the layout of the server are in 
 - **Windows** — download the installer and run it; at the blue “Windows protected your PC” window click **More info → Run anyway**.
 - **Linux** — download the AppImage, allow it to run as a program (or install the `.deb`), open it.
 
+On a Windows or Linux computer with an ARM processor, take the ARM64 file from the “Other processors” line under the download buttons.
+
 <details>
 <summary>Show it in pictures</summary>
 <br>
@@ -189,6 +217,10 @@ download the new package when a new version is out. In a terminal:
 chmod +x ~/Downloads/GCLab-linux.AppImage && ~/Downloads/GCLab-linux.AppImage   # AppImage
 sudo apt install ~/Downloads/GCLab-linux.deb                                     # or the .deb package
 ```
+
+On an ARM64 computer the files are called `GCLab-linux-arm64.AppImage` and `GCLab-linux-arm64.deb`
+([AppImage](https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux-arm64.AppImage),
+[.deb](https://github.com/TrippyBubble/GCLab-solutions/releases/latest/download/GCLab-linux-arm64.deb)).
 
 If the AppImage does not start, your system may lack FUSE: on Ubuntu 24.04 run `sudo apt install libfuse2t64`
 (on older releases, `libfuse2`).
@@ -254,8 +286,8 @@ download a sequence from NCBI and when it checks for updates.
 <details>
 <summary><b>Will it run on an Intel Mac?</b></summary>
 <br>
-Not yet. The Mac version is built for Apple silicon (M1 and newer). The Linux version is for 64-bit Intel and AMD
-processors.
+Yes, since version 1.0.2. The Mac download is one app that runs natively on both Apple silicon and Intel Macs
+with macOS 13 or later. Windows and Linux versions are available for both x86-64 and ARM64 processors.
 </details>
 
 <details>
