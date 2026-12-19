@@ -1,6 +1,0 @@
-task	detail	reference	gclab_1	reference_1	gclab_n	reference_n
-Restriction map	200 RefSeq plasmids, 587 enzymes	Biopython 1.89	0.908	13.04	0.252	3.352
-RNA fold (MFE)	400 ArchiveII molecules ≤500 nt	ViennaRNA 2.8.0	2.178	11.98	0.657	2.984
-Multiple alignment	300 Rfam seed families	MAFFT 7.526 --auto	8.288	36.01	2.073	12.14
-Gene finding	E. coli K-12, 4.6 Mb	Pyrodigal 3.7.1	1.040	1.916	0.788	1.867
-Gene finding	200 RefSeq plasmids	Pyrodigal 3.7.1 meta	0.250	0.686	0.070	0.179
