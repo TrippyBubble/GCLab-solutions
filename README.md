@@ -36,6 +36,7 @@
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.25375704"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25375704.svg" alt="DOI"></a>
   <a href="https://orcid.org/0009-0002-7807-4619"><img src="https://img.shields.io/badge/ORCID-0009--0002--7807--4619-A6CE39?logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://pypi.org/project/gclab/"><img src="https://img.shields.io/pypi/v/gclab?label=PyPI&logo=pypi&logoColor=white&color=2E5BFF" alt="PyPI"></a>
 </p>
 
 ## What you can do
