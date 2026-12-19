@@ -10,7 +10,7 @@ authors:
   - family-names: "Kutiavin"
     given-names: "Kirill"
     orcid: "https://orcid.org/0009-0002-7807-4619"
-    affiliation: "Independent researcher"
+    affiliation: "ITMO University"
 version: "1.0.2"
 date-released: "2026-12-18"
 license: GPL-3.0-or-later
