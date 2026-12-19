@@ -61,6 +61,13 @@ const HSP_MIN: i32 = 45;
 /// The gap penalty: opening, and each amino acid (the BLASTP defaults).
 const GAP_OPEN: i32 = 11;
 const GAP_EXTEND: i32 = 1;
+/// The two-hit window of the fast seeding, in residues. Measured 2026-12-19 on 200 RefSeq plasmids and 242 held-out
+/// plasmids: 4.8-5.2 times faster than extending every seed, 14 of 6,137 hits lost (all at 30-38 % identity), none
+/// gained, none on 100 shuffled plasmids; windows of 150-400 lost the same.
+pub const FAST_TWO_HIT: usize = 100;
+/// The single-seed score of the balanced seeding: on the same sets 2.8-3.1 times faster than the exact search,
+/// 4 of 6,137 hits lost (all at 32-38 % identity), none gained.
+pub const BALANCED_SINGLE_SEED: i32 = 20;
 /// The minimum score of a hit, in bits. With a library of a few hundred proteins and a molecule of up to a few hundred
 /// kbp, 50 bits corresponds to an expected number of chance hits on the order of 10⁻⁶.
 pub const MIN_BITS: f64 = 50.0;
@@ -226,27 +233,72 @@ fn window_best(q: &[u8], t: &[u8]) -> Option<i32> {
     crate::annotation::local_score_with(q, t, &score, (GAP_OPEN + GAP_EXTEND) as i16, GAP_EXTEND as i16, 11 * t.len() as i64)
 }
 
-/// A stable radix sort of the matches by diagonal number (the first field, less than `limit`): the matches on one
-/// diagonal stay in the order they were added, that is, by increasing position in the frame.
-fn radix_sort_by_diagonal(v: &mut Vec<(u64, u32, u32)>, limit: u64) {
-    if v.len() < 64 { v.sort_by_key(|h| h.0); return; }
-    let bits = 64 - limit.max(1).leading_zeros();
-    let mut spare = vec![(0u64, 0u32, 0u32); v.len()];
-    let mut shift = 0;
-    while shift < bits {
-        let width = (bits - shift).min(11);
-        let mask = (1u64 << width) - 1;
-        let mut starts = vec![0usize; (1usize << width) + 1];
-        for h in v.iter() { starts[((h.0 >> shift) & mask) as usize + 1] += 1; }
-        for d in 0..(1usize << width) { starts[d + 1] += starts[d]; }
-        for h in v.iter() {
-            let d = ((h.0 >> shift) & mask) as usize;
-            spare[starts[d]] = *h;
-            starts[d] += 1;
+/// Seeds and ungapped extension over one frame `q`: (protein, the frame window into which the protein fits along the
+/// segment's diagonal, with some slack) for every segment that scores at least `HSP_MIN`, in no particular order.
+fn seed_segments(q: &[u8], library: &[Protein], (two_hit, single): (usize, i32)) -> Vec<(u32, usize, usize)> {
+    let mut segments: Vec<(u32, usize, usize)> = vec![];
+    // The seed matches are processed by diagonal: on each diagonal (protein p, offset i − j) in increasing order of
+    // i, and a seed that falls inside an already extended segment of that diagonal is skipped. The diagonals do not
+    // depend on each other, and `segments` below is sorted as a whole, so the order in which the diagonals are
+    // traversed does not change the answer.
+    // The frame is indexed by word (a counting sort into one array), and the library is walked protein by
+    // protein, word by word in increasing j: on a diagonal i − j = const an increasing j is an increasing i, so
+    // each diagonal still sees its seeds in increasing order of i. The state of the diagonals of one protein
+    // (q.len() + m of them) is a small array that stays in cache, stamped with the protein so it is never
+    // cleared. This replaced a list of all seed matches sorted by diagonal (hundreds of thousands of entries per
+    // frame, written, radix-sorted and read back), and before that a hash map; the answer is the same bit for bit.
+    let keys = 10usize.pow(SEED as u32);
+    let mut starts = vec![0u32; keys + 1];
+    let qwords: Vec<u32> = (0..q.len().saturating_sub(SEED - 1)).map(|i| word(&q[i..i + SEED]).map_or(u32::MAX, |k| k as u32)).collect();
+    for &k in &qwords { if k != u32::MAX { starts[k as usize + 1] += 1; } }
+    for k in 0..keys { starts[k + 1] += starts[k]; }
+    let mut places = vec![0u32; starts[keys] as usize];
+    {
+        let mut fill = starts.clone();
+        for (i, &k) in qwords.iter().enumerate() {
+            if k != u32::MAX { places[fill[k as usize] as usize] = i as u32; fill[k as usize] += 1; }
         }
-        std::mem::swap(v, &mut spare);
-        shift += width;
     }
+    let widest = library.iter().map(|p| p.residues.len()).max().unwrap_or(0);
+    // Per diagonal: the protein the entry belongs to (high half) and the end of the last extension (low half).
+    let mut diagonals = vec![u64::MAX; q.len() + widest + 1];
+    // For two-hit seeding: the last seed seen on each diagonal (valid while the diagonal carries the protein's stamp).
+    let mut last = if two_hit > 0 { vec![0u32; q.len() + widest + 1] } else { vec![] };
+    for (p, protein) in library.iter().enumerate() {
+        let t = &protein.residues;
+        let m = t.len();
+        let stamp = (p as u64) << 32;
+        for j in 0..m.saturating_sub(SEED - 1) {
+            let Some(key) = word(&t[j..j + SEED]) else { continue };
+            for &i in &places[starts[key] as usize..starts[key + 1] as usize] {
+                let i = i as usize;
+                let d = i + m - j;
+                let cell = diagonals[d];
+                let mine = cell >> 32 == p as u64;
+                if mine && i < (cell & 0xFFFF_FFFF) as usize { continue; }
+                if two_hit > 0 {
+                    // Two-hit seeding (Altschul et al. 1997): extend only when an earlier seed on this diagonal, not
+                    // overlapping this one, lies within `two_hit` residues; an overlapping seed is ignored.
+                    let previous = if mine { Some(last[d] as usize) } else { None };
+                    if !mine { diagonals[d] = stamp; }
+                    let overlapping = matches!(previous, Some(pi) if i < pi + SEED);
+                    if !overlapping { last[d] = i as u32; }
+                    let two = matches!(previous, Some(pi) if !overlapping && i - pi <= two_hit);
+                    // A seed that scores at least `single` by itself is extended without a second one.
+                    if !two && !(single > 0 && (0..SEED).map(|k| substitution(q[i + k], t[j + k])).sum::<i32>() >= single) { continue; }
+                }
+                let (score, _, right) = extend(q, t, i, j);
+                diagonals[d] = stamp | right as u64;
+                if score < HSP_MIN { continue; }
+                // The protein laid against the frame along this diagonal occupies [diagonal, diagonal + m); gaps
+                // shift the diagonal, so the window is widened by a fifth of the protein length on each side.
+                let diagonal = i as i64 - j as i64;
+                let pad = 20 + m as i64 / 5;
+                segments.push((p as u32, (diagonal - pad).max(0) as usize, ((diagonal + m as i64 + pad).max(0) as usize).min(q.len())));
+            }
+        }
+    }
+    segments
 }
 
 /// The score in bits for BLOSUM62 with gap penalties 11/1 (λ = 0.267, K = 0.041; Altschul et al. 1997).
@@ -257,6 +309,33 @@ fn bits(score: i32) -> f64 { (0.267 * score as f64 - (0.041f64).ln()) / std::f64
 /// nt. Overlapping hits of different library proteins on the same strand are reduced to one — the one with the highest
 /// score.
 pub fn search(text: &[u8], n: usize, elements: &[&KnownElement], min_identity: f64, longest: usize) -> Vec<ProteinHit> {
+    search_with(text, n, elements, min_identity, longest, Seeding::Exact)
+}
+
+/// How seeds are chosen for extension (`AnnotatorSettings::protein_seeding`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Seeding {
+    /// Two-hit seeding (Altschul et al. 1997): a seed is extended only when an earlier seed on the same diagonal,
+    /// not overlapping it, lies within `FAST_TWO_HIT` residues.
+    Fast,
+    /// Two-hit seeding, or a single seed scoring at least `BALANCED_SINGLE_SEED`. The default (Kirill's choice,
+    /// 2026-12-19): about three times faster than the exact search, nearly all of its hits.
+    #[default]
+    Balanced,
+    /// Every seed is extended.
+    Exact,
+}
+impl Seeding {
+    /// (two-hit window, single-seed score threshold); (0, 0) extends every seed.
+    fn parameters(self) -> (usize, i32) {
+        match self { Seeding::Fast => (FAST_TWO_HIT, 0), Seeding::Balanced => (FAST_TWO_HIT, BALANCED_SINGLE_SEED), Seeding::Exact => (0, 0) }
+    }
+}
+
+/// `search` with the seeding chosen.
+pub fn search_with(text: &[u8], n: usize, elements: &[&KnownElement], min_identity: f64, longest: usize, seeding: Seeding) -> Vec<ProteinHit> {
+    let seeding = seeding.parameters();
     let library = proteins(elements, longest);
     if library.is_empty() || text.len() < 3 * MIN_PROTEIN { return vec![]; }
     let mut index: Vec<Vec<(u32, u32)>> = vec![vec![]; 10usize.pow(SEED as u32)];
@@ -278,41 +357,7 @@ pub fn search(text: &[u8], n: usize, elements: &[&KnownElement], min_identity: f
         let q = encode(&code.translate(&bases[frame..frame + usable], false));
         // Ungapped segments: (protein, the frame window into which the protein fits along the segment's diagonal, with
         // some slack).
-        let mut segments: Vec<(u32, usize, usize)> = vec![];
-        // The seed matches are processed by diagonal: on each diagonal (protein p, offset i − j) in increasing order of
-        // i, and a seed that falls inside an already extended segment of that diagonal is skipped. The diagonals do not
-        // depend on each other, and `segments` below is sorted as a whole, so the order in which the diagonals are
-        // traversed does not change the answer. The state of the diagonals used to be held in a hash map (hundreds of
-        // thousands of insertions — more than half of the whole search); here the matches are collected into a list and
-        // sorted by diagonal number stably, so that within a diagonal the order by i is preserved.
-        let mut first = Vec::with_capacity(library.len());
-        let mut cells = 0u64;
-        for protein in &library { first.push(cells); cells += (protein.residues.len() + q.len()) as u64; }
-        let span = q.len().max(1) as u64 - 1;
-        let mut hits: Vec<(u64, u32, u32)> = vec![];
-        for i in 0..q.len().saturating_sub(SEED - 1) {
-            let Some(key) = word(&q[i..i + SEED]) else { continue };
-            for &(p, j) in &index[key] {
-                hits.push((first[p as usize] + j as u64 + span - i as u64, i as u32, p));
-            }
-        }
-        radix_sort_by_diagonal(&mut hits, cells);
-        let (mut current, mut end) = (u64::MAX, 0usize);
-        for &(slot, i, p) in &hits {
-            if slot != current { current = slot; end = 0; }
-            let i = i as usize;
-            if i < end { continue; }
-            let j = (slot - first[p as usize] + i as u64 - span) as usize;
-            let diagonal = i as i64 - j as i64;
-            let (score, _, right) = extend(&q, &library[p as usize].residues, i, j);
-            end = right;
-            if score < HSP_MIN { continue; }
-            // The protein laid against the frame along this diagonal occupies [diagonal, diagonal + m); gaps shift the
-            // diagonal, so the window is widened by a fifth of the protein length on each side.
-            let m = library[p as usize].residues.len() as i64;
-            let pad = 20 + m / 5;
-            segments.push((p, (diagonal - pad).max(0) as usize, ((diagonal + m + pad).max(0) as usize).min(q.len())));
-        }
+        let mut segments = seed_segments(&q, &library, seeding);
         segments.sort();
         let mut k = 0;
         while k < segments.len() {
@@ -390,6 +435,93 @@ mod tests {
             }
             let want = smith_waterman(&q, &t).map_or(0, |l| l.score);
             if let Some(got) = window_best(&q, &t) { assert_eq!(got, want, "round {round} n {n} m {m}"); }
+        }
+    }
+
+    /// The seed phase as it was before `seed_segments` (all seed matches in one list, sorted by diagonal): kept to
+    /// check that the new traversal gives the same segments.
+    fn seed_segments_reference(q: &[u8], library: &[Protein]) -> Vec<(u32, usize, usize)> {
+        let mut segments = vec![];
+        let mut first = Vec::with_capacity(library.len());
+        let mut cells = 0u64;
+        for protein in library { first.push(cells); cells += (protein.residues.len() + q.len()) as u64; }
+        let span = q.len().max(1) as u64 - 1;
+        let mut index: Vec<Vec<(u32, u32)>> = vec![vec![]; 10usize.pow(SEED as u32)];
+        for (p, protein) in library.iter().enumerate() {
+            for j in 0..protein.residues.len().saturating_sub(SEED - 1) {
+                if let Some(key) = word(&protein.residues[j..j + SEED]) { index[key].push((p as u32, j as u32)); }
+            }
+        }
+        let mut hits: Vec<(u64, u32, u32)> = vec![];
+        for i in 0..q.len().saturating_sub(SEED - 1) {
+            let Some(key) = word(&q[i..i + SEED]) else { continue };
+            for &(p, j) in &index[key] { hits.push((first[p as usize] + j as u64 + span - i as u64, i as u32, p)); }
+        }
+        radix_sort_by_diagonal(&mut hits, cells);
+        let (mut current, mut end) = (u64::MAX, 0usize);
+        for &(slot, i, p) in &hits {
+            if slot != current { current = slot; end = 0; }
+            let i = i as usize;
+            if i < end { continue; }
+            let j = (slot - first[p as usize] + i as u64 - span) as usize;
+            let diagonal = i as i64 - j as i64;
+            let (score, _, right) = extend(q, &library[p as usize].residues, i, j);
+            end = right;
+            if score < HSP_MIN { continue; }
+            let m = library[p as usize].residues.len() as i64;
+            let pad = 20 + m / 5;
+            segments.push((p, (diagonal - pad).max(0) as usize, ((diagonal + m + pad).max(0) as usize).min(q.len())));
+        }
+        segments
+    }
+
+    /// A stable radix sort of the matches by diagonal number (the first field, less than `limit`): the matches on one
+    /// diagonal stay in the order they were added, that is, by increasing position in the frame.
+    fn radix_sort_by_diagonal(v: &mut Vec<(u64, u32, u32)>, limit: u64) {
+        if v.len() < 64 { v.sort_by_key(|h| h.0); return; }
+        let bits = 64 - limit.max(1).leading_zeros();
+        let mut spare = vec![(0u64, 0u32, 0u32); v.len()];
+        let mut shift = 0;
+        while shift < bits {
+            let width = (bits - shift).min(11);
+            let mask = (1u64 << width) - 1;
+            let mut starts = vec![0usize; (1usize << width) + 1];
+            for h in v.iter() { starts[((h.0 >> shift) & mask) as usize + 1] += 1; }
+            for d in 0..(1usize << width) { starts[d + 1] += starts[d]; }
+            for h in v.iter() {
+                let d = ((h.0 >> shift) & mask) as usize;
+                spare[starts[d]] = *h;
+                starts[d] += 1;
+            }
+            std::mem::swap(v, &mut spare);
+            shift += width;
+        }
+    }
+
+    /// The seed phase walked protein by protein gives exactly the segments of the old diagonal-sorted traversal:
+    /// random frames with mutated copies of library proteins planted in them (so that diagonals hold several seeds,
+    /// some inside an earlier extension), over all 22 letters.
+    #[test]
+    fn seed_segments_equal_reference() {
+        let mut s = 0x2545_F491_4F6C_DD1Du64;
+        let mut rnd = |k: u64| { s ^= s << 13; s ^= s >> 7; s ^= s << 17; s % k };
+        for round in 0..60 {
+            let library: Vec<Protein> = (0..1 + rnd(12) as usize).map(|e| {
+                let m = MIN_PROTEIN + rnd(400) as usize;
+                Protein { element: e, residues: (0..m).map(|_| { let a = if rnd(30) == 0 { 22 } else { 20 }; rnd(a) as u8 }).collect() }
+            }).collect();
+            let n = 50 + rnd(5000) as usize;
+            let mut q: Vec<u8> = (0..n).map(|_| { let a = if rnd(40) == 0 { 22 } else { 20 }; rnd(a) as u8 }).collect();
+            for _ in 0..rnd(6) {
+                let t = &library[rnd(library.len() as u64) as usize].residues;
+                if t.len() >= n { continue; }
+                let at = rnd((n - t.len()) as u64) as usize;
+                for k in 0..t.len() { if rnd(3) != 0 { q[at + k] = t[k]; } }
+            }
+            let mut a = seed_segments(&q, &library, (0, 0));
+            let mut b = seed_segments_reference(&q, &library);
+            a.sort(); b.sort();
+            assert_eq!(a, b, "round {round}");
         }
     }
 

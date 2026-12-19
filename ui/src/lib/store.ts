@@ -72,6 +72,8 @@ export interface AppState {
   /** reaction conditions every Tm in the app is computed with */
   tm: TmConditions | null
   orf: Record<string, any> | null
+  /** how the protein search of «Annotation from the database» picks seeds (a global setting) */
+  proteinSeeding: ProteinSeeding
   sheet: SheetKind
   /** bumps when the find bar should open */
   findRequest: number
@@ -104,6 +106,7 @@ let state: AppState = {
   chosen: stored('gc.chosen', ['EcoRI', 'BamHI', 'HindIII', 'XhoI', 'NdeI', 'NcoI', 'XbaI', 'SalI', 'PstI', 'NotI']),
   tm: null,
   orf: null,
+  proteinSeeding: stored<ProteinSeeding>('gc.proteinSeeding', 'balanced'),
   sheet: null,
   findRequest: 0,
   designRequest: 0,
@@ -149,6 +152,13 @@ export async function setPolicy(next: Record<string, unknown>) {
   localStorage.setItem('gc.policy', JSON.stringify(next))
   setState({ policyEpoch: state.policyEpoch + 1 })
 }
+export type ProteinSeeding = 'balanced' | 'fast' | 'exact'
+
+export function setProteinSeeding(proteinSeeding: ProteinSeeding) {
+  keep('gc.proteinSeeding', proteinSeeding)
+  setState({ proteinSeeding })
+}
+
 export function setOrf(orf: Record<string, any>) {
   keep('gc.orf', orf)
   setState({ orf })

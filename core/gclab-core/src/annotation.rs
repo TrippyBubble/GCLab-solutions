@@ -164,11 +164,14 @@ pub struct AnnotatorSettings {
     pub protein: bool,
     /// The smallest protein identity for such a hit, %.
     pub min_protein_identity: f64,
+    /// How the protein search chooses seeds to extend (`homology::Seeding`): balanced (the default), fast or exact.
+    /// Fast and balanced can miss a weak homologue (30-38 % identity) that the exact search finds.
+    pub protein_seeding: crate::homology::Seeding,
 }
 impl Default for AnnotatorSettings {
     fn default() -> Self {
         AnnotatorSettings { min_coverage: 80.0, min_identity: 90.0, min_length: 15, max_fraction: 0.5, skip_vector_names: true, limit: 0,
-                            gapped: true, min_fragment: 50.0, skip_composites: true, raw: false, protein: true, min_protein_identity: MIN_PROTEIN_IDENTITY }
+                            gapped: true, min_fragment: 50.0, skip_composites: true, raw: false, protein: true, min_protein_identity: MIN_PROTEIN_IDENTITY, protein_seeding: crate::homology::Seeding::Balanced }
     }
 }
 
@@ -213,13 +216,111 @@ pub const MIN_PROTEIN_IDENTITY: f64 = 30.0;
 
 const CODE: [i8; 256] = { let mut t = [-1i8; 256]; t[65] = 0; t[67] = 1; t[71] = 2; t[84] = 3; t };
 
+/// Annotates a record. The answer does not depend on where a circular molecule is opened or on which strand a
+/// record is written in: the search runs on one canonical form of the molecule — the least rotation of the
+/// lexicographically smaller strand for a circular molecule (Booth 1980), the smaller of the two strands for a
+/// linear one — and the hits are carried back into the record's own coordinates. Before this the same plasmid
+/// written from another origin could get different hits: a gene across the origin was cut by the end of the
+/// appended tail, and ties in `best` fell differently (1.6 % of duplicate records in a RefSeq sample).
 pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings) -> Vec<AnnotationHit> {
     let n = r.bases.len();
+    if n < 12 { return vec![]; }
+    let (reverse, shift, canon) = canonical_form(&r.bases, r.circular);
+    let hits = annotate_bases(&canon, r.circular, elements, s);
+    from_canonical(hits, n, reverse, shift)
+}
+
+/// Annotates many records at once, for a stream of molecules: records that are the same molecule — equal after
+/// `canonical_form`, that is, the same circle opened elsewhere or written on the other strand — are annotated once
+/// and the hits are carried over. Because `annotate` itself works on the canonical form, the answer for every record
+/// is exactly what `annotate` gives for it alone. The key is the canonical sequence itself, not a hash of it, so
+/// there are no collisions.
+pub fn annotate_many(records: &[SeqRecord], elements: &[KnownElement], s: &AnnotatorSettings) -> Vec<Vec<AnnotationHit>> {
+    let forms: Vec<(bool, usize, Vec<u8>)> = records.iter().map(|r| canonical_form(&r.bases, r.circular)).collect();
+    let mut first: std::collections::HashMap<(bool, &[u8]), usize> = std::collections::HashMap::new();
+    let mut done: Vec<Option<Vec<AnnotationHit>>> = vec![None; records.len()];
+    for (i, r) in records.iter().enumerate() {
+        if r.bases.len() < 12 { done[i] = Some(vec![]); continue; }
+        if let std::collections::hash_map::Entry::Vacant(v) = first.entry((r.circular, forms[i].2.as_slice())) {
+            v.insert(i);
+            done[i] = Some(annotate_bases(&forms[i].2, r.circular, elements, s));
+        }
+    }
+    records.iter().enumerate().map(|(i, r)| {
+        let n = r.bases.len();
+        if n < 12 { return vec![]; }
+        let rep = first[&(r.circular, forms[i].2.as_slice())];
+        let hits = done[rep].clone().unwrap_or_default();
+        from_canonical(hits, n, forms[i].0, forms[i].1)
+    }).collect()
+}
+
+/// Carries hits found on the canonical form back into the coordinates of the record it came from.
+fn from_canonical(mut hits: Vec<AnnotationHit>, n: usize, reverse: bool, shift: usize) -> Vec<AnnotationHit> {
+    if reverse || shift != 0 {
+        let n = n as i64;
+        for h in &mut hits {
+            let p = (h.start + shift as i64).rem_euclid(n);
+            if reverse { h.start = (n - p - h.length).rem_euclid(n); h.strand = -h.strand; } else { h.start = p; }
+        }
+        // `annotate_bases` returns hits by start, longer first; keep that order, ties as the canonical form gave them.
+        hits.sort_by(|a, b| a.start.cmp(&b.start).then_with(|| b.length.cmp(&a.length)));
+    }
+    hits
+}
+
+/// The canonical form used by `annotate`: (taken from the reverse strand, rotation k, bases), where the bases are
+/// `strand[k..] + strand[..k]`. Linear molecules are never rotated (k = 0). On a tie between the strands (a
+/// molecule equal to its own reverse complement) the forward strand is kept.
+pub fn canonical_form(bases: &[u8], circular: bool) -> (bool, usize, Vec<u8>) {
+    let rc = dna::reverse_complement(bases);
+    if !circular {
+        return if rc.as_slice() < bases { (true, 0, rc) } else { (false, 0, bases.to_vec()) };
+    }
+    let (kf, kr) = (least_rotation(bases), least_rotation(&rc));
+    let n = bases.len();
+    let smaller_rc = (0..n).map(|i| rc[(kr + i) % n].cmp(&bases[(kf + i) % n])).find(|o| o.is_ne()) == Some(std::cmp::Ordering::Less);
+    let (src, k) = if smaller_rc { (&rc, kr) } else { (&bases.to_vec(), kf) };
+    let mut out = Vec::with_capacity(n);
+    out.extend_from_slice(&src[k..]);
+    out.extend_from_slice(&src[..k]);
+    (smaller_rc, k, out)
+}
+
+/// The start of the lexicographically least rotation (Booth 1980, failure function over the doubled string),
+/// the first such start where the string is periodic. Linear time.
+pub fn least_rotation(s: &[u8]) -> usize {
+    let n = s.len();
+    if n == 0 { return 0; }
+    let at = |i: usize| s[i % n];
+    let mut f = vec![-1i64; 2 * n];
+    let mut k = 0usize;
+    for j in 1..2 * n {
+        let sj = at(j);
+        let mut i = f[j - k - 1];
+        while i != -1 && sj != at(k + i as usize + 1) {
+            if sj < at(k + i as usize + 1) { k = j - i as usize - 1; }
+            i = f[i as usize];
+        }
+        if i == -1 && sj != at(k + i.wrapping_add(1) as usize) {
+            if sj < at(k) { k = j; }
+            f[j - k] = -1;
+        } else {
+            f[j - k] = i + 1;
+        }
+    }
+    k % n
+}
+
+fn annotate_bases(bases: &[u8], circular: bool, elements: &[KnownElement], s: &AnnotatorSettings) -> Vec<AnnotationHit> {
+    let n = bases.len();
     let k = 12usize;
     if n < k { return vec![]; }
-    let extra = if r.circular { n.min(4000) } else { 0 };
-    let mut text = r.bases.clone();
-    text.extend_from_slice(&r.bases[..extra]);
+    // The tail appended to a circular molecule must hold the longest probe, or an element across the origin is cut.
+    let longest_probe = elements.iter().map(|e| e.bases.len()).max().unwrap_or(0);
+    let extra = if circular { n.min(longest_probe.max(4000)) } else { 0 };
+    let mut text = bases.to_vec();
+    text.extend_from_slice(&bases[..extra]);
     let mask = (1usize << (2 * k)) - 1;
     let mut index: crate::fasthash::FxHashMap<u32, Vec<u32>> = crate::fasthash::FxHashMap::with_capacity_and_hasher(text.len(), Default::default());
     // Which words are present in the molecule at all — one bit per word (4¹² bits = 2 MB): almost all words of the
@@ -320,7 +421,7 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
                 let start = (from + l.text_start) as i64;
                 // A place across the start of the circle is also found from the side of the appended tail — the ordinary
                 // scan reports it.
-                if start >= n as i64 && r.circular { continue; }
+                if start >= n as i64 && circular { continue; }
                 hits.push(AnnotationHit { element: (*element).clone(), start: start % n as i64, length: (l.text_end - l.text_start) as i64, strand: *strand,
                     identity, missing: (probe.len() - span) as i64, gapped: true, protein: false });
             }
@@ -329,14 +430,14 @@ pub fn annotate(r: &SeqRecord, elements: &[KnownElement], s: &AnnotatorSettings)
     });
     let all: Vec<AnnotationHit> = per.into_iter().flatten().collect();
     if s.raw { return all; }
-    let ring = if r.circular { n as i64 } else { 0 };
+    let ring = if circular { n as i64 } else { 0 };
     let mut out = best(all, ring, s.min_identity);
     if s.protein {
         // Protein homologues only where no gene or CDS was found through DNA: a DNA hit is more precise.
         let coding = |h: &AnnotationHit| h.element.kind == "gene" || h.element.kind == "CDS";
         let mut extra = text.clone();
-        if r.circular && extra.len() < n + n.min(6000) { extra.extend_from_slice(&r.bases[text.len() - n..n.min(6000)]); }
-        for h in crate::homology::search(&extra, n, &pool, s.min_protein_identity, longest.max(0) as usize) {
+        if circular && extra.len() < n + n.min(6000) { extra.extend_from_slice(&bases[text.len() - n..n.min(6000)]); }
+        for h in crate::homology::search_with(&extra, n, &pool, s.min_protein_identity, longest.max(0) as usize, s.protein_seeding) {
             let hit = AnnotationHit { element: pool[h.element].clone(), start: h.start, length: h.length, strand: h.strand, identity: h.identity,
                 missing: h.missing, gapped: true, protein: true };
             // A hit of any other type explains the place too when the two cover substantially the same stretch

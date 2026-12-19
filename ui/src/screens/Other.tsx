@@ -2,9 +2,9 @@
 // tables, chromatograms), the settings sheet and the «about» sheet.
 
 import { useEffect, useRef, useState } from 'react'
-import { AudioWaveform, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { AudioWaveform, Dna, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, Scale, Sparkles, Thermometer, Trash2 } from 'lucide-react'
 import { copyText, isDesktop, rpc } from '../lib/api'
-import { createSequence, fail, getState, openPath, setOrf, setPolicy, setState, toast, useApp, type Doc } from '../lib/store'
+import { createSequence, fail, getState, openPath, setOrf, setPolicy, setProteinSeeding, setState, toast, useApp, type Doc, type ProteinSeeding } from '../lib/store'
 import { openFiles } from '../lib/open'
 import type { FileNode } from '../lib/types'
 import { fmt, fmtInt } from '../lib/seq'
@@ -279,17 +279,46 @@ function OrfEditor() {
   )
 }
 
-type SettingsTab = 'calculations' | 'mcp'
+const SEEDING: { id: ProteinSeeding; label: string; note: string }[] = [
+  { id: 'balanced', label: 'Balanced (default)', note: 'About three times faster than exact. On 442 RefSeq plasmids it missed 4 of 6,137 protein-level hits, all weak homologues (32-38 % identity).' },
+  { id: 'fast', label: 'Fast', note: 'About five times faster than exact. On the same plasmids it missed 14 of 6,137 hits, all weak homologues (30-38 % identity). For large batches.' },
+  { id: 'exact', label: 'Exact', note: 'Every seed is extended: the slowest search, and the reference the other two were measured against.' },
+]
+
+function AnnotationEditor() {
+  const seeding = useApp((s) => s.proteinSeeding)
+  const cur = SEEDING.find((x) => x.id === seeding) ?? SEEDING[0]
+  return (
+    <div className="col" style={{ gap: 10 }}>
+      <div className="small muted">Genes of the database that differ from the molecule at the DNA level are looked for through the protein. This choice sets how many starting points that search follows. No mode found anything on shuffled sequences.</div>
+      <div className="policy-row">
+        <div className="grow">
+          <div>Protein search{seeding !== 'balanced' && <span className="chip tint" style={{ marginLeft: 6 }}>changed</span>}</div>
+          <div className="tiny muted">{cur.note}</div>
+        </div>
+        <Select value={cur.id} onChange={setProteinSeeding} width={250} items={SEEDING.map(({ id, label }) => ({ id, label }))} />
+      </div>
+    </div>
+  )
+}
+
+type SettingsTab = 'primers' | 'frames' | 'annotation' | 'rules' | 'mcp'
 
 const SETTINGS_TABS: { id: SettingsTab; label: string; hint: string; icon: IconLike }[] = [
-  { id: 'calculations', label: 'Calculations', hint: 'Tm, frames, core rules', icon: SlidersHorizontal },
+  { id: 'primers', label: 'Primers and Tm', hint: 'Reaction conditions', icon: Thermometer },
+  { id: 'frames', label: 'Reading frames', hint: 'Length, genetic code', icon: Dna },
+  { id: 'annotation', label: 'Annotation', hint: 'Protein search', icon: Sparkles },
+  { id: 'rules', label: 'Core rules', hint: 'Match Primer3, EMBOSS…', icon: Scale },
   { id: 'mcp', label: 'AI assistant', hint: 'Connect over MCP', icon: McpMark },
 ]
 
 export function SettingsSheet() {
   // A list of sections down the side rather than one long page: the calculation settings and the AI connection
   // have nothing to do with each other, and neither should be scrolled past to reach the other.
-  const [tab, setTab] = useState<SettingsTab>(() => (localStorage.getItem('gc.settingsTab') as SettingsTab) ?? 'calculations')
+  const [tab, setTab] = useState<SettingsTab>(() => {
+    const t = localStorage.getItem('gc.settingsTab')
+    return SETTINGS_TABS.some((x) => x.id === t) ? (t as SettingsTab) : 'primers'
+  })
   const show = (t: SettingsTab) => { setTab(t); localStorage.setItem('gc.settingsTab', t) }
   return (
     <Sheet title="Settings" size="wide" onClose={() => setState({ sheet: null })}>
@@ -306,13 +335,11 @@ export function SettingsSheet() {
           ))}
         </nav>
         <div className="col settings-page" style={{ gap: 12 }}>
-          {tab === 'calculations' ? (
-            <>
-              <Card title="Reaction conditions (primer Tm)"><ConditionsEditor /></Card>
-              <Card title="Open reading frames"><OrfEditor /></Card>
-              <Card title="Core calculation rules"><PolicyEditor /></Card>
-            </>
-          ) : <McpSettings />}
+          {tab === 'primers' && <Card title="Reaction conditions (primer Tm)"><ConditionsEditor /></Card>}
+          {tab === 'frames' && <Card title="Open reading frames"><OrfEditor /></Card>}
+          {tab === 'annotation' && <Card title="Annotation from the database"><AnnotationEditor /></Card>}
+          {tab === 'rules' && <Card title="Core calculation rules"><PolicyEditor /></Card>}
+          {tab === 'mcp' && <McpSettings />}
         </div>
       </div>
     </Sheet>

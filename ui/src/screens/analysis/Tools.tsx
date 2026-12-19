@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeftRight, Calculator, Check, Equal, Search, SparkleIcon } from 'lucide-react'
 import { batch, rpc } from '../../lib/api'
-import { addFeatures, setSel, toast, type Doc } from '../../lib/store'
+import { addFeatures, getState, setSel, toast, type Doc } from '../../lib/store'
 import { usePanel } from '../../lib/store'
 import type { Feature } from '../../lib/types'
 import { fmt, fmtInt, plural, rangeText, text } from '../../lib/seq'
@@ -45,7 +45,7 @@ function AnnotationCard({ d }: { d: Doc }) {
   const chosen = shown.filter((r) => p.picked.includes(r.key))
   const go = () => run(async () => {
     const defaults = await rpc<any>('app.defaults')
-    const found = await rpc<Found>('app.annotationHits', [d.record, { ...defaults.annotation, minIdentity: p.minIdentity }], 'Finding known elements')
+    const found = await rpc<Found>('app.annotationHits', [d.record, { ...defaults.annotation, minIdentity: p.minIdentity, proteinSeeding: getState().proteinSeeding }], 'Finding known elements')
     setP({ rows: found.hits, library: found.library, picked: found.hits.map((r, i) => (r.exact ? i : -1)).filter((i) => i >= 0) })
   })
   const add = () => run(async () => {

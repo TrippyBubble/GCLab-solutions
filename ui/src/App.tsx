@@ -164,7 +164,7 @@ export function App() {
         <div className="rail-bottom">
           <div className="rail-sep" />
           <button className="pill icon ghost" title="Project files" onClick={() => setSide(!side)}><PanelLeft size={16} /></button>
-          <button className="pill icon ghost" title="Settings: calculations and AI assistant" onClick={() => command('settings')}><Settings size={16} /></button>
+          <button className="pill icon ghost" title="Settings" onClick={() => command('settings')}><Settings size={16} /></button>
           <button className="pill icon ghost" title="About" onClick={() => command('about')}><Info size={16} /></button>
           <UpdateCorner />
         </div>
