@@ -1845,7 +1845,7 @@ mod new_algorithm_tests {
     }
 
     fn candidate(start: i64, length: i64, strand: i64, score: f64) -> PredictedGene {
-        let orf = Orf { start, end: start + length, strand, frame: 0, length };
+        let orf = Orf { start, end: start + length, strand, frame: 0, length, terminated: true };
         let best = GeneStart { orf, start_codon: "ATG".into(), site: None, rbs: 0.0, coding: score, score };
         PredictedGene { best, alternatives: vec![], in_training_set: false, overlaps: vec![] }
     }
@@ -1931,9 +1931,9 @@ mod new_algorithm_tests {
     fn a_gene_never_lies_inside_another() {
         let cfg = GeneFinderSettings::default();
         let m = molecule(3000);
-        let plus = Orf { start: 1000, end: 1600, strand: 1, frame: 0, length: 600 };
-        let inside = Orf { start: 1450, end: 1550, strand: -1, frame: 0, length: 100 };
-        let out = Orf { start: 1530, end: 1630, strand: -1, frame: 0, length: 100 };
+        let plus = Orf { start: 1000, end: 1600, strand: 1, frame: 0, length: 600, terminated: true };
+        let inside = Orf { start: 1450, end: 1550, strand: -1, frame: 0, length: 100, terminated: true };
+        let out = Orf { start: 1530, end: 1630, strand: -1, frame: 0, length: 100, terminated: true };
         assert_eq!(m.overlap(&plus, &inside), 100);
         assert!(m.overlap(&plus, &inside) > allowed_overlap(&plus, &inside, &cfg));
         assert_eq!(m.overlap(&plus, &out), 70);
@@ -2045,8 +2045,8 @@ mod new_algorithm_tests {
     /// which it accepted nothing is penalised, a class in which it accepted everything is rewarded.
     #[test]
     fn length_prior_follows_the_shares() {
-        let groups: Vec<Vec<Orf>> = (0..100).map(|i| vec![Orf { start: i * 100, end: i * 100 + 90, strand: 1, frame: 0, length: 90 }])
-            .chain((0..10).map(|i| vec![Orf { start: 20_000 + i * 2_000, end: 20_000 + i * 2_000 + 1_500, strand: 1, frame: 0, length: 1_500 }]))
+        let groups: Vec<Vec<Orf>> = (0..100).map(|i| vec![Orf { start: i * 100, end: i * 100 + 90, strand: 1, frame: 0, length: 90, terminated: true }])
+            .chain((0..10).map(|i| vec![Orf { start: 20_000 + i * 2_000, end: 20_000 + i * 2_000 + 1_500, strand: 1, frame: 0, length: 1_500, terminated: true }]))
             .collect();
         let previous: Vec<Orf> = groups.iter().skip(100).map(|g| g[0]).collect();   // only the long ones were accepted
         let table = length_prior(&groups, &previous, 1.0, false);
@@ -2063,7 +2063,7 @@ mod new_algorithm_tests {
         let lengths = [900i64, 600, 300, 150, 90];
         let groups: Vec<Vec<Orf>> = (0..10).map(|i| {
             let end = 1_000 + i * 2_000;
-            lengths.iter().map(|&l| Orf { start: end - l, end, strand: 1, frame: 0, length: l }).collect()
+            lengths.iter().map(|&l| Orf { start: end - l, end, strand: 1, frame: 0, length: l, terminated: true }).collect()
         }).collect();
         let take = |l: i64| -> Vec<Orf> { groups.iter().map(|g| *g.iter().find(|o| o.length == l).unwrap()).collect() };
         let at_150 = length_prior(&groups, &take(150), 1.0, true);
@@ -2114,7 +2114,7 @@ mod new_algorithm_tests {
             for c in 0..n { let k = codons[rng.below(6) as usize]; for i in 0..3 { bases[(start + 3 * c + i) as usize] = k[i as usize]; } }
             let stop = start + 3 * n;
             bases[stop as usize..stop as usize + 3].copy_from_slice(b"TAA");
-            genes.push(Orf { start, end: stop + 3, strand: 1, frame: (start % 3) as i64, length: 3 * n + 3 });
+            genes.push(Orf { start, end: stop + 3, strand: 1, frame: (start % 3) as i64, length: 3 * n + 3, terminated: true });
         }
         (record(&bases), genes)
     }
@@ -2191,21 +2191,21 @@ mod new_algorithm_tests {
         let bases: Vec<u8> = b"ACGT".iter().cycle().take(2_000).copied().collect();
         let m = record(&bases);
         assert!((molecule_gc(&m) - 0.5).abs() < 1e-12);
-        let gene = Orf { start: 400, end: 700, strand: 1, frame: 0, length: 300 };
+        let gene = Orf { start: 400, end: 700, strand: 1, frame: 0, length: 300, terminated: true };
         assert!(Upstream::new(&m, &[gene], 0.0).is_none());
         assert!(Upstream::new(&m, &[], 2.0).is_none());
         let up = Upstream::new(&m, &[gene], 2.0).unwrap();
         assert_eq!(up.score(&m, &gene), 0.0);
         // Same phase of the ACGT repeat, so the same 32 bases before it.
-        let other = Orf { start: 800, end: 1_100, strand: 1, frame: 0, length: 300 };
+        let other = Orf { start: 800, end: 1_100, strand: 1, frame: 0, length: 300, terminated: true };
         let expected = 2.0 * UPSTREAM.len() as f64 * 1.6f64.log2();
         assert!((up.score(&m, &other) - expected).abs() < 1e-9, "{} vs {expected}", up.score(&m, &other));
         // A start whose bases before it were never seen before a gene scores below 0 (each position log2(0.8)).
-        let shifted = Orf { start: 801, end: 1_101, strand: 1, frame: 0, length: 300 };
+        let shifted = Orf { start: 801, end: 1_101, strand: 1, frame: 0, length: 300, terminated: true };
         let low = 2.0 * UPSTREAM.len() as f64 * 0.8f64.log2();
         assert!((up.score(&m, &shifted) - low).abs() < 1e-9);
         // No base before the molecule's start on a linear record: such positions add nothing.
-        let edge = Orf { start: 0, end: 300, strand: 1, frame: 0, length: 300 };
+        let edge = Orf { start: 0, end: 300, strand: 1, frame: 0, length: 300, terminated: true };
         assert_eq!(up.score(&m, &edge), 0.0);
     }
 }
@@ -2283,7 +2283,7 @@ mod fast_path_tests {
         let end = longest + g.below(m.length - longest);
         let make = |length: i64| {
             let start = if strand > 0 { end - length } else { end - longest };
-            let orf = if strand > 0 { Orf { start, end, strand, frame: 0, length } } else { Orf { start, end: start + length, strand, frame: 0, length } };
+            let orf = if strand > 0 { Orf { start, end, strand, frame: 0, length, terminated: true } } else { Orf { start, end: start + length, strand, frame: 0, length, terminated: true } };
             GeneStart { orf, start_codon: "ATG".into(), site: None, rbs: 0.0, coding: 0.0, score: 0.0 }
         };
         let mut lengths = vec![longest];
@@ -2354,7 +2354,7 @@ mod fast_path_tests {
             for core in cores {
                 for start in 0..m.length - 3 {
                     for strand in [1i64, -1] {
-                        let o = if strand > 0 { Orf { start, end: start + 3, strand, frame: 0, length: 3 } } else { Orf { start: m.length - start - 3, end: m.length - start, strand, frame: 0, length: 3 } };
+                        let o = if strand > 0 { Orf { start, end: start + 3, strand, frame: 0, length: 3, terminated: true } } else { Orf { start: m.length - start - 3, end: m.length - start, strand, frame: 0, length: 3, terminated: true } };
                         let (fast, plain) = (site_mask(&m, &o, core), site_mask_plain(&m, &o, core));
                         assert_eq!(fast, plain, "case {case}, core {core:?}, start {start}, strand {strand}");
                         kinds.insert(fast);
@@ -2372,7 +2372,7 @@ mod fast_path_tests {
             let circular = case % 2 == 0;
             let len = 30 + g.below(600) as usize;
             let m = random_molecule(&mut g, len, circular, if case % 3 == 0 { 0.04 } else { 0.0 });
-            let train = Orf { start: 0, end: 30, strand: 1, frame: 0, length: 30 };
+            let train = Orf { start: 0, end: 30, strand: 1, frame: 0, length: 30, terminated: true };
             let Some(d) = Dicodon::new(&m, &[train], 0.3) else { continue };
             let mut plain = vec![0.0f64; 4096];
             let mut seen = 0.0;
@@ -2459,7 +2459,7 @@ mod ready_model_tests {
         for circular in [false, true] {
             let r = SeqRecord { bases: bases.clone(), circular, ..SeqRecord::default() };
             let m = Molecule::new(&r);
-            let orf = |strand: i64, start: i64| Orf { strand, start, end: start + 300, length: 300, frame: 0 };
+            let orf = |strand: i64, start: i64| Orf { strand, start, end: start + 300, length: 300, frame: 0, terminated: true };
             let previous: Vec<Orf> = (0..20).map(|k| orf(if k % 2 == 0 { 1 } else { -1 }, 40 + 130 * k)).collect();
             let up = Upstream::new(&m, &previous, 2.0).unwrap();
             let counts: Vec<f64> = up.counts.iter().flat_map(|x| x.iter().copied()).collect();
