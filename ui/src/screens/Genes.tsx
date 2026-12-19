@@ -107,10 +107,17 @@ interface RbsSite { start: number; end: number; paired: number; spacer: number; 
 interface GeneStart { orf: Orf; startCodon: string; coding: number; rbs: number; score: number; site: RbsSite | null }
 interface Gene { best: GeneStart; alternatives: GeneStart[]; inTrainingSet: boolean; overlaps: string[] }
 interface Model { order: number; trainingORFs: Orf[]; trainingBases: number }
-interface Prediction { model: Model; genes: Gene[]; rejected: Gene[] }
+interface ReadyModel { name: string; accession: string; gc: number; value: number; tried: number }
+interface Prediction { model: Model; genes: Gene[]; rejected: Gene[]; pretrained?: ReadyModel }
 interface Shortfall { moleculeLength: number; trainingORFs: Orf[]; trainingBases: number; requiredBases: number }
 interface Outcome { predicted?: { _0: Prediction }; notEnoughData?: { _0: Shortfall } }
 const orfId = (o: Orf) => `${o.strand}|${o.start}|${o.end}`
+type FinderMode = 'auto' | 'single' | 'pretrained'
+const MODES: { id: FinderMode; label: string; title: string }[] = [
+  { id: 'auto', label: 'Auto', title: 'Under 100 kb: the ready models; from 100 kb: a model trained on the molecule itself' },
+  { id: 'single', label: 'Train on the molecule', title: 'The model is trained on the molecule’s own long frames; a short molecule may have too little data for it' },
+  { id: 'pretrained', label: 'Ready models', title: 'Each of 50 models trained in advance on reference genomes of similar G+C scores the molecule; the best-scoring answer is kept' },
+]
 
 function GeneFinderPanel({ d }: { d: Doc }) {
   const defaults = useApp((s) => s.defaults)!
@@ -196,6 +203,7 @@ function GeneFinderPanel({ d }: { d: Doc }) {
           <Num label="Overlap up to" value={cfg.maxOverlap} onChange={(v) => set({ maxOverlap: Math.max(0, Math.min(600, Math.round(v))) })} unit="nt" step={5} min={0} max={600} help="The overlap of two frames still considered normal for neighbouring genes. Frames overlapping more are not trained on together, and are marked among the predictions." />
           <Num label="Order up to" value={cfg.maxOrder} onChange={(v) => set({ maxOrder: Math.max(0, Math.min(6, Math.round(v))) })} min={0} max={6} width={52} help="The highest Markov model order: how many preceding bases are in the context. With little data the order is lowered." />
           <span className="numline"><span className="muted">Code</span><CodeSelect value={cfg.code} onChange={(code) => set({ code })} /></span>
+          <span className="numline"><span className="muted">Model</span><Segmented value={(cfg.mode ?? 'auto') as FinderMode} onChange={(mode) => set({ mode })} items={MODES} /></span>
           <button className="pill sm" onClick={() => setP({ show: !p.show })}><ListFilter size={13} />Parameters</button>
         </div>
         {p.show && (
@@ -223,13 +231,13 @@ function GeneFinderPanel({ d }: { d: Doc }) {
           <Info size={14} style={{ flex: 'none', marginTop: 2 }} />
           <div>
             <div>The score in bits is the log-likelihood ratio “coding model / background”, not the probability of a gene and not a p-value. It is not calibrated on annotated genomes.</div>
-            <div>Model: a Markov chain of one fixed order with period 3, not an interpolated one as in Glimmer. Gene overlaps are not resolved, only marked. A plasmid has little training data and its genes often come from different organisms: there the score is noticeably weaker than on a whole genome.</div>
+            <div>Model: a Markov chain of one fixed order with period 3, not an interpolated one as in Glimmer. A molecule under 100 kb has too little data to train on well, so Auto scores it with ready models trained on 50 reference genomes and keeps the answer of the model that explains it best.</div>
           </div>
         </div>
         <ErrorNote error={error} />
-        {busy && <Wait text="Training the model and scoring the frames" since={since} inline />}
+        {busy && <Wait text="Scoring the frames" since={since} inline />}
       </Card>
-      {!busy && !prediction && !shortfall && <Empty icon={Search} title="Genes not searched yet" text="Click “Find genes”. The model is trained on the molecule’s own long frames and scores each open frame: does it look like a gene or did it arise by chance." />}
+      {!busy && !prediction && !shortfall && <Empty icon={Search} title="Genes not searched yet" text="Click “Find genes”. A model of coding sequence, trained on the molecule’s own long frames or ready-made for a short molecule, scores each open frame: does it look like a gene or did it arise by chance." />}
       {shortfall && (
         <Card title="Too little training data" icon={Info}>
           <Notes items={[`Nothing to train the model on: the molecule’s long frames hold ${plural(shortfall.trainingBases, 'nucleotide', 'nucleotides', 'nucleotides')}, and at least ${shortfall.requiredBases}. The coding potential was not scored.`]} />
@@ -248,13 +256,15 @@ function GeneFinderPanel({ d }: { d: Doc }) {
         <>
           <div className="col" style={{ gap: 4 }}>
             <div className="row wrap" style={{ gap: 8 }}>
-              <span className="small muted grow">Markov model of order {prediction.model.order} with period 3, trained on {plural(prediction.model.trainingORFs.length, 'frame', 'frames', 'frames')} ({plural(prediction.model.trainingBases, 'nucleotide', 'nucleotides', 'nucleotides')}). Background: the whole molecule on both strands.</span>
+              {prediction.pretrained
+                ? <span className="small muted grow">Ready model of {prediction.pretrained.name} ({prediction.pretrained.accession}, G+C {fmt(prediction.pretrained.gc * 100, 1)} %): the best of {plural(prediction.pretrained.tried, 'model', 'models', 'models')} of similar G+C tried on this molecule, Markov order {prediction.model.order} with period 3. The genes are predicted on the molecule; the model only says what coding sequence looks like.</span>
+                : <span className="small muted grow">Markov model of order {prediction.model.order} with period 3, trained on {plural(prediction.model.trainingORFs.length, 'frame', 'frames', 'frames')} ({plural(prediction.model.trainingBases, 'nucleotide', 'nucleotides', 'nucleotides')}). Background: the whole molecule on both strands.</span>}
               <Chip tone="accent">{plural(prediction.genes.length, 'gene', 'genes', 'genes')}</Chip>
               {prediction.rejected.length > 0 && <Switch checked={p.rejected} onChange={(rejected) => setP({ rejected })} label={`Rejected (${prediction.rejected.length})`} title="Show frames with a score not above the threshold" />}
             </div>
-            {prediction.model.order < used.maxOrder && <div className="small warm-text">The model order was lowered from {used.maxOrder} to {prediction.model.order}: there is too little training data for a higher order.</div>}
+            {!prediction.pretrained && prediction.model.order < used.maxOrder && <div className="small warm-text">The model order was lowered from {used.maxOrder} to {prediction.model.order}: there is too little training data for a higher order.</div>}
             <Notes items={[
-              !used.leaveOneOut ? 'Frames from the training set were scored by a model trained on them: their score is inflated.' : null,
+              !prediction.pretrained && !used.leaveOneOut ? 'Frames from the training set were scored by a model trained on them: their score is inflated.' : null,
               changed ? 'The settings changed after the search: the list was made with the previous ones. Click “Find genes” again.' : null,
             ]} />
           </div>

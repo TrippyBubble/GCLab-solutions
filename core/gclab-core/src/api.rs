@@ -4,7 +4,7 @@
 //! Sequences in the arguments are strings ("ACGT"); binary data is base64 (as JSONEncoder encodes it).
 
 use crate::model::{dna, SeqFeature, SeqRecord};
-use crate::{annotation, assembly, consensus, fold, gel, genefinder, msa, num, primers, repeats, rnafold, sanger, thermo, thermo::TmConditions};
+use crate::{annotation, assembly, consensus, fold, gel, genefinder, msa, num, primers, repeats, rnafold, rnapf, sanger, thermo, thermo::TmConditions};
 use crate::{enzymes, genetic_code::GeneticCode, motif, orf, seqio, seqio_formats, snapgene_write, Error};
 use base64::Engine;
 use serde::{de::DeserializeOwned, Deserialize, Deserializer, Serialize, Serializer};
@@ -248,6 +248,7 @@ pub fn call(method: &str, a: &[u8]) -> Result<Vec<u8>, Vec<u8>> {
         "rnafold.turner2004"() => { rnafold::turner2004() }
         "rnafold.dnaSantaLucia2004"(c: Option<TmConditions>, mb: Option<rnafold::Multibranch>) => { rnafold::dna_santalucia2004(c.as_ref(), mb) }
         "rnafold.fold"(s: Seq, p: rnafold::Parameters, o: rnafold::Options) => { rnafold::fold(&s.0, &p, &o, &mut crate::progress::report) }
+        "rnafold.ensemble"(s: Seq, p: rnafold::Parameters, o: rnapf::EnsembleOptions) => { rnapf::fold_ensemble(&s.0, &p, &o, &mut crate::progress::report) }
         "rnafold.energy"(pairs: Vec<fold::BasePair>, s: Seq, p: rnafold::Parameters) => { rnafold::energy(&pairs, &s.0, &p) }
         "rnafold.loopKey"(s: Seq) => { rnafold::loop_key(&s.0) }
         "rnafold.dotBracket"(n: i64, pairs: Vec<fold::BasePair>) => { rnafold::dot_bracket(n, &pairs) }
