@@ -4,7 +4,7 @@ name: Zenodo installers
 # installers and SHA256SUMS.txt of the release to that same Zenodo version, so the record offers
 # both the source and the ready-made builds, and their downloads count in Zenodo's statistics.
 # Zenodo lets the owner change a version's files within 30 days of publishing; the DOI stays.
-# Needs the repository secret ZENODO_TOKEN (a Zenodo token with deposit:write and deposit:actions).
+# Needs the repository secret ZENODOKEY (a Zenodo token with deposit:write and deposit:actions).
 on:
   release:
     types: [published]
@@ -44,7 +44,7 @@ jobs:
 
       - name: Attach them to the Zenodo version
         env:
-          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_TOKEN: ${{ secrets.ZENODOKEY }}
           TAG: ${{ inputs.tag || github.event.release.tag_name }}
           DRAFT: ${{ inputs.draft_only || 'false' }}
         run: |
