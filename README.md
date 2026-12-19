@@ -38,24 +38,6 @@
   <a href="https://orcid.org/0009-0002-7807-4619"><img src="https://img.shields.io/badge/ORCID-0009--0002--7807--4619-A6CE39?logo=orcid&logoColor=white" alt="ORCID"></a>
 </p>
 
-## What's new in 1.0.2
-
-- **Works with an AI assistant.** An assistant app such as Cursor, VS Code or Codex can open your files, annotate,
-  digest and design primers through GCLab; see [below](#work-with-it-from-an-ai-assistant).
-- **Builds for more computers.** The Mac app now runs on Intel Macs as well as Apple silicon, and there are new
-  Windows on ARM and Linux ARM64 versions.
-- **Better gene finding.** 50 ready-made models trained on reference genomes. In the default Auto mode a molecule
-  under 100 kb, such as a plasmid, is scored with them, and a longer one with a model trained on itself.
-- **A larger element library.** Automatic annotation now knows 2,929 elements instead of 924, and finds the same
-  elements wherever a circular molecule starts and on either strand. The protein search behind it has three
-  speeds in the settings: balanced (default), fast and exact.
-- **Primers and Tm.** Melting temperature uses the SantaLucia & Hicks 2004 table by default; the “As Primer3”
-  setting switches to Primer3's table and salt correction together.
-- **Reading frames** that run to the end of a sequence without a stop codon are marked as such.
-- **Tidier settings**, split into sections, and window corners that match macOS.
-
-The full list is on the [release page](https://github.com/TrippyBubble/GCLab-solutions/releases/tag/v1.0.2).
-
 ## What you can do
 
 <table>
@@ -179,6 +161,24 @@ The full description, the protocol versions and the layout of the server are in 
 
 </details>
 
+## What's new in 1.0.2
+
+- **Works with an AI assistant.** An assistant app such as Cursor, VS Code or Codex can open your files, annotate,
+  digest and design primers through GCLab; see [below](#work-with-it-from-an-ai-assistant).
+- **Builds for more computers.** The Mac app now runs on Intel Macs as well as Apple silicon, and there are new
+  Windows on ARM and Linux ARM64 versions.
+- **Better gene finding.** 50 ready-made models trained on reference genomes. In the default Auto mode a molecule
+  under 100 kb, such as a plasmid, is scored with them, and a longer one with a model trained on itself.
+- **A larger element library.** Automatic annotation now knows 2,929 elements instead of 924, and finds the same
+  elements wherever a circular molecule starts and on either strand. The protein search behind it has three
+  speeds in the settings: balanced (default), fast and exact.
+- **Primers and Tm.** Melting temperature uses the SantaLucia & Hicks 2004 table by default; the “As Primer3”
+  setting switches to Primer3's table and salt correction together.
+- **Reading frames** that run to the end of a sequence without a stop codon are marked as such.
+- **Tidier settings**, split into sections, and window corners that match macOS.
+
+The full list is on the [release page](https://github.com/TrippyBubble/GCLab-solutions/releases/tag/v1.0.2).
+
 ## Install in three steps
 
 - **Mac** — download the `.dmg`, drag GCLab into Applications, open it.
@@ -246,14 +246,6 @@ sha256sum ~/Downloads/GCLab-linux.AppImage        # Linux
 The result must match the SHA-256 shown on the [release page](https://github.com/TrippyBubble/GCLab-solutions/releases/latest).
 If it does not, do not open the file.
 </details>
-
-## Updates
-
-GCLab checks for new versions by itself. When one is out, a small notice appears at the bottom left of the
-window: click it to download, then restart. Your open files are saved first. You can also press the
-check button next to the version number at any time.
-
-Version 1.0.0 does not have this yet: if you have 1.0.0, download the new version once with the buttons above.
 
 ## Help and feedback
 
