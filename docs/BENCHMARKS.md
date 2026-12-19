@@ -12,7 +12,7 @@ checks. Nothing is fitted or tuned to these data, and no number here is taken fr
 
 ## Machine and build
 
-The figures in the README were measured on a cloud virtual machine: 4 cores of an Intel Xeon at 2.10 GHz, Linux,
+The timings in this file were measured on a cloud virtual machine: 4 cores of an Intel Xeon at 2.10 GHz, Linux,
 Rust 1.97.0, release profile (`opt-level = 3`, fat LTO, one codegen unit), GCLab 1.0.1. A laptop will usually be
 faster. Timings are wall-clock time inside one process that calls the Rust core directly, so they do not include
 the interface, file reading or the bridge to the window.

@@ -300,25 +300,20 @@ Kirill Kutiavin, <a href="https://orcid.org/0009-0002-7807-4619">ORCID 0009-0002
 
 ## Speed and accuracy
 
-<img src=".github/readme/bench-speed.png" alt="Time per call against molecule length, and RNA folding time against length" width="100%">
+GCLab was compared with the programs labs use for the same jobs, on public reference data. These are preliminary
+figures from the development of version 1.0.2; a full overnight run will replace them.
 
-Time for one call to the core, measured on a cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux, release
-build, GCLab 1.0.1). Inputs are pseudo-random DNA built from a fixed seed; each point is the median of 5 to 20
-repeats after a warm-up call, and the thin bar spans the fastest and slowest repeat. A multiple alignment of eight
-1 kb sequences takes 84 ms on the same machine. Nothing here is a comparison with other software: no other tool was
-run.
+<img src=".github/readme/bench-agreement.png" alt="Same answers as Biopython, EMBOSS getorf, ViennaRNA and Primer3" width="100%">
 
-<img src=".github/readme/bench-accuracy.png" alt="Predicted against measured melting temperature, and the error of the two salt corrections" width="100%">
+<img src=".github/readme/bench-speed.png" alt="Time for one task in GCLab and in the reference program, for seven tasks" width="100%">
 
-Melting temperatures against measurement. The 92 duplexes and their measured Tm are Table 1 of Owczarzy R. et al.,
-*Biochemistry* 2004, 43:3537 (1020 mM Na⁺, 2 µM oligo); GCLab is given the same conditions and predicts each Tm from
-the published nearest-neighbour parameters. Mean absolute error 1.6 °C, 66 of 92 within 2 °C, with a bias of about
-1 °C high that comes from the published model — nothing in GCLab is fitted to these data. On a second check, 480
-cases computed by Primer3's own `calc_tm`, GCLab's default agrees to within 0.00007 °C and its "like Primer3" mode
-to within 0.0034 °C.
+<img src=".github/readme/bench-accuracy.png" alt="Gene finding, multiple alignment and melting temperature accuracy against Pyrodigal, MAFFT, Biopython and Primer3" width="100%">
 
-How both figures were measured, the full table of timings and the program that produces them are in
-[docs/BENCHMARKS.md](docs/BENCHMARKS.md); you can repeat the measurement on your own machine with one command.
+All on one cloud virtual machine (4 cores, Intel Xeon 2.10 GHz, Linux), one thread for every program, release
+build. Where GCLab is level rather than better, the figures say so: melting temperature matches Biopython, and gene
+finding on whole genomes is within 0.1 % of Pyrodigal. The data sets, program versions and notes on every number
+are in [docs/bench/README.md](docs/bench/README.md); the timings of the core alone and how to repeat them are
+in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## For developers
 

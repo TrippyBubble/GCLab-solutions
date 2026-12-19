@@ -1,0 +1,8 @@
+task	detail	gclab_s	reference	reference_s
+Restriction map	587 enzymes, 8.2 kb plasmid	0.00074	Biopython 1.89	0.0749
+Melting temperature	one 24-mer	0.000000103	primer3-py 2.4.0	0.00000157
+RNA fold (MFE)	349 nt	0.0156	ViennaRNA 2.8.0	0.0826
+RNA ensemble	682 molecules ≤500 nt, mean	0.0982	ViennaRNA 2.8.0	0.1234
+Multiple alignment	Rfam seed family, median of 300	0.016	MAFFT 7.526 --auto	0.119
+Gene finding	E. coli K-12, 4.6 Mb	0.906	Pyrodigal 3.7.1	1.686
+Gene finding	200 RefSeq plasmids, all	0.244	Pyrodigal 3.7.1 meta	0.707
