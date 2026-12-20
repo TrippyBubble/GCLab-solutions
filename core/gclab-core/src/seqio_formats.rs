@@ -604,7 +604,7 @@ pub mod embl {
             out += "FH   Key             Location/Qualifiers\nFH\n";
             for f in &features {
                 let key = if f.kind.is_empty() { "misc_feature".to_string() } else { text::prefix(&f.kind, 15).to_string() };
-                out += &wrap_location(&format!("FT   {}", text::pad(&key, 16)), &genbank::location_string(f));
+                out += &wrap_location(&format!("FT   {}", text::pad(&key, 16)), &genbank::location_string_on(f, if r.circular { r.length() } else { 0 }));
                 for q in &f.qualifiers {
                     let Some(raw) = &q.value else { out += &format!("{}/{}\n", continuation(), q.key); continue };
                     let v = raw.replace('\n', " ").replace('\r', " ");

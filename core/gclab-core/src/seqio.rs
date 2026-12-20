@@ -410,12 +410,20 @@ pub mod genbank {
         Ok(f)
     }
 
-    pub fn location_string(f: &SeqFeature) -> String {
+    pub fn location_string(f: &SeqFeature) -> String { location_string_on(f, 0) }
+
+    /// The location in a record whose length is known: on a circle of length `ring` the site between the last and
+    /// the first base, stored as [ring, ring), is written `ring^1` (INSDC Feature Table Definition: a site between two bases is written a^b, and on a circle n^1), not `ring^ring+1`,
+    /// which points past the end of the molecule. `ring` = 0: linear or unknown.
+    pub fn location_string_on(f: &SeqFeature, ring: i64) -> String {
         let range = |s: &SeqSegment, first: bool, last: bool| -> String {
             let (a, b) = (s.start + 1, s.end);
             let lt = if first && f.partial_start { "<" } else { "" };
             let gt = if last && f.partial_end { ">" } else { "" };
-            if s.length() == 0 { return format!("{}^{}", s.start, s.start + 1); }
+            if s.length() == 0 {
+                if ring > 0 && s.start == ring { return format!("{ring}^1"); }
+                return format!("{}^{}", s.start, s.start + 1);
+            }
             // A single position is written as one number even with a partial-end flag: `<80926`, not `<80926..80926`
             // (INSDC Feature Table, §3.4.3).
             if s.length() == 1 { return format!("{lt}{gt}{a}"); }
@@ -487,7 +495,7 @@ pub mod genbank {
         out += "FEATURES             Location/Qualifiers\n";
         let ind21 = " ".repeat(21);
         for f in &r.features {
-            out += &wrap_location(&format!("     {}", text::pad(&f.kind, 16)), &location_string(f));
+            out += &wrap_location(&format!("     {}", text::pad(&f.kind, 16)), &location_string_on(f, if r.circular { r.length() } else { 0 }));
             for q in &f.qualifiers {
                 let Some(v) = &q.value else { out += &format!("{ind21}/{}\n", q.key); continue };
                 let t = format!("/{}={}", q.key, if unquoted(&q.key, v) { v.clone() } else { format!("\"{}\"", v.replace('"', "\"\"")) });

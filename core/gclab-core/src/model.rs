@@ -481,6 +481,14 @@ impl SeqRecord {
             let segs = std::mem::take(&mut f.segments);
             for s in segs {
                 let a = (s.start - pos + length).rem_euclid(length);
+                // A site between two bases (`5^6`, stored as an empty segment) stays a site. It used to fall into the
+                // wrap branch below and become the whole molecule. The site just before the new first base is the one
+                // between the last and the first base, which the GenBank reader stores as [n, n) (`n^1`).
+                if s.start == s.end {
+                    let at = if a == 0 { length } else { a };
+                    f.segments.push(SeqSegment::new(at, at, s.strand));
+                    continue;
+                }
                 let b = (s.end - pos + length).rem_euclid(length);
                 if b == 0 { f.segments.push(SeqSegment::new(a, length, s.strand)); continue; }
                 if a < b { f.segments.push(SeqSegment::new(a, b, s.strand)); continue; }
