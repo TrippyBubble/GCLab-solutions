@@ -4,7 +4,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeftRight, Calculator, Check, Equal, Search, SparkleIcon } from 'lucide-react'
 import { batch, rpc } from '../../lib/api'
-import { addFeatures, getState, setSel, toast, type Doc } from '../../lib/store'
+import { HITS_TOTAL, MEASURED, MODE_FIGURES } from '../../lib/annotationModes'
+import { addFeatures, getState, setSel, setState, toast, useApp, type Doc } from '../../lib/store'
 import { usePanel } from '../../lib/store'
 import type { Feature } from '../../lib/types'
 import { fmt, fmtInt, plural, rangeText, text } from '../../lib/seq'
@@ -104,7 +105,34 @@ function AnnotationCard({ d }: { d: Doc }) {
             </label>
           )
         }))}
+      <AnnotationModes />
     </Card>
+  )
+}
+
+function AnnotationModes() {
+  const seeding = useApp((s) => s.proteinSeeding)
+  return (
+    <div className="annot-modes">
+      <div className="row" style={{ gap: 8 }}>
+        <b className="small grow">Protein search modes</b>
+        <button className="pill ghost sm" onClick={() => setState({ sheet: { kind: 'settings' } })}>Change in Settings → Annotation</button>
+      </div>
+      <table className="annot-table">
+        <thead><tr><th>Mode</th><th>Protein search speed</th><th>Hits missed (of {fmtInt(HITS_TOTAL)})</th><th>Missed hits: protein identity</th><th>False hits on shuffled DNA</th></tr></thead>
+        <tbody>
+          {MODE_FIGURES.map((m) => (
+            <tr key={m.id} className={m.id === seeding ? 'on' : ''}>
+              <td>{m.name}{m.id === seeding && <span className="muted"> · in use</span>}</td>
+              <td>{m.speed} {m.id === 'exact' ? '(reference)' : 'faster'}</td><td>{m.missed}</td><td>{m.weakest}</td><td>0</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="tiny muted" style={{ lineHeight: 1.5 }}>
+        {MEASURED} No comparison with other annotation programs (pLannotate, SnapGene) has been run yet, so none is shown.
+      </div>
+    </div>
   )
 }
 

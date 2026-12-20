@@ -11,15 +11,16 @@
 .upd-btn.error { color: var(--danger); }
 .upd-spin { animation: wait-spin 0.9s linear infinite; }
 
-.upd-pill { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 68px; height: 22px; padding: 0 4px; border-radius: 7px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); font-size: 10.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; animation: pop 0.18s ease-out; }
+.upd-pill { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 62px; height: 18px; padding: 0 4px; border-radius: 9px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); font-size: 10.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; animation: pop 0.18s ease-out; }
 button.upd-pill { cursor: pointer; }
 .upd-pill.accent { background: var(--accent-solid); border-color: transparent; color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-solid) 35%, transparent); }
 .upd-pill.accent:hover { background: color-mix(in srgb, var(--accent-solid) 88%, #fff); }
 .upd-pill.accent:active { transform: translateY(0.5px); }
 .upd-pill.progress { cursor: default; }
-.upd-fill { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 28%, transparent); transition: width 0.2s; }
+.upd-pill.progress { background: color-mix(in srgb, var(--accent-solid) 14%, var(--glass)); border-color: color-mix(in srgb, var(--accent-solid) 35%, transparent); }
+.upd-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent-solid); transition: width 0.2s; }
 .upd-fill[data-indeterminate] { width: 34% !important; animation: sweep 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-.upd-text { position: relative; }
+.upd-text { position: relative; font-size: 10.5px; font-weight: 700; color: var(--text); mix-blend-mode: normal; text-shadow: 0 0 3px var(--window); }
 
 /* "Report a problem" (components/report.tsx): the menu opens beside the rail, which clips its own overflow */
 .rep { display: contents; }

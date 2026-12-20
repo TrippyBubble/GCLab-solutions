@@ -1,9 +1,10 @@
 // What the centre shows besides the sequence editor: the start page, files that are not sequences (notes,
 // tables, chromatograms), the settings sheet and the «about» sheet.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AudioWaveform, Dna, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, Scale, Sparkles, Thermometer, Trash2 } from 'lucide-react'
 import { copyText, isDesktop, rpc } from '../lib/api'
+import { HITS_TOTAL, MEASURED, MODE_FIGURES } from '../lib/annotationModes'
 import { createSequence, fail, getState, openPath, setOrf, setPolicy, setProteinSeeding, setState, toast, useApp, type Doc, type ProteinSeeding } from '../lib/store'
 import { openFiles } from '../lib/open'
 import type { FileNode } from '../lib/types'
@@ -279,25 +280,49 @@ function OrfEditor() {
   )
 }
 
-const SEEDING: { id: ProteinSeeding; label: string; note: string }[] = [
-  { id: 'balanced', label: 'Balanced (default)', note: 'About three times faster than exact. On 442 RefSeq plasmids it missed 4 of 6,137 protein-level hits, all weak homologues (32-38 % identity).' },
-  { id: 'fast', label: 'Fast', note: 'About five times faster than exact. On the same plasmids it missed 14 of 6,137 hits, all weak homologues (30-38 % identity). For large batches.' },
-  { id: 'exact', label: 'Exact', note: 'Every seed is extended: the slowest search, and the reference the other two were measured against.' },
+const SEEDING: { id: ProteinSeeding; label: string }[] = [
+  { id: 'balanced', label: 'Balanced (default)' },
+  { id: 'fast', label: 'Fast' },
+  { id: 'exact', label: 'Exact' },
 ]
+
+function ModeFigs({ fig }: { fig: (typeof MODE_FIGURES)[number] }) {
+  const ref = MODE_FIGURES.find((x) => x.id === 'exact')!
+  const showRef = fig.id !== 'exact'
+  const tiles: { ours: ReactNode; cls: string; label: string; theirs: ReactNode }[] = [
+    { ours: fig.speed, cls: 'brand-blue', label: fig.id === 'exact' ? 'speed: the reference' : fig.speedNote, theirs: ref.speed },
+    { ours: <>{fig.missed}<small> / {fmtInt(HITS_TOTAL)}</small></>, cls: fig.missed ? 'brand-coral' : 'brand-blue', label: 'protein hits missed', theirs: <>{ref.missed} / {fmtInt(HITS_TOTAL)}</> },
+    { ours: fig.weakest, cls: 'brand-dark', label: fig.missed ? 'identity of the missed: distant relatives only' : 'nothing missed', theirs: ref.weakest },
+    { ours: '0', cls: 'brand-blue', label: 'false hits on shuffled DNA', theirs: '0' },
+  ]
+  return (
+    <div className="mode-figs">
+      {tiles.map((t, i) => (
+        <div className="mode-fig" key={i}>
+          <b className={t.cls}>{t.ours}</b>
+          <span>{t.label}</span>
+          {showRef && <div className="mode-fig-ref"><em>Exact</em><strong>{t.theirs}</strong></div>}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 function AnnotationEditor() {
   const seeding = useApp((s) => s.proteinSeeding)
   const cur = SEEDING.find((x) => x.id === seeding) ?? SEEDING[0]
+  const fig = MODE_FIGURES.find((x) => x.id === cur.id)!
   return (
     <div className="col" style={{ gap: 10 }}>
-      <div className="small muted">Genes of the database that differ from the molecule at the DNA level are looked for through the protein. This choice sets how many starting points that search follows. No mode found anything on shuffled sequences.</div>
+      <div className="small muted">Genes of the database that differ from the molecule at the DNA level are looked for through the protein. This choice sets how many starting points that search follows.</div>
       <div className="policy-row">
         <div className="grow">
           <div>Protein search{seeding !== 'balanced' && <span className="chip tint" style={{ marginLeft: 6 }}>changed</span>}</div>
-          <div className="tiny muted">{cur.note}</div>
         </div>
         <Select value={cur.id} onChange={setProteinSeeding} width={250} items={SEEDING.map(({ id, label }) => ({ id, label }))} />
       </div>
+      <ModeFigs fig={fig} />
+      <div className="tiny muted" style={{ lineHeight: 1.45 }}>{MEASURED}</div>
     </div>
   )
 }

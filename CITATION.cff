@@ -11,8 +11,8 @@ authors:
     given-names: "Kirill"
     orcid: "https://orcid.org/0009-0002-7807-4619"
     affiliation: "ITMO University"
-version: "1.0.2"
-date-released: "2026-12-18"
+version: "1.0.3"
+date-released: "2026-12-20"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/TrippyBubble/GCLab-solutions"
 keywords:

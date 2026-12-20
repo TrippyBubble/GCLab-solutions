@@ -7,7 +7,11 @@ import { Sheet } from './ui'
 
 interface Ask { kind: 'ask'; title: string; label?: string; value: string; ok: string; mono?: boolean; multiline?: boolean; resolve: (v: string | null) => void }
 interface Confirm { kind: 'confirm'; title: string; text?: ReactNode; ok: string; danger?: boolean; resolve: (v: boolean) => void }
-export interface MenuItem { label: string; onClick?: () => void; danger?: boolean; disabled?: boolean; sep?: boolean; title?: string }
+export interface MenuItem { label: string; onClick?: () => void; danger?: boolean; disabled?: boolean; sep?: boolean; title?: string
+  /** a tick before the label (the current choice of a picker menu); a menu with any ticked item leaves room for it on every row */
+  checked?: boolean
+  /** a small grey heading over the items that follow */
+  head?: boolean }
 interface Menu { x: number; y: number; items: MenuItem[] }
 
 let current: Ask | Confirm | null = null
@@ -30,6 +34,7 @@ export function menu(at: { clientX: number; clientY: number } | HTMLElement, ite
 }
 
 function MenuView({ m }: { m: Menu }) {
+  const ticks = m.items.some((x) => x.checked)
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<CSSProperties>({ left: m.x, top: m.y, visibility: 'hidden' })
   useLayoutEffect(() => {
@@ -45,9 +50,9 @@ function MenuView({ m }: { m: Menu }) {
   }, [])
   return createPortal(
     <div ref={ref} className="menu" style={pos} onContextMenu={(e) => e.preventDefault()}>
-      {m.items.map((it, i) => it.sep ? <div key={i} className="sep" /> : (
+      {m.items.map((it, i) => it.sep ? <div key={i} className="sep" /> : it.head ? <div key={i} className="menu-title">{it.label}</div> : (
         <button key={i} className={it.danger ? 'danger' : ''} disabled={it.disabled} title={it.title} style={it.disabled ? { opacity: 0.4, pointerEvents: 'none' } : undefined}
-          onClick={() => { currentMenu = null; emit(); it.onClick?.() }}>{it.label}</button>
+          onClick={() => { currentMenu = null; emit(); it.onClick?.() }}>{ticks && <span className="menu-tick">{it.checked ? '✓' : ''}</span>}{it.label}</button>
       ))}
     </div>,
     document.body,

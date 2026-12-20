@@ -51,7 +51,7 @@ export interface CutPick { enzyme: string; top: number; bottom: number; site: nu
 
 export interface Toast { id: number; text: string; kind: '' | 'error' | 'ok' }
 export interface View { orfs: boolean; complement: boolean; translation: boolean; enzymes: EnzymeDisplay; mapMode: MapMode; inspector: boolean }
-export type SheetKind = null | { kind: 'newSequence'; folder: string } | { kind: 'ncbi'; folder: string } | { kind: 'settings' } | { kind: 'about' } | { kind: 'conditions' }
+export type SheetKind = null | { kind: 'newSequence'; folder: string } | { kind: 'ncbi'; folder: string } | { kind: 'settings' } | { kind: 'about' } | { kind: 'conditions' } | { kind: 'enzymeSets' }
 
 export interface AppState {
   folder: string | null
@@ -69,6 +69,9 @@ export interface AppState {
   view: View
   /** The user's own set: enzymes ticked in the enzyme list */
   chosen: string[]
+  /** named enzyme sets; `chosen` is always the enzymes of the active one */
+  enzymeSets: EnzymeSet[]
+  activeSet: string
   /** reaction conditions every Tm in the app is computed with */
   tm: TmConditions | null
   orf: Record<string, any> | null
@@ -90,6 +93,15 @@ const keep = (key: string, v: unknown) => localStorage.setItem(key, JSON.stringi
 
 const initialTheme = stored<'light' | 'dark' | null>('gc.theme', null) ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
+export interface EnzymeSet { id: string; name: string; enzymes: string[] }
+// The single «My set» of earlier versions becomes the first named set.
+const initialSets: EnzymeSet[] = (() => {
+  const sets = stored<EnzymeSet[] | null>('gc.enzymeSets', null)
+  if (sets?.length) return sets
+  return [{ id: 'my', name: 'My set', enzymes: stored('gc.chosen', ['EcoRI', 'BamHI', 'HindIII', 'XhoI', 'NdeI', 'NcoI', 'XbaI', 'SalI', 'PstI', 'NotI']) }]
+})()
+const initialActive: string = (() => { const a = stored('gc.activeSet', initialSets[0].id); return initialSets.some((x) => x.id === a) ? a : initialSets[0].id })()
+
 let state: AppState = {
   folder: null,
   tree: [],
@@ -103,7 +115,9 @@ let state: AppState = {
   version: null,
   toasts: [],
   view: { orfs: false, complement: true, translation: true, enzymes: 'unique6', mapMode: 'map', inspector: true, ...stored<Partial<View>>('gc.view', {}) },
-  chosen: stored('gc.chosen', ['EcoRI', 'BamHI', 'HindIII', 'XhoI', 'NdeI', 'NcoI', 'XbaI', 'SalI', 'PstI', 'NotI']),
+  chosen: initialSets.find((x) => x.id === initialActive)?.enzymes ?? initialSets[0].enzymes,
+  enzymeSets: initialSets,
+  activeSet: initialActive,
   tm: null,
   orf: null,
   proteinSeeding: stored<ProteinSeeding>('gc.proteinSeeding', 'balanced'),
@@ -143,7 +157,21 @@ export function setView(patch: Partial<View>) {
   keep('gc.view', view)
   setState({ view })
 }
-export function setChosen(chosen: string[]) { keep('gc.chosen', chosen); setState({ chosen }) }
+/** Changes the enzymes of the active set. */
+export function setChosen(chosen: string[]) {
+  const enzymeSets = state.enzymeSets.map((x) => (x.id === state.activeSet ? { ...x, enzymes: chosen } : x))
+  keep('gc.enzymeSets', enzymeSets)
+  keep('gc.chosen', chosen)
+  setState({ chosen, enzymeSets })
+}
+export function setEnzymeSets(enzymeSets: EnzymeSet[], activeSet = state.activeSet) {
+  if (!enzymeSets.length) return
+  const active = enzymeSets.find((x) => x.id === activeSet) ?? enzymeSets[0]
+  keep('gc.enzymeSets', enzymeSets)
+  keep('gc.activeSet', active.id)
+  keep('gc.chosen', active.enzymes)
+  setState({ enzymeSets, activeSet: active.id, chosen: active.enzymes })
+}
 export function setSide(side: boolean) { keep('gc.side', side); setState({ side }) }
 export function setTm(tm: TmConditions) { keep('gc.tm', tm); setState({ tm }) }
 /** Sets the core's calculation rules, keeps them for the next start and lets open views ask the core again. */

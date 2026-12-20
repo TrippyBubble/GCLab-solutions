@@ -32,7 +32,7 @@ export function ConditionsEditor() {
   const freeMg = c.divalentMM > c.dntpMM
   const mg = c.magnesiumModel && freeMg
   const saltLabel = SALTS.find((x) => x.id === c.salt)?.label ?? c.salt
-  const unused = mg ? 'Not used: the magnesium parameters are on' : undefined
+  const unused = mg ? 'Not used while “Magnesium parameters” is on: turn it off to change this' : undefined
   return (
     <div className="col" style={{ gap: 10 }}>
       <div className="row wrap" style={{ gap: 14 }}>

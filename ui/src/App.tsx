@@ -11,6 +11,7 @@ import { Tile, Wait } from './components/ui'
 import { Dialogs, menu } from './components/dialogs'
 import { Splitter, usePaneSize } from './components/panes'
 import { UpdateCorner } from './components/updater'
+import { EnzymeSetsSheet } from './components/enzymeSets'
 import { CreateSheet, FilesSide } from './screens/Files'
 import { DocHeader, StatusBar } from './screens/Editor'
 import { MapTab } from './screens/MapTab'
@@ -107,6 +108,9 @@ export function App() {
   const side = useApp((s) => s.side)
   const sheet = useApp((s) => s.sheet)
   const [dragOver, setDragOver] = useState(false)
+  // a red dot on Settings until they are opened once, so a new user looks at what is there
+  const [settingsSeen, setSettingsSeen] = useState(() => localStorage.getItem('gc.settingsSeen') === '1')
+  useEffect(() => { if (sheet?.kind === 'settings' && !settingsSeen) { localStorage.setItem('gc.settingsSeen', '1'); setSettingsSeen(true) } }, [sheet, settingsSeen])
   const [sideW, setSideW, resetSideW] = usePaneSize('files', 236, 170, 460)
 
   useEffect(() => {
@@ -140,12 +144,10 @@ export function App() {
     <div className={`window ${side ? '' : 'no-side'} ${mac ? 'mac' : ''} ${dragOver ? 'drag-over-window' : ''}`} style={{ '--side-w': `${sideW}px` } as CSSProperties}
       onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setDragOver(true) } }} onDragLeave={(e) => { if (e.currentTarget === e.target) setDragOver(false) }} onDrop={onDrop}>
       <div className="topline" data-tauri-drag-region>
-        <div className="capsule">
-          <span className="brand" data-tauri-drag-region><span className="brand-mark">GC</span><b>GCLab</b></span>
-        </div>
+        <span className="brand" data-tauri-drag-region><span className="brand-mark">GC</span><b>GCLab</b></span>
+        <button className="glass-circle" style={{ width: 40, height: 40 }} onClick={() => command('new')} title="New: plasmid, fragment, primer, NCBI record (⌘N)"><Plus size={17} /></button>
         {hasDocs ? <DocTabs /> : <div className="top-spacer" data-tauri-drag-region />}
         <div className="top-actions">
-          <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => command('new')} title="New: plasmid, fragment, primer, NCBI record (⌘N)"><Plus size={17} /></button>
           <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title="Light or Dark Theme">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
         </div>
       </div>
@@ -164,7 +166,9 @@ export function App() {
         <div className="rail-bottom">
           <div className="rail-sep" />
           <button className="pill icon ghost" title="Project files" onClick={() => setSide(!side)}><PanelLeft size={16} /></button>
-          <button className="pill icon ghost" title="Settings" onClick={() => command('settings')}><Settings size={16} /></button>
+          <button className="pill icon ghost settings-btn" title={settingsSeen ? 'Settings' : 'Settings — have a look at what can be tuned'} onClick={() => command('settings')}>
+            <Settings size={16} />{!settingsSeen && <span className="notice-dot" />}
+          </button>
           <button className="pill icon ghost" title="About" onClick={() => command('about')}><Info size={16} /></button>
           <UpdateCorner />
         </div>
@@ -200,6 +204,7 @@ export function App() {
       {sheet?.kind === 'ncbi' && <CreateSheet folder={sheet.folder} start="ncbi" />}
       {sheet?.kind === 'settings' && <SettingsSheet />}
       {sheet?.kind === 'about' && <AboutSheet />}
+      {sheet?.kind === 'enzymeSets' && <EnzymeSetsSheet />}
       {dragOver && <div className="drop-hint">Drop the files to add them to the project folder</div>}
       {toasts.map((t, i) => <div key={t.id} className={`toast ${t.kind}`} style={{ bottom: 26 + i * 46 }}>{t.text}</div>)}
     </div>

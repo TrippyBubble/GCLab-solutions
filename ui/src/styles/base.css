@@ -336,3 +336,4 @@ button.list-row:hover, .list-row.clickable:hover { background: var(--hover); }
 .crumb { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--muted); font-size: 13px; padding: 2px 4px; border-radius: 6px; white-space: nowrap; }
 .crumb:hover:not(:disabled) { background: var(--hover); color: var(--text); }
 .crumb.last { color: var(--text); font-weight: 600; }
+.menu .menu-tick { width: 12px; flex: none; margin-right: -3px; font-size: 12px; }

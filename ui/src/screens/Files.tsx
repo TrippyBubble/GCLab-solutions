@@ -3,7 +3,7 @@
 // move by dragging, send to the Trash.
 
 import { useState, type DragEvent, type MouseEvent } from 'react'
-import { ChevronDown, ChevronRight, CircleDashed, Download, File, FileText, Folder, FolderOpen, Globe, Minus, MoveRight, Plus, RefreshCw, Table, Waves, type LucideIcon } from 'lucide-react'
+import { ChevronDown, ChevronRight, CircleDashed, HardDrive, Download, File, FileText, Folder, FolderOpen, Globe, Minus, MoveRight, Plus, RefreshCw, Table, Waves, type LucideIcon } from 'lucide-react'
 import { copyText, isDesktop, pickFolder, rpc } from '../lib/api'
 import { fail, openPath, refreshTree, relocateDocs, setFolder, setState, toast, useApp } from '../lib/store'
 import { importFiles, openDropped, openFiles } from '../lib/open'
@@ -117,18 +117,28 @@ export function FilesSide() {
       { label: 'Copy folder path', onClick: async () => { if (await copyText(folder)) toast('Path copied', 'ok') } },
     ])
   }
+  const localOpen = !open.has('§local-closed')
   return (
     <aside className="side files" onContextMenu={rootMenu} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (e.dataTransfer.files.length) void openDropped(e.dataTransfer.files, folder) }}>
-      <div className="side-head">
-        <button className="folder-name ellipsis" title={`${folder}\nClick to change the folder`} onClick={choose}>{baseOf(folder)}</button>
+      <div className="side-section" onContextMenu={rootMenu}>
+        <button className="pill icon ghost sm" style={{ width: 16 }} onClick={() => toggle('§local-closed')} aria-label="Show or hide">{localOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}</button>
+        <HardDrive size={12} /> Local folders
         <span className="spacer" />
         <button className="pill icon ghost sm" title="Refresh the list" onClick={() => refreshTree()}><RefreshCw size={13} /></button>
         <button className="pill icon ghost sm" title="New: plasmid, fragment, primer, folder, note, NCBI record" onClick={() => setState({ sheet: { kind: 'newSequence', folder } })}><Plus size={15} /></button>
       </div>
-      <div className="col" style={{ gap: 1 }}>
-        {tree.map((n) => <Node key={n.path} node={n} depth={0} open={open} toggle={toggle} />)}
-        {tree.length === 0 && <div className="muted small" style={{ padding: 10 }}>The folder is empty. Click “+” to create a sequence, or drag files here.</div>}
-      </div>
+      {localOpen && (
+        <>
+          <div className="side-sub">
+            <Folder size={13} />
+            <button className="folder-name ellipsis" title={`${folder}\nClick to change the folder`} onClick={choose}>{baseOf(folder)}</button>
+          </div>
+          <div className="col" style={{ gap: 1 }}>
+            {tree.map((n) => <Node key={n.path} node={n} depth={0} open={open} toggle={toggle} />)}
+            {tree.length === 0 && <div className="muted small" style={{ padding: 10 }}>The folder is empty. Click “+” to create a sequence, or drag files here.</div>}
+          </div>
+        </>
+      )}
       {outside.length > 0 && (
         <>
           <div className="side-head">Opened outside the folder</div>

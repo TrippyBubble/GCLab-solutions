@@ -128,41 +128,48 @@ export function UpdateCorner() {
   }, [])
 
   const pct = phase.kind === 'downloading' && phase.total ? Math.min(100, Math.round((phase.got / phase.total) * 100)) : null
+  // While an update is offered, downloading or ready, its pill takes the place of the version line itself, in the
+  // same height: the rail above does not move, and the pill is wide enough for its text.
+  const pill = phase.kind === 'available' || phase.kind === 'downloading' || phase.kind === 'ready'
   return (
     <div className="upd">
       <div className="upd-line">
-        <span className="upd-ver" title={version ? `GCLab ${version}` : undefined}>{version ?? '…'}</span>
-        <button
-          className={`upd-btn ${phase.kind}`}
-          disabled={phase.kind === 'checking' || phase.kind === 'downloading'}
-          title={phase.kind === 'checking' ? 'Checking for updates…'
-            : phase.kind === 'latest' ? 'The latest version is installed'
-            : phase.kind === 'error' ? `Error: ${phase.text}. Click to check again`
-            : 'Check for updates'}
-          onClick={() => void check(true)}
-        >
-          {phase.kind === 'latest' ? <Check size={12} strokeWidth={2.4} />
-            : phase.kind === 'error' ? <AlertTriangle size={12} />
-            : <RefreshCw size={12} className={phase.kind === 'checking' ? 'upd-spin' : ''} />}
-        </button>
-        <ReportButton />
+        {!pill && (
+          <>
+            <span className="upd-ver" title={version ? `GCLab ${version}` : undefined}>{version ?? '…'}</span>
+            <button
+              className={`upd-btn ${phase.kind}`}
+              disabled={phase.kind === 'checking'}
+              title={phase.kind === 'checking' ? 'Checking for updates…'
+                : phase.kind === 'latest' ? 'The latest version is installed'
+                : phase.kind === 'error' ? `Error: ${phase.text}. Click to check again`
+                : 'Check for updates'}
+              onClick={() => void check(true)}
+            >
+              {phase.kind === 'latest' ? <Check size={12} strokeWidth={2.4} />
+                : phase.kind === 'error' ? <AlertTriangle size={12} />
+                : <RefreshCw size={12} className={phase.kind === 'checking' ? 'upd-spin' : ''} />}
+            </button>
+            <ReportButton />
+          </>
+        )}
+        {phase.kind === 'available' && (
+          <button className="upd-pill accent" title={`GCLab ${phase.version} is available (you have ${version}). Download and prepare the installation`} onClick={() => void download()}>
+            <ArrowDownToLine size={11} />{phase.version}
+          </button>
+        )}
+        {phase.kind === 'downloading' && (
+          <div className="upd-pill progress" title={`Downloading GCLab ${phase.version}${pct === null ? '' : `: ${pct}%`}`}>
+            <span className="upd-fill" style={{ width: `${pct ?? 30}%` }} data-indeterminate={pct === null || undefined} />
+            <span className="upd-text">{pct === null ? '…' : `${pct}%`}</span>
+          </div>
+        )}
+        {phase.kind === 'ready' && (
+          <button className="upd-pill accent" title={`GCLab ${phase.version} is downloaded. Save files, install and restart`} onClick={() => void restart()}>
+            Restart
+          </button>
+        )}
       </div>
-      {phase.kind === 'available' && (
-        <button className="upd-pill accent" title={`Version available: ${phase.version}. Download and prepare the installation`} onClick={() => void download()}>
-          <ArrowDownToLine size={12} />{phase.version}
-        </button>
-      )}
-      {phase.kind === 'downloading' && (
-        <div className="upd-pill progress" title={`Downloading GCLab ${phase.version}…`}>
-          <span className="upd-fill" style={{ width: `${pct ?? 30}%` }} data-indeterminate={pct === null || undefined} />
-          <span className="upd-text">{pct === null ? 'Downloading' : `${pct} %`}</span>
-        </div>
-      )}
-      {phase.kind === 'ready' && (
-        <button className="upd-pill accent" title={`GCLab ${phase.version} is downloaded. Save files, install and restart`} onClick={() => void restart()}>
-          Restart
-        </button>
-      )}
     </div>
   )
 }

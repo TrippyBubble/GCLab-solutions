@@ -3,17 +3,18 @@
 // the list of features with the card of the picked one. A drag selects; a right click offers what can be
 // done with the selection, a feature or an enzyme. In the sequence view the molecule is edited by typing.
 
+import { EnzymeDisplaySelect } from '../components/enzymeSets'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent, type PointerEvent as RPointerEvent, type RefObject } from 'react'
 import { ArrowLeft, ArrowRight, Crosshair, PanelRight, Pencil, Plus, RotateCcw, RotateCw, Sparkles, Tag, Trash2, ZoomIn, ZoomOut } from 'lucide-react'
 import { copyText, readClipboard, rpc } from '../lib/api'
 import {
-  activeCut, deleteBackward, deleteSelection, ENZYME_DISPLAYS, setCut, type CutPick, fail, insertBases, removeFeature, reverseComplementSelection, selectedBases, setChosen, setGroup, setOrigin, setSel, setState,
+  activeCut, deleteBackward, deleteSelection, setCut, type CutPick, fail, insertBases, removeFeature, reverseComplementSelection, selectedBases, setChosen, setGroup, setOrigin, setSel, setState,
   setTab, setView, shownEnzymes, toast, updateFeature, useApp, getState, type Doc, type MapMode, type Sel,
 } from '../lib/store'
 import { bp, complement, drawable, featureColor, featureLength, featureName, featureSpan, featureStrand, featureTags, fmtInt, lanes, qualifier, rangeText, typeLabel, withTags } from '../lib/seq'
 import type { Cutter, Feature } from '../lib/types'
 import { ask, confirm, menu, type MenuItem } from '../components/dialogs'
-import { Check, Chip, Segmented, Select } from '../components/ui'
+import { Check, Chip, Segmented } from '../components/ui'
 import { CopyButton } from '../components/tools'
 import { FeatureSheet } from './Editor'
 import { Splitter, usePaneSize } from '../components/panes'
@@ -114,7 +115,7 @@ function ZoomBox({ zoom, max, out, into, reset, idle, focus, children }: {
   )
 }
 
-interface Label { key: string; text: string; pos: number; color: string; onClick: () => void; onMenu?: (e: RMouseEvent) => void; kind: 'enzyme' | 'feature'; picked?: boolean; dim?: boolean }
+interface Label { key: string; text: string; pos: number; color: string; onClick: () => void; onMenu?: (e: RMouseEvent) => void; kind: 'enzyme' | 'feature'; picked?: boolean; dim?: boolean; rank?: number }
 interface Shared { d: Doc; feats: Feature[]; enzymes: Cutter[]; showOrfs: boolean; onEdit: (f: Feature) => void }
 
 // MARK: Tab
@@ -142,7 +143,7 @@ export function MapTab({ d }: { d: Doc }) {
         {mode === 'sequence'
           ? <><Check checked={view.complement} onChange={(v) => setView({ complement: v })} label="Complement" /><Check checked={view.translation} onChange={(v) => setView({ translation: v })} label="Translation" /></>
           : <Check checked={view.orfs} onChange={(v) => setView({ orfs: v })} label="ORF" title="Open reading frames; search settings are on the “Genes” tab" />}
-        <Select value={view.enzymes} onChange={(v) => setView({ enzymes: v })} items={ENZYME_DISPLAYS} title="Which restriction sites to show" width={190} />
+        <EnzymeDisplaySelect width={190} />
         <button className={`pill icon ${view.inspector ? 'tinted' : 'ghost'}`} title="Feature list" onClick={() => setView({ inspector: !view.inspector })}><PanelRight size={15} /></button>
       </div>
       <div className="map-split" style={{ gridTemplateColumns: view.inspector ? `minmax(0, 1fr) ${sideW}px` : 'minmax(0, 1fr)' }}>
@@ -195,11 +196,13 @@ function featureMenu(e: RMouseEvent, d: Doc, f: Feature, onEdit: (f: Feature) =>
   menu(e, items)
 }
 
+const activeSetName = () => { const s = getState(); return s.enzymeSets.find((x) => x.id === s.activeSet)?.name ?? 'My set' }
+
 function enzymeMenu(e: RMouseEvent, name: string) {
   e.preventDefault()
   e.stopPropagation()
   menu(e, [
-    { label: `Add “${name}” to my set`, onClick: () => { const c = getState().chosen; if (!c.includes(name)) setChosen([...c, name].sort()); toast(`“${name}” added to your enzyme set`, 'ok') } },
+    { label: `Add “${name}” to the set “${activeSetName()}”`, onClick: () => { const c = getState().chosen; if (!c.includes(name)) setChosen([...c, name].sort()); toast(`“${name}” added to the set “${activeSetName()}”`, 'ok') } },
     { label: `Digest with “${name}”`, onClick: () => { setChosen([name]); setTab('restriction'); setGroup('restriction', 'sites') } },
   ])
 }
@@ -230,7 +233,7 @@ function labelsFor({ d, feats, enzymes, onEdit }: Shared, fits: (f: Feature) => 
       if (u === null) continue
       if (++count > cap) break
       const picked = !!pick && isPicked(pick, e.name, c, n)
-      out.push({ key: `e-${e.name}-${c}`, text: e.name, pos: u, color: picked ? 'var(--accent)' : 'var(--text)', onClick: () => pickCut(e, c, n), onMenu: (ev) => enzymeMenu(ev, e.name), kind: 'enzyme', picked, dim: !!pick && !picked })
+      out.push({ key: `e-${e.name}-${c}`, text: e.name, pos: u, color: picked ? 'var(--accent)' : 'var(--text)', onClick: () => pickCut(e, c, n), onMenu: (ev) => enzymeMenu(ev, e.name), kind: 'enzyme', picked, dim: !!pick && !picked, rank: picked ? 0 : e.cuts.length })
     }
   }
   for (const f of feats) {
@@ -477,7 +480,8 @@ function RingMap(p: Shared) {
   const midOf = new Map(shown.map((x) => [x.f.id, x.longest ? (x.longest.s + x.longest.e) / 2 : null]))
   const columns = whole && cam.z < 1.25
   const labels = labelsFor(p, (f) => fitSet.has(f.id), seen, (f) => (whole ? undefined : midOf.get(f.id) ?? null))
-  const placedCols = columns ? placeLabels(labels, outer + 18, ang, CX, cy, H) : []
+  const cols = columns ? placeLabels(labels, outer + 18, ang, CX, cy, H, W) : { items: [], hidden: [] }
+  const placedCols = cols.items
   const placedRays = columns ? [] : placeRays(labels, ang, CX, cy, outer + 16, box, topU, n)
 
   const ticks = whole ? niceTicks(n) : ringTicks(w0, w1)
@@ -577,10 +581,16 @@ function RingMap(p: Shared) {
         return (
           <g key={l.key} className={`map-label ${l.kind} ${l.picked ? 'picked' : l.dim ? 'dim' : ''}`} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={l.onClick} onContextMenu={l.onMenu}>
             <polyline points={`${ax},${ay} ${ex},${ey} ${l.x - (l.right ? 4 : -4)},${l.y}`} />
-            <text x={l.x} y={l.y} textAnchor={l.right ? 'start' : 'end'} dominantBaseline="middle" style={{ fill: l.color }}>{l.text}</text>
+            <text x={l.x} y={l.y} textAnchor={l.right ? 'start' : 'end'} dominantBaseline="middle" style={{ fill: l.color, fontSize: l.small ? 10.5 : undefined }}>{l.text}{l.text !== l.full && <title>{l.full}</title>}</text>
           </g>
         )
       })}
+      {cols.hidden.map((h) => (
+        <text key={`hidden-${h.right}`} className="map-hidden-note" x={h.x} y={h.y} textAnchor={h.right ? 'end' : 'start'} dominantBaseline="middle">
+          <title>No room for every label at this size: zoom in to see them on their rays, or show fewer enzymes</title>
+          +{h.count} hidden · zoom in
+        </text>
+      ))}
       {placedRays.map((l) => {
         const [ax, ay] = pt(l.pos, l.kind === 'enzyme' ? R + (cutMarks ? (letters ? STRANDS + 2 : 8) : 1) : outer - laneH / 2)
         const [ex, ey] = pt(l.pos, l.r - 5)
@@ -654,28 +664,53 @@ function RingMap(p: Shared) {
   )
 }
 
-/** Labels in two columns, left and right of the whole ring, pushed apart so none overlap. */
-function placeLabels(labels: Label[], radius: number, ang: (p: number) => number, cx: number, cy: number, H: number) {
+/** Labels in two columns, left and right of the whole ring, pushed apart so none overlap. When a column holds more
+ *  labels than the height allows, they first move closer together in a smaller font; if even that is not enough,
+ *  the enzyme sites that cut most often are left out of that column (features and a picked cut always stay) and
+ *  the column ends with a line saying how many are hidden: zooming in shows them on their rays. */
+function placeLabels(labels: Label[], radius: number, ang: (p: number) => number, cx: number, cy: number, H: number, W: number) {
   const GAP = 16
-  const items = labels.map((l) => {
+  const MIN_GAP = 11.5
+  const room = Math.max(GAP, H - 28)
+  const all = labels.map((l) => {
     const a = ang(l.pos)
-    return { ...l, a, right: Math.cos(a) >= 0, y0: cy + (radius + 30) * Math.sin(a), x: 0, y: 0 }
+    return { ...l, full: l.text, a, right: Math.cos(a) >= 0, y0: cy + (radius + 30) * Math.sin(a), x: 0, y: 0, small: false }
   })
+  const items: typeof all = []
+  const hidden: { right: boolean; count: number; x: number; y: number }[] = []
   for (const right of [true, false]) {
-    const side = items.filter((i) => i.right === right).sort((a, b) => a.y0 - b.y0)
+    let side = all.filter((i) => i.right === right)
+    const gap = Math.max(MIN_GAP, Math.min(GAP, room / Math.max(1, side.length)))
+    const fit = Math.floor(room / gap)
+    let dropped = 0
+    if (side.length > fit) {
+      // keep what matters most: features, the picked cut, then the rarest cutters (stable within one rank)
+      const order = side.map((it, i) => ({ it, i })).sort((a, b) => (a.it.kind === 'feature' ? -1 : a.it.rank ?? 0) - (b.it.kind === 'feature' ? -1 : b.it.rank ?? 0) || a.i - b.i)
+      const keep = new Set(order.slice(0, Math.max(0, fit - 1)).map((x) => x.it))
+      dropped = side.length - keep.size
+      side = side.filter((it) => keep.has(it))
+    }
+    side.sort((a, b) => a.y0 - b.y0)
     let y = 14
-    for (const it of side) { it.y = Math.max(it.y0, y); y = it.y + GAP }
-    // if the column ran off the bottom, push it back up from the end
-    let limit = H - 14
-    for (let i = side.length - 1; i >= 0; i--) { side[i].y = Math.min(side[i].y, limit); limit = side[i].y - GAP }
+    for (const it of side) { it.y = Math.max(it.y0, y); y = it.y + gap }
+    // if the column ran off the bottom, push it back up from the end (leaving a line for the note)
+    let limit = H - 14 - (dropped ? gap : 0)
+    for (let i = side.length - 1; i >= 0; i--) { side[i].y = Math.min(side[i].y, limit); limit = side[i].y - gap }
     for (const it of side) {
       const dy = it.y - cy
       const r = radius + 34
       const dx = Math.sqrt(Math.max(0, r * r - dy * dy))
       it.x = cx + (right ? 1 : -1) * Math.max(dx, 40)
+      it.small = gap < GAP
+      // a name longer than the room to the edge of the map is shortened (the full one is in its tooltip)
+      const room = (right ? W - it.x : it.x) - 6
+      const fit = Math.max(4, Math.floor(room / (it.small ? 5.9 : 6.8)))
+      if (it.text.length > fit) it.text = `${it.text.slice(0, fit - 1)}…`
     }
+    items.push(...side)
+    if (dropped) hidden.push({ right, count: dropped, x: right ? W - 8 : 8, y: H - 12 })
   }
-  return items
+  return { items, hidden }
 }
 
 /** Labels of a magnified ring: each on the ray from the centre through its position, as close to the ring
@@ -1442,7 +1477,10 @@ function Inspector({ d, feats, onEdit, onCreate }: { d: Doc; feats: Feature[]; o
         <button className="pill icon ghost sm" disabled={!hasRange} title={hasRange ? 'New feature from the selection' : 'Select a region to create a feature'} onClick={onCreate}><Plus size={14} /></button>
       </div>
       <input className="input side-search" placeholder="Search: name, type, tag" value={q} onChange={(e) => setQ(e.target.value)} />
-      {picked && <FeatureCard d={d} f={picked} onEdit={onEdit} />}
+      {/* The card keeps one height whether a feature is picked or not and whatever its text, so the rows below
+          never move when another feature is picked; a long note scrolls inside it. */}
+      {feats.length > 0 && (picked ? <FeatureCard d={d} f={picked} onEdit={onEdit} />
+        : <div className="feature-card empty muted small">Click a feature to see its details here</div>)}
       <div className="col" style={{ gap: 1 }}>
         <FeatureRows list={list} n={n} picked={d.feature} onEdit={onEdit} onMenu={onMenu} />
         {feats.length === 0 && (

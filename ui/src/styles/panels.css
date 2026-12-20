@@ -1,0 +1,41 @@
+/* The side panel's section heads, the enzyme-sets sheet, the Settings notice dot and the annotation-mode figures. */
+
+.bad-text { color: var(--danger); line-height: 1.4; }
+/* side panel sections */
+.side-section { display: flex; align-items: center; gap: 5px; padding: 12px 6px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 0; background: none; width: 100%; text-align: left; }
+.side-section .spacer { flex: 1; }
+.side-section .pill { text-transform: none; letter-spacing: 0; }
+.side-sub { white-space: nowrap; overflow: hidden; display: flex; align-items: center; gap: 6px; padding: 2px 8px 4px 22px; font-size: 12px; color: var(--muted); min-height: 22px; }
+.enzyme-sets { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
+.settings-btn { position: relative; }
+.notice-dot { position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: #FF383C; box-shadow: 0 0 0 2px var(--sidebar); }
+.annot-modes { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding: 10px 12px; border-radius: min(12px, var(--r-card)); background: var(--panel-fill); }
+.annot-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.annot-table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; padding: 3px 8px 5px 0; border-bottom: 1px solid var(--border); }
+.annot-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--border); }
+.annot-table tr:last-child td { border-bottom: 0; }
+.annot-table tr.on td { font-weight: 600; color: var(--accent); }
+/* the measured figures of the chosen annotation mode (Settings → Annotation), in the brand colours */
+.mode-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mode-fig { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: min(10px, var(--r-card)); background: var(--panel-fill); border: 1px solid var(--glass-border); }
+.mode-fig b { font: 700 22px/1.1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mode-fig b small { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.mode-fig span { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.brand-blue { color: #2E5BFF; }
+.brand-coral { color: #FF383C; }
+.brand-dark { color: #141A2B; }
+:root[data-theme="dark"] .brand-blue { color: #6F8DFF; }
+:root[data-theme="dark"] .brand-dark { color: #E6E9F2; }
+.mode-fig > span { flex: 1; }
+.mode-fig-ref { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--glass-border); font-size: 11px; color: var(--muted); }
+.mode-fig-ref em { font-style: normal; }
+.mode-fig-ref strong { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.picker-btn { display: inline-flex; align-items: center; text-align: left; cursor: default; }
+.set-chips { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; max-height: 96px; overflow-y: auto; padding: 6px; border-radius: 8px; border: 1px solid var(--border); }
+.set-chip { display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 3px 0 8px; border-radius: 11px; font-size: 12px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.set-chip button { display: grid; place-items: center; width: 16px; height: 16px; border: 0; border-radius: 50%; background: none; color: inherit; padding: 0; }
+.set-chip button:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.set-list { height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+.set-row { display: grid; grid-template-columns: 18px 90px minmax(0, 1fr); align-items: center; gap: 8px; height: 26px; padding: 0 8px; border-radius: 6px; font-size: 12.5px; }
+.set-row:hover { background: var(--hover); }
+.set-row.on b { color: var(--accent); }

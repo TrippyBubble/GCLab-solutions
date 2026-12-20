@@ -200,7 +200,7 @@
 .seq-host:focus { outline: none; }
 .seq-host:not(:focus) .seq-caret { animation: none; opacity: 0.45; }
 .map-svg.line { max-height: none; height: auto; align-self: start; cursor: text; }
-.feature-card { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; padding: 10px; border-radius: min(12px, var(--r-card)); background: var(--panel-fill); }
+.feature-card { height: 150px; flex: none; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; padding: 10px; border-radius: min(12px, var(--r-card)); background: var(--panel-fill); }
 .side.files { padding-left: 6px; width: var(--side-w, 236px); }
 .tree-row { min-height: 26px; padding-top: 2px; padding-bottom: 2px; gap: 6px; font-size: 12.5px; }
 .tree-row.drag-over { outline: 1.5px dashed var(--accent); }
@@ -304,7 +304,9 @@ body.resizing-y, body.resizing-y * { cursor: row-resize !important; user-select:
 
 /* Reaction conditions: each switch with a line saying what is in force now */
 .cond-switches { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; align-items: baseline; }
-.unused { opacity: 0.45; }
+.unused { opacity: 0.45; cursor: not-allowed; }
+/* what is not used right now cannot be changed either (the help mark stays clickable) */
+.unused select, .unused input, .unused .numinput, .unused .numinput * { pointer-events: none; }
 
 /* Light theme: feature bands are light tints of their colour with dark text, so names and amino acids read
    on every colour (white text on a light window looked washed out). The dark theme keeps solid bands. */
@@ -363,3 +365,6 @@ body.resizing-y, body.resizing-y * { cursor: row-resize !important; user-select:
   .settings-nav { flex-direction: row; position: static; }
   .settings-nav-item { flex: 1; }
 }
+
+.feature-card.empty { align-items: center; justify-content: center; text-align: center; }
+.map-hidden-note { font-size: 10.5px; fill: var(--muted); font-style: italic; pointer-events: none; }

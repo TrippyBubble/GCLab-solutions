@@ -1,10 +1,11 @@
 // Restriction tab: the enzyme list with the digest and its gel, the buffer adviser for double digests, and host
 // methylation against the sites. Sites, fragments, buffer advice and methylation status all come from the core.
 
+import { EnzymeSetPicker } from '../components/enzymeSets'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check as CheckIcon, Circle, CircleCheck, Copy, FileSpreadsheet, Lock, Pencil, Plus, Scissors, Star, Trash2, X } from 'lucide-react'
 import { copyText, fileToBase64, isDesktop, pickBrowserFiles, pickFiles, rpc, saveText } from '../lib/api'
-import { ENZYME_DISPLAYS, fail, setChosen, setGroup, setSel, setView, toast, useApp, usePanel, type Doc, type EnzymeDisplay } from '../lib/store'
+import { fail, setChosen, setGroup, setSel, toast, useApp, usePanel, type Doc } from '../lib/store'
 import type { Cutter, Fragment } from '../lib/types'
 import { fmt, fmtInt, plural, rangeText } from '../lib/seq'
 import { Card, Chip, Empty, Help, Notes, Segmented, Select, Sheet, Switch, Wait } from '../components/ui'
@@ -53,7 +54,6 @@ function toggleTag(enzyme: string, tag: string) {
 
 function SitesPanel({ d }: { d: Doc }) {
   const chosen = useApp((s) => s.chosen)
-  const display = useApp((s) => s.view.enzymes)
   const tags = useEnzymeTags()
   const [p, setP] = usePanel(d.id, 'sites', () => ({ search: '', cuts: 0, methyl: false, iso: false, supplier: '', tag: '', picked: null as string | null }))
   // the digest below the list can be made taller or shorter by its top edge
@@ -115,8 +115,8 @@ function SitesPanel({ d }: { d: Doc }) {
           <Chip title="Enzyme database">REBASE {cutters.dbVersion} · {cutters.enzymes.length}</Chip>
         </div>
         <div className="row wrap small" style={{ gap: 10 }}>
-          <span className="muted grow">Check enzymes: they cut the molecule below and go into “My set” on the map.</span>
-          <span className="numline"><span className="muted">On the map</span><Select value={display} onChange={(v) => setView({ enzymes: v as EnzymeDisplay })} items={ENZYME_DISPLAYS} /></span>
+          <span className="muted grow">Check enzymes: they cut the molecule below and are kept in the chosen set.</span>
+          <EnzymeSetPicker />
           {allTags.length > 0 && <Select value={p.tag} onChange={(tag) => setP({ tag })} items={[{ id: '', label: 'All tags' }, ...allTags.map((t) => ({ id: t, label: t === FAV ? '★ favourites' : t }))]} title="Show only enzymes with this tag" />}
           {chosen.length > 0 && <button className="pill sm ghost" onClick={() => setChosen([])}>Uncheck all</button>}
         </div>
@@ -372,7 +372,7 @@ function BuffersPanel({ d }: { d: Doc }) {
         <Splitter dir="x" size={listW} sign={1} onSize={setListW} onReset={resetListW} style={{ left: 16 + listW + 3 }} />
         <div className="buf-pick">
           <input className="input" placeholder="Enzyme or site" value={search} onChange={(e) => setSearch(e.target.value)} />
-          <Segmented full value={scope} onChange={(v) => { setScope(v); localStorage.setItem('gc.bufferScope', v) }} items={[{ id: 'table', label: 'In the table' }, { id: 'chosen', label: 'My set' }, { id: 'all', label: 'All' }]} />
+          <Segmented full value={scope} onChange={(v) => { setScope(v); localStorage.setItem('gc.bufferScope', v) }} items={[{ id: 'table', label: 'In the table' }, { id: 'chosen', label: 'Enzyme set' }, { id: 'all', label: 'All' }]} />
           <div className="buf-list">
             {list.map((x) => {
               const on = pickedSet.has(x.name)
@@ -664,7 +664,7 @@ function MethylationPanel({ d }: { d: Doc }) {
           {meths.map((m) => <Switch key={m.name} checked={strain.includes(m.name)} onChange={() => toggle(m.name)} label={`${m.name}${m.motif ? ` · ${m.motif}` : ''}`} />)}
         </div>
         <div className="row wrap" style={{ gap: 10 }}>
-          <Segmented value={p.all ? 'all' : 'mine'} onChange={(v) => setP({ all: v === 'all' })} items={[{ id: 'mine', label: 'My set' }, { id: 'all', label: 'All enzymes' }]} />
+          <Segmented value={p.all ? 'all' : 'mine'} onChange={(v) => setP({ all: v === 'all' })} items={[{ id: 'mine', label: 'Enzyme set' }, { id: 'all', label: 'All enzymes' }]} />
           <Segmented value={p.filter} onChange={(filter) => setP({ filter })} items={[...M_FILTERS]} />
           <input className="input" style={{ width: 150 }} placeholder="Enzyme" value={p.search} onChange={(e) => setP({ search: e.target.value })} />
         </div>
@@ -685,7 +685,7 @@ function MethylationPanel({ d }: { d: Doc }) {
       {long && !p.allowLong ? (
         <Empty icon={Lock} title="The sequence is very long" text="The record is longer than 2 million bp: checking every site takes time, so it runs on the button."><button className="pill accent" onClick={() => setP({ allowLong: true })}>Check</button></Empty>
       ) : busy && !r ? <Wait text="Checking site methylation" /> : !n ? <Empty icon={Scissors} title="The sequence is empty" text="There are no restriction sites." />
-        : shown.length === 0 ? <Empty icon={CheckIcon} title="No such sites" text={!p.all && chosen.length === 0 ? '“My set” has no enzymes: check them on the “Sites” tab or choose “All enzymes”.' : 'Change the filter or the search.'} />
+        : shown.length === 0 ? <Empty icon={CheckIcon} title="No such sites" text={!p.all && chosen.length === 0 ? 'The enzyme set is empty: check them on the “Sites” tab or choose “All enzymes”.' : 'Change the filter or the search.'} />
         : (
           <div className="col" style={{ gap: 4 }}>
             {shown.map((x) => {

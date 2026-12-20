@@ -29,7 +29,7 @@ type Method = 'ligation' | 'goldenGate' | 'overlap'
 const METHODS: { id: Method; label: string; hint: string }[] = [
   { id: 'ligation', label: 'Restriction and ligation', hint: 'Molecules are cut with the chosen enzymes, and fragments are joined by matching ends.' },
   { id: 'goldenGate', label: 'Golden Gate', hint: 'A type IIS enzyme cuts outside its site: no sites remain in the product, and the reaction runs to completion.' },
-  { id: 'overlap', label: 'By overlaps', hint: 'Gibson, NEBuilder, In-Fusion: fragments are joined by matching ends of 15–80 bp.' },
+  { id: 'overlap', label: 'Gibson / overlaps', hint: 'Gibson, NEBuilder, In-Fusion: fragments are joined by matching ends of 15–80 bp.' },
 ]
 const TYPE_IIS = ['BsaI', 'BsmBI', 'BbsI', 'Esp3I', 'SapI', 'AarI', 'PaqCI', 'BspQI']
 const MAX_FRAGMENTS = 10
@@ -848,7 +848,7 @@ function StrategyPanel({ d }: { d: Doc }) {
           <span className="numline"><span className="muted">Enzymes</span>
             <Select value={p.set} onChange={(s) => setP({ set: s as any, result: null })} width={300} items={[
               { id: 'common', label: `Popular for cloning (${common.length})` },
-              { id: 'chosen', label: `My set (${chosen.length})` },
+              { id: 'chosen', label: `Enzyme set (${chosen.length})` },
               { id: 'nonRedundant', label: `The whole database without isoschizomers (${nonRedundant.length})` },
             ]} />
           </span>
@@ -859,7 +859,7 @@ function StrategyPanel({ d }: { d: Doc }) {
           v && p.target === 'whole' ? 'The vector region is not set: the cut may fall anywhere, including the origin or the resistance gene. Usually the polylinker is chosen.' : null,
           v && !region ? `The vector region coordinates are wrong: numbers from 1 to ${fmtInt(v.bases.length)}${v.circular ? '.' : ', are needed, start not greater than end.'}` : null,
           v && v.recordsInFile > 1 ? `The vector file has ${v.recordsInFile} records: the first one is taken.` : null,
-          p.set === 'chosen' && chosen.length === 0 ? '“My set” is empty: mark enzymes on the restriction tab.' : null,
+          p.set === 'chosen' && chosen.length === 0 ? 'The enzyme set is empty: fill it on the map (Enzyme sets…) or on the restriction tab.' : null,
           found && p.key !== key ? `The input changed after the search: the list below belongs to the previous one (${p.title}). Click “Find enzymes” again.` : null,
         ]} />
         <ErrorNote error={error} />
