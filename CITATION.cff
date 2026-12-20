@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use GCLab in your work, please cite it as below."
-title: "GCLab"
+title: "GCLab: open-source software for molecular cloning and sequence analysis"
 abstract: >-
   A desktop application for plasmid and sequence work — restriction analysis, primer and PCR design, CRISPR guides,
   gene and protein analysis, in-silico assembly, Sanger read assembly and RNA folding — built on a self-contained
