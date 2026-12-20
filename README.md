@@ -325,6 +325,46 @@ Every release is archived on Zenodo; the DOI that always points at the newest ve
 Kirill Kutiavin, <a href="https://orcid.org/0009-0002-7807-4619">ORCID 0009-0002-7807-4619</a>.
 </details>
 
+<details>
+<summary><b>I downloaded the source code. Where is what?</b></summary>
+<br>
+
+Every calculation lives in the Rust core. The interface only asks the core and draws the answer.
+
+```
+GCLab-solutions/
+├── core/gclab-core/        the computational core, in Rust; calls no outside programs and needs no network
+│   ├── src/                one file per subject: seqio (file formats), enzymes (sites, digests), primers,
+│   │                       thermo (Tm), crispr, orf, genefinder, protein, codon, annotation, assembly,
+│   │                       msa (alignment), rnafold / rnapf (RNA folding), sanger, gel, …
+│   │                       api.rs is the single door: call(method, params)
+│   ├── data/               bundled data: REBASE enzymes, annotation elements, genetic codes,
+│   │                       codon usage, gene models, methylation, demo plasmids
+│   ├── tests/              tests against reference programs and published values
+│   └── examples/           timing and accuracy programs used for the figures in this README
+├── crates/
+│   ├── engine/             the core plus the app's own methods (files, project folder, search)
+│   ├── mcp/                the AI-assistant server behind GCLab --mcp
+│   ├── python/             the gclab Python package (bindings of the core, published on PyPI)
+│   └── devserver/          the interface in a browser, for development only
+├── src-tauri/              the desktop window (Tauri 2): menu, icons, updater, platform settings
+├── ui/src/                 the interface (TypeScript, React)
+│   ├── screens/            one file per tab: Map, Restriction, Primers, CRISPR, Genes, Assembly, …
+│   ├── components/         shared pieces: gel, chromatogram, dialogs, panes, settings
+│   ├── lib/                api.ts (the only link to the engine), state, sequence helpers
+│   └── styles/             CSS
+├── docs/                   for developers: building, MCP, Docker, updates, benchmarks, third-party data
+│   └── bench/              the measured numbers behind the charts and the script that draws them
+├── tools/                  build and release scripts for macOS, Windows and Linux
+├── .github/                workflows (tests, releases, Docker, PyPI, Zenodo), issue forms, README images
+├── Dockerfile              the headless image with the MCP server
+├── CITATION.cff, .zenodo.json   how to cite, archive metadata
+└── LICENSE, ADDITIONAL-TERMS.md GPL-3.0-or-later and the attribution term
+```
+
+How to build it and run the tests is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+</details>
+
 ## For developers
 
 GCLab is a Tauri 2 app: a self-contained Rust core does every calculation, and a React interface draws the answer.
