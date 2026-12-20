@@ -25,6 +25,7 @@
   <a href="#whats-new-in-102">What's new</a> ·
   <a href="https://github.com/TrippyBubble/GCLab-solutions/releases">All versions</a> ·
   <a href="#install-in-three-steps">How to install</a> ·
+  <a href="#where-is-what-in-the-code">Code layout</a> ·
   <a href="#help-and-feedback">Report a problem</a> ·
   <a href="#questions">Questions</a>
 </p>
@@ -274,6 +275,40 @@ The result must match the SHA-256 shown on the [release page](https://github.com
 If it does not, do not open the file.
 </details>
 
+## Where is what in the code
+
+<details>
+<summary><b>Folders and files of the source code</b></summary>
+<br>
+
+Every calculation lives in the Rust core. The interface only asks the core and draws the answer.
+
+```
+GCLab-solutions/
+├── core/gclab-core/   Rust core: all calculations
+│   ├── src/           one file per subject; api.rs is the entry
+│   ├── data/          enzymes, elements, codes, demo plasmids
+│   ├── tests/         checks against reference programs
+│   └── examples/      benchmarks behind the README charts
+├── crates/
+│   ├── engine/        core + files and project folder
+│   ├── mcp/           AI assistant server (GCLab --mcp)
+│   ├── python/        Python package on PyPI
+│   └── devserver/     interface in a browser (dev only)
+├── src-tauri/         desktop window, menu, updater
+├── ui/src/            interface (TypeScript, React)
+│   ├── screens/       one file per tab
+│   ├── components/    gel, chromatogram, dialogs, settings
+│   └── lib/           api.ts: the link to the core
+├── docs/              building, MCP, Docker, benchmarks
+├── tools/             build and release scripts
+├── .github/           CI workflows, issue forms, images
+└── Dockerfile         headless image with the MCP server
+```
+
+How to build it and run the tests is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+</details>
+
 ## Help and feedback
 
 Found a bug or something unclear? In GCLab, click the bug icon at the bottom left of the window: it
@@ -323,37 +358,6 @@ Use the <b>Cite this repository</b> button on the right of this page, or see <a 
 Every release is archived on Zenodo; the DOI that always points at the newest version is
 <a href="https://doi.org/10.5281/zenodo.25375704">10.5281/zenodo.25375704</a>. The author is
 Kirill Kutiavin, <a href="https://orcid.org/0009-0002-7807-4619">ORCID 0009-0002-7807-4619</a>.
-</details>
-
-<details>
-<summary><b>I downloaded the source code. Where is what?</b></summary>
-<br>
-
-Every calculation lives in the Rust core. The interface only asks the core and draws the answer.
-
-```
-core/gclab-core/      Rust core: all calculations
-  src/                one file per subject; api.rs is the entry
-  data/               enzymes, elements, codes, demo plasmids
-  tests/              checks against reference programs
-  examples/           benchmarks behind the README charts
-crates/
-  engine/             core + files and project folder
-  mcp/                AI assistant server (GCLab --mcp)
-  python/             Python package on PyPI
-  devserver/          interface in a browser (dev only)
-src-tauri/            desktop window, menu, updater
-ui/src/               interface (TypeScript, React)
-  screens/            one file per tab
-  components/         gel, chromatogram, dialogs, settings
-  lib/                api.ts: the link to the core
-docs/                 building, MCP, Docker, benchmarks
-tools/                build and release scripts
-.github/              CI workflows, issue forms, images
-Dockerfile            headless image with the MCP server
-```
-
-How to build it and run the tests is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 </details>
 
 ## For developers
