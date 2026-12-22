@@ -3,7 +3,7 @@
 // Sequences are never computed here: every change of bases goes through the core (`record.*`, `dna.*`).
 
 import { useState, useSyncExternalStore } from 'react'
-import { rpc, setWindowTheme } from './api'
+import { isWeb, rpc, setWindowTheme } from './api'
 import type { Cutter, Cutters, Defaults, Feature, FileNode, Opened, Orf, SeqRecord, TmConditions } from './types'
 
 export type TabId = 'map' | 'restriction' | 'primers' | 'crispr' | 'genes' | 'assembly' | 'sequencing' | 'analysis' | 'project'
@@ -91,7 +91,9 @@ const stored = <T,>(key: string, fallback: T): T => {
 }
 const keep = (key: string, v: unknown) => localStorage.setItem(key, JSON.stringify(v))
 
-const initialTheme = stored<'light' | 'dark' | null>('gc.theme', null) ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+// The page that shows the browser version in a frame passes its own theme (`?theme=dark`, then messages).
+const pageTheme = isWeb ? new URLSearchParams(location.search).get('theme') : null
+const initialTheme = pageTheme === 'dark' || pageTheme === 'light' ? pageTheme : stored<'light' | 'dark' | null>('gc.theme', null) ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
 export interface EnzymeSet { id: string; name: string; enzymes: string[] }
 // The single «My set» of earlier versions becomes the first named set.
@@ -108,7 +110,7 @@ let state: AppState = {
   side: stored('gc.side', true),
   docs: [],
   doc: null,
-  tab: stored<TabId>('gc.tab', 'map'),
+  tab: isWeb ? 'map' : stored<TabId>('gc.tab', 'map'),
   groups: stored('gc.groups', {}),
   theme: initialTheme,
   defaults: null,
@@ -243,10 +245,17 @@ export async function boot() {
     rpc<AppState['version']>('app.version'),
     rpc<string>('fs.defaultFolder'),
   ])
-  setState({ defaults, version, tm: { ...defaults.tm, ...stored<Partial<TmConditions>>('gc.tm', {}) }, orf: { ...defaults.orf, ...stored('gc.orf', {}) }, folder: stored<string | null>('gc.folder', null) ?? home })
+  setState({ defaults, version, tm: { ...defaults.tm, ...stored<Partial<TmConditions>>('gc.tm', {}) }, orf: { ...defaults.orf, ...stored('gc.orf', {}) }, folder: (isWeb ? null : stored<string | null>('gc.folder', null)) ?? home })
   const saved = stored<Record<string, unknown> | null>('gc.policy', null)
   if (saved) await rpc('policy.set', [saved]).catch(() => localStorage.removeItem('gc.policy'))
   await refreshTree()
+  if (isWeb) {
+    // The browser version starts with a plasmid on the map: there is no earlier work to come back to.
+    const first = state.tree.find((f) => f.name.startsWith('pBR322')) ?? state.tree.find((f) => f.kind === 'sequence')
+    if (first) await openPath(first.path)
+    window.addEventListener('message', (e) => { if (e.origin === location.origin && (e.data?.gcTheme === 'dark' || e.data?.gcTheme === 'light')) setTheme(e.data.gcTheme); if (e.origin === location.origin && e.data?.gcLang) void import('../web/lang').then((m) => m.setLang(e.data.gcLang, false)) })
+    if (window.parent !== window) window.parent.postMessage({ gcReady: true }, location.origin)
+  }
   window.addEventListener('focus', () => { void refreshTree(); for (const d of state.docs) void reloadIfChanged(d.id) })
 }
 

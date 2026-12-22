@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AudioWaveform, Dna, Download, FileQuestion, FilePlus2, FolderOpen, Plus, RotateCcw, Scale, Sparkles, Thermometer, Trash2 } from 'lucide-react'
-import { copyText, isDesktop, rpc } from '../lib/api'
+import { copyText, isDesktop, isWeb, rpc } from '../lib/api'
 import { HITS_TOTAL, MEASURED, MODE_FIGURES } from '../lib/annotationModes'
 import { createSequence, fail, getState, openPath, setOrf, setPolicy, setProteinSeeding, setState, toast, useApp, type Doc, type ProteinSeeding } from '../lib/store'
 import { openFiles } from '../lib/open'
@@ -335,7 +335,7 @@ const SETTINGS_TABS: { id: SettingsTab; label: string; hint: string; icon: IconL
   { id: 'annotation', label: 'Annotation', hint: 'Protein search', icon: Sparkles },
   { id: 'rules', label: 'Core rules', hint: 'Match Primer3, EMBOSS…', icon: Scale },
   { id: 'mcp', label: 'AI assistant', hint: 'Connect over MCP', icon: McpMark },
-]
+].filter((t) => !isWeb || t.id !== 'mcp') as { id: SettingsTab; label: string; hint: string; icon: IconLike }[] // no program to start from a page
 
 export function SettingsSheet() {
   // A list of sections down the side rather than one long page: the calculation settings and the AI connection
@@ -385,7 +385,7 @@ export function AboutSheet() {
           </div>
         </div>
         <div>Working with DNA sequences: maps, restriction, primers and PCR, CRISPR, genes and protein, assembly, Sanger sequencing, analysis.</div>
-        <div className="small muted">All calculations are done by the Rust core (version {v?.core ?? '—'}). Enzymes: REBASE, version {v?.enzymes ?? '—'}. {isDesktop ? 'Window: Tauri.' : 'Browser mode: calculations go through a local bridge.'}</div>
+        <div className="small muted">All calculations are done by the Rust core (version {v?.core ?? '—'}). Enzymes: REBASE, version {v?.enzymes ?? '—'}. {isDesktop ? 'Window: Tauri.' : isWeb ? 'Browser version: the core runs in this page as WebAssembly, and your files stay on this computer.' : 'Browser mode: calculations go through a local bridge.'}</div>
         <div className="small muted selectable">Project folder: {folder}</div>
         <div className="small muted">© 2026 Kirill Kutiavin · EnzyMed.</div>
         <div className="small muted">GNU General Public License v3 or later; an additional term on author attribution is in ADDITIONAL-TERMS.md.</div>

@@ -1,12 +1,19 @@
 //! A record from NCBI Nucleotide by its accession (E-utilities efetch, GenBank with the sequence), saved into
 //! the project folder as the text NCBI sent, with all its references and comments.
 
-use crate::{core_err, files, CallError};
+use crate::CallError;
+#[cfg(not(target_family = "wasm"))]
+use crate::{core_err, files};
+#[cfg(not(target_family = "wasm"))]
 use gclab_core::seqio;
-use serde_json::{json, Value};
+#[cfg(not(target_family = "wasm"))]
+use serde_json::json;
+use serde_json::Value;
+#[cfg(not(target_family = "wasm"))]
 use std::io::Read;
 use std::path::Path;
 
+#[cfg(not(target_family = "wasm"))]
 const MAX_BYTES: u64 = 30_000_000;
 
 /// L09137, NC_001416.1, MN908947: one to six letters, an optional underscore, digits, an optional version.
@@ -25,6 +32,11 @@ pub fn valid(accession: &str) -> bool {
     !version.is_empty() && version.iter().all(|c| c.is_ascii_digit())
 }
 
+/// In a browser the page downloads the record and hands it over with `doc.importBytes`.
+#[cfg(target_family = "wasm")]
+pub fn fetch(_: &str, _: &Path) -> Result<Value, CallError> { Err(CallError::msg("NCBI is reached by the page in the web version")) }
+
+#[cfg(not(target_family = "wasm"))]
 pub fn fetch(accession: &str, folder: &Path) -> Result<Value, CallError> {
     let acc = accession.trim();
     if !valid(acc) { return Err(CallError::msg("A number such as L09137, NC_001416.1, MN908947")); }

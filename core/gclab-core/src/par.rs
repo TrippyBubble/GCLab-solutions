@@ -63,12 +63,31 @@ pub fn map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> 
     head
 }
 
+/// Two independent computations at once: the second in its own thread. With one thread (`GCLAB_THREADS=1`, or a
+/// platform without threads, such as WebAssembly in a browser) they run one after the other.
+pub fn join<A, B: Send>(first: impl FnOnce() -> A, second: impl FnOnce() -> B + Send) -> (A, B) {
+    if threads() <= 1 { return (first(), second()); }
+    std::thread::scope(|s| {
+        let h = s.spawn(second);
+        let a = first();
+        (a, h.join().unwrap_or_else(|e| std::panic::resume_unwind(e)))
+    })
+}
+
 /// A map on several threads; the calling thread waits for finished elements and after each one calls `on_done(how many
 /// are ready)`. Returning false from `on_done` stops the computation: None (the elements already started are finished).
 pub fn map_progress<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync, mut on_done: impl FnMut(usize) -> bool) -> Option<Vec<R>> {
     use std::sync::atomic::AtomicBool;
     use std::sync::mpsc;
     let t = threads().min(items.len()).max(1);
+    if t <= 1 {
+        let mut out = Vec::with_capacity(items.len());
+        for it in items {
+            out.push(f(it));
+            if !on_done(out.len()) { return None; }
+        }
+        return Some(out);
+    }
     let next = AtomicUsize::new(0);
     let stop = AtomicBool::new(false);
     let (tx, rx) = mpsc::channel::<(usize, R)>();

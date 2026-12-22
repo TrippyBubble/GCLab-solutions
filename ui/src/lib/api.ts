@@ -3,6 +3,8 @@
 // `app.*` for GCLab itself, everything else is a GCLab core method with positional arguments.
 
 export const isDesktop = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
+/** The browser version (`npm run build:web`): the engine is a WebAssembly module in the page, no server. */
+export const isWeb = import.meta.env.MODE === 'web'
 export const isMac = typeof navigator !== 'undefined' && navigator.platform.toLowerCase().includes('mac')
 
 export class CoreError extends Error {
@@ -47,6 +49,10 @@ async function raw<T>(method: string, params: unknown): Promise<T> {
     } catch (e: any) {
       throw new CoreError(e?.message ?? String(e), e?.core)
     }
+  }
+  if (isWeb) {
+    const { webCall } = await import('../web/engine')
+    return webCall<T>(method, params, CoreError)
   }
   const r = await fetch('/rpc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method, params }) })
   if (!r.ok) throw new CoreError(`No connection to the core (HTTP ${r.status})`)

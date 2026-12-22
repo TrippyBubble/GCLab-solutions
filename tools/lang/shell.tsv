@@ -1,0 +1,28 @@
+Map	Карта	图谱
+Analysis	Анализ	分析
+Restriction	Рестрикция	酶切
+Primers	Праймеры	引物
+Genes	Гены	基因
+Assembly	Сборка	组装
+Sequencing	Сэнгер	测序
+Search	Поиск	搜索
+Ring	Кольцо	环形
+Line	Линия	线性
+Sequence	Последовательность	序列
+Edit	Правка	编辑
+Features	Признаки	特征
+Saved	Сохранено	已保存
+circular	кольцевая	环状
+linear	линейная	线性
+Local folders	Папки	本地文件夹
+Reset	Сброс	重置
+Search: name, type, tag	Поиск: имя, тип, тег	搜索：名称、类型、标签
+Click a feature to see its details here	Нажмите на признак, и здесь появятся подробности	点击特征，此处显示详情
+Unique (6+ cutters)	Уникальные (от 6 п.н.)	单切酶（≥6 bp）
+Settings	Настройки	设置
+About	О программе	关于
+Project files	Файлы проекта	项目文件
+Light or Dark Theme	Светлая или тёмная тема	浅色或深色主题
+This section works in the full version. The trial has the map, restriction, primers and CRISPR.	Этот раздел работает в полной версии. В пробнике открыты карта, рестрикция, праймеры и CRISPR.	此部分在完整版中可用。试用版包含图谱、酶切、引物和 CRISPR。
+Download the full program (Zenodo)	Скачать полную программу (Zenodo)	下载完整程序（Zenodo）
+Full browser version (GitHub)	Полная браузерная версия (GitHub)	完整浏览器版（GitHub）

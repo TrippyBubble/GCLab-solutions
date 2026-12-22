@@ -11,5 +11,8 @@ publish.workspace = true
 gclab-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+
 # NCBI download (E-utilities) over HTTPS with rustls, so no system TLS library is needed on any platform.
+# In a browser (crates/web) the page downloads the record itself, so the WebAssembly build has no HTTP client.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
 ureq = { version = "2", default-features = false, features = ["tls"] }

@@ -1,0 +1,13 @@
+/* Only the browser version uses these: the language switch and the closed sections of the trial. */
+.lang-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--glass); }
+.lang-switch button { height: 28px; padding: 0 9px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 11.5px/1 var(--font); cursor: pointer; }
+.lang-switch button.on { background: var(--selected, var(--card)); color: var(--text); }
+
+.rail-tile { position: relative; }
+.rail-lock { position: absolute; top: 2px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px var(--bg); }
+.trial-note { flex: 1; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 32px; text-align: center; color: var(--muted); }
+.trial-note h2 { margin: 0; color: var(--text); }
+.trial-note p { margin: 0; max-width: 46ch; line-height: 1.5; }
+.trial-note .row { flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.trial-note a.btn { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--border); color: var(--text); font-weight: 600; text-decoration: none; }
+.trial-note a.btn.primary { background: var(--accent-solid, #2e5bff); border-color: transparent; color: #fff; }

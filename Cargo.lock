@@ -1157,6 +1157,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gclab-web"
+version = "1.0.3"
+dependencies = [
+ "gclab-engine",
+ "serde_json",
+]
+
+[[package]]
 name = "gdk"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

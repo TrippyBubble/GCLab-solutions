@@ -4,7 +4,7 @@
 
 import { useEffect, useState, type CSSProperties, type DragEvent } from 'react'
 import { Activity, AudioWaveform, CircleDot, Crosshair, Dna, FolderSearch, Info, Layers, Moon, MoveHorizontal, PanelLeft, Plus, Scissors, Settings, Sun, X, type LucideIcon } from 'lucide-react'
-import { isMac, isDesktop, onMenu, onWaits, pendingWaits, type PendingWait } from './lib/api'
+import { isMac, isDesktop, isWeb, onMenu, onWaits, pendingWaits, type PendingWait } from './lib/api'
 import { boot, closeDoc, currentDoc, getState, redo, saveNow, setSel, setSide, setState, setTab, setTheme, undo, useApp, type TabId } from './lib/store'
 import { importFiles, openDropped, openFiles } from './lib/open'
 import { Tile, Wait } from './components/ui'
@@ -24,6 +24,8 @@ import { SequencingTab } from './screens/Sequencing'
 import { AnalysisTab } from './screens/Analysis'
 import { ProjectSearch } from './screens/ProjectSearch'
 import { AboutSheet, FileDoc, SettingsSheet, Start } from './screens/Other'
+import { closed, isTrial, TrialNote } from './web/trial'
+import { LangSwitch } from './web/LangSwitch'
 
 const tabs: { id: TabId; title: string; label: string; icon: LucideIcon }[] = [
   { id: 'map', title: 'Map, linear view and sequence', label: 'Map', icon: CircleDot },
@@ -148,6 +150,7 @@ export function App() {
         <button className="glass-circle" style={{ width: 40, height: 40 }} onClick={() => command('new')} title="New: plasmid, fragment, primer, NCBI record (⌘N)"><Plus size={17} /></button>
         {hasDocs ? <DocTabs /> : <div className="top-spacer" data-tauri-drag-region />}
         <div className="top-actions">
+          {isWeb && <LangSwitch />}
           <button className="glass-circle" style={{ width: 36, height: 36 }} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title="Light or Dark Theme">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
         </div>
       </div>
@@ -158,6 +161,7 @@ export function App() {
             return (
               <button key={x.id} className={`rail-tile ${usable && showTabs && tab === x.id ? 'on' : ''}`} title={x.title} disabled={!usable} onClick={() => setTab(x.id)}>
                 <Tile icon={x.icon} size={36} active={usable && showTabs && tab === x.id} />
+                {closed(x.id) && <span className="rail-lock" />}
                 <span className="cap">{x.label}</span>
               </button>
             )
@@ -177,7 +181,7 @@ export function App() {
       {side && ready && <Splitter dir="x" size={sideW} sign={1} onSize={setSideW} onReset={resetSideW}
         style={{ gridRow: 2, gridColumn: 2, justifySelf: 'end', position: 'relative', marginRight: -4, height: '100%' }} />}
       <main className="center">
-        {!ready ? null : tab === 'project' && (!doc || doc.kind === 'sequence') ? (
+        {!ready ? null : isTrial && closed(tab) ? <TrialNote title={tabs.find((x) => x.id === tab)!.label} /> : tab === 'project' && (!doc || doc.kind === 'sequence') ? (
           <>
             {seq && <DocHeader d={seq} />}
             <ProjectSearch d={seq} />

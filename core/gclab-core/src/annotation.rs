@@ -1109,20 +1109,12 @@ fn either_strand(x: &[u8], y: &[u8], max_length: i64, free_ends: bool) -> Option
     if x.is_empty() || y.is_empty() || x.len() as i64 > max_length || y.len() as i64 > max_length { return None; }
     let ry = dna::reverse_complement(y);
     if (x.len() + 1).saturating_mul(y.len() + 1) <= FULL_MOVES_LIMIT {
-        let (straight, reverse) = std::thread::scope(|sc| {
-            let h = sc.spawn(|| dynamic(x, &ry, free_ends));
-            let st = dynamic(x, y, free_ends);
-            (st, h.join().expect("needleman"))
-        });
+        let (straight, reverse) = crate::par::join(|| dynamic(x, y, free_ends), || dynamic(x, &ry, free_ends));
         let flipped = reverse.3 > straight.3;
         let c = if flipped { reverse } else { straight };
         return Some(PairAlignment { blocks: c.0, matches: c.1, length: c.2, flipped });
     }
-    let (straight, reverse) = std::thread::scope(|sc| {
-        let h = sc.spawn(|| forward(x, &ry, free_ends, 0));
-        let st = forward(x, y, free_ends, 0);
-        (st, h.join().expect("needleman"))
-    });
+    let (straight, reverse) = crate::par::join(|| forward(x, y, free_ends, 0), || forward(x, &ry, free_ends, 0));
     let flipped = reverse.score > straight.score;
     let (f, other) = if flipped { (reverse, straight) } else { (straight, reverse) };
     let c = trace(x, if flipped { &ry } else { y }, free_ends, f, Some(other.top), leaf_moves(y.len()));
