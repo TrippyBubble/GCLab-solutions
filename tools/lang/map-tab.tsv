@@ -1,0 +1,38 @@
+Zoom out (⌘ and scroll, pinch on the trackpad)	Уменьшить (⌘ и прокрутка, щипок на трекпаде)	缩小（⌘+滚动，或触控板捏合）
+Zoom in (⌘ and scroll, pinch on the trackpad)	Увеличить (⌘ и прокрутка, щипок на трекпаде)	放大（⌘+滚动，或触控板张开）
+Show the selection	Показать выделение	显示所选区域
+Back to the original view	Вернуть исходный вид	恢复初始视图
+Complement	Комплементарная цепь	互补链
+Open reading frames; search settings are on the “Genes” tab	Открытые рамки считывания; настройки поиска на вкладке «Гены»	开放阅读框；搜索设置在“基因”标签页
+Feature list	Список элементов	特征列表
+Empty sequence	Пустая последовательность	空序列
+Insert bases: “Edit” → “Insert sequence…”, or type in the “Sequence” view.	Вставьте основания: «Правка» → «Вставить последовательность…» или печатайте в виде «Последовательность».	插入碱基：“编辑”→“插入序列…”，或在“序列”视图中直接输入。
+Edit “{0}”…	Изменить «{0}»…	编辑“{0}”…
+Delete feature	Удалить элемент	删除特征
+Primers for this region	Праймеры для этого участка	为该区域设计引物
+Copy sequence	Копировать последовательность	复制序列
+My set	Мой набор	我的集合
+Add “{0}” to the set “{1}”	Добавить «{0}» в набор «{1}»	将“{0}”加入集合“{1}”
+“{0}” added to the set “{1}”	«{0}» добавлен в набор «{1}»	“{0}”已加入集合“{1}”
+Digest with “{0}”	Резать ферментом «{0}»	用“{0}”酶切
+Frame {0}{1}: {2}, {3} bp	Рамка {0}{1}: {2}, {3} п.н.	阅读框 {0}{1}：{2}，{3} bp
+No room for every label at this size: zoom in to see them on their rays, or show fewer enzymes	При таком размере подписи не помещаются: увеличьте карту, чтобы увидеть их на лучах, или покажите меньше ферментов	当前大小放不下所有标签：放大图谱查看，或减少显示的酶
+hidden · zoom in	скрыто · увеличьте	已隐藏 · 请放大
+position {0}	позиция {0}	位置 {0}
+Shown region	Показанный участок	显示的区域
+Rotate anticlockwise (two fingers on the trackpad, or drag)	Повернуть против часовой стрелки (двумя пальцами на трекпаде или перетаскиванием)	逆时针旋转（触控板双指或拖动）
+Rotate clockwise (two fingers on the trackpad, or drag)	Повернуть по часовой стрелке (двумя пальцами на трекпаде или перетаскиванием)	顺时针旋转（触控板双指或拖动）
+primer {0}	праймер {0}	引物 {0}
+There is no sequence on the clipboard	В буфере обмена нет последовательности	剪贴板中没有序列
+New feature from the selection	Новый элемент из выделения	由所选区域新建特征
+Select a region to create a feature	Выделите участок, чтобы создать элемент	选择区域以创建特征
+The record has no annotated features.	В записи нет размеченных элементов.	该记录没有注释特征。
+Find known elements	Найти известные элементы	查找已知元件
+All features of the record (plus {0}: source, service ones)	Все элементи записи (плюс {0}: source, служебные)	记录的全部特征（另有 {0} 个：source、辅助特征）
+Feature tag	Метка элемента	特征标签
+Tags are kept in /note and stay in the GenBank file	Метки хранятся в /note и остаются в файле GenBank	标签保存在 /note 中，并留在 GenBank 文件里
+Add	Добавить	添加
+Click to remove the tag	Нажмите, чтобы убрать метку	点击移除标签
+Tag	Метка	标签
+Copy the amino-acid sequence	Копировать аминокислотную последовательность	复制氨基酸序列
+Properties	Свойства	性质

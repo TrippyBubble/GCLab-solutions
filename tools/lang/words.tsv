@@ -1,0 +1,123 @@
+the reference	эталон	参考
+(reference)	(эталон)	（参考）
+faster	быстрее	倍速
+promoter	промотор	启动子
+terminator	терминатор	终止子
+element	элемент	元件
+regulatory	регуляторный участок	调控区
+source	источник	来源
+enhancer	энхансер	增强子
+intron	интрон	内含子
+exon	экзон	外显子
+signal peptide	сигнальный пептид	信号肽
+binding site	сайт связывания	结合位点
+mobile element	мобильный элемент	移动元件
+blunt	тупой	平末端
+no sites	нет сайтов	无位点
+forward primer	прямой праймер	正向引物
+reverse primer	обратный праймер	反向引物
+selection	выделение	选区
+polylinker	полилинкер	多克隆位点
+not defined	не задан	未定义
+choose…	выбрать…	选择…
+whole vector	весь вектор	整个载体
+by coordinates	по координатам	按坐标
+5'-overhang	5'-выступ	5' 突出端
+3'-overhang	3'-выступ	3' 突出端
+kcal/mol	ккал/моль	kcal/mol
+bits	бит	比特
+not found	не найдено	未找到
+bits/pair	бит/пара	比特/对
+bits/pairs	бит/пара	比特/对
+yes	да	是
+no	нет	否
+reduced	восстановленный	还原态
+mg/ml	мг/мл	mg/ml
+ng/µl	нг/мкл	ng/µl
+leave out	не учитывать	不计入
+none selected	не выбрано	未选择
+forward strand	прямая цепь	正链
+reverse strand	обратная цепь	反链
+no direction	без направления	无方向
+saved	сохранено	已保存
+chromatogram	хроматограмма	色谱图
+nothing missed	ничего не пропущено	无遗漏
+3'-end	3'-конец	3' 端
+in a stem	в стебле	在茎中
+free	свободен	游离
+alanine	аланин	丙氨酸
+arginine	аргинин	精氨酸
+asparagine	аспарагин	天冬酰胺
+aspartate	аспартат	天冬氨酸
+cysteine	цистеин	半胱氨酸
+glutamine	глутамин	谷氨酰胺
+glutamate	глутамат	谷氨酸
+glycine	глицин	甘氨酸
+histidine	гистидин	组氨酸
+isoleucine	изолейцин	异亮氨酸
+leucine	лейцин	亮氨酸
+lysine	лизин	赖氨酸
+methionine	метионин	甲硫氨酸
+phenylalanine	фенилаланин	苯丙氨酸
+proline	пролин	脯氨酸
+serine	серин	丝氨酸
+threonine	треонин	苏氨酸
+tryptophan	триптофан	色氨酸
+tyrosine	тирозин	酪氨酸
+valine	валин	缬氨酸
+substitution	замена	替换
+insertion	вставка	插入
+deletion	делеция	缺失
+qPCR	кПЦР	qPCR
+mismatch	несовпадение	错配
+no data	нет данных	无数据
+does not cut	не режет	不切割
+full activity	полная активность	全活性
+unsuitable	не подходит	不适用
+marked	отмечено	已标记
+matches	совпадает	一致
+the offset	отступ	偏移
+one strand	одна цепь	单链
+by tree	по дереву	按树
+equal	равные	相等
+votes split	голоса разделились	票数分散
+no differences	нет отличий	无差异
+not listed	нет в списке	未列出
+optimal	оптимальная	最优
+pmol	пмоль	pmol
+nmol	нмоль	nmol
+times	раз	倍
+double-stranded	двухцепочечной	双链
+single-stranded	одноцепочечной	单链
+Language	Язык	语言
+A number such as L09137, NC_001416.1, MN908947	Номер вида L09137, NC_001416.1, MN908947	形如 L09137、NC_001416.1、MN908947 的编号
+NCBI answered with an error — check the number	NCBI ответил ошибкой: проверьте номер	NCBI 返回错误：请检查编号
+NCBI is unavailable	NCBI недоступен	NCBI 不可用
+Record not found	Запись не найдена	未找到记录
+GCLab core did not load (HTTP {0})	Ядро GCLab не загрузилось (HTTP {0})	GCLab 核心未加载（HTTP {0}）
+Tm ±{0} · GC {1}–{2}% · ΔTm ≤ {3} · G/C at the 3'	Tm ±{0} · GC {1}–{2}% · ΔTm ≤ {3} · G/C на 3'	Tm ±{0} · GC {1}–{2}% · ΔTm ≤ {3} · 3' 端 G/C
+Record “{0}” is too long: {1} bases with a limit of {2}	Запись «{0}» слишком длинная: {1} оснований при пределе {2}	记录“{0}”过长：{1} 个碱基，上限 {2}
+The file is too large: {0} bytes with a limit of {1}	Файл слишком большой: {0} байт при пределе {1}	文件过大：{0} 字节，上限 {1}
+The region is too short for a primer pair.	Участок слишком короткий для пары праймеров.	该区域太短，无法设计引物对。
+“{0}” already exists in this folder	«{0}» уже есть в этой папке	“{0}”已存在于此文件夹
+Mutagenesis: {0}, primers F and R	Мутагенез: {0}, праймеры F и R	诱变：{0}，引物 F 和 R
+Records parsed: {0} of {1}	Разобрано записей: {0} из {1}	已解析记录：{0}/{1}
+· the most stable	· самая прочная	· 最稳定
+· with the 3'-end	· с 3'-концом	· 含 3' 端
+· forward on top, reverse below	· сверху прямой, снизу обратный	· 上为正向，下为反向
+kcal	ккал	kcal
+g/mol	г/моль	g/mol
+substitutions {0}	замены: {0}	替换：{0}
+the read length, the offset, overlap	длина прочтения, отступ, перекрытие	读长、偏移、重叠
+My set ({0})	Мой набор ({0})	我的集合（{0}）
+{0} · binding site	{0} · сайт связывания	{0} · 结合位点
+{0} · regulatory	{0} · регуляторный	{0} · 调控元件
+{0} · element	{0} · элемент	{0} · 元件
+{0} · protein (CDS)	{0} · белок (CDS)	{0} · 蛋白质（CDS）
+{0} bp deletion	делеция {0} п.н.	缺失 {0} bp
+{0} bp substitution	замена {0} п.н.	替换 {0} bp
+{0} bp insertion	вставка {0} п.н.	插入 {0} bp
+PCR product {0} bp on the template {1}	ПЦР-продукт {0} п.н. на матрице {1}	以 {1} 为模板的 {0} bp PCR 产物
+forward	прямая	正向
+reverse	обратная	反向
+1. Standard	1. Стандартный	1. 标准

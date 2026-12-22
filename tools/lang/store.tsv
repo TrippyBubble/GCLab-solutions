@@ -1,0 +1,19 @@
+Undone: {0}	Отменено: {0}	已撤销：{0}
+Redone: {0}	Повторено: {0}	已重做：{0}
+Edits saved to a GenBank copy: {0}	Правки сохранены в копию GenBank: {0}	编辑已保存到 GenBank 副本：{0}
+Could not save: {0}	Не удалось сохранить: {0}	无法保存：{0}
+No nucleotides (A, C, G, T and IUPAC codes)	Нет нуклеотидов (A, C, G, T и коды IUPAC)	没有核苷酸（A、C、G、T 和 IUPAC 代码）
+Select a region that does not cross the origin	Выделите участок, который не проходит через начало	请选择不跨越起点的区域
+Reverse complement of the region	Обратно-комплементарный участок	区域反向互补
+Reverse complement of the molecule	Обратно-комплементарная молекула	分子反向互补
+New origin	Новое начало	新起点
+Circular molecule	Кольцевая молекула	环状分子
+Linear molecule	Линейная молекула	线性分子
+Feature change	Изменение элемента	特征更改
+Feature deletion	Удаление элемента	删除特征
+New features	Новые элементи	新特征
+Features added: {0}	Добавлено элементов: {0}	已添加特征：{0}
+File created: “{0}”	Создан файл: «{0}»	已创建文件：“{0}”
+All unique	Все уникальные	所有单切点
+Cutting 1–2 times	Режут 1–2 раза	切割 1–2 次
+Popular (1–2 times)	Популярные (1–2 раза)	常用（1–2 次）

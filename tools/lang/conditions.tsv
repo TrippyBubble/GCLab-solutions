@@ -1,0 +1,26 @@
+SantaLucia 1998 (as Primer3)	SantaLucia 1998 (как Primer3)	SantaLucia 1998（同 Primer3）
+Owczarzy 2004/2008 (Na⁺ and Mg²⁺)	Owczarzy 2004/2008 (Na⁺ и Mg²⁺)	Owczarzy 2004/2008（Na⁺ 和 Mg²⁺）
+{0} mM Na⁺/K⁺ · {1} mM Mg²⁺ · {2} mM dNTP · {3} nM primer · {4}{5}	{0} мМ Na⁺/K⁺ · {1} мМ Mg²⁺ · {2} мМ dNTP · {3} нМ праймера · {4}{5}	{0} mM Na⁺/K⁺ · {1} mM Mg²⁺ · {2} mM dNTP · {3} nM 引物 · {4}{5}
+{0}, salt: {1}	{0}, соль: {1}	{0}，盐校正：{1}
+Not used while “Magnesium parameters” is on: turn it off to change this	Не используется, пока включены «Параметры для магния»: выключите их, чтобы менять это	“镁参数”开启时不使用：关闭后方可更改
+Tm method	Метод Tm	Tm 方法
+The nearest-neighbour table. By default SantaLucia & Hicks 2004: on the 92 measured duplexes of Owczarzy 2004 it is the most accurate of the three (mean error 1.62 °C against 1.63 for the 1998 table and 14.5 for Breslauer 1986). Primer3 uses SantaLucia 1998.	Таблица ближайших соседей. По умолчанию SantaLucia & Hicks 2004: на 92 измеренных дуплексах Owczarzy 2004 она точнее остальных (средняя ошибка 1,62 °C против 1,63 у таблицы 1998 года и 14,5 у Breslauer 1986). Primer3 использует SantaLucia 1998.	最近邻参数表。默认 SantaLucia & Hicks 2004：在 Owczarzy 2004 的 92 个实测双链上最准确（平均误差 1.62 °C，1998 表为 1.63，Breslauer 1986 为 14.5）。Primer3 使用 SantaLucia 1998。
+Salt correction	Поправка на соли	盐校正
+By default Owczarzy 2004 for Na⁺ and the 2008 model for Mg²⁺. “SantaLucia 1998” gives the same numbers as Primer3 with its default settings.	По умолчанию Owczarzy 2004 для Na⁺ и модель 2008 года для Mg²⁺. «SantaLucia 1998» даёт те же числа, что Primer3 с настройками по умолчанию.	默认 Na⁺ 采用 Owczarzy 2004，Mg²⁺ 采用 2008 模型。“SantaLucia 1998”与默认设置的 Primer3 结果相同。
+Primer	Праймер	引物
+Formamide	Формамид	甲酰胺
+Magnesium parameters	Параметры для магния	镁参数
+A separate set of ΔH and ΔS measured in solution with Mg²⁺, and its own magnesium correction at every nearest-neighbour step. Works with free Mg²⁺ (Mg²⁺ above dNTP). Huguet et al., Nucleic Acids Res. 2017.	Отдельный набор ΔH и ΔS, измеренных в растворе с Mg²⁺, и своя поправка на магний для каждого шага ближайших соседей. Работает при свободном Mg²⁺ (Mg²⁺ больше dNTP). Huguet et al., Nucleic Acids Res. 2017.	在含 Mg²⁺ 溶液中测得的独立 ΔH 和 ΔS，并对每个最近邻步骤单独校正镁。需有游离 Mg²⁺（Mg²⁺ 高于 dNTP）。Huguet et al., Nucleic Acids Res. 2017。
+Off. Tm is calculated with the method “{0}” with the correction “{1}”, Na⁺/K⁺ and Mg²⁺ are taken into account.	Выключено. Tm считается методом «{0}» с поправкой «{1}», Na⁺/K⁺ и Mg²⁺ учитываются.	已关闭。Tm 按“{0}”方法和“{1}”校正计算，计入 Na⁺/K⁺ 和 Mg²⁺。
+On. Tm is calculated with the Huguet 2017 parameters for Mg²⁺. The method, the salt correction and Na⁺/K⁺ are not used now.	Включено. Tm считается по параметрам Huguet 2017 для Mg²⁺. Метод, поправка на соли и Na⁺/K⁺ сейчас не используются.	已开启。Tm 按 Huguet 2017 的 Mg²⁺ 参数计算。方法、盐校正和 Na⁺/K⁺ 暂不使用。
+On, but there is no free Mg²⁺ (Mg²⁺ not above dNTP), so Tm is calculated with the method “{0}” with the correction “{1}”.	Включено, но свободного Mg²⁺ нет (Mg²⁺ не больше dNTP), поэтому Tm считается методом «{0}» с поправкой «{1}».	已开启，但没有游离 Mg²⁺（Mg²⁺ 不高于 dNTP），因此 Tm 按“{0}”方法和“{1}”校正计算。
+Heat capacity ΔCp	Теплоёмкость ΔCp	热容 ΔCp
+ΔH and ΔS depend on temperature: each step has its own ΔCp. An experimental model: the combination has not been checked against measured Tm. Rissone et al., Nature Communications 2025.	ΔH и ΔS зависят от температуры: у каждого шага своя ΔCp. Экспериментальная модель: сочетание не проверено на измеренных Tm. Rissone et al., Nature Communications 2025.	ΔH 和 ΔS 随温度变化：每一步有自己的 ΔCp。实验性模型：该组合尚未用实测 Tm 验证。Rissone et al., Nature Communications 2025。
+On. ΔH and ΔS are recalculated to the melting temperature; Tm comes out 0.2–3 °C lower.	Включено. ΔH и ΔS пересчитаны к температуре плавления; Tm получается на 0,2–3 °C ниже.	已开启。ΔH 和 ΔS 换算到解链温度；Tm 会低 0.2–3 °C。
+Off. ΔH and ΔS are constant, as in Primer3 and most programs.	Выключено. ΔH и ΔS постоянны, как в Primer3 и большинстве программ.	已关闭。ΔH 和 ΔS 为常数，与 Primer3 及多数程序相同。
+Hairpins	Шпильки	发夹
+The most stable primer structure with the lowest ΔG at 37 °C is searched for: a stem with mismatches, loops and dangling ends. SantaLucia & Hicks 2004.	Ищется самая устойчивая структура праймера с наименьшей ΔG при 37 °C: стебель с несовпадениями, петли и свисающие концы. SantaLucia & Hicks 2004.	搜索 37 °C 时 ΔG 最低的最稳定引物结构：含错配的茎、环和悬垂端。SantaLucia & Hicks 2004。
+On. The strongest hairpin is searched for each primer; its ΔG and drawing are shown. Does not affect Tm.	Включено. Для каждого праймера ищется самая прочная шпилька, показаны её ΔG и рисунок. На Tm не влияет.	已开启。为每条引物搜索最强发夹，并显示其 ΔG 和结构图。不影响 Tm。
+Off. Primer hairpins are not searched for; the primer card says “not searched”. Does not affect Tm.	Выключено. Шпильки праймеров не ищутся, в карточке праймера написано «не искали». На Tm не влияет.	已关闭。不搜索引物发夹，引物卡片显示“未搜索”。不影响 Tm。
+The SantaLucia 1998 table and its salt correction: the numbers match Primer3	Таблица SantaLucia 1998 и её поправка на соли: числа совпадают с Primer3	SantaLucia 1998 参数表及其盐校正：数值与 Primer3 一致
+As Primer3	Как Primer3	同 Primer3

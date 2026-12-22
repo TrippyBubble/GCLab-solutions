@@ -1,0 +1,58 @@
+No clone selected.	Клон не выбран.	未选择克隆。
+Clone	Клон	克隆
+State	Состояние	状态
+Strand	Цепь	链
+Reference region	Участок референса	参考区域
+Identity, %	Сходство, %	一致性，%
+Differences	Отличия	差异
+What	Что	类型
+Was	Было	原
+Now	Стало	现
+Effect	Следствие	影响
+Clone difference	Отличие клона	克隆差异
+Difference marked on the map	Отличие отмечено на карте	差异已标记在图谱上
+Compare clones	Сравнить клоны	比较克隆
+Each clone is aligned to the whole reference on both strands. Differences are in reference coordinates; edge gaps are the unread part of the reference, not deletions. A circular reference is cut outside the region covered by the clone, so a different origin and reads across the origin are handled.	Каждый клон выравнивается на весь референс по обеим цепям. Отличия даны в координатах референса; пропуски по краям — непрочитанная часть референса, а не делеции. Кольцевой референс разрезается вне участка, покрытого клоном, поэтому другое начало и прочтения через начало учитываются.	每个克隆在两条链上与整个参考序列比对。差异采用参考坐标；边缘空位是参考序列未读到的部分，不是缺失。环状参考在克隆未覆盖处切开，因此可处理不同起点和跨越起点的读段。
+reference:	референс:	参考：
+Select all	Выбрать все	全选
+There are no other sequences in the folder. Clones are separate files: add the colony reads to the working folder or open them.	В папке нет других последовательностей. Клоны — это отдельные файлы: добавьте прочтения колоний в рабочую папку или откройте их.	文件夹中没有其他序列。克隆为单独文件：请将菌落读段添加到工作文件夹或直接打开。
+Comparison settings	Настройки сравнения	比较设置
+Differences per 100 nt, up to	Отличий на 100 нт, до	每 100 nt 差异，最多
+Length limit	Предел длины	长度上限
+Shared difference: in clones from	Общее отличие: в клонах, от	共同差异：克隆数从
+Seed	Затравка	种子
+Seeds	Затравок	种子数
+Differences per row, up to	Отличий на строку, до	每行差异，最多
+The defaults belong to the core. Insertions and deletions in repeats stand where the alignment put them: they are not normalised separately.	Значения по умолчанию берутся из ядра. Вставки и делеции в повторах стоят там, куда их поставило выравнивание: отдельно они не нормализуются.	默认值来自核心。重复区内的插入和缺失保持比对给出的位置，不另行规范化。
+Comparing clones	Сравниваем клоны	正在比较克隆
+Clones not compared yet	Клоны ещё не сравнены	尚未比较克隆
+Check the clone reads and click “Compare clones”. The calculation runs in the core and takes time on long molecules.	Отметьте прочтения клонов и нажмите «Сравнить клоны». Расчёт идёт в ядре и на длинных молекулах занимает время.	勾选克隆读段并点击“比较克隆”。计算在核心中进行，长分子需要时间。
+Summary	Итог	汇总
+Difference table (TSV)	Таблица отличий (TSV)	差异表（TSV）
+compared {0}	сравнено {0}	已比较 {0}
+Without differences	Без отличий	无差异
+covering the whole reference: {0}	покрывают весь референс: {0}	覆盖整个参考：{0}
+With differences	С отличиями	有差异
+Not compared	Не сравнены	未比较
+the reasons are in the rows	причины указаны в строках	原因见各行
+Shared differences	Общие отличия	共同差异
+in {0} clones or more	в {0} клонах и больше	出现在 {0} 个或更多克隆中
+“Without differences” refers only to the covered region: the clone says nothing about the unread part of the reference.	«Без отличий» относится только к покрытому участку: о непрочитанной части референса клон ничего не говорит.	“无差异”仅指已覆盖区域：克隆无法说明参考序列未读到的部分。
+Clone → differences	Клон → отличия	克隆 → 差异
+{0}% · reference {1} · {2}	{0} % · референс {1} · {2}	{0}% · 参考 {1} · {2}
+covered {0}%	покрыто {0} %	覆盖 {0}%
+does not resemble the reference	не похож на референс	与参考不相似
+Clone length	Длина клона	克隆长度
+Undetermined	Неопределённых	未确定
+N and other ambiguous letters	N и другие неоднозначные буквы	N 及其他模糊碱基
+Overhanging ends:	Свисающие концы:	突出末端：
+nt before the covered region and	нт до покрытого участка и	nt 位于覆盖区域之前，
+nt after it — they have no partner in the reference and are not counted as differences.	нт после него: им нет пары в референсе, отличиями они не считаются.	nt 位于其后：参考中没有对应碱基，不计为差异。
+Show	Показать	显示
+Add a variation feature	Добавить элемент variation	添加 variation 特征
+Mark	Отметить	标记
+Showing at most	Показано не больше	最多显示
+differences per clone — this is the limit in the settings.	отличий на клон: это предел из настроек.	处差异/克隆：为设置中的上限。
+Repeated in	Повторяется в	重复出现在
+clones or more: most often this is not a cloning error but a difference of the reference itself or of the original template.	клонах и больше: чаще всего это не ошибка клонирования, а отличие самого референса или исходной матрицы.	个或更多克隆中：多数情况下不是克隆错误，而是参考序列或原始模板本身的差异。
+in	в	于

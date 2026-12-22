@@ -1,0 +1,112 @@
+Reads	Прочтения	读段
+Plan	План	方案
+The chosen files have no reads. An .ab1 from the sequencer or text with a sequence of at least 30 nt is needed.	В выбранных файлах нет прочтений. Нужен .ab1 с секвенатора или текст с последовательностью не короче 30 нт.	所选文件中没有读段。需要测序仪的 .ab1 文件或至少 30 nt 的序列文本。
+Sequencer files (.ab1), FASTA or text with a read	Файлы секвенатора (.ab1), FASTA или текст с прочтением	测序仪文件（.ab1）、FASTA 或含读段的文本
+Check {0}.md	Проверка {0}.md	检查 {0}.md
+Report saved	Отчёт сохранён	报告已保存
+Sanger reads	Прочтения по Сэнгеру	Sanger 读段
+Read by read	По каждому прочтению	逐条读段
+Summary of all	Сводка по всем	全部汇总
+Add reads…	Добавить прочтения…	添加读段…
+From the folder (	Из папки (	来自文件夹（
+Clear	Очистить	清空
+Trim the ends	Обрезать концы	修剪末端
+Align only the region with Phred quality ≥ 20	Выравнивать только область с качеством Phred ≥ 20	仅比对 Phred 质量 ≥ 20 的区域
+One read is enough	Достаточно одного прочтения	一条读段即可
+A discrepancy is trusted when most reads over that place see it. Off: at least two more reads are needed.	Расхождению верят, когда его видит большинство прочтений над этим местом. Выключено: нужно ещё хотя бы два прочтения.	当覆盖该处的多数读段都显示差异时才采信。关闭：至少还需两条读段。
+no discrepancies	расхождений нет	无差异
+not confirmed:	не подтверждено:	未确认：
+covered	покрыто	已覆盖
+Aligning the reads	Выравниваю прочтения	正在比对读段
+No reads added	Прочтения не добавлены	未添加读段
+Add .ab1 files from the sequencer: they are aligned to this molecule, and discrepancies show in the list and on the map.	Добавьте файлы .ab1 с секвенатора: они выравниваются на эту молекулу, а расхождения видны в списке и на карте.	添加测序仪的 .ab1 文件：它们将与该分子比对，差异显示在列表和图谱上。
+Take	Взять	取用
+from the folder	из папки	来自文件夹
+· chromatogram	· хроматограмма	· 色谱图
+Region	Участок	区域
+Identity	Идентичность	一致性
+not aligned	не выровнено	未比对
+Remove read	Убрать прочтение	移除读段
+The read did not align to this molecule	Прочтение не выровнялось на эту молекулу	该读段无法与此分子比对
+Check that this is the right sequence. Short or very noisy reads cannot be aligned.	Проверьте, та ли это последовательность. Короткие или очень шумные прочтения выровнять нельзя.	请检查序列是否正确。过短或噪声很大的读段无法比对。
+Discrepancies with the molecule	Расхождения с молекулой	与分子的差异
+The read matches the sequence over the whole region.	Прочтение совпадает с последовательностью на всём участке.	读段在整个区域与序列一致。
+at places with a poor signal	в местах с плохим сигналом	位于信号较差处
+On the map	На карте	在图谱上
+Construct confirmed	Конструкция подтверждена	构建已确认
+What the reads showed	Что показали прочтения	读段结果
+Save report…	Сохранить отчёт…	保存报告…
+Read	Прочтение	读段
+On both strands	По обеим цепям	双链
+Discrepancies	Расхождения	差异
+The molecule is read in full, no reliable discrepancies.	Молекула прочитана целиком, надёжных расхождений нет.	分子已完整读取，没有可靠差异。
+A Markdown report: the molecule, what was used, coverage, discrepancies and the conclusion.	Отчёт в Markdown: молекула, что использовано, покрытие, расхождения и вывод.	Markdown 报告：分子、所用数据、覆盖度、差异与结论。
+{0} in coverage	{0} в покрытии	覆盖中 {0}
+These regions are not read by any read: for a full check they need more sequencing.	Эти участки не прочитаны ни одним прочтением: для полной проверки их нужно досеквенировать.	这些区域没有任何读段覆盖：完整验证需补充测序。
+No read differs from the expected sequence.	Ни одно прочтение не отличается от ожидаемой последовательности.	没有读段与预期序列不同。
+Coverage of the molecule by reads	Покрытие молекулы прочтениями	读段对分子的覆盖
+A plan cannot be built with these settings: the read length must exceed the overlap, and the overlap and offset must not be negative.	С такими настройками план не построить: длина прочтения должна быть больше перекрытия, а перекрытие и отступ не могут быть отрицательными.	按此设置无法生成方案：读长须大于重叠，重叠与偏移不能为负。
+Among {0} files there is no read with quality and a good region: set the read length and offset yourself.	Среди файлов ({0}) нет прочтения с качеством и хорошей областью: задайте длину прочтения и отступ сами.	{0} 个文件中没有带质量值且区域良好的读段：请自行设置读长和偏移。
+From the reads: used {0} of {1}; read length {2} nt and offset {3} nt are medians over the good regions. The offset is a lower bound: bases between the primer and the first recorded base are not recorded in the read.	По прочтениям: использовано {0} из {1}; длина прочтения {2} нт и отступ {3} нт — медианы по хорошим областям. Отступ — нижняя граница: основания между праймером и первым записанным основанием в прочтении не записаны.	根据读段：使用 {1} 条中的 {0} 条；读长 {2} nt 和偏移 {3} nt 为良好区域的中位数。偏移是下限：引物与首个记录碱基之间的碱基未记录在读段中。
+Name Sequence 5'→3' Tm, °C Length, nt Strand Binding site Reads	Имя Последовательность 5'→3' Tm, °C Длина, нт Цепь Место посадки Прочтения	名称 序列 5'→3' Tm，°C 长度，nt 链 结合位点 读段
+Primers copied: {0}	Скопировано праймеров: {0}	已复制引物：{0}
+5'-{0}-3'; sequencing primer, Tm {1} °C	5'-{0}-3'; праймер для секвенирования, Tm {1} °C	5'-{0}-3'；测序引物，Tm {1} °C
+the read length	длину прочтения	读长
+Sequencing plan	План секвенирования	测序方案
+All plan primers as a table to the clipboard	Все праймеры плана таблицей в буфер обмена	将方案的全部引物以表格复制到剪贴板
+Calculating…	Считаю…	计算中…
+Build plan	Построить план	生成方案
+Read length	Длина прочтения	读长
+not set	не задано	未设置
+The expected length of the useful part of a read. There is no default: take it from your reads or set it yourself.	Ожидаемая длина полезной части прочтения. Значения по умолчанию нет: возьмите его из своих прочтений или задайте сами.	读段有效部分的预期长度。没有默认值：请从自己的读段获取或自行设置。
+Offset	Отступ	偏移
+How many bases right after the 3'-end of the primer do not fall into the useful part of the read.	Сколько оснований сразу после 3'-конца праймера не попадает в полезную часть прочтения.	引物 3' 端之后有多少碱基不在读段有效部分内。
+Overlap	Перекрытие	重叠
+The smallest overlap of neighbouring reads on one strand. There is no published norm: this is a margin for reads shorter than expected.	Наименьшее перекрытие соседних прочтений на одной цепи. Опубликованной нормы нет: это запас на случай, если прочтения окажутся короче.	同一条链上相邻读段的最小重叠。没有已发表的标准：这是为读段短于预期预留的余量。
+From the reads (	По прочтениям (	根据读段（
+Target Tm	Целевая Tm	目标 Tm
+Tm tolerance, ±	Допуск Tm, ±	Tm 容差，±
+Length from	Длина от	长度从
+Base run, up to	Серия оснований, до	连续碱基，最多
+Shift from the place, up to	Сдвиг от места, до	偏离位置，最多
+How many nucleotides a primer may move from the intended place for a better primer.	На сколько нуклеотидов праймер может сместиться от намеченного места ради лучшего праймера.	为获得更好的引物，允许偏离预定位置的核苷酸数。
+G/C at the 3'-end	G/C на 3'-конце	3' 端为 G/C
+No hairpins	Без шпилек	无发夹
+The requirements are the same as for PCR primer design, and the starting values are meant for ordinary PCR, not a sequencing reaction: change them here if needed.	Требования те же, что при подборе праймеров для ПЦР, а начальные значения рассчитаны на обычную ПЦР, а не на секвенирующую реакцию: при необходимости измените их здесь.	要求与 PCR 引物设计相同，初始值适用于普通 PCR 而非测序反应：必要时在此修改。
+: there are no defaults for them.	: значений по умолчанию для них нет.	：它们没有默认值。
+The read length and offset can be taken from the reads in the folder.	Длину прочтения и отступ можно взять из прочтений в папке.	读长和偏移可从文件夹中的读段获取。
+The settings changed after the calculation: the plan was built with the previous ones — read length {0}, offset {1}, overlap {2} nt.	После расчёта настройки изменились: план построен с прежними — длина прочтения {0}, отступ {1}, перекрытие {2} нт.	计算后设置已更改：方案按旧设置生成，读长 {0}、偏移 {1}、重叠 {2} nt。
+Placing primers	Расставляю праймеры	正在布置引物
+No plan yet	Плана пока нет	尚无方案
+Set the read length, offset and overlap and click “Build plan”. Primers are placed on both strands so that every position is read from two sides.	Задайте длину прочтения, отступ и перекрытие и нажмите «Построить план». Праймеры ставятся на обе цепи, чтобы каждая позиция читалась с двух сторон.	设置读长、偏移和重叠后点击“生成方案”。引物布置在两条链上，使每个位置都从两侧读取。
+Result	Результат	结果
+Forward {0}, reverse {1}.	Прямых {0}, обратных {1}.	正向 {0}，反向 {1}。
+By at least one read.	Хотя бы одним прочтением.	至少一条读段。
+Step	Шаг	步长
+Read length minus the overlap.	Длина прочтения минус перекрытие.	读长减去重叠。
+the whole molecule is read on both strands	вся молекула читается по обеим цепям	整个分子双链均可读取
+plan not met:	план не выполнен:	方案未满足：
+reads from forward primers	прочтения с прямых праймеров	正向引物读段
+from reverse ones	с обратных	反向引物读段
+primer	праймер	引物
+read on one strand	читается по одной цепи	仅单链读取
+not read	не читается	未读取
+Where the plan is not met	Где план не выполнен	方案未满足之处
+junction at position {0}	стык в позиции {0}	位置 {0} 处的接点
+forward primers	прямых праймеров	正向引物
+reverse primers	обратных праймеров	反向引物
+. The primer place was searched for in {0}	. Место для праймера искали в {0}	。引物位置的搜索范围为 {0}
+Not read on both strands: {0}, total {1} bp	Не читается по обеим цепям: {0}, всего {1} п.н.	未双链读取：{0}，共 {1} bp
+bp ·	п.н. ·	bp ·
+not read on either strand	не читается ни по одной цепи	两条链均未读取
+from forward primers only	только с прямых праймеров	仅来自正向引物
+from reverse primers only	только с обратных праймеров	仅来自反向引物
+regions of	участков	个区域
+No remarks: every position is read on both strands, overlaps are not smaller than requested.	Замечаний нет: каждая позиция читается по обеим цепям, перекрытия не меньше заданного.	无备注：每个位置都双链读取，重叠不小于要求。
+No acceptable primer was found: the reasons are in the remarks above.	Подходящий праймер не найден: причины в замечаниях выше.	未找到合格引物：原因见上方备注。
+Design penalty {0}; the binding site on the molecule is unique	Штраф подбора {0}; место посадки на молекуле единственное	设计罚分 {0}；在分子上的结合位点唯一
+Annealing	Отжиг	退火
+Copy the 5'→3'	Скопировать 5'→3'	复制 5'→3'
+Add a primer_bind feature	Добавить элемент primer_bind	添加 primer_bind 特征
+To the map	На карту	转到图谱
+Expected plan coverage	Ожидаемое покрытие плана	方案预期覆盖

@@ -1,0 +1,48 @@
+At least two sequences are needed for an alignment.	Для выравнивания нужны хотя бы две последовательности.	比对至少需要两条序列。
+cannot align: length limit {0} nt per sequence	выровнять нельзя: предел длины {0} нт на последовательность	无法比对：每条序列长度上限 {0} nt
+majority by column	большинство по столбцу	按列取多数
+(reverse complement)	(обратно-комплементарная)	（反向互补）
+Columns	Столбцы	列
+In the row	В строке	该行
+In the reference	В референсе	参考中
+Reference	Референс	参考
+Found	Найдено	找到
+What to align	Что выравнивать	比对对象
+Align	Выровнять	比对
+first row:	первая строка:	第一行：
+There are no other sequences in the folder. An alignment needs at least one more: add or open a file.	В папке нет других последовательностей. Для выравнивания нужна ещё хотя бы одна: добавьте или откройте файл.	文件夹中没有其他序列。比对至少还需要一条：请添加或打开文件。
+The work grows as the square of the number of sequences:	Работа растёт как квадрат числа последовательностей:	计算量随序列数平方增长：
+pairwise alignments and	попарных выравниваний и	次两两比对和
+profile merges.	слияний профилей.	次轮廓合并。
+Alignment settings	Настройки выравнивания	比对设置
+Gap, first nt	Пропуск, первый нт	空位，首个 nt
+Gap, extension	Пропуск, продолжение	空位，延伸
+Weight floor	Нижняя граница веса	权重下限
+Weights	Веса	权重
+Orient by the best strand	Повернуть по лучшей цепи	按最佳链定向
+The scores apply only when profiles are added in “fast” mode. They do not affect pairwise distances. “Accurate” mode does not use the scores: it fits the gap probabilities from the sequences themselves.	Баллы действуют только при сложении профилей в режиме «быстро». На попарные расстояния они не влияют. Режим «точно» баллы не использует: вероятности пропусков он подбирает по самим последовательностям.	这些分值仅在“快速”模式合并轮廓时生效，不影响两两距离。“精确”模式不使用分值：它根据序列本身拟合空位概率。
+Aligning	Выравниваем	正在比对
+No alignment yet	Выравнивания ещё нет	尚无比对
+Check at least one sequence and click “Align”. On long molecules the calculation takes noticeable time.	Отметьте хотя бы одну последовательность и нажмите «Выровнять». На длинных молекулах расчёт занимает заметное время.	至少勾选一条序列并点击“比对”。长分子计算需要较长时间。
+Alignment as FASTA	Выравнивание в FASTA	FASTA 格式比对
+Alignment in blocks	Выравнивание блоками	分块比对
+Blocks	Блоки	分块
+Tree (Newick)	Дерево (Newick)	树（Newick）
+Identity matrix (TSV)	Матрица сходства (TSV)	一致性矩阵（TSV）
+Matrix	Матрица	矩阵
+Row differences (TSV)	Отличия строк (TSV)	各行差异（TSV）
+Rows	Строк	行
+Identical columns	Одинаковых столбцов	相同列
+{0}% of the length	{0} % длины	占长度的 {0}%
+No majority	Без большинства	无多数
+some rows are taken as the reverse complement	некоторые строки взяты обратно-комплементарными	部分行取反向互补
+row	строка	行
+length	длина	长度
+weight	вес	权重
+identity with the first	сходство с первой	与第一行的一致性
+Next	Дальше	下一步
+Reference:	Референс:	参考：
+. In red: what differs from it; “–” is a gap.	. Красным: отличия от него; «–» — пропуск.	。红色为与其不同之处；“–”为空位。
+columns	столбцов	列
+Differences of the first row from the reference: {0}	Отличия первой строки от референса: {0}	第一行与参考的差异：{0}
+Showing the first 200 of	Показаны первые 200 из	显示前 200 个，共

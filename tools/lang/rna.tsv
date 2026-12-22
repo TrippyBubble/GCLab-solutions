@@ -1,0 +1,56 @@
+RNA, Turner 2004	РНК, Turner 2004	RNA，Turner 2004
+DNA, SantaLucia 2004	ДНК, SantaLucia 2004	DNA，SantaLucia 2004
+DNA with Turner multiloops	ДНК с мультипетлями Turner	DNA，Turner 多分支环
+First (molecule) Second (molecule) First (region) Second (region)	Первое (молекула) Второе (молекула) Первое (участок) Второе (участок)	第一（分子） 第二（分子） 第一（区域） 第二（区域）
+RNA and DNA folding	Укладка РНК и ДНК	RNA 与 DNA 折叠
+Conditions	Условия	条件
+Minimize	Свернуть	收起
+What to fold	Что укладывать	折叠对象
+whole molecule ({0} nt)	вся молекула ({0} нт)	整个分子（{0} nt）
+selected region ({0} nt)	выделенный участок ({0} нт)	所选区域（{0} nt）
+nt in the calculation	нт в расчёте	nt 参与计算
+Calculation conditions	Условия расчёта	计算条件
+memory at this length:	память при такой длине:	该长度所需内存：
+Also find suboptimal structures	Искать и субоптимальные структуры	同时查找次优结构
+Window above the optimum	Окно над оптимумом	高于最优值的窗口
+At most structures	Структур не больше	结构数不超过
+Time grows as the cube of the length, memory as the square (24 bytes per pair of positions). The number of structures in the window grows with the window and the length exponentially: with a wide window the list is an arbitrary part of the window’s structures. DNA conditions come from the shared Tm settings (	Время растёт как куб длины, память как квадрат (24 байта на пару позиций). Число структур в окне растёт с окном и длиной экспоненциально: при широком окне список — произвольная часть структур окна. Условия для ДНК берутся из общих настроек Tm (	时间随长度立方增长，内存随平方增长（每对位置 24 字节）。窗口内的结构数随窗口和长度呈指数增长：窗口较宽时，列表只是其中任意一部分。DNA 条件取自共用 Tm 设置（
+); of these only the monovalent cation correction is used.	); из них используется только поправка на одновалентные катионы.	）；其中仅使用单价阳离子校正。
+Calculating the fold	Считаем укладку	正在计算折叠
+No fold yet	Укладки ещё нет	尚无折叠结果
+Click “Fold”: the core finds the structure with the lowest free energy at 37 °C, branched ones included; pseudoknots are not considered.	Нажмите «Уложить»: ядро найдёт структуру с наименьшей свободной энергией при 37 °C, в том числе разветвлённую; псевдоузлы не учитываются.	点击“折叠”：核心会找到 37 °C 时自由能最低的结构，包括分支结构；不考虑假结。
+Too long	Слишком длинно	太长
+nt is above the limit	нт больше предела	nt 超过上限
+nt. Such a length would need	нт. Для такой длины понадобится	nt。该长度需要
+of working memory, and time grows as the cube of the length. Raise the limit in “Conditions” or select a smaller region.	оперативной памяти, а время растёт как куб длины. Поднимите предел в «Условиях» или выделите участок поменьше.	内存，且时间随长度立方增长。请在“条件”中提高上限，或选择更小的区域。
+the sequence has letters that are not in the chosen parameter set	в последовательности есть буквы, которых нет в выбранном наборе параметров	序列中含有所选参数集没有的字母
+the parameter set failed the check: {0}	набор параметров не прошёл проверку: {0}	参数集未通过检查：{0}
+no reason given	причина не указана	未给出原因
+calculation interrupted — no result	расчёт прерван, результата нет	计算中断，没有结果
+What was used	Что использовано	使用的参数
+Alphabet	Алфавит	字母表
+Working memory	Рабочая память	工作内存
+The set is complete: it has no caveats.	Набор полный: оговорок у него нет.	参数集完整：没有保留说明。
+What is approximate in the calculation (the set’s own caveats); the result may differ from other programs’ numbers:	Что в расчёте приближённо (оговорки самого набора); результат может отличаться от чисел других программ:	计算中的近似之处（参数集自身的说明）；结果可能与其他程序不同：
+Temperature 37 °C only, pseudoknots are not considered. The fold is calculated for one strand as written; T and U are equivalent for the parameters.	Только 37 °C, псевдоузлы не учитываются. Укладка считается для одной цепи так, как она записана; T и U для параметров равнозначны.	仅限 37 °C，不考虑假结。按所写的单链计算折叠；对参数而言 T 与 U 等价。
+Optimal structure	Оптимальная структура	最优结构
+Suboptimal structure no. {0}	Субоптимальная структура № {0}	次优结构 {0}
+Dot-bracket notation	Скобочная запись	点括号表示法
+Brackets	Скобки	括号
+Pair table	Таблица пар	配对表
+Pairs	Пары	碱基对
+U instead of T	U вместо T	用 U 代替 T
+{0} % bases	{0} % оснований	{0}% 碱基
+Helices	Спирали	螺旋
+longest {0} pairs	самая длинная {0} пар	最长 {0} 对
+Hairpin loops	Шпилечные петли	发夹环
+Branches	Ветвления	分支
+No pairs: the most stable fold is the unfolded chain, ΔG₃₇ = 0.	Пар нет: самая устойчивая укладка — развёрнутая цепь, ΔG₃₇ = 0.	没有碱基对：最稳定的折叠为展开的链，ΔG₃₇ = 0。
+Select the region	Выделить участок	选择区域
+Row labels are in molecule coordinates: the region starts at	Подписи строк в координатах молекулы: участок начинается с	行标签为分子坐标：区域起点为
+Structures in the energy window: {0}	Структур в окне энергий: {0}	能量窗口内的结构：{0}
+All folds with ΔG₃₇ not above the optimum plus the window, by increasing energy. A difference of a few tenths of a kcal/mol is smaller than the table precision (0.1) and the model error: such structures should be considered equal.	Все укладки с ΔG₃₇ не выше оптимума плюс окно, по возрастанию энергии. Разница в несколько десятых ккал/моль меньше точности таблиц (0,1) и ошибки модели: такие структуры следует считать равными.	ΔG₃₇ 不高于最优值加窗口的所有折叠，按能量递增排列。零点几 kcal/mol 的差异小于参数表精度（0.1）和模型误差：此类结构应视为等同。
+the list is cut at the limit of {0} {1}: the window holds more	список обрезан по пределу {0} {1}: в окне есть ещё	列表在上限 {0} {1} 处截断：窗口内还有更多
+optimum {0}	оптимум {0}	最优 {0}
+Others	Остальные	其他
+№{0} · {1} kcal/mol · {2} pairs	№{0} · {1} ккал/моль · {2} пар	№{0} · {1} kcal/mol · {2} 对

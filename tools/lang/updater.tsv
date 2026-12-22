@@ -1,0 +1,17 @@
+Updates are checked by the installed app, not the browser	Обновления проверяет установленное приложение, а не браузер	由已安装的应用检查更新，而非浏览器
+Available: GCLab {0}: button at the bottom left	Доступна GCLab {0}: кнопка внизу слева	有新版 GCLab {0}：按钮在左下角
+The latest version is installed	Установлена последняя версия	已安装最新版本
+Could not check for updates: {0}	Не удалось проверить обновления: {0}	无法检查更新：{0}
+Started	Начато	已开始
+Progress	Ход	进度
+the file signature did not match the GCLab key, the update was not installed	подпись файла не совпала с ключом GCLab, обновление не установлено	文件签名与 GCLab 密钥不符，未安装更新
+Could not download the update: {0}	Не удалось скачать обновление: {0}	无法下载更新：{0}
+Could not save: {0}. Update postponed	Не удалось сохранить: {0}. Обновление отложено	无法保存：{0}。更新已推迟
+Could not install the update: {0}	Не удалось установить обновление: {0}	无法安装更新：{0}
+Checking for updates…	Проверяю обновления…	正在检查更新…
+Error: {0}. Click to check again	Ошибка: {0}. Нажмите, чтобы проверить ещё раз	错误：{0}。点击重新检查
+Check for updates	Проверить обновления	检查更新
+GCLab {0} is available (you have {1}). Download and prepare the installation	Доступна GCLab {0} (у вас {1}). Скачать и подготовить установку	GCLab {0} 可用（当前 {1}）。下载并准备安装
+Downloading GCLab {0}{1}	Скачиваю GCLab {0}{1}	正在下载 GCLab {0}{1}
+GCLab {0} is downloaded. Save files, install and restart	GCLab {0} скачана. Сохранить файлы, установить и перезапустить	GCLab {0} 已下载。保存文件、安装并重启
+Restart	Перезапустить	重启

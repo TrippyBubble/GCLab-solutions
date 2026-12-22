@@ -1,0 +1,39 @@
+Clones compared with the reference “{0}”	Клоны в сравнении с эталоном «{0}»	克隆与参考“{0}”的比较
+Length: {0} bp, {1}	Длина: {0} п.н., {1}	长度：{0} bp，{1}
+CDS not annotated: the effect of the differences on the protein was not assessed	CDS не размечена: влияние отличий на белок не оценивалось	未注释 CDS：未评估差异对蛋白质的影响
+CDS: {0} ({1})	CDS: {0} ({1})	CDS：{0}（{1}）
+Total: {0}, compared: {1}	Всего: {0}, сравнено: {1}	总数：{0}，已比较：{1}
+Without differences: {0}, of them covering the whole reference: {1}	Без отличий: {0}, из них покрывают весь эталон: {1}	无差异：{0}，其中覆盖整个参考：{1}
+No difference repeats across several clones.	Повторяющихся у нескольких клонов отличий нет.	没有在多个克隆中重复出现的差异。
+In the protein	В белке	蛋白质中
+Which	Какие	哪些
+The same difference in several clones more often means an error in the reference or a common ancestor of the clones (the template) than independent mutations.	Одинаковое отличие у нескольких клонов чаще означает ошибку в эталоне или общего предка клонов (матрицу), а не независимые мутации.	多个克隆出现相同差异，更可能是参考有误或克隆来自同一模板，而非独立突变。
+What to check by hand	Что проверить вручную	需要人工检查的内容
+Shared differences ({0}): compare the reference with the original map and with the template the clones came from.	Общие отличия ({0}): сравните эталон с исходной картой и с матрицей, от которой получены клоны.	共有差异（{0}）：请将参考与原始图谱及克隆所用模板进行比较。
+{0}: read the region {1} ({2}% of the reference) — the rest was not checked by this clone.	{0}: прочитан участок {1} ({2}% эталона), остальное этот клон не проверяет.	{0}：已读区域 {1}（参考的 {2}%），其余部分该克隆未覆盖。
+{0}: protein broken — {1}. Make sure it is not a reading error.	{0}: белок нарушен: {1}. Убедитесь, что это не ошибка прочтения.	{0}：蛋白质受损：{1}。请确认这不是测序错误。
+{0}: does not resemble the reference{1}. Check that this is the right file and the right colony.	{0}: не похож на эталон{1}. Проверьте, тот ли это файл и та ли колония.	{0}：与参考不相似{1}。请检查文件和菌落是否正确。
+{0}: not compared — too long to align{1}.	{0}: не сравнивался, слишком длинный для выравнивания{1}.	{0}：未比较，过长无法比对{1}。
+{0}: empty sequence.	{0}: пустая последовательность.	{0}：空序列。
+Check differences in linear reads, especially near their ends, against the chromatogram: the comparison uses the finished sequence and does not see the signal quality.	Отличия в линейных прочтениях, особенно у концов, сверьте с хроматограммой: сравнение идёт по готовой последовательности и не видит качества сигнала.	请对照色谱图核对线性读段的差异，尤其是末端附近：比较使用最终序列，看不到信号质量。
+No remarks.	Замечаний нет.	无备注。
+How it was calculated	Как это посчитано	计算方法
+Each clone is aligned to the whole reference on both strands; “Identity” is the share of matching positions in the covered region, insertions and deletions count as mismatches.	Каждый клон выравнивается со всем эталоном по обеим цепям; «Идентичность» — доля совпавших позиций в покрытом участке, вставки и делеции считаются несовпадениями.	每个克隆在两条链上与整个参考比对；“一致性”为覆盖区域内匹配位置的比例，插入和缺失计为错配。
+A clone counts as a different sequence if it has more than {0} differences per 100 aligned bases; molecules longer than {1} nt are not compared.	Клон считается другой последовательностью, если отличий больше {0} на 100 выровненных оснований; молекулы длиннее {1} нт не сравниваются.	若每 100 个比对碱基的差异超过 {0} 处，则视为不同序列；长于 {1} nt 的分子不作比较。
+The reference is circular: before alignment it is cut outside the region covered by the clone (the clone’s place is found from exact matches of {0} nt), so a different origin in the clone and reads across the origin are handled. Not handled: a linear clone longer than the ring (more than one turn) — the excess is shown as an overhanging end.	Эталон кольцевой: перед выравниванием он разрезается вне участка, покрытого клоном (место клона находится по точным совпадениям {0} нт), поэтому другое начало у клона и прочтения через начало учитываются. Не учитывается линейный клон длиннее кольца (больше одного оборота): лишнее показано как свисающий конец.	参考为环状：比对前在克隆覆盖区之外将其切开（克隆位置由 {0} nt 的完全匹配确定），因此可处理克隆起点不同和跨越起点的读段。不处理长于环（超过一圈）的线性克隆：多余部分显示为悬垂末端。
+The reference is linear: a circular clone is compared as written, from its own origin.	Эталон линейный: кольцевой клон сравнивается как записан, от своего начала.	参考为线性：环状克隆按自身起点原样比较。
+Insertions and deletions in repeats stand where the alignment put them.	Вставки и делеции в повторах стоят там, куда их поставило выравнивание.	重复序列中的插入和缺失位于比对所放置的位置。
+Protein: substitutions in one codon are assessed together, each insertion and deletion separately; two insertions or deletions that restore the frame together are shown as two frameshifts.	Белок: замены в одном кодоне оцениваются вместе, каждая вставка и делеция отдельно; две вставки или делеции, которые вместе восстанавливают рамку, показаны как два сдвига.	蛋白质：同一密码子内的替换一并评估，每个插入和缺失单独评估；共同恢复阅读框的两个插入或缺失显示为两次移码。
+{0}; … (total {1})	{0}; … (всего {1})	{0}；…（共 {1}）
+Construct check “{0}”	Проверка конструкции «{0}»	构建体核查“{0}”
+Coverage	Покрытие	覆盖度
+Conclusion	Вывод	结论
+In the molecule	В молекуле	分子中
+In the reads	В прочтениях	读段中
+Confidence	Достоверность	可信度
+Read: {0}% of the molecule	Прочитано: {0}% молекулы	已读：分子的 {0}%
+Read: {0}% of the molecule, on both strands {1}%	Прочитано: {0}% молекулы, по обеим цепям {1}%	已读：分子的 {0}%，双链 {1}%
+Not read ({0}): {1}	Не прочитано ({0}): {1}	未读（{0}）：{1}
+Features: {0}	Элементы: {0}	元件：{0}
+Features: {0} ({1})	Элементы: {0} ({1})	元件：{0}（{1}）
+Difference	Отличие	差异

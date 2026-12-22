@@ -123,6 +123,7 @@ export async function savePath(name: string): Promise<string | null> {
 
 /** Saves a text file: the save dialog on the desktop, a download in a browser. true when it was written. */
 export async function saveText(name: string, text: string): Promise<boolean> {
+  if (isWeb && name.endsWith('.md')) text = (await import('../web/lang')).translateReport(text)
   if (!isDesktop) { download(name, new Blob([text], { type: 'text/plain;charset=utf-8' })); return true }
   const path = await savePath(name)
   if (!path) return false

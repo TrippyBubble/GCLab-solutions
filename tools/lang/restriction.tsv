@@ -1,0 +1,179 @@
+Sites	Сайты	位点
+Buffers	Буферы	缓冲液
+Methylation	Метилирование	甲基化
+Finding enzyme sites	Ищем сайты ферментов	正在查找酶切位点
+Remove from favourites	Убрать из избранного	从收藏中移除
+Add to favourites	В избранное	加入收藏
+New tag…	Новая метка…	新标签…
+Tag for {0}	Метка для {0}	{0} 的标签
+For example: in the lab	Например: есть в лаборатории	例如：实验室已有
+Remove the tag “{0}”	Убрать метку «{0}»	移除标签“{0}”
+Tag “{0}”	Метка «{0}»	标签“{0}”
+Copy the name and site	Копировать имя и сайт	复制名称和位点
+Enzyme, site or tag	Фермент, сайт или метка	酶、位点或标签
+Cut	Режут	切割
+Do not cut	Не режут	不切割
+All suppliers	Все поставщики	所有供应商
+Isoschizomers	Изошизомеры	同裂酶
+Enzymes with the same site and cut as the one shown. By default one representative is shown.	Ферменты с тем же сайтом и разрезом, что у показанного. По умолчанию показан один представитель.	与所示酶具有相同位点和切割方式的酶。默认只显示一个代表。
+Methylation-dependent	Зависимые от метилирования	依赖甲基化
+DpnI, MspJI and others cut only methylated DNA; hidden by default.	DpnI, MspJI и другие режут только метилированную ДНК; по умолчанию скрыты.	DpnI、MspJI 等仅切割甲基化 DNA；默认隐藏。
+selected	выбрано	已选
+Enzyme database	База ферментов	酶数据库
+Check enzymes: they cut the molecule below and are kept in the chosen set.	Отметьте ферменты: они режут молекулу ниже и хранятся в выбранном наборе.	勾选酶：它们会切割下方的分子，并保存在所选集合中。
+All tags	Все метки	所有标签
+★ favourites	★ избранные	★ 收藏
+Show only enzymes with this tag	Показать только ферменты с этой меткой	仅显示带此标签的酶
+Uncheck all	Снять все отметки	取消全部勾选
+The sequence is longer than 2 million bp: analysis with popular enzymes only.	Последовательность длиннее 2 млн п.н.: анализ только популярными ферментами.	序列超过 200 万 bp：仅用常用酶分析。
+Enzyme	Фермент	酶
+Site	Сайт	位点
+Cuts	Разрезов	切割数
+Where it cuts	Где режет	切割位置
+Ends	Концы	末端
+Tags	Метки	标签
+Suppliers: {0}	Поставщики: {0}	供应商：{0}
+Remove from the set	Убрать из набора	从集合中移除
+Add to the set and the digest	Добавить в набор и в рестрикцию	加入集合并用于酶切
+Cuts only methylated DNA	Режет только метилированную ДНК	仅切割甲基化 DNA
+too many sites to show	слишком много сайтов, чтобы показать	位点太多，无法显示
+No enzymes	Ферментов нет	没有酶
+Change the search or the cut-count filter.	Измените поиск или фильтр по числу разрезов.	请更改搜索或切割数筛选。
+Digest	Рестрикция	酶切
+Uncut	Не разрезана	未切割
+end of the molecule	конец молекулы	分子末端
+Restriction {0} ({1} bp, {2}): {3}	Рестрикция {0} ({1} п.н., {2}): {3}	酶切 {0}（{1} bp，{2}）：{3}
+Fragments copied	Фрагменты скопированы	片段已复制
+Checked but not cutting:	Отмечены, но не режут:	已勾选但不切割：
+Over 400 sites, left out of the digest:	Больше 400 сайтов, в рестрикцию не вошли:	超过 400 个位点，未参与酶切：
+Check enzymes in the table above: the fragments and the gel appear here.	Отметьте ферменты в таблице выше: здесь появятся фрагменты и гель.	在上表中勾选酶：此处将显示片段和凝胶。
+The chosen enzymes do not cut this sequence.	Выбранные ферменты не режут эту последовательность.	所选的酶不切割该序列。
+Calculating fragments	Считаем фрагменты	正在计算片段
+Select	Выделить	选择
+Gel	Гель	凝胶
+reduced activity	сниженная активность	活性降低
+Common buffer found	Есть общий буфер	找到共用缓冲液
+Common buffer with reduced activity	Общий буфер со сниженной активностью	共用缓冲液但活性降低
+No common buffer	Общего буфера нет	没有共用缓冲液
+Buffer unknown	Буфер неизвестен	缓冲液未知
+Clean up the DNA or change the buffer between steps: the steps use different buffers.	Очистите ДНК или смените буфер между шагами: в шагах разные буферы.	各步使用不同缓冲液：步骤之间请纯化 DNA 或更换缓冲液。
+The 75% and 50% thresholds are a GCLab convention, not manufacturer data; an entry “<10” and a range are judged by the lower bound.	Пороги 75 % и 50 % приняты в GCLab, это не данные производителя; запись «<10» и диапазон оцениваются по нижней границе.	75% 和 50% 阈值是 GCLab 的约定，并非厂家数据；“<10”和范围值按下限判断。
+CSV. The first non-empty line without “#” is the header: the first column is the enzyme, then one column per buffer; the column name is the buffer name.	CSV. Первая непустая строка без «#» — заголовок: первый столбец фермент, дальше по столбцу на буфер; имя столбца — имя буфера.	CSV。第一个不以“#”开头的非空行为表头：第一列是酶，之后每列一种缓冲液；列名即缓冲液名。
+A cell holds the enzyme’s activity in that buffer in percent: “75”, “75 %”, “37.5”, an entry “<10” (below 10 %) or a range “50-100”. An empty cell, “-”, “?”, “n/a” means no data; this is not zero.	В ячейке активность фермента в этом буфере в процентах: «75», «75 %», «37.5», запись «<10» (меньше 10 %) или диапазон «50-100». Пустая ячейка, «-», «?», «n/a» значат нет данных; это не ноль.	单元格填写酶在该缓冲液中的活性百分比：“75”“75 %”“37.5”、“<10”（低于 10%）或范围“50-100”。空单元格、“-”“?”“n/a”表示无数据，而不是零。
+Optional columns are recognised by name: Recommended (recommended buffer), Temperature (incubation temperature, °C), Notes.	Необязательные столбцы узнаются по имени: Recommended (рекомендуемый буфер), Temperature (температура инкубации, °C), Notes.	可选列按名称识别：Recommended（推荐缓冲液）、Temperature（孵育温度，°C）、Notes。
+The separator is “;”, “,” or a tab, detected from the header. Lines with “#” are comments; a line “# source: …” sets the table’s source, shown next to the answer.	Разделитель «;», «,» или табуляция, определяется по заголовку. Строки с «#» — комментарии; строка «# source: …» задаёт источник таблицы, он показан рядом с ответом.	分隔符为“;”“,”或制表符，按表头自动识别。以“#”开头的行为注释；“# source: …”行指定表格来源，显示在结果旁。
+Encoding: UTF-8, UTF-16 with BOM or Windows-1251. A quoted cell may contain the separator; line breaks inside a cell are not supported.	Кодировка: UTF-8, UTF-16 с BOM или Windows-1251. В ячейке в кавычках может быть разделитель; переносы строк внутри ячейки не поддерживаются.	编码：UTF-8、带 BOM 的 UTF-16 或 Windows-1251。带引号的单元格可含分隔符；不支持单元格内换行。
+Enzyme names are compared ignoring case, spaces and symbols: “HindIII” and “Hind III” are one row, while “EcoRI” and “EcoRI-HF” are different.	Имена ферментов сравниваются без учёта регистра, пробелов и знаков: «HindIII» и «Hind III» — одна строка, а «EcoRI» и «EcoRI-HF» — разные.	比较酶名时忽略大小写、空格和符号：“HindIII”与“Hind III”为同一行，而“EcoRI”与“EcoRI-HF”不同。
+JSON. {"source": "…", "buffers": ["A", "B"], "enzymes": [{"name": "…", "activity": {"A": 100, "B": "<10"}, "recommended": "A", "temperature": 37, "notes": "…"}]}. buffers, enzymes and name are required.	JSON. {"source": "…", "buffers": ["A", "B"], "enzymes": [{"name": "…", "activity": {"A": 100, "B": "<10"}, "recommended": "A", "temperature": 37, "notes": "…"}]}. Поля buffers, enzymes и name обязательны.	JSON。{"source": "…", "buffers": ["A", "B"], "enzymes": [{"name": "…", "activity": {"A": 100, "B": "<10"}, "recommended": "A", "temperature": 37, "notes": "…"}]}。buffers、enzymes 和 name 为必填。
+Buffer table	Таблица буферов	缓冲液表
+Table reloaded	Таблица перечитана	表格已重新加载
+GCLab table	Таблица GCLab	GCLab 表格
+{0}, edited in GCLab	{0}, изменено в GCLab	{0}，已在 GCLab 中编辑
+Buffer table saved	Таблица буферов сохранена	缓冲液表已保存
+Buffers for a double digest	Буферы для двойной рестрикции	双酶切缓冲液
+To find a common buffer for two or more enzymes, load your supplier’s table of enzyme activity in buffers. The program itself has no such figures.	Чтобы найти общий буфер для двух и более ферментов, загрузите таблицу активности ферментов в буферах от вашего поставщика. В самой программе таких чисел нет.	要为两种或更多酶找到共用缓冲液，请加载供应商提供的酶活性缓冲液表。程序本身不含这些数据。
+The table can be filled in right here: buffer names, activity percentages, the recommended buffer and the temperature. Enzymes from your set will already be listed.	Таблицу можно заполнить прямо здесь: имена буферов, проценты активности, рекомендуемый буфер и температура. Ферменты из вашего набора уже будут в списке.	可在此直接填写表格：缓冲液名称、活性百分比、推荐缓冲液和温度。您集合中的酶会自动列出。
+Fill in the app	Заполнить в приложении	在应用中填写
+Choose file…	Выбрать файл…	选择文件…
+Reload	Перечитать	重新加载
+Download template…	Скачать шаблон…	下载模板…
+Forget file	Забыть файл	移除文件
+File format	Формат файла	文件格式
+not in the table	нет в таблице	表中没有
+recommended buffer	рекомендуемый буфер	推荐缓冲液
+Buffer for: {0}	Буфер для: {0}	缓冲液：{0}
+Step {0}: buffer “{1}” — {2}	Шаг {0}: буфер «{1}» — {2}	第 {0} 步：缓冲液“{1}”— {2}
+Source of the figures: {0}	Источник чисел: {0}	数据来源：{0}
+the table’s source is not given	источник таблицы не указан	未注明表格来源
+Source:	Источник:	来源：
+· buffers	· буферов	· 缓冲液
+· enzymes	· ферментов	· 酶
+Edit the table	Изменить таблицу	编辑表格
+Choose another file…	Выбрать другой файл…	选择其他文件…
+Forget the table	Забыть таблицу	移除表格
+Enzyme or site	Фермент или сайт	酶或位点
+In the table	В таблице	表中
+Cuts in the open sequence	Режут в открытой последовательности	切割当前序列
+No enzymes. Change the search or the list.	Ферментов нет. Измените поиск или список.	没有酶。请更改搜索或列表。
+Enzymes in the query	Ферменты в запросе	查询中的酶
+Clear all	Очистить	全部清除
+Check two or more enzymes in the list on the left.	Отметьте два или больше ферментов в списке слева.	在左侧列表中勾选两种或更多酶。
+Remove from the query	Убрать из запроса	从查询中移除
+· not in the table	· нет в таблице	· 表中没有
+For a double digest check one more enzyme.	Для двойной рестрикции отметьте ещё один фермент.	双酶切请再勾选一种酶。
+Answer copied	Ответ скопирован	结果已复制
+Buffer	Буфер	缓冲液
+Buffer assessment	Оценка буфера	缓冲液评估
+Limiting enzyme	Ограничивающий фермент	限制因素酶
+the incubation temperatures in the table differ	температуры инкубации в таблице различаются	表中孵育温度不同
+Not in the table: {0}. This is not zero activity: there is no data, so no buffer is named.	Нет в таблице: {0}. Это не нулевая активность: данных нет, поэтому буфер не назван.	表中没有：{0}。这不代表活性为零：没有数据，因此未给出缓冲液。
+Add to the table	Добавить в таблицу	添加到表格
+Source of the figures:	Источник чисел:	数据来源：
+Table buffers: best to worst	Буферы таблицы от лучшего к худшему	表中缓冲液：从优到劣
+Score	Оценка	评分
+Limiting:	Ограничивает:	限制因素：
+★ — the buffer the table recommends for the enzyme. “No data” and “not in the table” are not zero: a buffer with a gap is neither recommended nor rejected unless it holds an enzyme with known low activity.	★ — буфер, который таблица рекомендует для фермента. «Нет данных» и «нет в таблице» — не ноль: буфер с пробелом не рекомендуется и не отбрасывается, если в нём нет фермента с заведомо низкой активностью.	★ 为表格为该酶推荐的缓冲液。“无数据”和“表中没有”不等于零：有空缺的缓冲液既不推荐也不排除，除非其中某种酶已知活性很低。
+Sequential digest	Последовательная рестрикция	分步酶切
+Full-activity option: sequential digest	Вариант с полной активностью: последовательная рестрикция	全活性方案：分步酶切
+↓ DNA cleanup or buffer change	↓ очистка ДНК или смена буфера	↓ 纯化 DNA 或更换缓冲液
+step	шаг	步骤
+Buffer “	Буфер «	缓冲液“
+Left out of the steps, no data in the table: {0}.	Не вошли в шаги, нет данных в таблице: {0}.	未列入步骤，表中无数据：{0}。
+Notes	Заметки	备注
+Hide the table file format	Скрыть формат файла таблицы	隐藏表格文件格式
+Table file format	Формат файла таблицы	表格文件格式
+Buffer 1	Буфер 1	缓冲液 1
+Buffer 2	Буфер 2	缓冲液 2
+Recommended	Рекомендуемый	推荐
+Temperature	Температура	温度
+Buffer {0}	Буфер {0}	缓冲液 {0}
+Activity in percent: 100, 75, “<10” or “50-100”. An empty cell means no data; this is not zero.	Активность в процентах: 100, 75, «<10» или «50-100». Пустая ячейка значит нет данных; это не ноль.	活性百分比：100、75、“<10”或“50-100”。空单元格表示无数据，而不是零。
+The table as CSV: open in Excel or send to a colleague	Таблица в CSV: откройте в Excel или отправьте коллеге	CSV 表格：可用 Excel 打开或发给同事
+Save to file…	Сохранить в файл…	保存到文件…
+Source of the figures	Источник чисел	数据来源
+Supplier and year of the table, for example: NEB catalogue, 2026	Поставщик и год таблицы, например: каталог NEB, 2026	表格的供应商和年份，例如：NEB 目录，2026
+From my set (	Из моего набора (	来自我的集合（
+Buffer name	Имя буфера	缓冲液名称
+Remove buffer	Убрать буфер	移除缓冲液
+Name	Имя	名称
+BSA, SAM…	BSA, SAM…	BSA、SAM…
+Remove enzyme	Убрать фермент	移除酶
+The table is stored in GCLab. The file it was read from does not change; to get a file, click “Save to file…”.	Таблица хранится в GCLab. Файл, из которого её прочитали, не меняется; чтобы получить файл, нажмите «Сохранить в файл…».	表格保存在 GCLab 中，原文件不变；如需文件，请点击“保存到文件…”。
+All sites	Все сайты	所有位点
+Marked	С меткой	有标记
+Blocked	Заблокированы	被阻断
+Unknown	Неизвестно	未知
+Enzyme Site Answer Methylases Explanation	Фермент Сайт Ответ Метилазы Пояснение	酶 位点 结果 甲基化酶 说明
+Host methylation and restriction sites	Метилирование хозяина и сайты рестрикции	宿主甲基化与酶切位点
+List copied	Список скопирован	列表已复制
+The strain methylates	Штамм метилирует	菌株的甲基化
+All enzymes	Все ферменты	所有酶
+blocked	заблокирован	被阻断
+unknown	неизвестно	未知
+slowed	замедлен	减慢
+not blocked	не заблокирован	未被阻断
+of them marked, but the enzyme is insensitive:	из них с меткой, но фермент к ней нечувствителен:	其中有标记但酶不敏感：
+{0} with the answer “unknown”: the host mark lies in the site, but there is no data on the enzyme’s sensitivity to such a mark. This does not mean the site is cut.	{0} с ответом «неизвестно»: метка хозяина попадает в сайт, но данных о чувствительности фермента к ней нет. Это не значит, что сайт режется.	{0} 个结果为“未知”：宿主标记落在位点内，但没有该酶对此标记敏感性的数据。这不代表位点会被切割。
+The sequence is longer than 2 million bp: only popular enzymes are checked.	Последовательность длиннее 2 млн п.н.: проверяются только популярные ферменты.	序列超过 200 万 bp：仅检查常用酶。
+No methylases checked: the strain is assumed not to methylate DNA, so all sites are shown as not blocked.	Метилазы не отмечены: считаем, что штамм не метилирует ДНК, поэтому все сайты показаны как не заблокированные.	未勾选甲基化酶：假定菌株不甲基化 DNA，因此所有位点显示为未被阻断。
+The sequence is very long	Последовательность очень длинная	序列很长
+The record is longer than 2 million bp: checking every site takes time, so it runs on the button.	Запись длиннее 2 млн п.н.: проверка всех сайтов занимает время, поэтому запускается кнопкой.	记录超过 200 万 bp：检查所有位点需要时间，请点击按钮运行。
+Check	Проверить	检查
+Checking site methylation	Проверяем метилирование сайтов	正在检查位点甲基化
+The sequence is empty	Последовательность пуста	序列为空
+There are no restriction sites.	Сайтов рестрикции нет.	没有酶切位点。
+No such sites	Таких сайтов нет	没有这样的位点
+The enzyme set is empty: check them on the “Sites” tab or choose “All enzymes”.	Набор ферментов пуст: отметьте их на вкладке «Сайты» или выберите «Все ферменты».	酶集合为空：请在“位点”标签页勾选，或选择“所有酶”。
+Change the filter or the search.	Измените фильтр или поиск.	请更改筛选或搜索。
+site on the reverse strand	сайт на обратной цепи	反向链上的位点
+mark due to neighbouring bases	метка из-за соседних оснований	由相邻碱基造成的标记
+Does not mean “cut”.	Не значит «режет».	不代表“会切割”。
+What to do:	Что делать:	建议：
+Showing the first	Показаны первые	显示前
+of	из	共
+sites. Narrow the list with the filter or the search.	сайтов. Сузьте список фильтром или поиском.	个位点。请用筛选或搜索缩小列表。
+Whether the mark lies in the site is worked out from the sequence: for enzymes like ClaI and XbaI it depends on the neighbouring bases. The enzyme’s sensitivity to the mark is REBASE data.	Попадает ли метка в сайт, вычисляется по последовательности: у таких ферментов, как ClaI и XbaI, это зависит от соседних оснований. Чувствительность фермента к метке — данные REBASE.	标记是否落在位点内由序列计算得出：ClaI、XbaI 等酶取决于相邻碱基。酶对标记的敏感性来自 REBASE 数据。
+The checkboxes at the top are the methylases of the strain the DNA was grown in.	Галочки наверху — метилазы штамма, в котором выросла ДНК.	顶部复选框为 DNA 所在菌株的甲基化酶。
+Without {0} ({1}): {2}	Без {0} ({1}): {2}	无 {0}（{1}）：{2}
+Context: the top strand 5′→3′ with the numbers of the outermost bases: the site is in bold, methylated base pairs are underlined and coloured.	Контекст: верхняя цепь 5′→3′ с номерами крайних оснований: сайт выделен жирным, метилированные пары подчёркнуты и окрашены.	上下文：上链 5′→3′，标注两端碱基编号：位点加粗，甲基化碱基对加下划线并着色。
+Methylation-dependent enzymes (cutting only methylated DNA) are not shown:	Не показаны ферменты, зависимые от метилирования (режут только метилированную ДНК):	未显示依赖甲基化的酶（仅切割甲基化 DNA）：

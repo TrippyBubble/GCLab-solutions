@@ -1,0 +1,215 @@
+Gene finding	Поиск генов	基因预测
+Protein properties	Свойства белка	蛋白性质
+Codons	Кодоны	密码子
+New CDS	Новый CDS	新 CDS
+CDS added: “{0}”	Добавлен CDS: «{0}»	已添加 CDS：“{0}”
+ORF	Рамка	ORF
+At least	Не короче	至少
+Code	Код	密码
+All starts up to one stop codon	Все старты до одного стоп-кодона	同一终止密码子的所有起始
+Show the frames on the molecule map	Показать рамки на карте молекулы	在分子图谱上显示阅读框
+Finding open reading frames	Ищем открытые рамки считывания	正在查找开放阅读框
+No frames	Рамок нет	没有阅读框
+Lower the minimum length or allow alternative starts.	Уменьшите минимальную длину или разрешите альтернативные старты.	请降低最小长度或允许替代起始密码子。
+Protein	Белок	蛋白
+Add a CDS feature with translation	Добавить элемент CDS с трансляцией	添加带翻译的 CDS 特征
+Create CDS	Создать CDS	创建 CDS
+Auto	Авто	自动
+Under 100 kb: the ready models; from 100 kb: a model trained on the molecule itself	До 100 т.п.н.: готовые модели; от 100 т.п.н.: модель, обученная на самой молекуле	小于 100 kb：现成模型；100 kb 以上：在分子自身上训练的模型
+Train on the molecule	Обучить на молекуле	在分子上训练
+The model is trained on the molecule’s own long frames; a short molecule may have too little data for it	Модель учится на длинных рамках самой молекулы; у короткой молекулы может не хватить данных	模型以分子自身的长阅读框训练；短分子可能数据不足
+Ready models	Готовые модели	现成模型
+Each of 50 models trained in advance on reference genomes of similar G+C scores the molecule; the best-scoring answer is kept	Каждая из 50 моделей, заранее обученных на эталонных геномах с близким G+C, оценивает молекулу; остаётся ответ с лучшей оценкой	50 个在 G+C 相近的参考基因组上预训练的模型分别对分子评分；保留得分最高的结果
+№ Start End Strand Length, nt Start codon Score, bits (not a probability) Coding potential, bits SD: pairs SD: to start, nt SD: strength Overlaps with	№ Начало Конец Цепь Длина, нт Старт-кодон Оценка, бит (не вероятность) Кодирующий потенциал, бит SD: пар SD: до старта, нт SD: сила Перекрывается с	№ 起点 终点 链 长度，nt 起始密码子 得分，bits（非概率） 编码潜能，bits SD：配对数 SD：距起始，nt SD：强度 重叠于
+Gene table copied	Таблица генов скопирована	基因表已复制
+nt ·	нт ·	nt ·
+aa · start	ак · старт	aa · 起始
+The frame was in the training set; it was scored by a model trained without it	Рамка была в обучающей выборке; оценена моделью, обученной без неё	该阅读框在训练集中；由未包含它的模型评分
+The frame was in the training set and was scored by a model trained on it: the score is inflated	Рамка была в обучающей выборке и оценена моделью, обученной на ней: оценка завышена	该阅读框在训练集中，并由包含它的模型评分：得分偏高
+in training	в обучении	训练集
+below threshold	ниже порога	低于阈值
+Score, bits	Оценка, бит	得分，bits
+Log-likelihood ratio, not a probability.	Логарифм отношения правдоподобий, а не вероятность.	对数似然比，不是概率。
+Coding potential	Кодирующий потенциал	编码潜能
+Shine–Dalgarno	Шайн–Дальгарно	Shine–Dalgarno
+{0} pairs in a row · {1} nt before the start.	{0} пар подряд · {1} нт до старта.	连续 {0} 对 · 距起始 {1} nt。
+There is no region before this start.	Перед этим стартом такого участка нет.	该起始前没有此区域。
+Signal strength: the number of pairs with the 3'-end of 16S rRNA, times a factor for the distance to the start. This is a pair count, not a duplex energy. It enters the total score with a weight of	Сила сигнала: число пар с 3'-концом 16S рРНК, умноженное на поправку за расстояние до старта. Это счёт пар, а не энергия дуплекса. В общую оценку входит с весом	信号强度：与 16S rRNA 3' 端的配对数乘以距起始距离的系数。这是配对计数，不是双链能量。计入总分的权重为
+bits per pair.	бит на пару.	bits/对。
+Other starts with the same stop codon, by descending score; choosing one selects the frame from that start	Другие старты с тем же стоп-кодоном, по убыванию оценки; выбор старта выделяет рамку от него	同一终止密码子的其他起始，按得分降序；选择后会选中从该起始开始的阅读框
+{0} · {1} · {2} bits{3}	{0} · {1} · {2} бит{3}	{0} · {1} · {2} bits{3}
+· no SD region	· нет участка SD	· 无 SD 区域
+Starts: more	Стартов: ещё	更多起始：
+Add a CDS feature with translation from the best start	Добавить элемент CDS с трансляцией от лучшего старта	从最佳起始添加带翻译的 CDS 特征
+gene	ген	基因
+predicted by GCLab: score {0} bits (log-likelihood ratio, not a probability), start {1}	предсказано GCLab: оценка {0} бит (логарифм отношения правдоподобий, а не вероятность), старт {1}	GCLab 预测：得分 {0} bits（对数似然比，非概率），起始 {1}
+Overlaps by more than {0} nt with {1} with a higher score: {2}. The overlap is not resolved, only marked: most often it is a “shadow” frame of a real gene on the other strand or in another phase.	Перекрывается больше чем на {0} нт с {1} с большей оценкой: {2}. Перекрывание не разрешено, а только отмечено: чаще всего это «теневая» рамка настоящего гена на другой цепи или в другой фазе.	与得分更高的 {1} 重叠超过 {0} nt：{2}。重叠仅作标记，未予解决：多数是真实基因在另一链或另一相位上的“影子”阅读框。
+Overlaps by more than {0} nt with {1} with a higher score.	Перекрывается больше чем на {0} нт с {1} с большей оценкой.	与得分更高的 {1} 重叠超过 {0} nt。
+Bacterial gene finding	Поиск генов бактерий	细菌基因预测
+Predicted gene table to the clipboard	Таблицу предсказанных генов в буфер обмена	将预测基因表复制到剪贴板
+Find genes	Найти гены	预测基因
+The shortest frame considered, stop codon included.	Самая короткая рамка в расчёте, вместе со стоп-кодоном.	考虑的最短阅读框，含终止密码子。
+Overlap up to	Перекрывание до	重叠最多
+The overlap of two frames still considered normal for neighbouring genes. Frames overlapping more are not trained on together, and are marked among the predictions.	Перекрывание двух рамок, которое ещё считается нормальным для соседних генов. Рамки, которые перекрываются больше, не идут в обучение вместе, а среди предсказаний отмечаются.	相邻基因之间仍视为正常的重叠。重叠更多的阅读框不会一起用于训练，并在预测中标出。
+Order up to	Порядок до	阶数最高
+The highest Markov model order: how many preceding bases are in the context. With little data the order is lowered.	Наибольший порядок марковской модели: сколько предыдущих оснований в контексте. Если данных мало, порядок снижается.	马尔可夫模型的最高阶数：上下文包含多少个前面的碱基。数据少时会降低阶数。
+Model	Модель	模型
+Parameters	Параметры	参数
+Training frame from	Рамка для обучения от	训练阅读框从
+Training data from	Данных для обучения от	训练数据从
+How many nucleotides of long frames are needed to train the model at all; with fewer there will be no scores.	Сколько нуклеотидов длинных рамок нужно, чтобы модель вообще обучилась; если их меньше, оценок не будет.	训练模型至少需要多少长阅读框核苷酸；不足则没有评分。
+Observations per context from	Наблюдений на контекст от	每个上下文的观测数从
+If there is on average less data per context, the model order is lowered.	Если данных на контекст в среднем меньше, порядок модели снижается.	若每个上下文平均数据更少，则降低模型阶数。
+Pairs in the SD region from	Пар в области SD от	SD 区配对数从
+The shortest continuous run of pairs with the 3'-end of 16S rRNA ({0}), that counts as a Shine–Dalgarno region.	Самый короткий непрерывный участок пар с 3'-концом 16S рРНК ({0}), который считается областью Шайна — Дальгарно.	与 16S rRNA 3' 端（{0}）连续配对、可视为 Shine–Dalgarno 区的最短长度。
+SD region weight	Вес области SD	SD 区权重
+Sets only the scale and was not fitted to any data.	Задаёт только масштаб и не подбирался по данным.	仅设定尺度，未用任何数据拟合。
+Coding potential weight	Вес кодирующего потенциала	编码潜能权重
+Score threshold	Порог оценки	评分阈值
+A frame counts as a predicted gene if its total score is above the threshold. Zero: the coding model and the background explain the frame equally well.	Рамка считается предсказанным геном, если её общая оценка выше порога. Ноль: кодирующая модель и фон объясняют рамку одинаково хорошо.	总分高于阈值的阅读框视为预测基因。零表示编码模型与背景对该阅读框的解释同样好。
+Score a training-set frame with a model trained without it	Оценивать рамку обучающего набора моделью без неё	对训练集中的阅读框，用不含它的模型评分
+Without this the model scores what it was trained on, and the score is inflated	Без этого модель оценивает то, на чём училась, и оценка завышена	否则模型在评估自己的训练数据，评分会偏高
+Resolve overlaps and shadow frames	Разбирать перекрытия и теневые рамки	处理重叠与影子阅读框
+Of overlapping frames one stays among the genes; frames whose region another frame codes better go to the rejected list. On GC-rich genomes training takes only the frames with the most GC-rich third codon position. Off: the previous list of all candidates with overlaps marked.	Из перекрывающихся рамок среди генов остаётся одна; рамки, чей участок лучше кодирует другая рамка, уходят в список отклонённых. На богатых GC геномах для обучения берутся только рамки с самой высокой долей GC в третьей позиции кодона. Выключено: прежний список всех кандидатов с пометкой перекрытий.	重叠的阅读框只保留一个作为基因；若某区域由另一阅读框编码得更好，则移入被拒列表。在高 GC 基因组中，训练只取密码子第三位 GC 最高的阅读框。关闭时：沿用包含全部候选并标记重叠的旧列表。
+The Shine–Dalgarno region is searched for at a distance of	Область Шайна — Дальгарно ищется на расстоянии	Shine–Dalgarno 区的搜索距离为起始位点前
+nt before the start (tolerance ±	нт до старта (допуск ±	nt（容差 ±
+); starts:	); старты:	）；起始密码子：
+all starts of the code	все старты кода	该密码表的全部起始密码子
+. All numbers here are this module’s settings; there are no published constants among them.	. Все числа здесь — настройки этого модуля, опубликованных констант среди них нет.	。此处所有数值均为本模块的设置，其中没有已发表的常数。
+The score in bits is the log-likelihood ratio “coding model / background”, not the probability of a gene and not a p-value. It is not calibrated on annotated genomes.	Оценка в битах — логарифм отношения правдоподобия «кодирующая модель / фон», а не вероятность гена и не p-value. На аннотированных геномах она не калибрована.	以比特表示的评分是“编码模型/背景”的对数似然比，不是基因概率，也不是 p 值；未用已注释基因组校准。
+Model: a Markov chain of one fixed order with period 3, not an interpolated one as in Glimmer. A molecule under 100 kb has too little data to train on well, so Auto scores it with ready models trained on 50 reference genomes and keeps the answer of the model that explains it best.	Модель: цепь Маркова одного фиксированного порядка с периодом 3, а не интерполированная, как в Glimmer. В молекуле короче 100 т.п.н. слишком мало данных для хорошего обучения, поэтому в режиме «Авто» она оценивается готовыми моделями, обученными на 50 эталонных геномах, и берётся ответ той, что объясняет её лучше всего.	模型：固定阶数、周期为 3 的马尔可夫链，而非 Glimmer 那样的插值模型。短于 100 kb 的分子训练数据不足，因此“自动”模式使用在 50 个参考基因组上训练好的模型，并采用解释最好的那个。
+Scoring the frames	Оцениваю рамки	正在为阅读框评分
+Genes not searched yet	Гены ещё не искали	尚未搜索基因
+Click “Find genes”. A model of coding sequence, trained on the molecule’s own long frames or ready-made for a short molecule, scores each open frame: does it look like a gene or did it arise by chance.	Нажмите «Найти гены». Модель кодирующей последовательности, обученная на длинных рамках самой молекулы или готовая для короткой, оценивает каждую открытую рамку: похожа она на ген или возникла случайно.	点击“查找基因”。编码序列模型（由分子自身的长阅读框训练，短分子则用现成模型）为每个开放阅读框评分：像基因，还是偶然出现。
+Too little training data	Слишком мало данных для обучения	训练数据太少
+Nothing to train the model on: the molecule’s long frames hold {0}, and at least {1}. The coding potential was not scored.	Модель не на чем обучить: в длинных рамках молекулы {0}, а нужно не меньше {1}. Кодирующий потенциал не оценивался.	没有可供训练的数据：分子的长阅读框共 {0}，至少需要 {1}。未评估编码潜能。
+Frames fit for training (at least	Рамок, пригодных для обучения (не короче	适合训练的阅读框（至少
+nt):	нт):	nt）：
+. The thresholds can be lowered in the parameters, but a model trained on few frames scores worse. Shine–Dalgarno regions do not depend on training, but without coding potential this panel does not predict genes.	. Пороги можно снизить в параметрах, но модель, обученная на малом числе рамок, оценивает хуже. Области Шайна — Дальгарно от обучения не зависят, но без кодирующего потенциала эта панель гены не предсказывает.	。可在参数中降低阈值，但用少量阅读框训练的模型评分较差。Shine–Dalgarno 区不依赖训练，但没有编码潜能，本面板不预测基因。
+Ready model of	Готовая модель	现成模型：
+%): the best of	%): лучшая из	%）：从
+of similar G+C tried on this molecule, Markov order	моделей с похожим G+C, проверенных на этой молекуле, порядок Маркова	个 G+C 相近的模型中选出的最佳者，马尔可夫阶数
+with period 3. The genes are predicted on the molecule; the model only says what coding sequence looks like.	с периодом 3. Гены предсказаны на самой молекуле, модель только говорит, как выглядит кодирующая последовательность.	，周期为 3。基因在该分子上预测，模型只描述编码序列的特点。
+Markov model of order	Модель Маркова порядка	马尔可夫模型，阶数
+with period 3, trained on	с периодом 3, обучена на	，周期 3，训练自
+). Background: the whole molecule on both strands.	). Фон: вся молекула по обеим цепям.	）。背景：整个分子的两条链。
+Rejected ({0})	Отклонено ({0})	已拒绝（{0}）
+Show frames with a score not above the threshold	Показать рамки с оценкой не выше порога	显示评分未超过阈值的阅读框
+The model order was lowered from	Порядок модели снижен с	模型阶数从
+to	до	降至
+: there is too little training data for a higher order.	: для более высокого порядка мало данных.	：更高阶数的训练数据不足。
+Frames from the training set were scored by a model trained on them: their score is inflated.	Рамки обучающего набора оценены моделью, которая на них училась: их оценка завышена.	训练集中的阅读框由以其训练的模型评分：评分偏高。
+The settings changed after the search: the list was made with the previous ones. Click “Find genes” again.	После поиска настройки изменились: список получен с прежними. Нажмите «Найти гены» ещё раз.	搜索后设置已更改：列表对应旧设置。请再次点击“查找基因”。
+No genes predicted	Гены не предсказаны	未预测到基因
+No frame scored above the threshold. Lower the minimum length or look at the rejected frames.	Ни одна рамка не набрала оценку выше порога. Уменьшите минимальную длину или посмотрите отклонённые рамки.	没有阅读框的评分超过阈值。请降低最小长度或查看被拒的阅读框。
+Frames with a score not above the threshold (	Рамки с оценкой не выше порога (	评分未超过阈值的阅读框（
+bits), probably random	бит), вероятно случайные	比特），可能是随机的
+selected region ({0})	выделенный участок ({0})	所选区域（{0}）
+What to calculate	Что считать	计算对象
+Source	Источник	来源
+Choose a CDS feature or select a region of the sequence.	Выберите элемент CDS или выделите участок последовательности.	请选择 CDS 特征或选中一段序列。
+The calculation uses one strand as written: N-terminal Met removal, modifications and prosthetic groups are not taken into account; pI is approximate for the native protein.	Расчёт идёт по одной цепи как записано: удаление N-концевого Met, модификации и простетические группы не учтены; pI для нативного белка приблизителен.	按所写的单链计算：不考虑 N 端 Met 切除、修饰和辅基；对天然蛋白，pI 仅为近似值。
+Translation	Трансляция	翻译
+Copy the protein	Скопировать белок	复制蛋白序列
+Frame	Рамка	阅读框
+Stop	Стоп	终止
+The protein matches /translation	Белок совпадает с /translation	蛋白与 /translation 一致
+The feature has no /translation: nothing to compare with.	У элемента нет /translation: сравнить не с чем.	该特征没有 /translation：无可比较。
+The protein from the CDS does not match the /translation qualifier: check the frame, the code or /transl_except.	Белок из CDS не совпадает с квалификатором /translation: проверьте рамку, код или /transl_except.	CDS 翻译的蛋白与 /translation 限定符不一致：请检查阅读框、密码表或 /transl_except。
+The frame has {0}: this is not a whole CDS.	В рамке {0}: это не целый CDS.	该阅读框含 {0}：不是完整的 CDS。
+internal stop codon	внутренний стоп-кодон	内部终止密码子
+internal stop codons	внутренних стоп-кодонов	个内部终止密码子
+The frame does not end with a stop codon: the region may be cut short.	Рамка не заканчивается стоп-кодоном: участок может быть обрезан.	阅读框未以终止密码子结尾：区域可能被截短。
+The frame has no recognised amino acid: nothing to calculate the properties from.	В рамке нет ни одной распознанной аминокислоты: считать свойства не из чего.	阅读框中没有可识别的氨基酸：无法计算性质。
+Residues	Остатков	残基数
+Recognised {0}.	Распознано {0}.	已识别 {0}。
+Average mass	Средняя масса	平均质量
+Monoisotopic mass	Моноизотопная масса	单同位素质量
+Formula	Формула	分子式
+Charge at pH 7	Заряд при pH 7	pH 7 时电荷
+Acidic (D+E)	Кислые (D+E)	酸性（D+E）
+Basic (R+K)	Основные (R+K)	碱性（R+K）
+ε reduced	ε восстановленный	ε 还原态
+ε oxidised	ε окисленный	ε 氧化态
+All cysteines are in cystines.	Все цистеины в цистинах.	所有半胱氨酸均形成胱氨酸。
+A280 (1 mg/ml), red.	A280 (1 мг/мл), восст.	A280（1 mg/ml），还原
+A280 (1 mg/ml), ox.	A280 (1 мг/мл), окисл.	A280（1 mg/ml），氧化
+Aliphatic index	Алифатический индекс	脂肪族指数
+{0} (X, B, Z or an internal stop): they are left out of the mass, charge and indices, so the mass is underestimated.	{0} (X, B, Z или внутренний стоп): они не вошли в массу, заряд и индексы, поэтому масса занижена.	{0}（X、B、Z 或内部终止）：未计入质量、电荷和指数，因此质量偏低。
+unrecognised residue	нераспознанный остаток	个未识别残基
+unrecognised residues	нераспознанных остатков	个未识别残基
+ε = 0: the protein has no Trp, Tyr or cystine, so the concentration cannot be found from A280.	ε = 0: в белке нет Trp, Tyr и цистина, поэтому концентрацию по A280 найти нельзя.	ε = 0：蛋白不含 Trp、Tyr 或胱氨酸，无法由 A280 求浓度。
+Concentration from A280	Концентрация по A280	由 A280 求浓度
+By the calculated coefficient, without corrections. A280 from a spectrophotometer (1 cm cuvette).	По расчётному коэффициенту, без поправок. A280 со спектрофотометра (кювета 1 см).	按计算系数，未作校正。A280 来自分光光度计（1 cm 比色皿）。
+Form	Форма	形式
+oxidised (cystines)	окисленная (цистины)	氧化态（胱氨酸）
+Concentration	Концентрация	浓度
+Molar	Молярная	摩尔浓度
+For the	Для	对于
+protein (ε =	белка (ε =	蛋白（ε =
+M⁻¹·cm⁻¹).	М⁻¹·см⁻¹).	M⁻¹·cm⁻¹）。
+The extinction coefficient is zero: the concentration cannot be calculated from A280, measure it another way (for example BCA).	Коэффициент экстинкции равен нулю: концентрацию по A280 не посчитать, измерьте её иначе (например, BCA).	消光系数为零：无法由 A280 计算浓度，请用其他方法测定（如 BCA）。
+Hydropathy profile (Kyte & Doolittle)	Профиль гидропатии (Кайт — Дулиттл)	疏水性图谱（Kyte & Doolittle）
+above zero is hydrophobic	выше нуля — гидрофобно	零以上为疏水
+The window is longer than the chain (	Окно длиннее цепи (	窗口长于肽链（
+aa): no profile.	а.о.): профиля нет.	aa）：无图谱。
+Amino-acid composition	Аминокислотный состав	氨基酸组成
+Shares of the recognised residues (	Доли от распознанных остатков (	占已识别残基的比例（
+); unrecognised	); не распознано	）；未识别
+GCLab values: −3.4 and −3.5	значения GCLab: −3,4 и −3,5	GCLab 取值：−3.4 和 −3.5
+as C and K: 2.5 and −3.9	как C и K: 2,5 и −3,9	按 C 和 K 取：2.5 和 −3.9
+U and O (Sec, Pyl)	U и O (Sec, Pyl)	U 和 O（Sec、Pyl）
+The Kyte–Doolittle scale has no U and O. The GCLab values follow similar amino acids: the Sec selenol is ionised at pH 7 (pKa 5.24), so U is closer to Asp and Glu; the Pyl side chain is a neutral amide, like Gln and Asn.	В шкале Кайта — Дулиттла нет U и O. Значения GCLab взяты по похожим аминокислотам: селенол Sec при pH 7 ионизован (pKa 5,24), поэтому U ближе к Asp и Glu; боковая цепь Pyl — нейтральный амид, как у Gln и Asn.	Kyte–Doolittle 标度不含 U 和 O。GCLab 参照相似氨基酸取值：Sec 的硒醇在 pH 7 时电离（pKa 5.24），故 U 接近 Asp 和 Glu；Pyl 侧链为中性酰胺，类似 Gln 和 Asn。
+Hydropathy profile, {0} points	Профиль гидропатии, точек: {0}	疏水性图谱，{0} 个点
+position, aa	позиция, а.о.	位置，aa
+Most frequent codon	Самый частый кодон	最高频密码子
+By the organism’s frequencies	По частотам организма	按物种使用频率
+region {0} in {1}	участок {0} в {1}	{1} 处的 {0} 区域
+{0} {1} in a row in {2}	{0} {1} подряд в {2}	{2} 处连续 {0} 个 {1}
+window GC {0}% in {1}	GC окна {0}% в {1}	{1} 处窗口 GC {0}%
+GC of the whole sequence {0}%	GC всей последовательности {0}%	全序列 GC {0}%
+repeat {0} bp in {1}	повтор {0} п.н. в {1}	{1} 处 {0} bp 重复
+Codon optimisation for {0}	Оптимизация кодонов для {0}	针对 {0} 的密码子优化
+Codon optimisation	Оптимизация кодонов	密码子优化
+No codon usage tables. Optimisation is unavailable.	Нет таблиц частот кодонов. Оптимизация недоступна.	没有密码子使用表，无法优化。
+What to optimise	Что оптимизировать	优化对象
+The rewrite puts a synonymous codon at every position: the amino-acid sequence does not change. It is best to take a whole CDS from start to stop.	В каждую позицию ставится синонимичный кодон: аминокислотная последовательность не меняется. Лучше брать целый CDS от старта до стопа.	每个位置替换为同义密码子：氨基酸序列不变。最好选取从起始到终止的完整 CDS。
+Choose a CDS or select a region of the sequence.	Выберите CDS или выделите участок последовательности.	请选择 CDS 或选中一段序列。
+codons	кодонов	个密码子
+not a multiple of three	не кратно трём	不是三的倍数
+Optimisation settings	Настройки оптимизации	优化设置
+Optimise	Оптимизировать	优化
+Organism	Организм	物种
+{0} · {1} CDS, {2} codons	{0} · {1} CDS, кодонов {2}	{0} · {1} 个 CDS，{2} 个密码子
+. Source:	. Источник:	。来源：
+Style	Способ	方式
+Codon frequency threshold	Порог частоты кодона	密码子频率阈值
+Codons with a share below this are not used (each amino acid keeps at least one codon).	Кодоны с долей ниже этой не используются (у каждой аминокислоты остаётся хотя бы один).	比例低于此值的密码子不使用（每种氨基酸至少保留一个）。
+Max. base run	Макс. серия одного основания	单碱基连续上限
+Max. direct repeat	Макс. прямой повтор	正向重复上限
+At 0 they are not checked.	При 0 не проверяются.	为 0 时不检查。
+Keep the overall GC within	Держать общий GC в пределах	总 GC 保持在
+GC at least	GC не ниже	GC 不低于
+at most	не выше	不高于
+Check the local GC of a window	Проверять локальный GC окна	检查窗口局部 GC
+Window length	Длина окна	窗口长度
+GC window at least	GC окна не ниже	窗口 GC 不低于
+Remove enzyme sites	Убрать сайты ферментов	去除酶切位点
+selected {0}: {1}	выбрано {0}: {1}	已选 {0}：{1}
+Clear all (	Снять все (	全部取消（
+Rewriting the codons	Переписываю кодоны	正在改写密码子
+Result{0}	Результат{0}	结果{0}
+The protein did not change:	Белок не изменился:	蛋白未改变：
+aa	а.о.	aa
+CAI to	CAI до	优化前 CAI
+CAI after	CAI после	优化后 CAI
+GC after	GC после	优化后 GC
+Codons changed	Кодонов изменено	已更改密码子
+CAI not calculated: the sequence has no codons with a choice of synonyms.	CAI не посчитан: в последовательности нет кодонов с выбором синонимов.	未计算 CAI：序列中没有可选同义密码子。
+Restriction sites were not removed (there were none or none were selected).	Сайты рестрикции не убирались (их не было или они не выбраны).	未去除酶切位点（不存在或未选择）。
+Problems removed in total:	Всего устранено проблем:	共消除问题：
+Remaining	Осталось	剩余
+: not enough synonymous substitutions	: не хватает синонимичных замен	：同义替换不足
+Showing the first 30 of	Показаны первые 30 из	显示前 30 个，共
+Save the optimised sequence as a new file next to it	Сохранить оптимизированную последовательность новым файлом рядом	将优化后的序列另存为相邻的新文件
+Create document	Создать документ	创建文档

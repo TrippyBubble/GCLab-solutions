@@ -1,0 +1,241 @@
+polya signal	сигнал полиаденилирования	多聚腺苷酸化信号
+derived from	происходит от	来源于
+fragment of	фрагмент	片段来自
+part of	часть	属于
+similar to	похоже на	类似于
+region from	участок из	区域来自
+hypothetical protein	гипотетический белок	假定蛋白
+unnamed protein	безымянный белок	未命名蛋白
+putative protein	предполагаемый белок	推定蛋白
+unknown protein	неизвестный белок	未知蛋白
+found automatically in the GCLab database	найдено автоматически по базе GCLab	由 GCLab 数据库自动识别
+found automatically in the GCLab database, match {0}%	найдено автоматически по базе GCLab, совпадение {0}%	由 GCLab 数据库自动识别，匹配度 {0}%
+; fragment: matched {0} of {1} nt of the element	; фрагмент: совпало {0} из {1} нт элемента	；片段：元件的 {1} nt 中匹配 {0} nt
+; with insertions or deletions	; со вставками или делециями	；含插入或缺失
+; also known as {0}	; другое название: {0}	；又名 {0}
+sticky ends	липкие концы	粘性末端
+blunt ends	тупые концы	平末端
+the primers give no product on this molecule — check where and in which direction they anneal	праймеры не дают продукта на этой молекуле: проверьте, где и в каком направлении они садятся	引物在该分子上不产生产物：请检查其结合位置和方向
+{0} products: the shortest one is taken, {1} bp	{0} продуктов: взят самый короткий, {1} п.н.	{0} 个产物：取最短的一个，{1} bp
+{0}: there are no two {1} sites	{0}: нет двух сайтов {1}	{0}：没有两个 {1} 位点
+{0}: there is no fragment without {1} sites with two sticky ends	{0}: нет фрагмента без сайтов {1} с двумя липкими концами	{0}：没有不含 {1} 位点且两端均为粘性末端的片段
+{0} fragments without sites — more than {1}: too many assembly variants to try	{0} фрагментов без сайтов, это больше {1}: слишком много вариантов сборки для перебора	{0} 个不含位点的片段，超过 {1}：可尝试的组装方案过多
+there are fragments without sites, but their overhangs do not close into a ring	фрагменты без сайтов есть, но их выступы не замыкаются в кольцо	存在不含位点的片段，但其突出端无法闭合成环
+blunt junctions: {0} — they ligate slowly and in either direction, so a fragment can go in backwards	тупые стыки: {0}. Они лигируются медленно и в любой ориентации, поэтому фрагмент может встать наоборот	平末端连接处：{0}。平末端连接较慢且无方向性，片段可能反向插入
+overhang {0} at position {1} is self-complementary — the fragment can go in either orientation	выступ {0} в позиции {1} самокомплементарен: фрагмент может встать в любой ориентации	位置 {1} 的突出端 {0} 自身互补：片段可以任意方向插入
+the same overhang at different junctions — the fragments can assemble in another order	одинаковый выступ на разных стыках: фрагменты могут собраться в другом порядке	不同连接处的突出端相同：片段可能以其他顺序组装
+the product is linear: the ends {0} and {1} stay free — such a molecule cannot be taken into a cell	продукт линейный: концы {0} и {1} остаются свободными, такую молекулу нельзя ввести в клетку	产物为线性：末端 {0} 和 {1} 未连接，这种分子无法导入细胞
+overlap {0} bp at position {1} is shorter than 20 — the assembly may work poorly	перекрытие {0} п.н. в позиции {1} короче 20: сборка может идти плохо	位置 {1} 的重叠为 {0} bp，短于 20：组装效果可能不佳
+Tm of the overlap at position {0} — {1} °C, below 48 °C	Tm перекрытия в позиции {0}: {1} °C, ниже 48 °C	位置 {0} 的重叠 Tm：{1} °C，低于 48 °C
+synonymous substitution	синонимичная замена	同义替换
+amino-acid substitution	замена аминокислоты	氨基酸替换
+stop codon	стоп-кодон	终止密码子
+loss of the stop codon	потеря стоп-кодона	终止密码子丢失
+in frame	без сдвига рамки	未移码
+touches the CDS boundary	задевает границу CDS	触及 CDS 边界
+too long to align	слишком длинная для выравнивания	过长，无法比对
+empty sequence	пустая последовательность	空序列
+length {0} nt is over the alignment limit ({1} nt)	длина {0} нт больше предела выравнивания ({1} нт)	长度 {0} nt 超过比对上限（{1} nt）
+the clone fits several copies of a repeat in the reference: the place was chosen by the alignment with the fewest differences	клон подходит к нескольким копиям повтора в эталоне: место выбрано по выравниванию с наименьшим числом отличий	该克隆与参考中重复序列的多个拷贝匹配：已按差异最少的比对选定位置
+the clone’s ends are not tied to the ring exactly (differences or repeats in the first and last {0} nt): check differences at the very ends of the clone by hand	концы клона не привязаны к кольцу точно (отличия или повторы в первых и последних {0} нт): проверьте отличия у самых концов клона вручную	克隆末端未能准确定位到环上（首尾 {0} nt 内有差异或重复）：请人工检查克隆最末端的差异
+the clone could not be tied to the ring (no exact matches of {0} nt): compared from the reference’s origin, crossing the origin is not taken into account	клон не удалось привязать к кольцу (нет точных совпадений {0} нт): сравнение идёт от начала эталона, переход через начало не учтён	无法将克隆定位到环上（没有 {0} nt 的完全匹配）：从参考的起点开始比较，未考虑跨越起点的情况
+the reference is linear and the clone circular: the clone is compared as written, from its own origin	эталон линейный, а клон кольцевой: клон сравнивается как записан, от своего начала	参考为线性而克隆为环状：按克隆自身的起点原样比较
+not a single base of the clone aligned to the reference	ни одно основание клона не выровнялось с эталоном	克隆没有任何碱基与参考比对上
+{0} per {1} aligned bases — above the threshold {2} per 100	{0} на {1} выровненных оснований: выше порога {2} на 100	每 {1} 个比对碱基中有 {0} 处：高于每 100 个 {2} 处的阈值
+the clone has bases at its edges with no partner in the reference: {0} before the covered region and {1} after it	у клона по краям есть основания без пары в эталоне: {0} до покрытого участка и {1} после него	克隆边缘有在参考中无对应的碱基：覆盖区之前 {0} 个，之后 {1} 个
+ambiguous bases compatible with the reference (N and other IUPAC codes): {0} — not counted as differences	неоднозначные основания, совместимые с эталоном (N и другие коды IUPAC): {0}, отличиями не считаются	与参考相容的简并碱基（N 及其他 IUPAC 代码）：{0}，不计为差异
+insertion of {0} nt after {1}	вставка {0} нт после {1}	在 {1} 之后插入 {0} nt
+deletion of {0} nt from {1}	делеция {0} нт с {1}	自 {1} 起缺失 {0} nt
+crosses the CDS boundary	пересекает границу CDS	跨越 CDS 边界
+frameshift near the end of the CDS	сдвиг рамки у конца CDS	CDS 末端附近移码
+stop codon (codon {0})	стоп-кодон (кодон {0})	终止密码子（密码子 {0}）
+{0} {1} aa (from codon {2})	{0} {1} а.о. (с кодона {2})	{0} {1} aa（自密码子 {2}）
+The sequence length is not a multiple of three	Длина последовательности не кратна трём	序列长度不是三的倍数
+No codon usage table	Нет таблицы частот кодонов	没有密码子使用表
+The rewrite changed the protein — result discarded	Перезапись изменила белок, результат отброшен	改写改变了蛋白质，结果已舍弃
+doubtful (weak signal)	сомнительно (слабый сигнал)	存疑（信号弱）
+doubtful (base not called)	сомнительно (основание не прочитано)	存疑（碱基未识别）
+doubtful (seen in {0} reads)	сомнительно (видно в {0} прочтениях)	存疑（见于 {0} 条读段）
+not confirmed (seen in only one read)	не подтверждено (видно только в одном прочтении)	未确认（仅见于一条读段）
+not confirmed (seen in {0} reads, need {1})	не подтверждено (видно в {0} прочтениях, нужно {1})	未确认（见于 {0} 条读段，需要 {1} 条）
+confirmed on both strands	подтверждено на обеих цепях	两条链均已确认
+confirmed by {0} reads of one strand	подтверждено {0} прочтениями одной цепи	由同一条链的 {0} 条读段确认
+seen in one read	видно в одном прочтении	见于一条读段
+No gaps	Пропусков нет	无缺口
+No discrepancies with the expected sequence.	Расхождений с ожидаемой последовательностью нет.	与预期序列无差异。
+The construct is read in full and matches the expected sequence.	Конструкция прочитана целиком и совпадает с ожидаемой последовательностью.	构建体已完整测序，与预期序列一致。
+Discrepancies found that can be trusted: {0}. Check them separately or take another clone.	Найдены расхождения, которым можно верить: {0}. Проверьте их отдельно или возьмите другой клон.	发现可信的差异：{0}。请单独核查或另取一个克隆。
+Not confirmed because too few reads see them: {0}. Read these places with one more read.	Не подтверждено, потому что прочтений слишком мало: {0}. Прочитайте эти места ещё раз.	因读段过少而未确认：{0}。请对这些位置再测一次。
+No reliable discrepancies, but only {0}% of the molecule is read — sequence the unread regions.	Надёжных расхождений нет, но прочитано только {0}% молекулы: секвенируйте непрочитанные участки.	没有可信差异，但仅测得分子的 {0}%：请对未测区域测序。
+GC {0}% outside {1}–{2}%	GC {0}% вне {1}–{2}%	GC {0}% 超出 {1}–{2}%
+{0} T in a row — U6 transcription will stop	{0} T подряд: транскрипция с U6 остановится	连续 {0} 个 T：U6 转录将终止
+a run of {0} identical bases	{0} одинаковых оснований подряд	连续 {0} 个相同碱基
+hairpin ΔG {0} kcal/mol (estimated with DNA parameters)	шпилька ΔG {0} ккал/моль (оценка по параметрам ДНК)	发夹 ΔG {0} kcal/mol（按 DNA 参数估算）
+similar sites in the molecule: {0}, of them {1} without mismatches in the seed region	похожих сайтов в молекуле: {0}, из них без несовпадений в затравочной области: {1}	分子中的相似位点：{0}，其中种子区无错配：{1}
+similar sites in the molecule: {0}	похожих сайтов в молекуле: {0}	分子中的相似位点：{0}
+Line {0}: {1}	Строка {0}: {1}	第 {0} 行：{1}
+unclosed quote	незакрытая кавычка	引号未闭合
+buffer “{0}” is given twice in the header	буфер «{0}» указан в заголовке дважды	缓冲液“{0}”在表头中出现两次
+the recommended-buffer column is given twice	столбец рекомендованного буфера указан дважды	推荐缓冲液列出现两次
+the temperature column is given twice	столбец температуры указан дважды	温度列出现两次
+the notes column is given twice	столбец примечаний указан дважды	备注列出现两次
+the header has no buffer columns: the first column is the enzyme, then one column per buffer, separated by “;”, “,” or a tab	в заголовке нет столбцов с буферами: первый столбец — фермент, дальше по столбцу на буфер, разделитель «;», «,» или табуляция	表头中没有缓冲液列：第一列为酶，其后每种缓冲液一列，以“;”“,”或制表符分隔
+the first column has no enzyme name	в первом столбце нет названия фермента	第一列缺少酶名
+the enzyme name “{0}” has no letters	в названии фермента «{0}» нет букв	酶名“{0}”不含字母
+enzyme “{0}” was already on line {1}	фермент «{0}» уже был в строке {1}	酶“{0}”已在第 {1} 行出现
+more values than header columns (line {0}): extra “{1}”	значений больше, чем столбцов в заголовке (строка {0}): лишнее «{1}»	值的数量多于表头列数（第 {0} 行）：多余的“{1}”
+column “{0}”: {1}	столбец «{0}»: {1}	列“{0}”：{1}
+cannot read the temperature “{0}”: a number of degrees Celsius is needed	не удалось прочитать температуру «{0}»: нужно число градусов Цельсия	无法读取温度“{0}”：需要摄氏度数值
+value “{0}” is in a column without a name (the header is line {1})	значение «{0}» стоит в столбце без названия (заголовок в строке {1})	值“{0}”位于无名称的列（表头在第 {1} 行）
+The file has no table: a header line is needed — the enzyme and the buffer names	В файле нет таблицы: нужна строка заголовка с ферментом и названиями буферов	文件中没有表格：需要包含酶和缓冲液名称的表头行
+The table has no enzymes	В таблице нет ферментов	表中没有酶
+cannot read the activity “{0}”: a percentage is needed, written as “<10” or a range “50-100”; an empty cell means no data	не удалось прочитать активность «{0}»: нужен процент, запись вида «<10» или диапазон «50-100»; пустая ячейка означает, что данных нет	无法读取活性“{0}”：需要百分比，可写作“<10”或范围“50-100”；空单元格表示无数据
+the file cannot be read as JSON ({0})	файл не читается как JSON ({0})	文件无法按 JSON 读取（{0}）
+The JSON needs an object with the fields source, buffers and enzymes	В JSON нужен объект с полями source, buffers и enzymes	JSON 需要包含 source、buffers 和 enzymes 字段的对象
+The JSON has no buffer list “buffers”	В JSON нет списка буферов buffers	JSON 中没有缓冲液列表 buffers
+The “buffers” list must hold buffer names as strings	В списке buffers должны быть названия буферов строками	buffers 列表中的缓冲液名称必须为字符串
+The “buffers” list has an empty name	В списке buffers есть пустое название	buffers 列表中有空名称
+Buffer “{0}” is given twice in “buffers”	Буфер «{0}» указан в buffers дважды	缓冲液“{0}”在 buffers 中出现两次
+The JSON has no enzyme list “enzymes”	В JSON нет списка ферментов enzymes	JSON 中没有酶列表 enzymes
+Enzyme no.{0}: an object with the fields name and activity is needed	Фермент №{0}: нужен объект с полями name и activity	酶 {0} 号：需要包含 name 和 activity 字段的对象
+Enzyme no.{0}: no name “name”	Фермент №{0}: нет названия name	酶 {0} 号：缺少 name
+Enzyme no.{0}: the name “{1}” has no letters	Фермент №{0}: в названии «{1}» нет букв	酶 {0} 号：名称“{1}”不含字母
+Enzyme no.{0} ({1}) was already given as no.{2}	Фермент №{0} ({1}) уже указан под №{2}	酶 {0} 号（{1}）已作为 {2} 号给出
+Enzyme no.{0} ({1})	Фермент №{0} ({1})	酶 {0} 号（{1}）
+{0}: “activity” — an object “buffer: percent”	{0}: activity должно быть объектом «буфер: процент»	{0}：activity 应为“缓冲液：百分比”对象
+{0}: buffer “{1}” is not in the “buffers” list	{0}: буфера «{1}» нет в списке buffers	{0}：缓冲液“{1}”不在 buffers 列表中
+{0}, buffer “{1}”: {2}	{0}, буфер «{1}»: {2}	{0}，缓冲液“{1}”：{2}
+{0}, buffer “{1}”: activity cannot be negative	{0}, буфер «{1}»: активность не может быть отрицательной	{0}，缓冲液“{1}”：活性不能为负
+{0}, buffer “{1}”: activity is a number, a string or null	{0}, буфер «{1}»: активность задаётся числом, строкой или null	{0}，缓冲液“{1}”：活性应为数字、字符串或 null
+{0}: cannot read the temperature “{1}”: a number of degrees Celsius is needed	{0}: не удалось прочитать температуру «{1}»: нужно число градусов Цельсия	{0}：无法读取温度“{1}”：需要摄氏度数值
+{0}: temperature is a number of degrees Celsius	{0}: температура задаётся числом градусов Цельсия	{0}：温度应为摄氏度数值
+“{0}” — no data for {1}	«{0}»: нет данных для {1}	“{0}”：缺少 {1} 的数据
+Buffer unknown: no table of enzyme activity in buffers is loaded. Load your own table (CSV or JSON) — the program ships no manufacturer figures.	Буфер неизвестен: таблица активности ферментов в буферах не загружена. Загрузите свою таблицу (CSV или JSON): данных производителей в программе нет.	缓冲液未知：未加载酶在缓冲液中的活性表。请加载您自己的表（CSV 或 JSON）：本程序不附带厂商数据。
+No enzymes selected.	Ферменты не выбраны.	未选择酶。
+Buffer unknown: enzyme {0} is not in the table.	Буфер неизвестен: фермента {0} нет в таблице.	缓冲液未知：表中没有酶 {0}。
+Buffer unknown: enzymes {0} are not in the table.	Буфер неизвестен: ферментов {0} нет в таблице.	缓冲液未知：表中没有以下酶：{0}。
+The enzyme works in buffer “{0}”: {1}.	Фермент работает в буфере «{0}»: {1}.	该酶可在缓冲液“{0}”中工作：{1}。
+Both enzymes work in buffer “{0}”: {1}.	Оба фермента работают в буфере «{0}»: {1}.	两种酶均可在缓冲液“{0}”中工作：{1}。
+All enzymes work in buffer “{0}”: {1}.	Все ферменты работают в буфере «{0}»: {1}.	所有酶均可在缓冲液“{0}”中工作：{1}。
+In buffer “{0}” an enzyme works with reduced activity: {1}.	В буфере «{0}» фермент работает с пониженной активностью: {1}.	在缓冲液“{0}”中酶的活性降低：{1}。
+A double digest is possible in buffer “{0}” with reduced activity: {1}. Limiting: {2}.	Двойная рестрикция возможна в буфере «{0}» с пониженной активностью: {1}. Слабее всего: {2}.	可在缓冲液“{0}”中进行双酶切，但活性降低：{1}。限制因素：{2}。
+In no buffer of the table does the enzyme reach {0}.	Ни в одном буфере таблицы фермент не достигает {0}.	表中没有任何缓冲液能使该酶达到 {0}。
+No common buffer: in every buffer of the table at least one enzyme is below {0}. A sequential digest is needed.	Общего буфера нет: в каждом буфере таблицы хотя бы один фермент ниже {0}. Нужна последовательная рестрикция.	没有共用缓冲液：在表中每种缓冲液里至少有一种酶低于 {0}。需要依次酶切。
+Buffer unknown: in the buffers that could fit, the activity is not known for every enzyme ({0}).	Буфер неизвестен: в подходящих буферах активность известна не для всех ферментов ({0}).	缓冲液未知：在可能适用的缓冲液中，并非所有酶的活性都已知（{0}）。
+Buffers with gaps in the table were not assessed: {0}.	Буферы с пропусками в таблице не оценивались: {0}.	表中有缺失数据的缓冲液未作评估：{0}。
+The order of steps is as requested: the activity table does not set it.	Порядок этапов взят из запроса: таблица активности его не задаёт.	步骤顺序按请求给出：活性表不决定顺序。
+{0} reaches {1} in no buffer of the table: at step {2} the best of the known buffers is taken.	{0} не достигает {1} ни в одном буфере таблицы: на этапе {2} взят лучший из известных.	{0} 在表中任何缓冲液里都达不到 {1}：第 {2} 步采用已知最好的缓冲液。
+The incubation temperatures in the table differ: {0}.	Температуры инкубации в таблице различаются: {0}.	表中的孵育温度不同：{0}。
+{0} — note from the table: {1}	{0}, примечание из таблицы: {1}	{0}，表中备注：{1}
+Thresholds {0}% and {1}% are a GCLab convention, not manufacturer data; an entry “<10” and a range are judged by the lower bound.	Пороги {0}% и {1}% приняты в GCLab, это не данные производителя; запись «<10» и диапазон оцениваются по нижней границе.	阈值 {0}% 和 {1}% 是 GCLab 的约定，并非厂商数据；“<10”和范围按下限判断。
+GeneRuler 1 kb (250–10 000 bp)	GeneRuler 1 kb (250–10 000 п.н.)	GeneRuler 1 kb（250–10 000 bp）
+GeneRuler 100 bp Plus (100–3000 bp)	GeneRuler 100 bp Plus (100–3000 п.н.)	GeneRuler 100 bp Plus（100–3000 bp）
+GeneRuler 50 bp (50–1000 bp)	GeneRuler 50 bp (50–1000 п.н.)	GeneRuler 50 bp（50–1000 bp）
+DH10B/TOP10 (Δ(mrr-hsdRMS-mcrBC)) or HB101 (hsdS20)	DH10B/TOP10 (Δ(mrr-hsdRMS-mcrBC)) или HB101 (hsdS20)	DH10B/TOP10（Δ(mrr-hsdRMS-mcrBC)）或 HB101（hsdS20）
+use a strain without the methylase — {0}	возьмите штамм без метилазы: {0}	请使用不含该甲基化酶的菌株：{0}
+Site {0} is overlapped by host methylation — {1}. A plasmid from an ordinary E. coli strain is not cut at this site. To cut it, {2}.	Сайт {0} перекрыт метилированием хозяина: {1}. Плазмида из обычного штамма E. coli по этому сайту не режется. Чтобы разрезать, {2}.	位点 {0} 与宿主甲基化重叠：{1}。来自普通大肠杆菌菌株的质粒在此位点不会被切割。若要切割，{2}。
+At this site {0} there is no host methylation — it is cut.	На сайте {0} метилирования хозяина нет, он режется.	位点 {0} 处没有宿主甲基化，可以切割。
+{0}the enzyme’s sensitivity is not established: GCLab’s REBASE-based table has the enzyme, but no reports for this position of the mark in the site	{0}чувствительность фермента не установлена: в таблице GCLab на основе REBASE фермент есть, но нет сообщений об этом положении метки в сайте	{0}该酶的敏感性尚未确定：GCLab 基于 REBASE 的表中有该酶，但没有关于位点中此甲基化位置的报告
+{0}the enzyme’s sensitivity is not established: GCLab’s REBASE-based table does not have this enzyme	{0}чувствительность фермента не установлена: в таблице GCLab на основе REBASE этого фермента нет	{0}该酶的敏感性尚未确定：GCLab 基于 REBASE 的表中没有该酶
+Host methylation — {0} — overlaps the site {1}; {2}. Result unknown: test it experimentally or {3}.	Метилирование хозяина ({0}) перекрывает сайт {1}; {2}. Результат неизвестен: проверьте опытом или {3}.	宿主甲基化（{0}）与位点 {1} 重叠；{2}。结果未知：请通过实验验证，或{3}。
+Host methylation — {0} — overlaps the site {1}; REBASE reports for this position of the mark disagree, from “cuts” to “does not cut”. Treat the cut as unreliable: use more enzyme and time and check that the digest is complete, or {2}.	Метилирование хозяина ({0}) перекрывает сайт {1}; сообщения REBASE об этом положении метки расходятся, от «режет» до «не режет». Считайте разрезание ненадёжным: возьмите больше фермента и времени и проверьте полноту рестрикции или {2}.	宿主甲基化（{0}）与位点 {1} 重叠；REBASE 关于此甲基化位置的报告不一致，从“切割”到“不切割”。请视为切割不可靠：增加酶量和时间并检查酶切是否完全，或{2}。
+Host methylation — {0} — overlaps the site {1}; per REBASE the enzyme cuts such a site, but more slowly. Use more enzyme or time, or {2}.	Метилирование хозяина ({0}) перекрывает сайт {1}; по REBASE фермент режет такой сайт, но медленнее. Возьмите больше фермента или времени или {2}.	宿主甲基化（{0}）与位点 {1} 重叠；据 REBASE，该酶可切割此类位点，但速度较慢。请增加酶量或时间，或{2}。
+Host methylation — {0} — overlaps the site {1}, but the enzyme is insensitive to it and cuts.	Метилирование хозяина ({0}) перекрывает сайт {1}, но фермент к нему нечувствителен и режет.	宿主甲基化（{0}）与位点 {1} 重叠，但该酶对其不敏感，可以切割。
+below 1.6 — protein or phenol in the sample	ниже 1,6: в пробе белок или фенол	低于 1.6：样品中含蛋白质或苯酚
+slightly below normal (1.8)	чуть ниже нормы (1,8)	略低于正常值（1.8）
+above 2.05 — looks like RNA	выше 2,05: похоже на РНК	高于 2.05：可能是 RNA
+A multiple alignment needs at least two sequences, given: {0}	Для множественного выравнивания нужны хотя бы две последовательности, дано: {0}	多序列比对至少需要两条序列，当前：{0}
+Sequence “{0}” is empty	Последовательность «{0}» пустая	序列“{0}”为空
+Sequence “{0}” of length {1} nt is longer than the limit {2} nt: such molecules are compared by other means	Последовательность «{0}» длиной {1} нт больше предела {2} нт: такие молекулы сравнивают другими способами	序列“{0}”长 {1} nt，超过上限 {2} nt：此类分子需用其他方法比较
+Sequence “{0}” contains “-”: remove gaps before aligning	В последовательности «{0}» есть «-»: уберите пропуски перед выравниванием	序列“{0}”含有“-”：比对前请去除空位
+The alignment grew to {0} columns and does not fit the limit {1} nt	Выравнивание выросло до {0} столбцов и не укладывается в предел {1} нт	比对已增至 {0} 列，超出上限 {1} nt
+Alignment stopped	Выравнивание остановлено	比对已停止
+Annealing Tm {0} °C outside the window {1}–{2} °C — change the arm length	Tm отжига {0} °C вне окна {1}–{2} °C: измените длину плеча	退火 Tm {0} °C 超出 {1}–{2} °C：请调整臂长
+an insertion of {0} nt in overlapping primers — such long insertions are better made with the back-to-back scheme	вставка {0} нт в перекрывающихся праймерах: такие длинные вставки лучше делать по схеме «спина к спине»	在重叠引物中插入 {0} nt：如此长的插入更适合用背靠背方案
+the primers overlap completely (this is how the scheme works) — dimer ΔG {0} kcal/mol; if the reaction fails, use the back-to-back scheme	праймеры перекрываются целиком (так устроена схема), димер ΔG {0} ккал/моль; если реакция не идёт, возьмите схему «спина к спине»	引物完全重叠（该方案本就如此），二聚体 ΔG {0} kcal/mol；若反应失败，请改用背靠背方案
+Tm of the {0} primer {1} °C outside the window — change the arm length	Tm праймера {0} — {1} °C, вне окна: измените длину плеча	引物 {0} 的 Tm 为 {1} °C，超出范围：请调整臂长
+Primer Tm differ by {0} °C	Tm праймеров различаются на {0} °C	两条引物的 Tm 相差 {0} °C
+the product is linear: before transformation phosphorylate the ends (kinase) and ligate them	продукт линейный: перед трансформацией фосфорилируйте концы (киназой) и лигируйте их	产物为线性：转化前请将末端磷酸化（激酶）并连接
+pair dimer with the 3'-end ΔG {0} kcal/mol — risk of primer dimers	димер пары с 3'-концом ΔG {0} ккал/моль: риск праймер-димеров	引物对 3' 端二聚体 ΔG {0} kcal/mol：有形成引物二聚体的风险
+overlap {0} bp with “{1}” is already in the fragment — no tail needed	перекрытие {0} п.н. с «{1}» уже есть во фрагменте, хвост не нужен	片段中已有与“{1}”的 {0} bp 重叠，无需加尾
+overlap {0} bp with “{1}”	перекрытие {0} п.н. с «{1}»	与“{1}”重叠 {0} bp
+site {0}, overhang {1} / {2}	сайт {0}, выступ {1} / {2}	位点 {0}，突出端 {1} / {2}
+SOE outer F	SOE внешний F	SOE 外侧 F
+SOE outer R	SOE внешний R	SOE 外侧 R
+Overlap PCR (SOE): {0}	ПЦР с перекрытием (SOE): {0}	重叠 PCR（SOE）：{0}
+weak overlap: Tm {0} °C below {1} °C	слабое перекрытие: Tm {0} °C ниже {1} °C	重叠过弱：Tm {0} °C 低于 {1} °C
+overlap too strong: Tm {0} °C above {1} °C — it can be shortened	перекрытие слишком прочное: Tm {0} °C выше {1} °C, его можно укоротить	重叠过强：Tm {0} °C 高于 {1} °C，可以缩短
+Tm of the overlap is not defined	Tm перекрытия не определена	重叠的 Tm 无法确定
+GC of the overlap {0}% outside {1}–{2}%	GC перекрытия {0}% вне {1}–{2}%	重叠的 GC {0}% 超出 {1}–{2}%
+Annealing Tm of the inner primers differ by {0} °C	Tm отжига внутренних праймеров различаются на {0} °C	内侧引物的退火 Tm 相差 {0} °C
+a run in the overlap of {0} identical bases	в перекрытии {0} одинаковых оснований подряд	重叠中有连续 {0} 个相同碱基
+the overlap anneals in the product at {0} places (PCR.sites) — it is not unique, take another length or move the junction	перекрытие садится на продукт в {0} местах (PCR.sites): оно не уникально, возьмите другую длину или сдвиньте стык	重叠在产物上有 {0} 个结合位置（PCR.sites）：不唯一，请改变长度或移动连接处
+the fragments already overlap by {0} bp — no tails needed, ordinary primers, one homology in the product	фрагменты уже перекрываются на {0} п.н.: хвосты не нужны, обычные праймеры, одна гомология в продукте	片段已重叠 {0} bp：无需加尾，用普通引物即可，产物中只有一份同源区
+Second round: mix the amplicons ({0}) and run PCR with the outer primers “{1}” and “{2}”.	Второй раунд: смешайте ампликоны ({0}) и проведите ПЦР с внешними праймерами «{1}» и «{2}».	第二轮：混合扩增子（{0}），用外侧引物“{1}”和“{2}”进行 PCR。
+the outer primers do not give a single product of the right length — check where they anneal	внешние праймеры не дают единственного продукта нужной длины: проверьте, где они садятся	外侧引物未产生长度正确的唯一产物：请检查其结合位置
+Tm {0} °C outside 52–65 °C	Tm {0} °C вне 52–65 °C	Tm {0} °C 超出 52–65 °C
+mismatches with the template lower the Tm by {0} °C — choose the annealing in the first cycles by this Tm	несовпадения с матрицей снижают Tm на {0} °C: отжиг в первых циклах выбирайте по этой Tm	与模板的错配使 Tm 降低 {0} °C：前几个循环的退火温度请按此 Tm 选择
+hairpin: stem {0} bp, loop {1} nt, ΔG {2} kcal/mol, Tm {3} °C{4}	шпилька: стебель {0} п.н., петля {1} нт, ΔG {2} ккал/моль, Tm {3} °C{4}	发夹：茎 {0} bp，环 {1} nt，ΔG {2} kcal/mol，Tm {3} °C{4}
+— blocked: 3'-end	— закрыт 3'-конец	— 3' 端被封闭
+contains N: Tm is the mean over base variants, the spread in brackets	есть N: Tm дана средняя по вариантам оснований, разброс в скобках	含 N：Tm 为各碱基变体的平均值，括号内为范围
+GC {0}% outside 40–60%	GC {0}% вне 40–60%	GC {0}% 超出 40–60%
+dimer with the 3'-end: {0} pairs, ΔG {1} kcal/mol — risk of primer dimers	димер с 3'-концом: {0} пар, ΔG {1} ккал/моль, риск праймер-димеров	3' 端二聚体：{0} 对，ΔG {1} kcal/mol，有形成引物二聚体的风险
+self-dimer: {0} pairs, ΔG {1} kcal/mol	самодимер: {0} пар, ΔG {1} ккал/моль	自身二聚体：{0} 对，ΔG {1} kcal/mol
+at the 3'-end {0} G/C of 5 — risk of false priming	на 3'-конце {0} G/C из 5: риск ложной посадки	3' 端 5 个碱基中有 {0} 个 G/C：有错配引发的风险
+3'-end too stable (ΔG −{0} kcal/mol)	3'-конец слишком прочный (ΔG −{0} ккал/моль)	3' 端过于稳定（ΔG −{0} kcal/mol）
+Tm {0} °C outside {1}–{2}	Tm {0} °C вне {1}–{2}	Tm {0} °C 超出 {1}–{2}
+at the 3'-end is not G/C	на 3'-конце не G/C	3' 端不是 G/C
+dimer with the 3'-end ΔG {0}	димер с 3'-концом ΔG {0}	3' 端二聚体 ΔG {0}
+self-dimer ΔG {0}	самодимер ΔG {0}	自身二聚体 ΔG {0}
+pair dimer with the 3'-end ΔG {0}	димер пары с 3'-концом ΔG {0}	引物对 3' 端二聚体 ΔG {0}
+pair dimer ΔG {0}	димер пары ΔG {0}	引物对二聚体 ΔG {0}
+the primer names match: pairs are taken in order	имена праймеров совпадают: пары взяты по порядку	引物名称相同：按顺序配对
+the side is not visible in every name: pairs are taken in order	сторона видна не в каждом имени: пары взяты по порядку	并非每个名称都能看出方向：按顺序配对
+primers left without a pair: {0}	праймеры без пары: {0}	未配对的引物：{0}
+Cumulative GC skew	Накопленный GC-перекос	累积 GC 偏斜
+dimer with the 3'-end ΔG {0} kcal/mol	димер с 3'-концом ΔG {0} ккал/моль	3' 端二聚体 ΔG {0} kcal/mol
+self-dimer ΔG {0} kcal/mol	самодимер ΔG {0} ккал/моль	自身二聚体 ΔG {0} kcal/mol
+hairpin ΔG {0} kcal/mol	шпилька ΔG {0} ккал/моль	发夹 ΔG {0} kcal/mol
+pair dimer with the 3'-end ΔG {0} kcal/mol	димер пары с 3'-концом ΔG {0} ккал/моль	引物对 3' 端二聚体 ΔG {0} kcal/mol
+pair dimer ΔG {0} kcal/mol	димер пары ΔG {0} ккал/моль	引物对二聚体 ΔG {0} kcal/mol
+the pair gives {0} on the molecule ({1} bp) — the signal will not come only from the intended one	пара даёт на молекуле {0} ({1} п.н.): сигнал будет не только от нужного продукта	该引物对在分子上产生 {0}（{1} bp）：信号不会只来自目标产物
+the annealing check did not find the expected product {0} bp	проверка посадки не нашла ожидаемый продукт {0} п.н.	退火检查未找到预期的 {0} bp 产物
+G more than C ({0} versus {1})	G больше, чем C ({0} против {1})	G 多于 C（{0} 对 {1}）
+unknown parameter set “{0}”; known sets: “{1}” (the DNA set is given by the method rnafold.dnaSantaLucia2004)	неизвестный набор параметров «{0}»; известные наборы: «{1}» (набор для ДНК даёт метод rnafold.dnaSantaLucia2004)	未知参数集“{0}”；已知参数集：“{1}”（DNA 参数集由方法 rnafold.dnaSantaLucia2004 提供）
+unknown set {0}	неизвестный набор {0}	未知参数集 {0}
+set {0} not found	набор {0} не найден	未找到参数集 {0}
+parameter set number {0} was never sent to the core (or the core restarted): send the whole set	набор параметров номер {0} в ядро не передавался (или ядро перезапущено): передайте набор целиком	参数集 {0} 从未发送给核心（或核心已重启）：请发送完整参数集
+the set’s tables have wrong sizes: the calculation did not start	размеры таблиц набора неверны: расчёт не запущен	参数集表格尺寸不正确：计算未启动
+Helix ends in multiloops and the exterior loop follow a simplified rule (as RNAfold -d2); there is no coaxial stacking. Hence the multiloop per-helix term is −0.9, as in such a model (Mathews et al. 2004; RNAfold).	Концы спиралей в мультипетлях и во внешней петле считаются по упрощённому правилу (как RNAfold -d2), коаксиального стэкинга нет. Поэтому штраф мультипетли на спираль равен −0,9, как в такой модели (Mathews et al. 2004; RNAfold).	多分支环和外环中的螺旋末端采用简化规则（同 RNAfold -d2），不含同轴堆积。因此多分支环的每螺旋项为 −0.9，与该模型一致（Mathews et al. 2004；RNAfold）。
+Not applied from the set: the bonuses and penalties for a hairpin loop with a G·U pair after two Gs, for all-C loops, for a bulged C next to a C, for the number of bulge positions, and for multiloop asymmetry and strain.	Из набора не применяются: поправки для шпильки с парой G·U после двух G, для петель из одних C, для выпяченного C рядом с C, для числа положений выпячивания, для асимметрии и напряжения мультипетли.	参数集中未采用的项：两个 G 后接 G·U 对的发夹环、全 C 环、与 C 相邻的凸起 C、凸起位置数，以及多分支环不对称性和张力的加分与罚分。
+1×1 and 1×2 internal loops with a letter other than A, C, G, U do not form; a 2×2 loop with such a letter uses the general formula.	Внутренние петли 1×1 и 1×2 с буквой кроме A, C, G, U не образуются; петля 2×2 с такой буквой считается по общей формуле.	含有 A、C、G、U 以外字母的 1×1 和 1×2 内环不会形成；含此类字母的 2×2 环使用通用公式。
+The tables are precise to 0.1 kcal/mol; 37 °C and 1 M NaCl only: no ΔH, ΔS or salt correction.	Точность таблиц 0,1 ккал/моль; только 37 °C и 1 М NaCl: без ΔH, ΔS и поправки на соль.	表格精度为 0.1 kcal/mol；仅适用于 37 °C 和 1 M NaCl：无 ΔH、ΔS 及盐校正。
+Check: with this set ΔG was compared with ViennaRNA 2.8.0 (RNAfold -d2) on 9592 sequences (ArchiveII 3966, bpRNA-new 5401, random 225); agreement within 0.005 kcal/mol for 100 %, 99.85 % and 100 %. Exceptions: sequences with letters other than A, C, G, U (the rules near N differ) and loops longer than 30 nt (different rounding, up to 0.01 kcal/mol). Programs that include coaxial stacking and the set’s other corrections cannot be expected to agree: they use another model.	Проверка: с этим набором ΔG сравнивали с ViennaRNA 2.8.0 (RNAfold -d2) на 9592 последовательностях (ArchiveII 3966, bpRNA-new 5401, случайные 225); совпадение в пределах 0,005 ккал/моль у 100 %, 99,85 % и 100 %. Исключения: последовательности с буквами кроме A, C, G, U (рядом с N правила другие) и петли длиннее 30 нт (другое округление, до 0,01 ккал/моль). С программами, где есть коаксиальный стэкинг и другие поправки набора, совпадения ждать нельзя: у них другая модель.	核对：使用该参数集在 9592 条序列（ArchiveII 3966、bpRNA-new 5401、随机 225）上与 ViennaRNA 2.8.0（RNAfold -d2）比较 ΔG；差异在 0.005 kcal/mol 以内的比例为 100 %、99.85 % 和 100 %。例外：含 A、C、G、U 以外字母的序列（N 附近规则不同）和长于 30 nt 的环（舍入不同，最多 0.01 kcal/mol）。包含同轴堆积及参数集其他校正的程序使用不同模型，结果不会一致。
+SantaLucia & Hicks (2004) Annu Rev Biophys Biomol Struct 33:415 — the tables of Thermo.swift, Folding.swift, FoldParameters.swift	SantaLucia & Hicks (2004) Annu Rev Biophys Biomol Struct 33:415, таблицы Thermo.swift, Folding.swift, FoldParameters.swift	SantaLucia & Hicks (2004) Annu Rev Biophys Biomol Struct 33:415，Thermo.swift、Folding.swift、FoldParameters.swift 中的表格
+SantaLucia & Hicks 2004 (DNA, no branching)	SantaLucia & Hicks 2004 (ДНК, без ветвления)	SantaLucia & Hicks 2004（DNA，无分支）
+The DNA tables have no multiloop parameters: branched structures are not considered.	В таблицах для ДНК нет параметров мультипетли: разветвлённые структуры не рассматриваются.	DNA 表格没有多分支环参数：不考虑分支结构。
+SantaLucia & Hicks 2004 (DNA) with multiloop parameters supplied	SantaLucia & Hicks 2004 (ДНК) с заданными параметрами мультипетли	SantaLucia & Hicks 2004（DNA），附加多分支环参数
+The multiloop parameters are not from the DNA tables but supplied by the caller: energies of branched structures are approximate.	Параметры мультипетли взяты не из таблиц для ДНК, а заданы при вызове: энергии разветвлённых структур приблизительны.	多分支环参数并非来自 DNA 表格，而是由调用方提供：分支结构的能量为近似值。
+Measured tandem mismatches (tandem G·T) and a single mismatch with N are not taken into account.	Измеренные двойные несовпадения (G·T подряд) и одиночное несовпадение с N не учитываются.	未考虑实测的串联错配（串联 G·T）以及与 N 的单个错配。
+This is not a sequencer file in ABIF format (.ab1)	Это не файл секвенатора в формате ABIF (.ab1)	这不是 ABIF 格式（.ab1）的测序仪文件
+The .ab1 file is damaged: {0}	Файл .ab1 повреждён: {0}	.ab1 文件已损坏：{0}
+directory beyond the end of the file	каталог выходит за конец файла	目录超出文件末尾
+no called bases (PBAS): this is a fragment-analysis file, not a sequencing read	нет прочитанных оснований (PBAS): это файл фрагментного анализа, а не прочтение	没有识别的碱基（PBAS）：这是片段分析文件，而非测序读段
+no called bases (PBAS)	нет прочитанных оснований (PBAS)	没有识别的碱基（PBAS）
+The file is cut short: LOCUS declares {0} bp, but read {1}	Файл обрезан: в LOCUS указано {0} п.н., а прочитано {1}	文件不完整：LOCUS 声明 {0} bp，但只读到 {1}
+Does not look like a sequence: {0}	Не похоже на последовательность: {0}	看起来不是序列：{0}
+Cannot parse the feature location: {0}	Не удалось разобрать положение элемента: {0}	无法解析元件位置：{0}
+Cannot open the file {0}: {1}	Не удалось открыть файл {0}: {1}	无法打开文件 {0}：{1}
+Cannot write the file {0}: {1}	Не удалось записать файл {0}: {1}	无法写入文件 {0}：{1}
+no FASTA header and no nucleotide letters: {0}	нет заголовка FASTA и нет букв нуклеотидов: {0}	没有 FASTA 标题，也没有核苷酸字母：{0}
+the letter “{0}” on line {1} — is not an IUPAC nucleotide code; looks like a protein sequence, and the editor stores DNA only: {2}	буква «{0}» в строке {1} не входит в коды нуклеотидов IUPAC; похоже на белок, а редактор хранит только ДНК: {2}	第 {1} 行的字母“{0}”不是 IUPAC 核苷酸代码；看起来是蛋白质序列，而编辑器只存储 DNA：{2}
+anneals to the molecule more than once	садится на молекулу больше одного раза	在分子上有多个结合位置
+ambiguous bases	неоднозначные основания	简并碱基
+Tm out of tolerance	Tm вне допуска	Tm 超出容差
+GC out of range	GC вне диапазона	GC 超出范围
+single-base run	повтор одного основания	单碱基连续重复
+dimer with the 3'-end	димер с 3'-концом	3' 端二聚体
+another design remark	другое замечание к праймеру	其他设计提示
+no acceptable primer	подходящего праймера нет	没有合适的引物
+overlap smaller than requested	перекрытие меньше заданного	重叠小于要求
+edge of a linear molecule	край линейной молекулы	线性分子的边缘

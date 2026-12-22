@@ -1,0 +1,41 @@
+the files in the project folder	файлы в папке проекта	项目文件夹中的文件
+a molecule: length, topology, GC and its features	молекула: длина, топология, GC и её элементи	分子：长度、拓扑、GC 及其特征
+the bases of a region, either strand	основания участка, любая цепь	区域的碱基，任一条链
+where enzymes cut, by cut count or supplier	где режут ферменты, по числу разрезов или поставщику	酶切位置，按切点数或供应商
+fragments and ends for a set of enzymes	фрагменты и концы для набора ферментов	一组酶的片段与末端
+a primer pair for a region, with tails	пара праймеров для участка, с хвостами	区域的引物对，可带尾
+Tm, GC, hairpin, dimers, binding sites	Tm, GC, шпилька, димеры, места посадки	Tm、GC、发夹、二聚体、结合位点
+the products of a primer pair	продукты пары праймеров	引物对的产物
+guides with PAM, score and off-targets	гиды с PAM, оценкой и посторонними мишенями	向导及其 PAM、评分和脱靶
+known elements found by the GCLab library	известные элементы из библиотеки GCLab	GCLab 库识别的已知元件
+open reading frames	открытые рамки считывания	开放阅读框
+a motif in bases or amino acids	мотив в основаниях или аминокислотах	碱基或氨基酸基序
+a CDS translated, with protein properties	трансляция CDS со свойствами белка	CDS 翻译及蛋白性质
+an enzyme in REBASE	фермент в REBASE	REBASE 中的酶
+reverse complement, GC, Tm, mass	обратный комплемент, GC, Tm, масса	反向互补、GC、Tm、质量
+writes a new sequence into the folder	записывает новую последовательность в папку	将新序列写入文件夹
+{0} copied	{0} скопировано	{0} 已复制
+Connect to an AI assistant	Подключить к ИИ-ассистенту	连接 AI 助手
+GCLab can work as a tool for AI assistants that support the Model Context Protocol (MCP). Once it is connected, you can ask the assistant in plain words — “find the enzymes that cut pUC19 once and design primers for the insert” — and it calls GCLab for the answer, so the numbers are the ones you see here.	GCLab может работать инструментом для ИИ-ассистентов, которые поддерживают Model Context Protocol (MCP). После подключения можно попросить ассистента обычными словами: «найди ферменты, которые режут pUC19 один раз, и подбери праймеры для вставки», и он обратится за ответом к GCLab, так что числа будут те же, что вы видите здесь.	GCLab 可作为支持模型上下文协议（MCP）的 AI 助手的工具。连接后，您可以用自然语言请求，例如“找出在 pUC19 上只切一次的酶，并为插入片段设计引物”，助手会调用 GCLab 求解，因此结果与您在此看到的一致。
+Copy the settings below.	Скопируйте настройки ниже.	复制下方设置。
+Paste them into your AI app, where it keeps its MCP servers (often called Connectors, MCP servers or Tools).	Вставьте их в своё ИИ-приложение, туда, где хранятся его MCP-серверы (часто раздел называется Connectors, MCP servers или Tools).	粘贴到您的 AI 应用中存放 MCP 服务器的位置（常称为 Connectors、MCP servers 或 Tools）。
+Restart that app: assistants read this file only when they start.	Перезапустите это приложение: ассистенты читают этот файл только при запуске.	重启该应用：助手仅在启动时读取此文件。
+Copy settings	Скопировать настройки	复制设置
+Path	Путь	路径
+Copy the path to GCLab	Скопировать путь к GCLab	复制 GCLab 路径
+Project folder the assistant will read:	Папка проекта, которую будет читать ассистент:	助手将读取的项目文件夹：
+Preparing the settings…	Готовлю настройки…	正在准备设置…
+Open GCLab as an application to connect an assistant: the browser version has no program for the assistant to start.	Чтобы подключить ассистента, откройте GCLab как приложение: в браузерной версии нет программы, которую он мог бы запустить.	要连接助手，请以应用程序形式打开 GCLab：浏览器版没有可供助手启动的程序。
+What the assistant can do	Что умеет ассистент	助手能做什么
+What to expect	Чего ожидать	注意事项
+Your sequences go to the assistant.	Ваши последовательности уходят ассистенту.	您的序列会发送给助手。
+Everything it reads through GCLab it sends to its provider. With an online assistant, do not use it for sequences you cannot share.	Всё, что он читает через GCLab, он отправляет своему провайдеру. С онлайн-ассистентом не используйте это для последовательностей, которыми нельзя делиться.	助手通过 GCLab 读取的内容都会发送给其服务商。使用在线助手时，请勿处理不可共享的序列。
+Restart the AI app	Перезапустите ИИ-приложение	重启 AI 应用
+after adding or changing these settings, and again after you install a new version of GCLab.	после добавления или изменения этих настроек и ещё раз после установки новой версии GCLab.	（添加或更改这些设置后，以及安装新版 GCLab 后）。
+The assistant works beside this window, not inside it.	Ассистент работает рядом с этим окном, а не внутри него.	助手在此窗口之外运行，而非其中。
+It starts its own copy of GCLab, so what it does is not shown here: open or reopen a file to see a change it made.	Он запускает свою копию GCLab, поэтому его действия здесь не видны: чтобы увидеть изменения, откройте файл заново.	它会启动自己的 GCLab 副本，因此其操作不在此显示：打开或重新打开文件即可看到更改。
+It never edits your files.	Он никогда не меняет ваши файлы.	它不会编辑您的文件。
+The assistant can read everything in the project folder and write new files; changing or deleting what is there is left to you.	Ассистент может читать всё в папке проекта и записывать новые файлы; изменять и удалять то, что там есть, остаётся за вами.	助手可读取项目文件夹中的全部内容并写入新文件；更改或删除现有内容由您自己完成。
+Only the project folder.	Только папка проекта.	仅限项目文件夹。
+Files elsewhere are reached only if the assistant is given a full path.	До файлов в других местах он доберётся, только если дать ему полный путь.	只有提供完整路径时，助手才能访问其他位置的文件。
+An assistant can misread an answer or call the wrong tool. Check anything that matters before you order primers.	Ассистент может неверно понять ответ или вызвать не тот инструмент. Всё важное проверяйте до заказа праймеров.	助手可能误读结果或调用错误的工具。订购引物前请核对重要内容。

@@ -107,7 +107,7 @@ const initialActive: string = (() => { const a = stored('gc.activeSet', initialS
 let state: AppState = {
   folder: null,
   tree: [],
-  side: stored('gc.side', true),
+  side: isWeb && innerWidth < 820 ? false : stored('gc.side', true), // on a phone the map needs the whole width
   docs: [],
   doc: null,
   tab: isWeb ? 'map' : stored<TabId>('gc.tab', 'map'),

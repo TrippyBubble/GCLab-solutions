@@ -1,0 +1,38 @@
+feature	features	элемент	элемента	элементов	个特征
+Feature added	Features added	элемент добавлен	элемента добавлено	элементов добавлено	个特征已添加
+fragment	fragments	фрагмент	фрагмента	фрагментов	个片段
+Fragment	Fragments	фрагмент	фрагмента	фрагментов	个片段
+Junction	Junctions	стык	стыка	стыков	个接点
+difference	differences	отличие	отличия	отличий	处差异
+discrepancy	discrepancies	расхождение	расхождения	расхождений	处差异
+frame	frames	рамка	рамки	рамок	个阅读框
+gap	gaps	пробел	пробела	пробелов	处缺口
+gene	genes	ген	гена	генов	个基因
+guide	guides	гид	гида	гидов	个向导
+hit	hits	находка	находки	находок	处命中
+internal stop codon	internal stop codons	внутренний стоп-кодон	внутренних стоп-кодона	внутренних стоп-кодонов	个内部终止密码子
+mismatch	mismatches	несовпадение	несовпадения	несовпадений	处错配
+model	models	модель	модели	моделей	个模型
+nucleotide	nucleotides	нуклеотид	нуклеотида	нуклеотидов	个核苷酸
+option	options	вариант	варианта	вариантов	个方案
+product	products	продукт	продукта	продуктов	个产物
+read	reads	прочтение	прочтения	прочтений	条读段
+region	regions	участок	участка	участков	个区域
+remark	remarks	замечание	замечания	замечаний	条备注
+removed site	removed sites	убранный сайт	убранных сайта	убранных сайтов	个已去除位点
+site	sites	сайт	сайта	сайтов	个位点
+structure	structures	структура	структуры	структур	个结构
+unrecognised residue	unrecognised residues	нераспознанный остаток	нераспознанных остатка	нераспознанных остатков	个未识别残基
+window	windows	окно	окна	окон	个窗口
+place	places	место	места	мест	处
+codon	codons	кодон	кодона	кодонов	个密码子
+molecule	molecules	молекула	молекулы	молекул	个分子
+file	files	файл	файла	файлов	个文件
+sequence	sequences	последовательность	последовательности	последовательностей	条序列
+primer	primers	праймер	праймера	праймеров	条引物
+enzyme	enzymes	фермент	фермента	ферментов	种酶
+pair	pairs	пара	пары	пар	对
+bp	bp	п.н.	п.н.	п.н.	bp
+kb	kb	т.п.н.	т.п.н.	т.п.н.	kb
+nt	nt	нт	нт	нт	nt
+aa	aa	а.о.	а.о.	а.о.	aa

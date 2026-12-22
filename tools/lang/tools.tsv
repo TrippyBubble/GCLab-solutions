@@ -1,0 +1,78 @@
+Copy	Копировать	复制
+Copied	Скопировано	已复制
+Create file	Создать файл	创建文件
+New sequence in the project folder	Новая последовательность в папке проекта	项目文件夹中的新序列
+Choose a molecule…	Выбрать молекулу…	选择分子…
+{0} (open)	{0} (открыта)	{0}（已打开）
+The file has no sequence	В файле нет последовательности	文件中没有序列
+Open a sequence	Откройте последовательность	打开序列
+Choose a file in the list on the left or create a new one.	Выберите файл в списке слева или создайте новый.	在左侧列表中选择文件，或新建一个。
+Feature added	Элемент добавлен	已添加特征
+Features added	Элементи добавлены	已添加特征
+Find elements	Найти элементы	查找元件
+The core searches the molecule for known elements: promoters, terminators, origins, resistance genes, tags. The database is built from annotated GenBank records	Ядро ищет в молекуле известные элементы: промоторы, терминаторы, точки начала репликации, гены устойчивости, теги. База собрана из размеченных записей GenBank	核心在分子中搜索已知元件：启动子、终止子、复制起点、抗性基因、标签。数据库由带注释的 GenBank 记录构建
+: {0} elements	: элементов {0}	：{0} 个元件
+Identity at least	Сходство не ниже	一致性不低于
+New only	Только новые	仅新元件
+Do not show what is already annotated at this place	Не показывать то, что на этом месте уже размечено	不显示此处已注释的内容
+Already annotated at this place	На этом месте уже размечено	此处已注释
+hidden	скрыто	已隐藏
+Add the checked (	Добавить отмеченные (	添加勾选项（
+Finding known elements	Ищем известные элементы	正在查找已知元件
+Everything found is already annotated in the record. Turn off “New only” to see all.	Всё найденное уже размечено в записи. Выключите «Только новые», чтобы увидеть всё.	找到的内容均已在记录中注释。关闭“仅新元件”可查看全部。
+No known elements found. Try lowering the identity threshold.	Известных элементов не найдено. Попробуйте снизить порог сходства.	未找到已知元件。请尝试降低一致性阈值。
+Found by protein: the gene is a homologue of the database entry	Найдено через белок: ген гомологичен записи базы	通过蛋白找到：该基因是数据库条目的同源物
+by protein	через белок	通过蛋白
+Only part of the element matched	Совпала только часть элемента	仅元件的一部分匹配
+partial	частично	部分
+The element matched with an insertion or deletion	Элемент совпал со вставкой или делецией	元件匹配但含插入或缺失
+with gaps	с пропусками	含空位
+Protein search modes	Режимы белкового поиска	蛋白搜索模式
+Change in Settings → Annotation	Изменить в «Настройки → Разметка»	在“设置 → 注释”中更改
+Protein search speed	Скорость белкового поиска	蛋白搜索速度
+Hits missed (of	Пропущено находок (из	漏检匹配（共
+Missed hits: protein identity	Пропущенные: сходство белка	漏检项：蛋白一致性
+False hits on shuffled DNA	Ложные находки на перемешанной ДНК	打乱 DNA 上的假阳性
+· in use	· используется	· 使用中
+No comparison with other annotation programs (pLannotate, SnapGene) has been run yet, so none is shown.	Сравнение с другими программами разметки (pLannotate, SnapGene) в этом окне не показано.	此窗口未显示与其他注释程序（pLannotate、SnapGene）的比较。
+the sequences are too long for a full comparison (up to {0} bp each)	последовательности слишком длинные для полного сравнения (до {0} п.н. каждая)	序列过长，无法完整比较（每条最多 {0} bp）
+Comparison with another sequence	Сравнение с другой последовательностью	与另一序列比较
+Compare	Сравнить	比较
+Aligns this molecule with the chosen one as a whole and shows every difference: substitutions, insertions and deletions.	Выравнивает эту молекулу с выбранной целиком и показывает каждое отличие: замены, вставки и делеции.	将此分子与所选分子整体比对，并显示每处差异：替换、插入和缺失。
+With	С чем	与
+Comparing the sequences	Сравниваем последовательности	正在比较序列
+Alignment length	Длина выравнивания	比对长度
+Second molecule	Вторая молекула	第二个分子
+reverse complement	обратно-комплементарная	反向互补
+The sequences are identical.	Последовательности одинаковы.	序列相同。
+Showing the first 200 differences of	Показаны первые 200 отличий из	显示前 200 处差异，共
+Calculators	Калькуляторы	计算器
+Mass ↔ amount	Масса ↔ количество	质量 ↔ 物质的量
+Length (of this molecule)	Длина (этой молекулы)	长度（此分子）
+Double-stranded	Двуцепочечная	双链
+Amount	Количество	物质的量
+Molecules	Молекул	分子数
+Length not set: using the open molecule “	Длина не задана: берём открытую молекулу «	未设置长度：使用当前分子“
+How much insert to take for the vector	Сколько вставки взять на вектор	载体所需插入片段的量
+Vector length	Длина вектора	载体长度
+Insert length	Длина вставки	插入片段长度
+Insert : vector	Вставка : вектор	插入片段 : 载体
+Insert	Вставка	插入片段
+In picomoles	В пикомолях	以皮摩尔计
+Molar ratio	Мольное соотношение	摩尔比
+:1. For blunt ends 1:1 is usual, for sticky ends 3:1.	:1. Для тупых концов обычно 1:1, для липких 3:1.	:1。平末端通常 1:1，黏性末端 3:1。
+Dilution and dissolving	Разведение и растворение	稀释与溶解
+Stock	Исходный раствор	母液
+Needed	Нужно	所需
+Volume	Объём	体积
+the needed concentration is above the stock	нужная концентрация выше исходной	所需浓度高于母液
+Add buffer	Добавить буфера	加入缓冲液
+Dry oligonucleotide	Сухой олигонуклеотид	干粉寡核苷酸
+Buffer up to {0} µM	Буфера до {0} мкМ	加缓冲液至 {0} µM
+Concentration from absorbance	Концентрация по поглощению	由吸光度计算浓度
+Dilution	Разведение	稀释
+Coefficient	Коэффициент	系数
+ng/µl per A₂₆₀ unit — for	нг/мкл на единицу A₂₆₀ — для	ng/µl 每 A₂₆₀ 单位 — 适用于
+DNA.	ДНК.	DNA。
+Purity: {0}	Чистота: {0}	纯度：{0}
+All numbers are calculated by the GCLab core (labMath); the interface recalculates nothing.	Все числа считает ядро GCLab (labMath); интерфейс ничего не пересчитывает.	所有数值由 GCLab 核心（labMath）计算；界面不做任何重新计算。

@@ -10,14 +10,14 @@ Ring	Кольцо	环形
 Line	Линия	线性
 Sequence	Последовательность	序列
 Edit	Правка	编辑
-Features	Признаки	特征
+Features	Элементи	特征
 Saved	Сохранено	已保存
 circular	кольцевая	环状
 linear	линейная	线性
 Local folders	Папки	本地文件夹
 Reset	Сброс	重置
 Search: name, type, tag	Поиск: имя, тип, тег	搜索：名称、类型、标签
-Click a feature to see its details here	Нажмите на признак, и здесь появятся подробности	点击特征，此处显示详情
+Click a feature to see its details here	Нажмите на элемент, и здесь появятся подробности	点击特征，此处显示详情
 Unique (6+ cutters)	Уникальные (от 6 п.н.)	单切酶（≥6 bp）
 Settings	Настройки	设置
 About	О программе	关于

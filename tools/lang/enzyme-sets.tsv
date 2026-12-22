@@ -1,0 +1,38 @@
+Save the checked enzymes as a set	Сохранить отмеченные ферменты как набор	将勾选的酶保存为集合
+{0} enzymes	{0} ферментов	{0} 种酶
+New set	Новый набор	新集合
+Save	Сохранить	保存
+Set “{0}” saved: {1} enzymes	Набор «{0}» сохранён: ферментов {1}	集合“{0}”已保存：{1} 种酶
+Enzyme set	Набор ферментов	酶集合
+Enzyme sets	Наборы ферментов	酶集合
+Hide	Скрыть	隐藏
+Enzyme sets…	Наборы ферментов…	酶集合…
+Which restriction sites to show	Какие сайты рестрикции показывать	显示哪些酶切位点
+Save the checked as a new set…	Сохранить отмеченные как новый набор…	将勾选项保存为新集合…
+Set	Набор	集合
+The checks below belong to this set; the map shows it when a set is chosen there	Отметки ниже относятся к этому набору; карта показывает его, когда там выбран набор	下方勾选属于此集合；图谱选择集合时会显示它
+Keep the enzymes checked now as a set of their own	Сохранить отмеченные сейчас ферменты отдельным набором	将当前勾选的酶保存为单独集合
+Save as set…	Сохранить как набор…	另存为集合…
+Copy of “{0}”	Копия «{0}»	“{0}”的副本
+New enzyme set	Новый набор ферментов	新酶集合
+{0} copy	{0}, копия	{0} 副本
+Create	Создать	创建
+Rename the set	Переименовать набор	重命名集合
+Rename	Переименовать	重命名
+Delete “{0}”?	Удалить «{0}»?	删除“{0}”？
+{0} enzymes. Other sets stay.	Ферментов: {0}. Другие наборы останутся.	{0} 种酶。其他集合保留。
+Delete	Удалить	删除
+The active set: Restriction checks it, the map shows it	Активный набор: «Рестрикция» отмечает его, карта показывает	当前集合：“酶切”勾选它，图谱显示它
+New	Новый	新建
+A new set with the same enzymes	Новый набор с теми же ферментами	包含相同酶的新集合
+Make active	Сделать активным	设为当前
+Rename…	Переименовать…	重命名…
+The last set cannot be deleted	Последний набор удалить нельзя	不能删除最后一个集合
+Empty. Tick enzymes in the list below.	Пусто. Отметьте ферменты в списке ниже.	空。请在下方列表中勾选酶。
+Remove {0}	Убрать {0}	移除 {0}
+Find an enzyme or a site	Найти фермент или сайт	查找酶或位点
+Popular	Популярные	常用
+All	Все	全部
+In the set	В наборе	集合中
+Nothing found.	Ничего не найдено.	未找到。
+Changes are kept at once. Enzymes ticked on Restriction → Sites go into the active set too.	Изменения сохраняются сразу. Ферменты, отмеченные на «Рестрикция → Сайты», тоже попадают в активный набор.	更改即时保存。在“酶切 → 位点”中勾选的酶也会加入当前集合。

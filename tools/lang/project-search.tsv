@@ -1,0 +1,67 @@
+Overview	Обзор	概览
+Motif	Мотив	基序
+Pair	Пара	引物对
+Enter a motif: DNA letters, IUPAC codes allowed (N, R, Y…).	Введите мотив: буквы ДНК, можно коды IUPAC (N, R, Y…).	输入基序：DNA 字母，可用 IUPAC 代码（N、R、Y…）。
+Enter amino acids in one-letter code, X allowed.	Введите аминокислоты однобуквенным кодом, можно X.	输入单字母氨基酸代码，可用 X。
+Enter a primer 5′→3′.	Введите праймер 5′→3′.	输入引物 5′→3′。
+Both primers of the pair are needed.	Нужны оба праймера пары.	需要引物对的两条引物。
+File Record Length Topology Features	Файл Запись Длина Топология Элементи	文件 记录 长度 拓扑 特征
+File Record Start End Strand Mismatches	Файл Запись Начало Конец Цепь Несовпадения	文件 记录 起点 终点 链 错配
+File Record Start End Strand Mismatches Tm dG37	Файл Запись Начало Конец Цепь Несовпадения Tm dG37	文件 记录 起点 终点 链 错配 Tm dG37
+File Record Product length Start End Forward Tm Reverse Tm	Файл Запись Длина продукта Начало Конец Tm прямого Tm обратного	文件 记录 产物长度 起点 终点 正向 Tm 反向 Tm
+No project folder chosen	Папка проекта не выбрана	未选择项目文件夹
+The search runs over the files of the project folder. Choose it in the list on the left.	Поиск идёт по файлам папки проекта. Выберите её в списке слева.	搜索在项目文件夹的文件中进行。请在左侧列表中选择。
+Project search	Поиск по проекту	项目搜索
+Limits	Пределы	限制
+Read the folder	Прочитать папку	读取文件夹
+folder:	папка:	文件夹：
+open:	открыто:	已打开：
+What is in the folder: every record of every file with its length, topology and number of features. Subfolders are included unless turned off in the limits.	Что лежит в папке: каждая запись каждого файла с длиной, топологией и числом элементов. Вложенные папки входят, если не выключены в пределах.	文件夹内容：每个文件的每条记录及其长度、拓扑和特征数。包含子文件夹，除非在限制中关闭。
+Motif, 5′→3′	Мотив, 5′→3′	基序，5′→3′
+e.g. GAATTC or GGNCC	например GAATTC или GGNCC	例如 GAATTC 或 GGNCC
+Mismatches, up to	Несовпадений, до	错配，最多
+Both strands	Обе цепи	两条链
+e.g. MKVLT or MXXLT	например MKVLT или MXXLT	例如 MKVLT 或 MXXLT
+Primer, 5′→3′	Праймер, 5′→3′	引物，5′→3′
+Forward, 5′→3′	Прямой, 5′→3′	正向，5′→3′
+Reverse, 5′→3′	Обратный, 5′→3′	反向，5′→3′
+Match from the 3′ end	Совпадение с 3′-конца	从 3′ 端匹配
+Product no longer than	Продукт не длиннее	产物不超过
+Tm under the shared conditions:	Tm при общих условиях:	共用条件下的 Tm：
+Walk limits	Пределы обхода	遍历限制
+Include subfolders	Вложенные папки	包含子文件夹
+All records of a file	Все записи файла	文件的所有记录
+Off: only the first record of a multi-record file is taken	Выключено: из файла с несколькими записями берётся только первая	关闭：多记录文件仅取第一条
+Files, up to	Файлов, до	文件数，最多
+Records in the folder, up to	Записей в папке, до	文件夹记录数，最多
+File no larger than	Файл не больше	单个文件不超过
+Total no larger than	Всего не больше	总计不超过
+Record no longer than	Запись не длиннее	记录不超过
+Hits per record	Находок на запись	每条记录匹配数
+Limits keep a search in a big folder from dragging on or eating memory. What did not fit is listed under the result.	Пределы не дают поиску в большой папке затянуться или съесть память. Что не вошло, перечислено под результатом.	限制可避免在大文件夹中搜索过久或占用过多内存。未包含的内容列在结果下方。
+Reading the folder	Читаем папку	正在读取文件夹
+Searching	Ищем	正在搜索
+No search yet	Поиска ещё не было	尚未搜索
+One query runs over all files in the folder: an overview, a motif, amino acids, primer binding sites or the products of a pair.	Один запрос проходит по всем файлам папки: обзор, мотив, аминокислоты, места посадки праймера или продукты пары.	一次查询遍历文件夹中的所有文件：概览、基序、氨基酸、引物结合位点或引物对产物。
+What was found	Что найдено	搜索结果
+Result as a table	Результат таблицей	结果表格
+Records	Записей	记录
+Total bases	Всего оснований	总碱基数
+Records with hits	Записей с находками	有匹配的记录
+Hits	Находок	匹配
+Files skipped	Пропущено файлов	跳过的文件
+records not looked through: {0}	не просмотрено записей: {0}	未检查的记录：{0}
+Folder contents	Содержимое папки	文件夹内容
+· record {0} of {1}	· запись {0} из {1}	· 记录 {0}，共 {1}
+Nothing found	Ничего не найдено	未找到
+Try another query or loosen the conditions: more mismatches, both strands, a shorter match from the 3′ end.	Попробуйте другой запрос или смягчите условия: больше несовпадений, обе цепи, короче совпадение с 3′-конца.	请尝试其他查询或放宽条件：更多错配、两条链、更短的 3′ 端匹配。
+frame	рамка	阅读框
+tail	хвост	尾
+Tm drop from mismatches in the duplex	Падение Tm из-за несовпадений в дуплексе	双链错配导致的 Tm 降低
+The primers swapped places: the reverse one gives the product as the forward	Праймеры поменялись местами: обратный даёт продукт как прямой	引物互换：反向引物以正向方式产生产物
+reversed	наоборот	已互换
+around the whole ring	через всё кольцо	环绕整个环
+Shown	Показано	显示
+: the hit limit per record.	: предел находок на запись.	：每条记录的匹配上限。
+Files skipped: {0}	Пропущено файлов: {0}	跳过的文件：{0}
+Showing the first 50.	Показаны первые 50.	显示前 50 个。

@@ -1,0 +1,17 @@
+What you were doing and what went wrong:	Что вы делали и что пошло не так:	您在做什么，出了什么问题：
+How to repeat it (step by step, if you can):	Как повторить (по шагам, если можете):	如何重现（如有可能请分步说明）：
+System: {0}	Система: {0}	系统：{0}
+Last error: {0}	Последняя ошибка: {0}	最近的错误：{0}
+GCLab {0}: error	GCLab {0}: ошибка	GCLab {0}：错误
+An email to {0}; the report text is also on the clipboard	Письмо на {0}; текст отчёта также в буфере обмена	发送邮件至 {0}；报告文本也已复制到剪贴板
+An email to {0}	Письмо на {0}	发送邮件至 {0}
+The mail program did not open. The report is copied: paste it into an email to {0}	Почтовая программа не открылась. Отчёт скопирован: вставьте его в письмо на {0}	邮件程序未打开。报告已复制：请粘贴到发给 {0} 的邮件中
+The mail program did not open. Write to {0}	Почтовая программа не открылась. Напишите на {0}	邮件程序未打开。请写信至 {0}
+Could not open GitHub: {0}	Не удалось открыть GitHub: {0}	无法打开 GitHub：{0}
+The report is copied. Email address: {0}	Отчёт скопирован. Адрес почты: {0}	报告已复制。邮箱地址：{0}
+Could not copy	Не удалось скопировать	无法复制
+Report a problem	Сообщить о проблеме	报告问题
+Write an email	Написать письмо	写邮件
+Open on GitHub	Открыть на GitHub	在 GitHub 上打开
+public	публично	公开
+Copy the report	Копировать отчёт	复制报告

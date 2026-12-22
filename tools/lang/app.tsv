@@ -1,0 +1,16 @@
+Map, linear view and sequence	Карта, линейный вид и последовательность	图谱、线性视图和序列
+Analysis: annotation, clones, alignment, profiles, RNA folding	Анализ: разметка, клоны, выравнивание, профили, укладка РНК	分析：注释、克隆、比对、图谱曲线、RNA 折叠
+Restriction: sites, buffers, methylation	Рестрикция: сайты, буферы, метилирование	酶切：位点、缓冲液、甲基化
+Primers and PCR, mutagenesis, qPCR	Праймеры и ПЦР, мутагенез, кПЦР	引物与 PCR、诱变、qPCR
+CRISPR: guide design	CRISPR: подбор гидов	CRISPR：向导设计
+Genes and protein: ORFs, gene finding, protein properties, codons	Гены и белок: рамки, поиск генов, свойства белка, кодоны	基因与蛋白：ORF、基因预测、蛋白性质、密码子
+Assembly: Gibson, ligation, Golden Gate, overlap PCR, strategy	Сборка: Гибсон, лигирование, Golden Gate, overlap-ПЦР, стратегия	组装：Gibson、连接、Golden Gate、重叠 PCR、策略
+Sequencing: reads and plan	Секвенирование: прочтения и план	测序：读段与方案
+Search across all project files	Поиск по всем файлам проекта	搜索项目中的所有文件
+Close Tab	Закрыть вкладку	关闭标签页
+Close Other Tabs	Закрыть остальные вкладки	关闭其他标签页
+Close	Закрыть	关闭
+Files	Файлы	文件
+New: plasmid, fragment, primer, NCBI record (⌘N)	Новое: плазмида, фрагмент, праймер, запись NCBI (⌘N)	新建：质粒、片段、引物、NCBI 记录（⌘N）
+Settings — have a look at what can be tuned	Настройки: посмотрите, что можно подстроить	设置：看看可以调整什么
+Drop the files to add them to the project folder	Отпустите файлы, чтобы добавить их в папку проекта	松开文件即可添加到项目文件夹

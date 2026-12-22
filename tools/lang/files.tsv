@@ -1,0 +1,53 @@
+Move “{0}” to the Trash?	Переместить «{0}» в Корзину?	将“{0}”移到废纸篓？
+It can be restored from the Trash.	Его можно вернуть из Корзины.	可从废纸篓恢复。
+Move to Trash	В Корзину	移到废纸篓
+New folder	Новая папка	新建文件夹
+Create here…	Создать здесь…	在此新建…
+Add files…	Добавить файлы…	添加文件…
+Open	Открыть	打开
+Duplicate	Дублировать	复制副本
+Move to Trash…	В Корзину…	移到废纸篓…
+empty	пусто	空
+Folder with sequences (GenBank, FASTA, SnapGene)	Папка с последовательностями (GenBank, FASTA, SnapGene)	序列文件夹（GenBank、FASTA、SnapGene）
+Project folder	Папка проекта	项目文件夹
+Path to the folder on this computer	Путь к папке на этом компьютере	此电脑上的文件夹路径
+Choose	Выбрать	选择
+Change folder…	Сменить папку…	更换文件夹…
+Copy folder path	Копировать путь к папке	复制文件夹路径
+Show or hide	Показать или скрыть	显示或隐藏
+Refresh the list	Обновить список	刷新列表
+New: plasmid, fragment, primer, folder, note, NCBI record	Новое: плазмида, фрагмент, праймер, папка, заметка, запись NCBI	新建：质粒、片段、引物、文件夹、笔记、NCBI 记录
+{0} Click to change the folder	{0} Нажмите, чтобы сменить папку	{0} 点击更换文件夹
+The folder is empty. Click “+” to create a sequence, or drag files here.	Папка пуста. Нажмите «+», чтобы создать последовательность, или перетащите файлы сюда.	文件夹为空。点击“+”新建序列，或将文件拖到此处。
+Opened outside the folder	Открыто вне папки	在文件夹外打开
+Plasmid	Плазмида	质粒
+Circular DNA: map, restriction, primers	Кольцевая ДНК: карта, рестрикция, праймеры	环状 DNA：图谱、酶切、引物
+Linear fragment	Линейный фрагмент	线性片段
+Linear DNA: gene, PCR product	Линейная ДНК: ген, ПЦР-продукт	线性 DNA：基因、PCR 产物
+Oligonucleotide: Tm, hairpins, dimers	Олигонуклеотид: Tm, шпильки, димеры	寡核苷酸：Tm、发夹、二聚体
+Folder	Папка	文件夹
+Group files	Сгруппировать файлы	文件分组
+Text next to your constructs	Текст рядом с конструкциями	放在构建体旁的文本
+Table	Таблица	表格
+CSV: list of primers, strains	CSV: список праймеров, штаммов	CSV：引物、菌株列表
+From NCBI	Из NCBI	来自 NCBI
+A Nucleotide record by accession	Запись Nucleotide по номеру	按登录号获取 Nucleotide 记录
+Add files	Добавить файлы	添加文件
+Copy into this folder: GenBank, FASTA, .dna and any others	Скопировать в эту папку: GenBank, FASTA, .dna и любые другие	复制到此文件夹：GenBank、FASTA、.dna 等
+Open file	Открыть файл	打开文件
+Open in place, without copying into the folder	Открыть на месте, без копирования в папку	原位打开，不复制到文件夹
+in the folder “	в папке «	在文件夹“
+Back	Назад	返回
+Download from NCBI Nucleotide	Скачать из NCBI Nucleotide	从 NCBI Nucleotide 下载
+Download	Скачать	下载
+Accession, for example L09137 (pUC19) or NC_001416	Номер, например L09137 (pUC19) или NC_001416	登录号，例如 L09137（pUC19）或 NC_001416
+Requested from NCBI E-utilities (efetch, rettype=gbwithparts). Large genomes (files over 30 MB) are not downloaded. The network is needed only here.	Запрос к NCBI E-utilities (efetch, rettype=gbwithparts). Большие геномы (файлы больше 30 МБ) не скачиваются. Сеть нужна только здесь.	通过 NCBI E-utilities 请求（efetch，rettype=gbwithparts）。不下载大基因组（超过 30 MB 的文件）。仅此处需要联网。
+New note	Новая заметка	新建笔记
+New table	Новая таблица	新建表格
+Name, for example pBR-bla-F	Имя, например pBR-bla-F	名称，例如 pBR-bla-F
+Sequence 5'→3'	Последовательность 5'→3'	序列 5'→3'
+New sequence	Новая последовательность	新建序列
+Circular (plasmid)	Кольцевая (плазмида)	环状（质粒）
+Sequence (you can paste a whole FASTA or GenBank)	Последовательность (можно вставить целый FASTA или GenBank)	序列（可粘贴完整的 FASTA 或 GenBank）
+Only A, C, G, T and IUPAC codes; spaces and digits are dropped.	Только A, C, G, T и коды IUPAC; пробелы и цифры отбрасываются.	仅限 A、C、G、T 和 IUPAC 代码；空格和数字会被去除。
+Length	Длина	长度

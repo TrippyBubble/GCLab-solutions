@@ -1,0 +1,80 @@
+Undo	Отменить	撤销
+Redo	Повторить	重做
+Insert sequence…	Вставить последовательность…	插入序列…
+Replace the selection	Заменить выделение	替换所选区域
+Insert sequence	Вставить последовательность	插入序列
+Instead of {0}	Вместо {0}	替换 {0}
+At position {0} | {1}	В позицию {0} | {1}	在位置 {0} | {1}
+At the end of the molecule	В конец молекулы	在分子末端
+Paste	Вставить	粘贴
+Delete the selection	Удалить выделение	删除所选区域
+Reverse complement the selection	Обратно-комплементарно для выделения	对所选区域取反向互补
+New feature from the selection…	Новый элемент из выделения…	由所选区域新建特征…
+Copy the selection	Копировать выделение	复制所选区域
+Copy the reverse complement	Копировать обратно-комплементарную	复制反向互补序列
+Primers for the selection	Праймеры для выделения	为所选区域设计引物
+Make it the origin	Сделать началом отсчёта	设为起点
+Make linear	Сделать линейной	改为线性
+Make circular	Сделать кольцевой	改为环状
+Reverse complement the whole molecule	Обратно-комплементарно для всей молекулы	对整个分子取反向互补
+Find in Sequence…	Найти в последовательности…	在序列中查找…
+Name and description…	Имя и описание…	名称与描述…
+Export FASTA…	Экспорт FASTA…	导出 FASTA…
+Export GenBank…	Экспорт GenBank…	导出 GenBank…
+Export EMBL…	Экспорт EMBL…	导出 EMBL…
+Export GFF3…	Экспорт GFF3…	导出 GFF3…
+Save the map: SVG (vector)…	Сохранить карту: SVG (вектор)…	保存图谱：SVG（矢量）…
+Save the map: PNG…	Сохранить карту: PNG…	保存图谱：PNG…
+Undo (⌘Z)	Отменить (⌘Z)	撤销（⌘Z）
+Redo (⇧⌘Z)	Повторить (⇧⌘Z)	重做（⇧⌘Z）
+Find a region in the molecule (⌘F)	Найти участок в молекуле (⌘F)	在分子中查找片段（⌘F）
+The molecule is longer than 2,000,000 bp: sites are found only for popular enzymes.	Молекула длиннее 2 000 000 п.н.: сайты ищутся только для популярных ферментов.	分子长度超过 2,000,000 bp：仅查找常用酶的位点。
+The file has	В файле	文件中有
+records	записей	条记录
+edits are saved to every record of the file	правки сохраняются во все записи файла	编辑会保存到文件的所有记录
+edits to the shown record are saved to a GenBank copy	правки показанной записи сохраняются в копию GenBank	当前记录的编辑保存到 GenBank 副本
+File saved	Файл сохранён	文件已保存
+found by search, mismatches {0}	найдено поиском, несовпадений {0}	搜索找到，错配 {0} 个
+found by search	найдено поиском	搜索找到
+Mark the hits	Отметить совпадения	标记匹配处
+Places marked: {0}	Отмечено мест: {0}	已标记 {0} 处
+ACGT, degenerate bases (N, R, Y…)	ACGT, вырожденные основания (N, R, Y…)	ACGT、简并碱基（N、R、Y…）
+Amino acids, X is any	Аминокислоты, X любая	氨基酸，X 为任意
+Bases	Основания	碱基
+Amino acids	Аминокислоты	氨基酸
+How many mismatches to allow	Сколько несовпадений допускать	允许的错配数
+up to 1	до 1	最多 1
+up to 2	до 2	最多 2
+up to 3	до 3	最多 3
+Previous (⇧Enter)	Предыдущее (⇧Enter)	上一个（⇧Enter）
+Next (Enter)	Следующее (Enter)	下一个（Enter）
+Add a misc_feature at every hit	Добавить misc_feature на каждое совпадение	在每个匹配处添加 misc_feature
+Mark all	Отметить все	全部标记
+Close (Esc)	Закрыть (Esc)	关闭（Esc）
+The location is outside the sequence (1..{0})	Место за пределами последовательности (1..{0})	位置超出序列范围（1..{0}）
+New feature	Новый элемент	新特征
+Forward →	Прямое →	正向 →
+Reverse ←	Обратное ←	反向 ←
+No direction	Без направления	无方向
+Note (/note)	Заметка (/note)	备注（/note）
+Feature	Элемент	特征
+Delete the feature “{0}”?	Удалить элемент «{0}»?	删除特征“{0}”？
+The sequence does not change. Undo with ⌘Z.	Последовательность не изменится. Отменить можно через ⌘Z.	序列不变。可用 ⌘Z 撤销。
+Name (/label)	Имя (/label)	名称（/label）
+Colour on the map; empty means by feature type	Цвет на карте; пусто значит по типу элемента	图谱上的颜色；留空则按特征类型
+Colour	Цвет	颜色
+by type	по типу	按类型
+Location (GenBank)	Место (GenBank)	位置（GenBank）
+For example: 120..980 · complement(120..980) · join(1..50,70..200)	Например: 120..980 · complement(120..980) · join(1..50,70..200)	例如：120..980 · complement(120..980) · join(1..50,70..200)
+Qualifiers	Квалификаторы	限定符
+Remove	Убрать	移除
++ Add	+ Добавить	+ 添加
+Name and description	Имя и описание	名称与描述
+Name (LOCUS)	Имя (LOCUS)	名称（LOCUS）
+Description (DEFINITION)	Описание (DEFINITION)	描述（DEFINITION）
+Accession {0}	Номер доступа {0}	登录号 {0}
+position {0} | {1}	позиция {0} | {1}	位置 {0} | {1}
+Tm of the selected region under the current reaction conditions (the “Primers and PCR” tab)	Tm выделенного участка при текущих условиях реакции (вкладка «Праймеры и ПЦР»)	当前反应条件下所选区域的 Tm（“引物与 PCR”标签页）
+Clear selection	Снять выделение	取消选择
+Write the edits to the file now (⌘S)	Записать правки в файл сейчас (⌘S)	立即将编辑写入文件（⌘S）
+All edits are written to the file {0}	Все правки записаны в файл {0}	所有编辑已写入文件 {0}

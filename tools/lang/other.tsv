@@ -1,0 +1,68 @@
+Plasmid maps, restriction, primers and PCR, CRISPR, assembly, sequencing and analysis.	Карты плазмид, рестрикция, праймеры и ПЦР, CRISPR, сборка, секвенирование и анализ.	质粒图谱、酶切、引物与 PCR、CRISPR、组装、测序和分析。
+Version {0}.	Версия {0}.	版本 {0}。
+New…	Новое…	新建…
+Open file…	Открыть файл…	打开文件…
+From NCBI…	Из NCBI…	来自 NCBI…
+Files can be dragged into the window: GenBank, FASTA, SnapGene (.dna), EMBL, GFF3, AB1 chromatograms.	Файлы можно перетащить в окно: GenBank, FASTA, SnapGene (.dna), EMBL, GFF3, хроматограммы AB1.	可将文件拖入窗口：GenBank、FASTA、SnapGene（.dna）、EMBL、GFF3、AB1 色谱图。
+In the project folder	В папке проекта	在项目文件夹中
+Saving…	Сохраняем…	正在保存…
+Could not save	Не удалось сохранить	无法保存
+Note	Заметка	笔记
+Column	Столбец	列
+Delete row	Удалить строку	删除行
+The file was not read	Файл не прочитан	文件未读取
+The chromatogram was not read	Хроматограмма не прочитана	色谱图未读取
+mean quality Q	среднее качество Q	平均质量 Q
+Q20 and higher:	Q20 и выше:	Q20 及以上：
+Chromatogram	Хроматограмма	色谱图
+Sequence copied	Последовательность скопирована	序列已复制
+Copy the letters	Копировать буквы	复制碱基
+New sequence from the read’s letters	Новая последовательность из букв прочтения	由读段碱基新建序列
+Create sequence	Создать последовательность	创建序列
+To compare the read with the map, open the molecule and add this file on the “Sequencing” tab.	Чтобы сравнить прочтение с картой, откройте молекулу и добавьте этот файл на вкладке «Секвенирование».	要将读段与图谱比较，请打开分子并在“测序”标签页添加此文件。
+GCLab keeps this file in the project but does not show its contents.	GCLab хранит этот файл в проекте, но не показывает его содержимое.	GCLab 在项目中保存此文件，但不显示其内容。
+Path copied	Путь скопирован	路径已复制
+Copy path	Копировать путь	复制路径
+Where well-known programs calculate differently, the core follows one rule. Here it can be changed, for example to make the numbers match Primer3 or EMBOSS.	Там, где известные программы считают по-разному, ядро следует одному правилу. Здесь его можно изменить, например чтобы числа совпали с Primer3 или EMBOSS.	当常用程序的算法不一致时，计算核心遵循一种规则。可在此更改，例如使数值与 Primer3 或 EMBOSS 一致。
+changed	изменено	已更改
+(default)	(по умолчанию)	（默认）
+Restore the default rules	Вернуть правила по умолчанию	恢复默认规则
+Minimum length	Минимальная длина	最小长度
+Genetic code	Генетический код	遗传密码
+Alternative starts (GTG, TTG…)	Альтернативные старты (GTG, TTG…)	替代起始密码子（GTG、TTG…）
+With a stop codon only	Только со стоп-кодоном	仅含终止密码子
+The stop codon is part of the frame	Стоп-кодон входит в рамку	终止密码子计入阅读框
+Nested frames	Вложенные рамки	嵌套阅读框
+Also show frames that begin at an internal start of a longer frame.	Показывать и рамки, которые начинаются с внутреннего старта более длинной рамки.	同时显示从较长阅读框内部起始密码子开始的阅读框。
+Balanced (default)	Сбалансированный (по умолчанию)	均衡（默认）
+Fast	Быстрый	快速
+Exact	Точный	精确
+speed: the reference	скорость: точка отсчёта	速度：参照
+protein hits missed	белковых находок пропущено	漏检的蛋白匹配
+identity of the missed: distant relatives only	сходство пропущенных: только дальние родственники	漏检项的一致性：仅远缘
+false hits on shuffled DNA	ложных находок на перемешанной ДНК	打乱 DNA 上的假阳性
+Genes of the database that differ from the molecule at the DNA level are looked for through the protein. This choice sets how many starting points that search follows.	Гены базы, которые отличаются от молекулы на уровне ДНК, ищутся через белок. Этот выбор задаёт, сколько стартовых точек проверяет поиск.	与分子在 DNA 水平上有差异的数据库基因通过蛋白查找。此选项决定搜索所跟踪的起始点数量。
+Protein search	Белковый поиск	蛋白搜索
+Primers and Tm	Праймеры и Tm	引物与 Tm
+Reaction conditions	Условия реакции	反应条件
+Reading frames	Рамки считывания	阅读框
+Length, genetic code	Длина, генетический код	长度、遗传密码
+Annotation	Разметка	注释
+Core rules	Правила ядра	核心规则
+Match Primer3, EMBOSS…	Как в Primer3, EMBOSS…	与 Primer3、EMBOSS 一致…
+AI assistant	ИИ-помощник	AI 助手
+Connect over MCP	Подключение по MCP	通过 MCP 连接
+Settings sections	Разделы настроек	设置分区
+Reaction conditions (primer Tm)	Условия реакции (Tm праймеров)	反应条件（引物 Tm）
+Open reading frames	Открытые рамки считывания	开放阅读框
+Annotation from the database	Разметка по базе	数据库注释
+Core calculation rules	Правила расчёта ядра	核心计算规则
+Version	Версия	版本
+Working with DNA sequences: maps, restriction, primers and PCR, CRISPR, genes and protein, assembly, Sanger sequencing, analysis.	Работа с последовательностями ДНК: карты, рестрикция, праймеры и ПЦР, CRISPR, гены и белок, сборка, секвенирование по Сэнгеру, анализ.	DNA 序列处理：图谱、酶切、引物与 PCR、CRISPR、基因与蛋白、组装、Sanger 测序、分析。
+All calculations are done by the Rust core (version	Все расчёты делает ядро на Rust (версия	所有计算由 Rust 核心完成（版本
+). Enzymes: REBASE, version	). Ферменты: REBASE, версия	）。酶：REBASE，版本
+Window: Tauri.	Окно: Tauri.	窗口：Tauri。
+Browser version: the core runs in this page as WebAssembly, and your files stay on this computer.	Браузерная версия: ядро работает на этой странице как WebAssembly, файлы остаются на этом компьютере.	浏览器版：核心以 WebAssembly 形式在本页运行，文件留在此电脑上。
+Browser mode: calculations go through a local bridge.	Режим браузера: расчёты идут через локальный мост.	浏览器模式：计算通过本地桥接进行。
+Project folder:	Папка проекта:	项目文件夹：
+GNU General Public License v3 or later; an additional term on author attribution is in ADDITIONAL-TERMS.md.	GNU General Public License v3 или новее; дополнительное условие об указании автора в файле ADDITIONAL-TERMS.md.	GNU 通用公共许可证 v3 或更高版本；关于作者署名的附加条款见 ADDITIONAL-TERMS.md。

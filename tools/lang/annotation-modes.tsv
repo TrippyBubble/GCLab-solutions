@@ -1,0 +1,3 @@
+Balanced	Сбалансированный	均衡
+faster than exact	быстрее точного	快于精确模式
+Measured 19 Dec 2026 on 442 RefSeq plasmids (200 from the plasmid release, 242 held out from building the database), one thread of a cloud Xeon. Speed is the protein part of the search; DNA matching is the same in every mode. False hits checked on 100 shuffled plasmids.	Измерено 19.12.2026 на 442 плазмидах RefSeq (200 из выпуска плазмид, 242 отложены при сборке базы), один поток облачного Xeon. Скорость относится к белковой части поиска; поиск по ДНК одинаков во всех режимах. Ложные находки проверены на 100 перемешанных плазмидах.	2026 年 12 月 19 日在 442 个 RefSeq 质粒上测得（200 个来自质粒发布集，242 个在建库时留出），云端 Xeon 单线程。速度指蛋白搜索部分；DNA 匹配在各模式下相同。假阳性在 100 个随机打乱的质粒上检验。

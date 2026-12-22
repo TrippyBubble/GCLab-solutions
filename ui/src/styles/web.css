@@ -11,3 +11,9 @@
 .trial-note .row { flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
 .trial-note a.btn { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--border); color: var(--text); font-weight: 600; text-decoration: none; }
 .trial-note a.btn.primary { background: var(--accent-solid, #2e5bff); border-color: transparent; color: #fff; }
+
+/* A narrow window: rows that hold a title and a button go on two lines, wide tables scroll inside their card. */
+@media (max-width: 720px) {
+  .annot-modes { overflow-x: auto; }
+  .annot-modes .row { flex-wrap: wrap; }
+}

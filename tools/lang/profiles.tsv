@@ -1,0 +1,51 @@
+Skew	Скос	偏移
+Cumulative	Накопленный	累积
+Complexity	Сложность	复杂度
+Start End Length Value	Начало Конец Длина Значение	起点 终点 长度 数值
+Sliding-window profiles	Профили в скользящем окне	滑动窗口曲线
+Build	Построить	绘制
+GC, GC skew, its cumulative sum, local complexity and Tm are calculated in a sliding window; next to them, the regions beyond the parameter thresholds.	GC, GC-скос, его накопленная сумма, локальная сложность и Tm считаются в скользящем окне; рядом показаны участки за порогами настроек.	在滑动窗口中计算 GC、GC 偏移及其累积和、局部复杂度和 Tm；旁边列出超出阈值的区域。
+Profile parameters	Настройки профиля	曲线参数
+Word for complexity	Слово для сложности	复杂度词长
+Tm window	Окно Tm	Tm 窗口
+Determined in the window from	Определённых в окне, от	窗口内已确定碱基，从
+Thresholds for the region list	Пороги списка участков	区域列表阈值
+Low GC	Низкий GC	低 GC
+High GC	Высокий GC	高 GC
+Low complexity	Низкая сложность	低复杂度
+Low Tm	Низкая Tm	低 Tm
+High Tm	Высокая Tm	高 Tm
+The Tm conditions are the program’s shared settings (	Условия Tm — общие настройки программы (	Tm 条件为程序的共用设置（
+). They are edited in the primer panel so that Tm is calculated the same everywhere. The thresholds are GCLab’s choice for plasmids of a few thousand base pairs, not biological constants.	). Они меняются в панели праймеров, чтобы Tm везде считалась одинаково. Пороги выбраны в GCLab для плазмид в несколько тысяч пар оснований, это не биологические константы.	）。在引物面板中更改，以保证各处 Tm 计算一致。阈值是 GCLab 针对数千碱基对质粒的选择，并非生物学常数。
+Calculating profiles	Считаем профили	正在计算曲线
+No profiles yet	Профилей ещё нет	尚无曲线
+Click “Build”: a window runs along the molecule, and the chart shows where the composition changes.	Нажмите «Построить»: окно пройдёт по молекуле, и график покажет, где меняется состав.	点击“绘制”：窗口沿分子滑动，图表显示组成变化之处。
+Profile	Профиль	曲线
+All windows as a table	Все окна таблицей	所有窗口的表格
+requested {0}	запрошено {0}	请求 {0}
+Windows	Окон	窗口数
+No value	Нет значения	无数值
+too many undetermined letters in the window	в окне слишком много неопределённых букв	窗口中未确定碱基过多
+Molecule	Молекула	分子
+Extreme values	Крайние значения	极值
+lowest	наименьшее	最低
+highest	наибольшее	最高
+Minimum	Минимум	最小值
+Maximum	Максимум	最大值
+no values	нет значений	无数值
+With equal values the first window is taken. For the cumulative skew the value refers to the right edge of the block.	При равных значениях берётся первое окно. Для накопленного скоса значение относится к правому краю блока.	数值相同时取第一个窗口。累积偏移的数值对应块的右边缘。
+Regions beyond the thresholds: {0}	Участки за порогами: {0}	超出阈值的区域：{0}
+Low GC below	Низкий GC ниже	低 GC 低于
+%, high above	%, высокий выше	%，高 GC 高于
+%, low complexity below	%, низкая сложность ниже	%，低复杂度低于
+from of the possible in the window, Tm outside	от возможной в окне, Tm вне	（窗口最大可能值的比例），Tm 超出
+°C. Skew has no thresholds. Neighbouring windows beyond a threshold are merged into one region.	°C. У скоса порогов нет. Соседние окна за порогом объединяются в один участок.	°C。偏移没有阈值。相邻的超阈值窗口合并为一个区域。
+The thresholds are program settings, not biological constants.	Пороги — настройки программы, а не биологические константы.	阈值是程序设置，不是生物学常数。
+No profile went beyond the thresholds.	Ни один профиль не вышел за пороги.	没有曲线超出阈值。
+extreme	крайнее	极值
+in the window from	в окне от	窗口起点
+No values: every window has too many undetermined letters.	Значений нет: в каждом окне слишком много неопределённых букв.	无数值：每个窗口中未确定碱基过多。
+the chart shows every	на графике каждое	图表显示每第
+-th window of	-е окно из	个窗口，共
+; the table has all	; в таблице все	；表格包含全部
+Select the maximum	Выделить максимум	选择最大值

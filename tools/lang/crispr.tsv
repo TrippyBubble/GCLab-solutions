@@ -1,0 +1,44 @@
+Whole molecule	Вся молекула	整个分子
+Selection	Выделение	所选区域
+Near the edit	Рядом с правкой	编辑处附近
+{0} (blunt)	{0} (тупые)	{0}（平末端）
+For the “selection” mode, select a region on the map (not crossing the ring’s origin).	Для режима «выделение» выделите участок на карте (не через начало кольца).	“所选区域”模式：请在图谱上选择区域（不跨越环的起点）。
+For the “near the edit” mode, place the cursor or select a place on the map.	Для режима «рядом с правкой» поставьте курсор или выделите место на карте.	“编辑处附近”模式：请放置光标或在图谱上选择位置。
+CRISPR guides	Гиды CRISPR	CRISPR 向导
+Find	Найти	查找
+Nuclease	Нуклеаза	核酸酶
+spacer	спейсер	间隔序列
+nt	нт	nt
+Where	Где	范围
+Window	Окно	窗口
+How many nucleotides on each side of the cursor (or the selection start) to look at.	Сколько нуклеотидов смотреть с каждой стороны от курсора (или от начала выделения).	从光标（或选区起点）向两侧各查看多少个核苷酸。
+GC from	GC от	GC 从
+Single-base run no longer than	Повтор одного основания не длиннее	单碱基重复不超过
+Hairpin ΔG no stronger than	ΔG шпильки не прочнее	发夹 ΔG 不强于
+Mismatches for similar sites	Несовпадений для похожих мест	相似位点允许错配
+Seed length	Длина затравки	种子区长度
+Show guides	Показать гидов	显示向导数
+Strict mode: hide guides with remarks	Строгий режим: скрыть гиды с замечаниями	严格模式：隐藏有备注的向导
+Guide score: a transparent sum of our penalties, not a prediction of activity. Trained models (Doench and similar) are not used here. The hairpin ΔG uses DNA parameters, which is an approximation for RNA.	Оценка гида: прозрачная сумма наших штрафов, а не прогноз активности. Обученные модели (Doench и подобные) здесь не используются. ΔG шпильки по параметрам ДНК, для РНК это приближение.	向导评分：我们罚分的透明求和，不是活性预测。此处不使用训练模型（Doench 等）。发夹 ΔG 采用 DNA 参数，对 RNA 为近似值。
+Designing guides and searching the whole molecule for similar sites	Подбираем гиды и ищем похожие места по всей молекуле	正在设计向导并在整个分子中搜索相似位点
+No guides yet	Гидов ещё нет	还没有向导
+Choose a nuclease and a region, then “Find”. Similar sites are searched in the whole molecule, so it runs on the button.	Выберите нуклеазу и участок, затем «Найти». Похожие места ищутся по всей молекуле, поэтому расчёт запускается кнопкой.	选择核酸酶和区域，然后点击“查找”。相似位点在整个分子中搜索，因此需点击按钮运行。
+No guides	Гидов нет	没有向导
+Relax the settings, turn off strict mode or widen the region.	Смягчите настройки, выключите строгий режим или расширьте участок.	请放宽设置、关闭严格模式或扩大区域。
+guide {0} ({1})	гид {0} ({1})	向导 {0}（{1}）
+protospacer {0}, PAM {1}	протоспейсер {0}, PAM {1}	原间隔序列 {0}，PAM {1}
+Feature for the guide	Элемент для гида	向导特征
+Feature added: “guide {0}”	Элемент добавлен: «гид {0}»	已添加特征：“向导 {0}”
+Copy the spacer	Копировать спейсер	复制间隔序列
+A misc_feature on the protospacer	misc_feature на протоспейсере	在原间隔序列上的 misc_feature
+Create feature	Создать элемент	创建特征
+Position	Позиция	位置
+Score 0–1	Оценка 0–1	评分 0–1
+A sum of our penalties, not a prediction of activity.	Сумма наших штрафов, а не прогноз активности.	我们罚分的求和，不是活性预测。
+Hairpin ΔG	ΔG шпильки	发夹 ΔG
+Estimated with DNA parameters.	Оценена по параметрам ДНК.	按 DNA 参数估算。
+Similar sites in the molecule: {0}	Похожих мест в молекуле: {0}	分子中的相似位点：{0}
+without mismatches in the seed	без несовпадений в затравке	种子区无错配
+Select on the map	Выделить на карте	在图谱上选择
+mismatches	несовпадений	个错配
+, of them in the seed	, из них в затравке	，其中种子区

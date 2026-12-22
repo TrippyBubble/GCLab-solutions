@@ -1,0 +1,153 @@
+the region is too short	участок слишком короткий	区域太短
+forward: {0}	прямой: {0}	正向：{0}
+reverse: {0}	обратный: {0}	反向：{0}
+Tm difference {0} °C more than {1}	разница Tm {0} °C больше {1}	Tm 差 {0} °C，超过 {1}
+Design for the selected region	Подобрать для выделенного участка	为所选区域设计
+no region selected	участок не выделен	未选择区域
+Select a region on the map or in the sequence: the primers will sit on its edges.	Выделите участок на карте или в последовательности: праймеры встанут по его краям.	在图谱或序列中选择区域：引物将位于其两端。
+The region is shorter than two primers.	Участок короче двух праймеров.	区域短于两条引物。
+5'-forward tail	Хвост 5' прямого	正向 5' 尾
+e.g. GAATTC	например GAATTC	例如 GAATTC
+5'-reverse tail	Хвост 5' обратного	反向 5' 尾
+e.g. GGATCC	например GGATCC	例如 GGATCC
+Design settings	Настройки подбора	设计设置
+· G/C at the 3'	· G/C на 3'	· 3' 端为 G/C
+· shift up to {0}	· сдвиг до {0}	· 最多移动 {0}
+Pair Tm difference, up to	Разница Tm в паре, до	引物对 Tm 差，最多
+GC to	GC до	GC 至
+Dimer ΔG, not below	ΔG димера, не ниже	二聚体 ΔG，不低于
+The strongest allowed dimer of a primer with itself and with its partner: ΔG at 37 °C, kcal/mol	Самый прочный допустимый димер праймера с собой и с партнёром: ΔG при 37 °C, ккал/моль	引物自身及与配对引物之间允许的最强二聚体：37 °C 时的 ΔG，kcal/mol
+3'-dimer ΔG, not below	ΔG 3'-димера, не ниже	3' 二聚体 ΔG，不低于
+The same for dimers where the 3'-end is paired: the polymerase extends them	То же для димеров со спаренным 3'-концом: полимераза их достраивает	同上，针对 3' 端配对的二聚体：聚合酶会延伸它们
+Shift into the region, up to	Сдвиг внутрь участка, до	向区域内移动，最多
+A primer may start a little inside the selection: the product gets shorter, but the primer better	Праймер может начинаться чуть внутри выделения: продукт короче, зато праймер лучше	引物可从选区内部稍后处开始：产物更短，但引物更好
+Drop candidates with a stable hairpin	Отбрасывать кандидатов с устойчивой шпилькой	排除有稳定发夹的候选
+Of all lengths and shifts the pair with the smallest total deviation from the settings is chosen; Tm is calculated under the reaction conditions below.	Из всех длин и сдвигов выбирается пара с наименьшим суммарным отклонением от настроек; Tm считается при условиях реакции ниже.	从所有长度和位移中选出与设置总偏差最小的一对；Tm 按下方反应条件计算。
+Reset settings	Сбросить настройки	重置设置
+The best pair does not fit the settings: {0}	Лучшая пара не укладывается в настройки: {0}	最佳引物对不符合设置：{0}
+Design primers	Подобрать праймеры	设计引物
+Forward primer	Прямой праймер	正向引物
+Reverse primer	Обратный праймер	反向引物
+The pair is placed in the primer fields	Пара подставлена в поля праймеров	引物对已填入
+Tm uses the nearest-neighbour model (by default SantaLucia & Hicks 2004, salt corrections Owczarzy and von Ahsen; the “As Primer3” mode uses SantaLucia 1998); ΔG uses SantaLucia 1998. Hairpins and dimers: the structure with the lowest ΔG at 37 °C (SantaLucia & Hicks 2004). Annealing: at least 15 bases of the 3'-end; substitutions, insertions and deletions in mutagenic primers are recognised and taken into account in Tm.	Tm по модели ближайших соседей (по умолчанию SantaLucia & Hicks 2004, поправки на соли Owczarzy и von Ahsen; режим «Как Primer3» использует SantaLucia 1998); ΔG по SantaLucia 1998. Шпильки и димеры: структура с наименьшей ΔG при 37 °C (SantaLucia & Hicks 2004). Отжиг: не меньше 15 оснований 3'-конца; замены, вставки и делеции в мутагенных праймерах распознаются и учитываются в Tm.	Tm 采用最近邻模型（默认 SantaLucia & Hicks 2004，盐校正 Owczarzy 和 von Ahsen；“同 Primer3”模式采用 SantaLucia 1998）；ΔG 采用 SantaLucia 1998。发夹和二聚体：37 °C 时 ΔG 最低的结构（SantaLucia & Hicks 2004）。退火：3' 端至少 15 个碱基；诱变引物中的替换、插入和缺失会被识别并计入 Tm。
+; mutagenesis: {0}	; мутагенез: {0}	；诱变：{0}
+Paste a 5'→3' sequence or design one for the selection.	Вставьте последовательность 5'→3' или подберите праймер для выделения.	粘贴 5'→3' 序列，或为所选区域设计。
+The primer is too short: at least 8 nt are needed.	Праймер слишком короткий: нужно не меньше 8 нт.	引物太短：至少需要 8 nt。
+Tm (with mismatches)	Tm (с несовпадениями)	Tm（含错配）
+Tm (anneals)	Tm (отжигается)	Tm（退火部分）
+Tm (after the mutation)	Tm (после мутации)	Tm（突变后）
+Tm (whole)	Tm (весь)	Tm（全长）
+Self-dimer ΔG₃₇	ΔG₃₇ самодимера	自身二聚体 ΔG₃₇
+Dimer with the 3'-end	Димер с 3'-концом	含 3' 端的二聚体
+ΔG 3'-end	ΔG 3'-конца	3' 端 ΔG
+Mass	Масса	分子量
+Hairpin ΔG₃₇	ΔG₃₇ шпильки	发夹 ΔG₃₇
+Hairpin Tm	Tm шпильки	发夹 Tm
+Stem / loop	Стебель / петля	茎 / 环
+bp / nt	п.н. / нт	bp / nt
+Hairpin	Шпилька	发夹
+not searched	не искали	未搜索
+Hairpin search is off in the reaction conditions (the “Hairpins” switch).	Поиск шпилек выключен в условиях реакции (переключатель «Шпильки»).	反应条件中已关闭发夹搜索（“发夹”开关）。
+Structures: hairpin and dimers	Структуры: шпилька и димеры	结构：发夹和二聚体
+Does not anneal to this sequence (at least 15 nt of the 3'-end are needed).	Не отжигается на эту последовательность (нужно не меньше 15 нт 3'-конца).	不与该序列退火（3' 端至少需要 15 nt）。
+Binding sites:	Места посадки:	结合位点：
+anneals	отжигается	退火
+, tail {0}	, хвост {0}	，尾 {0}
+mutagenesis:	мутагенез:	诱变：
+Pair and PCR product	Пара и ПЦР-продукт	引物对与 PCR 产物
+Pair dimer ΔG₃₇	ΔG₃₇ димера пары	引物对二聚体 ΔG₃₇
+The primers are complementary to each other (	Праймеры комплементарны друг другу (	引物彼此互补（
+pairs): this is how whole-plasmid mutagenesis with a pair of overlapping primers works.	пар): так работает мутагенез всей плазмиды парой перекрывающихся праймеров.	对）：这是用一对重叠引物进行全质粒诱变的原理。
+pair dimer with the 3'-end: {0} pairs, ΔG {1} kcal/mol, risk of primer dimers	димер пары с 3'-концом: {0} пар, ΔG {1} ккал/моль, риск праймер-димеров	含 3' 端的引物对二聚体：{0} 对，ΔG {1} kcal/mol，有引物二聚体风险
+pair dimer: {0} pairs, ΔG {1} kcal/mol	димер пары: {0} пар, ΔG {1} ккал/моль	引物对二聚体：{0} 对，ΔG {1} kcal/mol
+Pair dimer structure	Структура димера пары	引物对二聚体结构
+forward on top, reverse below	прямой сверху, обратный снизу	正向在上，反向在下
+Tm of the primers differ by more than 5 °C	Tm праймеров различаются больше чем на 5 °C	两条引物的 Tm 相差超过 5 °C
+No product: the forward primer must anneal to the top strand and the reverse one to the bottom strand downstream.	Продукта нет: прямой праймер должен сесть на верхнюю цепь, а обратный на нижнюю ниже по ходу.	没有产物：正向引物须与上链退火，反向引物须在下游与下链退火。
+Amplicon	Ампликон	扩增子
+around the whole plasmid	вокруг всей плазмиды	环绕整个质粒
+the primers are swapped	праймеры перепутаны местами	引物互换了
+Product length	Длина продукта	产物长度
+GC products	GC продукта	产物 GC
+Tm of F annealing · {0} nt	Tm отжига F · {0} нт	F 退火 Tm · {0} nt
+Tm of R annealing · {0} nt	Tm отжига R · {0} нт	R 退火 Tm · {0} nt
+ΔTm binding sites	ΔTm мест посадки	结合位点 ΔTm
+Product {0} bp; template region {1}	Продукт {0} п.н.; участок матрицы {1}	产物 {0} bp；模板区域 {1}
+Forward primer: {0} nt, annealing {1}{2}	Прямой праймер: {0} нт, отжиг {1}{2}	正向引物：{0} nt，退火 {1}{2}
+, 5'-tail {0} nt outside the template	, хвост 5' {0} нт вне матрицы	，5' 尾 {0} nt 在模板外
+Reverse primer: {0} nt, annealing {1}{2}	Обратный праймер: {0} нт, отжиг {1}{2}	反向引物：{0} nt，退火 {1}{2}
+→ forward	→ прямой	→ 正向
+← reverse	← обратный	← 反向
+template between them	матрица между ними	两者之间的模板
+Product sequence 5'→3'	Последовательность продукта 5'→3'	产物序列 5'→3'
+Product copied	Продукт скопирован	产物已复制
+Copy product	Копировать продукт	复制产物
+The product is closed into a ring: the original plasmid with the changes the primers bring. Features are kept.	Продукт замыкается в кольцо: исходная плазмида с изменениями, которые внесли праймеры. Элементи сохраняются.	产物闭合成环：带有引物所引入改变的原质粒。特征保留。
+Closing the product into a ring	Замыкаем продукт в кольцо	正在将产物闭合成环
+Create plasmid	Создать плазмиду	创建质粒
+A new .gb sequence: the product with the primers and the template’s features	Новая последовательность .gb: продукт с праймерами и элементами матрицы	新的 .gb 序列：带引物和模板特征的产物
+Building the product	Собираем продукт	正在构建产物
+Create product file	Создать файл продукта	创建产物文件
+Overlapping (QuikChange)	Перекрывающиеся (QuikChange)	重叠（QuikChange）
+Back to back (inverse PCR)	Спина к спине (обратная ПЦР)	背靠背（反向 PCR）
+Mutagenesis: primers for an edit	Мутагенез: праймеры под правку	诱变：为编辑设计引物
+Specify what to change in the molecule: GCLab will design a pair of primers that make the change.	Укажите, что изменить в молекуле: GCLab подберёт пару праймеров, которая внесёт правку.	指定要在分子中更改的内容：GCLab 会设计一对引物来实现。
+Replacement	Замена	替换
+Insertion	Вставка	插入
+Deletion	Делеция	缺失
+Codon	Кодон	密码子
+Insert before	Вставить перед	插入到之前
+Put	Поставить	放入
+Amino acid	Аминокислота	氨基酸
+Set the position (and length) from the selected region	Взять позицию (и длину) из выделенного участка	从所选区域设置位置（和长度）
+Take from the selection	Взять из выделения	取自选区
+Scheme	Схема	方案
+Tm annealing	Tm отжига	退火 Tm
+Overlapping: both primers carry the edit and run towards each other around the circle. Product: the whole plasmid; the template is removed with DpnI.	Перекрывающиеся: оба праймера несут правку и идут навстречу друг другу по кругу. Продукт: вся плазмида; матрицу убирают DpnI.	重叠：两条引物都带有编辑，沿环相向延伸。产物为整个质粒；用 DpnI 去除模板。
+Back to back: the primers run apart from the edit site; product: the whole plasmid; the ends are phosphorylated and ligated.	Спина к спине: праймеры расходятся от места правки; продукт: вся плазмида; концы фосфорилируют и лигируют.	背靠背：引物从编辑处向外延伸；产物为整个质粒；末端磷酸化后连接。
+Enter how many bases to delete.	Введите, сколько оснований удалить.	输入要删除的碱基数。
+Enter which bases to put in.	Введите, какие основания поставить.	输入要放入的碱基。
+could not design the arms: the edit is too close to the end of a linear molecule or the molecule is short	не удалось подобрать плечи: правка слишком близко к концу линейной молекулы или молекула короткая	无法设计臂：编辑处离线性分子末端太近，或分子太短
+Tm after the edit	Tm после правки	编辑后 Tm
+Direct	Прямой	正向
+Reverse	Обратный	反向
+Put the pair into the fields above: hairpins, dimers and binding sites are shown there	Перенести пару в поля выше: там видны шпильки, димеры и места посадки	将引物对填入上方字段：可查看发夹、二聚体和结合位点
+Use as primers	Взять как праймеры	用作引物
+A new file with the edit made: features are shifted	Новый файл с внесённой правкой: элементи сдвинуты	带有编辑的新文件：特征已移位
+Create the edited molecule	Создать изменённую молекулу	创建编辑后的分子
+With a probe (TaqMan)	С зондом (TaqMan)	带探针（TaqMan）
+Without a probe (SYBR Green)	Без зонда (SYBR Green)	不带探针（SYBR Green）
+For the “Selection” target, select a region on the map.	Для цели «Выделение» выделите участок на карте.	目标为“所选区域”时，请在图谱上选择区域。
+nt · Tm	нт · Tm	nt · Tm
+qPCR assay	Набор для кПЦР	qPCR 检测
+Mode	Режим	模式
+Target	Цель	目标
+product	продукт	产物
+Show options	Показывать вариантов	显示方案数
+length from	длина от	长度从
+Tm tolerance	Допуск Tm	Tm 容差
+Pair Tm difference	Разница Tm в паре	引物对 Tm 差
+TaqMan probe	Зонд TaqMan	TaqMan 探针
+Tm above the primers by, from	Tm выше праймеров на, от	Tm 高于引物，至少
+Option penalty: a transparent sum by the primer design rules (about 1 point per 1 °C of Tm deviation). It is a way to order the options, not a prediction of efficiency.	Штраф варианта: прозрачная сумма по правилам подбора праймеров (около 1 балла за 1 °C отклонения Tm). Это способ упорядочить варианты, а не прогноз эффективности.	方案罚分：按引物设计规则的透明求和（Tm 每偏差 1 °C 约 1 分）。用于排序，不是效率预测。
+Tm is calculated under the reaction conditions from the calculation settings.	Tm считается при условиях реакции из настроек расчёта.	Tm 按计算设置中的反应条件计算。
+Designing a qPCR assay	Подбираем набор для кПЦР	正在设计 qPCR 检测
+No assay designed yet	Набор ещё не подобран	尚未设计检测
+Choose the mode and target, then “Find”. The uniqueness of the product is checked over the whole molecule.	Выберите режим и цель, затем «Найти». Единственность продукта проверяется по всей молекуле.	选择模式和目标，然后点击“查找”。产物唯一性会在整个分子上检查。
+Widen the product length window or relax the requirements for the primers and probe.	Расширьте окно длины продукта или смягчите требования к праймерам и зонду.	请放宽产物长度范围，或降低对引物和探针的要求。
+probe: {0}	зонд: {0}	探针：{0}
+single product	один продукт	单一产物
+The pair gives	Пара даёт	该引物对产生
+on the molecule:	на молекуле:	在分子上：
+bp. The signal will not come only from the target.	п.н. Сигнал будет не только от цели.	bp。信号不会仅来自目标。
+Copy the product sequence	Копировать последовательность продукта	复制产物序列
+Amplicon copied	Ампликон скопирован	扩增子已复制
+Primers and probe on one line	Праймеры и зонд в одну строку	引物和探针在同一行
+Probe {0}	Зонд {0}	探针 {0}
+Pair copied	Пара скопирована	引物对已复制
+Pair for ordering	Пара для заказа	引物对（订购用）
+Probe	Зонд	探针
+Product	Продукт	产物
+ΔTm of the pair	ΔTm пары	引物对 ΔTm
+Penalty	Штраф	罚分
+(our sum, not efficiency)	(наша сумма, не эффективность)	（我们的求和，不代表效率）

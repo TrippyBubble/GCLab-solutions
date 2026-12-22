@@ -22,6 +22,7 @@ function theWorker(): Worker {
     worker.postMessage({ bytes: bytes.buffer }, [bytes.buffer])
   }
   worker.onmessage = (e) => {
+    if (e.data.progress !== undefined) { if (window.parent !== window) window.parent.postMessage({ gcProgress: e.data.progress }, location.origin); return }
     const done = waiting.get(e.data.id)
     waiting.delete(e.data.id)
     done?.(JSON.parse(e.data.answer) as Answer)

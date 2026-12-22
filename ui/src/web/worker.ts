@@ -18,7 +18,18 @@ async function unpack(bytes: ArrayBuffer): Promise<WebAssembly.Module> {
 async function compile(url: string): Promise<WebAssembly.Module> {
   const r = await fetch(url)
   if (!r.ok) throw new Error(`GCLab core did not load (HTTP ${r.status})`)
-  return unpack(await r.arrayBuffer())
+  const total = Number(r.headers.get('Content-Length'))
+  if (!r.body || !total) return unpack(await r.arrayBuffer())
+  // The page shows how much of the engine has come: on a slow line it takes a while.
+  const parts: Uint8Array<ArrayBuffer>[] = []
+  let got = 0
+  const reader = r.body.getReader()
+  for (let step = await reader.read(); !step.done; step = await reader.read()) {
+    parts.push(step.value as Uint8Array<ArrayBuffer>)
+    got += step.value.length
+    postMessage({ progress: Math.min(1, got / total) })
+  }
+  return unpack(await new Blob(parts).arrayBuffer())
 }
 
 async function start(url: string): Promise<Engine> {

@@ -1,0 +1,170 @@
+Overlap PCR	ПЦР с перекрытием	重叠 PCR
+Strategy	Стратегия	策略
+Restriction and ligation	Рестрикция и лигирование	酶切与连接
+Molecules are cut with the chosen enzymes, and fragments are joined by matching ends.	Молекулы режутся выбранными ферментами, фрагменты соединяются по подходящим концам.	用所选酶切割分子，片段按匹配末端连接。
+A type IIS enzyme cuts outside its site: no sites remain in the product, and the reaction runs to completion.	Фермент типа IIS режет вне своего сайта: в продукте сайтов не остаётся, и реакция идёт до конца.	IIS 型酶在位点外切割：产物中不留位点，反应可进行到底。
+Gibson / overlaps	Gibson / перекрытия	Gibson / 重叠
+Gibson, NEBuilder, In-Fusion: fragments are joined by matching ends of 15–80 bp.	Gibson, NEBuilder, In-Fusion: фрагменты соединяются по совпадающим концам в 15–80 п.н.	Gibson、NEBuilder、In-Fusion：片段通过 15–80 bp 的匹配末端连接。
+could not read “{0}”	не удалось прочитать «{0}»	无法读取“{0}”
+{0}: {1} — this molecule did not enter the reaction	{0}: {1} — эта молекула не вошла в реакцию	{0}：{1}，该分子未进入反应
+The PCR gave no product	ПЦР не дала продукта	PCR 没有产物
+no enzyme selected	фермент не выбран	未选择酶
+the ring is not cut	кольцо не разрезано	环未被切开
+no enzyme {0}	нет фермента {0}	没有酶 {0}
+{0} · selection	{0} · выделение	{0} · 选区
+{0}: is circular — for overlap assembly it must be linearised (by PCR with your own primers here, or across the whole plasmid)	{0}: кольцевая — для сборки по перекрытиям её нужно линеаризовать (ПЦР со своими праймерами здесь или через всю плазмиду)	{0}：为环状，重叠组装前需线性化（在此用自己的引物做 PCR，或扩增整个质粒）
+The fragment ends do not match. Check the enzymes: compatible ends must have the same overhangs.	Концы фрагментов не подходят друг к другу. Проверьте ферменты: у совместимых концов одинаковые выступы.	片段末端不匹配。请检查酶：相容末端的突出端必须相同。
+The overhangs do not close into a ring. Check that the sites {0} point into the right fragment.	Выступы не замыкаются в кольцо. Проверьте, что сайты {0} направлены внутрь нужного фрагмента.	突出端无法闭合成环。请检查 {0} 位点是否朝向正确的片段内部。
+No overlaps. The fragment ends must match over {0}–{1} bp	Перекрытий нет. Концы фрагментов должны совпадать на {0}–{1} п.н.	没有重叠。片段末端须有 {0}–{1} bp 匹配
+Assembly method	Способ сборки	组装方法
+Enzymes (comma-separated)	Ферменты (через запятую)	酶（逗号分隔）
+no such enzymes: {0}	нет таких ферментов: {0}	没有这些酶：{0}
+Type IIS enzyme	Фермент типа IIS	IIS 型酶
+· overhang	· выступ	· 突出端
+Overlap from	Перекрытие от	重叠从
+What to assemble	Что собирать	组装内容
+Assemble	Собрать	组装
+use the selection	взять выделение	使用选区
+open molecule	открытая молекула	当前分子
+There are no other sequences in the folder. Assembly needs at least one more: create or add a file.	В папке нет других последовательностей. Для сборки нужна хотя бы ещё одна: создайте или добавьте файл.	文件夹中没有其他序列。组装至少还需一个：请创建或添加文件。
+Add to the reaction	Добавить в реакцию	加入反应
+Calculating the assembly	Считаю сборку	正在计算组装
+{0} fragments, but at most {1} can be tried: take an enzyme that cuts less often, or add a second molecule to the reaction	Фрагментов {0}, а перебрать можно не больше {1}: возьмите фермент, который режет реже, или добавьте в реакцию вторую молекулу	共 {0} 个片段，最多可尝试 {1} 个：请换用切点更少的酶，或在反应中加入第二个分子
+molecules {0} have too many fragments: one goes into the product, but not all variants are tried	У молекул {0} слишком много фрагментов: в продукт идёт один, но перебраны не все варианты	分子 {0} 的片段过多：产物只用其中一个，但并未尝试所有组合
+No products	Продуктов нет	没有产物
+more pairs pasted than molecules in the reaction	вставлено больше пар, чем молекул в реакции	粘贴的引物对多于反应中的分子
+pairs pasted: {0}, molecules below — {1}	вставлено пар: {0}, молекул ниже — {1}	已粘贴引物对：{0}，下方分子数：{1}
+Primers copied	Праймеры скопированы	引物已复制
+Own primers · {0}	Свои праймеры · {0}	自备引物 · {0}
+Own primers (optional)	Свои праймеры (необязательно)	自备引物（可选）
+Enter your own primer pair — with tails, as you ordered them — and the program runs the PCR on this molecule itself: the amplicon goes into the assembly, not the whole molecule. No separate virtual PCR or file per fragment is needed. A primer list can be pasted whole into any field: from a table, FASTA or just a column — it spreads over the rows by itself.	Впишите свою пару праймеров с хвостами, как заказывали, и программа сама проведёт ПЦР на этой молекуле: в сборку пойдёт ампликон, а не вся молекула. Отдельная виртуальная ПЦР и файл на каждый фрагмент не нужны. Список праймеров можно вставить целиком в любое поле: из таблицы, FASTA или просто столбцом, по строкам он разойдётся сам.	输入自己的引物对（带尾，与订购时一致），程序会在该分子上自动进行 PCR：进入组装的是扩增子而非整个分子。无需为每个片段单独做虚拟 PCR 或建文件。可将整个引物列表粘贴到任一栏：来自表格、FASTA 或单列均可，会自动分配到各行。
+PCR	ПЦР	PCR
+Copy all	Скопировать все	全部复制
+Amplicons	Ампликоны	扩增子
+PCR with your primers: these fragments, with their tails, go into the assembly.	ПЦР с вашими праймерами: в сборку идут эти фрагменты вместе с хвостами.	使用您的引物进行 PCR：这些片段连同引物尾进入组装。
+no product	нет продукта	无产物
+template	матрица	模板
+tails	хвосты	引物尾
+Fragment	Фрагмент	片段
+Fragments	Фрагменты	片段
+the ends join by matching	концы соединяются по совпадению	末端按匹配连接
+Fragment ends	Концы фрагментов	片段末端
+nothing to join with	не с чем соединить	无可连接对象
+fits:	подходит:	匹配：
+Primers to make the fragments	Праймеры для получения фрагментов	制备片段的引物
+Name and sequence separated by a tab, as oligo order forms ask	Имя и последовательность через табуляцию, как просят формы заказа олигонуклеотидов	名称与序列以制表符分隔，符合引物订购表要求
+A tail with the end of the previous fragment is added to each fragment’s forward primer: after PCR neighbouring fragments overlap. If a fragment already overlaps the previous one (your primers with tails), no tail is added — otherwise the overlap would enter the product twice.	К прямому праймеру каждого фрагмента добавлен хвост с концом предыдущего: после ПЦР соседние фрагменты перекрываются. Если фрагмент уже перекрывается с предыдущим (ваши праймеры с хвостами), хвост не добавляется, иначе перекрытие вошло бы в продукт дважды.	每个片段的正向引物都带有前一片段末端的尾：PCR 后相邻片段即重叠。若片段已与前一个重叠（您的引物带尾），则不再加尾，否则重叠会在产物中出现两次。
+A tail with the site is added to both primers {0} and an overhang: after cutting, the fragments come together in the given order.	К обоим праймерам добавлен хвост с сайтом {0} и выступом: после разрезания фрагменты собираются в заданном порядке.	两条引物均加上含 {0} 位点和突出端的尾：切割后片段按指定顺序组装。
+nt · annealing	нт · отжиг	nt · 退火
+· tail {0} nt	· хвост {0} нт	· 尾 {0} nt
+· annealing Tm {0} °C	· Tm отжига {0} °C	· 退火 Tm {0} °C
+Circular product	Кольцевой продукт	环状产物
+Linear product	Линейный продукт	线性产物
+Save the product as a new sequence next to the open one	Сохранить продукт новой последовательностью рядом с открытой	将产物另存为与当前文件相邻的新序列
+bp new	п.н. новых	bp 新增
+junction	стык	接点
+blunt junction: ligates poorly	тупой стык: лигируется плохо	平末端接点：连接效率低
+palindromic overhang: orientation not fixed	палиндромный выступ: ориентация не закреплена	回文突出端：方向不固定
+dashed edges: free ends	пунктирные края: свободные концы	虚线边缘：游离末端
+fragment reversed	фрагмент перевёрнут	片段反向
+Junctions: choose one to see how the strands met	Стыки: выберите один, чтобы увидеть, как сошлись цепи	接点：选择一个查看两条链如何对接
+Assembly product diagram	Схема продукта сборки	组装产物示意图
+ring	кольцо	环
+Overhangs {0}-{1} matched and paired; ligase sealed the nick in each strand: the seam is covalent and leaves no trace in the sequence.{2}	Выступы {0}-{1} совпали и спарились, лигаза зашила разрыв в каждой цепи: шов ковалентный и не оставляет следа в последовательности.{2}	突出端 {0}-{1} 匹配并配对，连接酶封闭了每条链的切口：接缝为共价连接，序列中不留痕迹。{2}
+The overhang is self-complementary, so the fragment could also go in the other way round.	Выступ комплементарен сам себе, поэтому фрагмент мог встать и наоборот.	该突出端自身互补，因此片段也可能反向插入。
+Blunt end to blunt end: ligase joins them, but slowly and in either direction. In the tube such a junction often fails altogether, and the fragment can go in backwards.	Тупой конец к тупому: лигаза соединяет их, но медленно и в любом направлении. В пробирке такой стык часто вообще не получается, и фрагмент может встать задом наперёд.	平末端对平末端：连接酶可以连接，但速度慢且方向不定。实际反应中这种接点常常失败，片段也可能反向插入。
+The fragment ends match over {0} bp: an exonuclease chews back one strand, the ends anneal, a polymerase fills the gap and ligase seals it. No seam is left in the sequence.	Концы фрагментов совпадают на {0} п.н.: экзонуклеаза подъедает одну цепь, концы отжигаются, полимераза заполняет пробел, лигаза зашивает. Шва в последовательности не остаётся.	片段末端有 {0} bp 匹配：外切酶回切一条链，末端退火，聚合酶补平缺口，连接酶封闭。序列中不留接缝。
+position	позиция	位置
+bp shared	п.н. общие	bp 共有
+could not read the region {0}	не удалось прочитать участок {0}	无法读取区域 {0}
+{0} · selection #{1}	{0} · выделение № {1}	{0} · 选区 {1}
+at least two regions are needed	нужно хотя бы два участка	至少需要两个区域
+design failed: the regions are too short or no overlaps were found	подобрать не удалось: участки слишком короткие или перекрытия не найдены	设计失败：区域太短或未找到重叠
+Overlap PCR (SOE)	ПЦР с перекрытием (SOE)	重叠 PCR（SOE）
+Joins two or more amplicons through complementary tails: each inner primer carries the end of the neighbouring region as a tail, and the overlap assembles the molecule in a second PCR round, with no enzyme and no ligase.	Соединяет два и больше ампликонов через комплементарные хвосты: каждый внутренний праймер несёт на хвосте конец соседнего участка, и во втором раунде ПЦР перекрытие собирает молекулу без фермента и лигазы.	通过互补尾连接两个或多个扩增子：每条内侧引物的尾带有相邻区域的末端，第二轮 PCR 中由重叠完成拼接，无需酶切和连接酶。
+Overlap settings	Настройки перекрытия	重叠设置
+Target overlap Tm	Целевая Tm перекрытия	重叠目标 Tm
+Our convention: an overlap of 15–40 bp with a Tm near 60 °C is common SOE/Gibson practice, not a published constant.	Наше соглашение: перекрытие 15–40 п.н. с Tm около 60 °C — обычная практика SOE/Gibson, а не опубликованная константа.	我们的约定：15–40 bp、Tm 约 60 °C 的重叠是 SOE/Gibson 的常规做法，并非已发表的常数。
+Regions in joining order	Участки в порядке соединения	按连接顺序排列的区域
+Design	Подобрать	设计
+Up	Выше	上移
+Down	Ниже	下移
+insertion at the junction (linker), optional	вставка на стыке (линкер), необязательно	接点插入序列（接头），可选
+Add a region	Добавить участок	添加区域
+Designing the joint	Подбираю стык	正在设计接点
+Joined product	Соединённый продукт	拼接产物
+Save the predicted product as a new sequence next to the open one	Сохранить предсказанный продукт новой последовательностью рядом с открытой	将预测产物另存为与当前文件相邻的新序列
+the outer primers give one product	внешние праймеры дают один продукт	外侧引物得到一个产物
+the outer primers do not meet	внешние праймеры не сходятся	外侧引物无法相遇
+Predicted by overlap assembly of the first-round amplicons: the shared part is counted once, features are carried over with a shift.	Предсказан сборкой ампликонов первого раунда по перекрытию: общая часть учтена один раз, элементи перенесены со сдвигом.	由第一轮扩增子重叠组装预测：共有部分只计一次，特征按位移转移。
+Junction	Стык	接点
+Junctions	Стыки	接点
+Tm of the overlap	Tm перекрытия	重叠 Tm
+Arms	Плечи	臂
+in {0} places	в {0} местах	{0} 处
+Shared part of both amplicons (junction):	Общая часть обоих ампликонов (стык):	两个扩增子的共有部分（接点）：
+end of “	конец «	末端“
+· insertion {0} nt	· вставка {0} нт	· 插入 {0} nt
+· start of “	· начало «	· 起点“
+Name and sequence separated by a tab, as in an oligo order form	Имя и последовательность через табуляцию, как в форме заказа олигонуклеотидов	名称与序列以制表符分隔，如引物订购表
+The inner primer’s tail (warm colour) repeats the end of the neighbouring region; the 3'-part anneals to the template. Outer primers: on the ends of the whole joint.	Хвост внутреннего праймера (тёплый цвет) повторяет конец соседнего участка, 3'-часть отжигается на матрице. Внешние праймеры стоят на концах всего соединения.	内侧引物的尾（暖色）重复相邻区域的末端，3' 部分与模板退火。外侧引物位于整个拼接物两端。
+Two-round plan	План на два раунда	两轮方案
+First round: one PCR per region	Первый раунд: по одной ПЦР на участок	第一轮：每个区域一次 PCR
+· template “	· матрица «	· 模板“
+primers:	праймеры:	引物：
+→ amplicon	→ ампликон	→ 扩增子
+the vector ends are compatible with each other: it can close without an insert	концы вектора совместимы друг с другом: он может закрыться без вставки	载体两端相容：可能在无插入片段时自身闭合
+blunt end: ligates slowly, and the insert can go in backwards	тупой конец: лигируется медленно, вставка может встать наоборот	平末端：连接慢，插入片段可能反向
+the insert goes in either way: the direction is not fixed	вставка встаёт в любую сторону: направление не закреплено	插入片段可任意方向插入：方向不固定
+the sites will have to be added to the insert with PCR tails	сайты придётся добавить к вставке хвостами при ПЦР	需通过 PCR 引物尾为插入片段添加位点
+multiple cloning	полилинкер	多克隆位点
+insertion {0} → {1}, region {2}	вставка {0} → {1}, участок {2}	插入 {0} → {1}，区域 {2}
+the insert goes in either way	вставка встаёт в любую сторону	插入片段可任意方向插入
+insert orientation: {0}	ориентация вставки: {0}	插入方向：{0}
+right end of the vector — {0}, {1}; left — {2}, {3}	правый конец вектора — {0}, {1}; левый — {2}, {3}	载体右端：{0}，{1}；左端：{2}，{3}
+the sites are added to the insert with PCR tails	сайты добавляются к вставке хвостами при ПЦР	通过 PCR 引物尾为插入片段添加位点
+the insert is cut out with the same enzymes	вставка вырезается теми же ферментами	插入片段用相同的酶切出
+note: {0}	примечание: {0}	备注：{0}
+Option copied	Вариант скопирован	方案已复制
+Cloning strategy	Стратегия клонирования	克隆策略
+Searching…	Ищу…	搜索中…
+Find enzymes	Подобрать ферменты	查找酶
+The region of this record that must stay intact: enzymes that cut inside it are not used.	Участок этой записи, который должен остаться целым: ферменты, режущие внутри него, не берутся.	该记录中必须保持完整的区域：不使用在其内部切割的酶。
+insert: {0}	вставка: {0}	插入片段：{0}
+insert: the whole record, {0} bp	вставка: вся запись, {0} п.н.	插入片段：整条记录，{0} bp
+Vector	Вектор	载体
+Vector region	Участок вектора	载体区域
+Where the vector cut should fall, usually the polylinker. Choose a vector feature or enter coordinates.	Где должен пройти разрез вектора, обычно полилинкер. Выберите элемент вектора или впишите координаты.	载体应被切开的位置，通常为多克隆位点。请选择载体特征或输入坐标。
+Enzymes	Ферменты	酶
+Popular for cloning ({0})	Популярные для клонирования ({0})	克隆常用（{0}）
+Enzyme set ({0})	Набор ферментов ({0})	酶集合（{0}）
+The whole database without isoschizomers ({0})	Вся база без изошизомеров ({0})	整个数据库（不含同裂酶）（{0}）
+One enzyme for both ends	Один фермент для обоих концов	两端使用同一种酶
+Also show single-site options: the vector then usually closes on itself, and the insert direction is not fixed	Показать и варианты с одним сайтом: вектор тогда обычно закрывается сам на себя, а направление вставки не закреплено	同时显示单位点方案：载体通常会自身闭合，且插入方向不固定
+Enzymes are taken that cut the vector exactly once, inside the chosen region, and do not cut the insert; methylation-dependent ones are not considered. Whether the ends fit each other is decided by the same ligation calculation as on the assembly tab. Buffers for a double digest are not considered here.	Берутся ферменты, которые режут вектор ровно один раз внутри выбранного участка и не режут вставку; зависящие от метилирования не рассматриваются. Подходят ли концы друг к другу, решает тот же расчёт лигирования, что и на вкладке сборки. Буферы для двойной рестрикции здесь не учитываются.	选取在所选区域内恰好切割载体一次且不切插入片段的酶；不考虑依赖甲基化的酶。末端是否匹配由与组装页相同的连接计算判定。此处不考虑双酶切缓冲液。
+The vector region is not set: the cut may fall anywhere, including the origin or the resistance gene. Usually the polylinker is chosen.	Участок вектора не задан: разрез может попасть куда угодно, в том числе в ориджин или ген устойчивости. Обычно выбирают полилинкер.	未设置载体区域：切口可能落在任何位置，包括复制起点或抗性基因。通常选择多克隆位点。
+The vector region coordinates are wrong: numbers from 1 to {0}{1}	Координаты участка вектора заданы неверно: нужны числа от 1 до {0}{1}	载体区域坐标有误：应为 1 到 {0} 的数字{1}
+, are needed, start not greater than end.	, начало не больше конца.	，且起点不大于终点。
+The vector file has {0} records: the first one is taken.	В файле вектора записей: {0}, взята первая.	载体文件含 {0} 条记录：取第一条。
+The enzyme set is empty: fill it on the map (Enzyme sets…) or on the restriction tab.	Набор ферментов пуст: заполните его на карте («Наборы ферментов…») или на вкладке рестрикции.	酶集合为空：请在图谱（“酶集合…”）或酶切页中填充。
+The input changed after the search: the list below belongs to the previous one ({0}). Click “Find enzymes” again.	После поиска исходные данные изменились: список ниже относится к прежним ({0}). Нажмите «Подобрать ферменты» ещё раз.	搜索后输入已更改：下方列表属于先前的结果（{0}）。请再次点击“查找酶”。
+Trying enzyme pairs	Перебираю пары ферментов	正在尝试酶对
+No options found yet	Вариантов пока нет	尚无方案
+Choose a vector	Выберите вектор	选择载体
+Click “Find enzymes”: pairs that open the vector in the chosen region and do not cut the insert will be tried.	Нажмите «Подобрать ферменты»: будут перебраны пары, которые открывают вектор в выбранном участке и не режут вставку.	点击“查找酶”：将尝试在所选区域打开载体且不切插入片段的酶对。
+The insert is the selected region of this record. The vector is another file; in it, set the region where the cut should fall (usually the polylinker).	Вставка — выделенный участок этой записи. Вектор — другой файл; в нём задайте участок, куда должен попасть разрез (обычно полилинкер).	插入片段为本记录的选中区域。载体为另一文件；请在其中设定切口应落入的区域（通常为多克隆位点）。
+No options	Вариантов нет	没有方案
+No enzyme of the set cuts the vector exactly once inside the chosen region without touching the insert, or the ends do not join. Widen the vector region or take another enzyme set.	Ни один фермент набора не режет вектор ровно один раз внутри выбранного участка, не задевая вставку, или концы не соединяются. Расширьте участок вектора или возьмите другой набор ферментов.	集合中没有酶能在所选区域内恰好切割载体一次而不触及插入片段，或末端无法连接。请扩大载体区域或换用其他酶集合。
+no remarks	замечаний нет	无备注
+the vector closes on itself:	вектор закрывается сам на себя:	载体自身闭合：
+one enzyme	один фермент	单酶
+Orientation relative to the insert record	Ориентация относительно записи со вставкой	相对于插入片段记录的方向
+PCR tails needed	Нужны хвосты при ПЦР	需要 PCR 引物尾
+the insert is cut out as is	вставка вырезается как есть	插入片段直接切出
+the vector closes on itself	вектор закрывается сам на себя	载体自身闭合
+Right end of the vector	Правый конец вектора	载体右端
+{0}. The start of the insert is joined to it (in forward orientation).	{0}. К нему присоединяется начало вставки (в прямой ориентации).	{0}。插入片段的起点与其连接（正向时）。
+Left end of the vector	Левый конец вектора	载体左端
+{0}. The end of the insert is joined to it: this junction closes the ring.	{0}. К нему присоединяется конец вставки: этот стык замыкает кольцо.	{0}。插入片段的末端与其连接：该接点使环闭合。
+Copy the option	Скопировать вариант	复制方案
+No remarks: the vector ends are sticky and not compatible with each other, the insert goes in one way, no tails needed.	Замечаний нет: концы вектора липкие и не совместимы друг с другом, вставка встаёт одним способом, хвосты не нужны.	无备注：载体末端为黏性且互不相容，插入片段只有一种方向，无需引物尾。
