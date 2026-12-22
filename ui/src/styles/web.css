@@ -12,8 +12,19 @@
 .trial-note a.btn { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--border); color: var(--text); font-weight: 600; text-decoration: none; }
 .trial-note a.btn.primary { background: var(--accent-solid, #2e5bff); border-color: transparent; color: #fff; }
 
-/* A narrow window: rows that hold a title and a button go on two lines, wide tables scroll inside their card. */
+/* A narrow window: rows that hold a title and a button go on two lines, wide tables scroll inside their card,
+   and the feature list opens over the map instead of beside it. */
 @media (max-width: 720px) {
+  .window { grid-template-columns: 62px auto minmax(0, 1fr); }
+  .rail-tile { width: 58px; }
+  .rail-tile .cap { max-width: 58px; font-size: 9.5px; }
+  .map-split { grid-template-columns: minmax(0, 1fr) !important; }
+  .map-side { position: absolute; inset: 0 0 0 auto; z-index: 3; width: min(290px, 100%); background: var(--card); }
+  .map-side + * { display: none; }
   .annot-modes { overflow-x: auto; }
   .annot-modes .row { flex-wrap: wrap; }
+  .brand b { display: none; }
+  .brand { padding: 0; }
+  .topline { gap: 6px; }
+  .lang-switch button { padding: 0 7px; }
 }

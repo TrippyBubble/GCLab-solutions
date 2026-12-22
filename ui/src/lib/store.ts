@@ -104,10 +104,11 @@ const initialSets: EnzymeSet[] = (() => {
 })()
 const initialActive: string = (() => { const a = stored('gc.activeSet', initialSets[0].id); return initialSets.some((x) => x.id === a) ? a : initialSets[0].id })()
 
+const phone = isWeb && innerWidth < 820 // on a phone the map needs the whole width, so the panels beside it start closed
 let state: AppState = {
   folder: null,
   tree: [],
-  side: isWeb && innerWidth < 820 ? false : stored('gc.side', true), // on a phone the map needs the whole width
+  side: phone ? false : stored('gc.side', true),
   docs: [],
   doc: null,
   tab: isWeb ? 'map' : stored<TabId>('gc.tab', 'map'),
@@ -116,7 +117,7 @@ let state: AppState = {
   defaults: null,
   version: null,
   toasts: [],
-  view: { orfs: false, complement: true, translation: true, enzymes: 'unique6', mapMode: 'map', inspector: true, ...stored<Partial<View>>('gc.view', {}) },
+  view: { orfs: false, complement: true, translation: true, enzymes: 'unique6', mapMode: 'map', inspector: true, ...stored<Partial<View>>('gc.view', {}), ...(phone ? { inspector: false } : {}) },
   chosen: initialSets.find((x) => x.id === initialActive)?.enzymes ?? initialSets[0].enzymes,
   enzymeSets: initialSets,
   activeSet: initialActive,
